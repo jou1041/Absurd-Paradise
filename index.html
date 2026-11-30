@@ -13,5 +13,9 @@ async function show(){const people=check(await db.from('members').select('profil
 async function post(){let e={park_id:park.id,author:user.id,kind,body:val('body')};if(kind==='capsule')e.opens_at=new Date(val('date')).toISOString();check(await db.from('entries').insert(e));await show()}
 async function draw(){let a=check(await db.from('entries').select('body,profiles(name)').eq('park_id',park.id).eq('kind','exchange').is('parent',null).neq('author',user.id));$('draw').textContent=a.length?(()=>{let x=a[Math.floor(Math.random()*a.length)];return x.profiles?.name+' 推薦：'+x.body})():'還沒有朋友的卡。'}
 async function notes(){let a=check(await db.from('private_notes').select('*').order('created_at',{ascending:false}));$('notes').innerHTML=a.map(x=>`<p>${esc(x.body)} ${btn('刪除',`check(await db.from('private_notes').delete().eq('id','${x.id}'));await notes()`)}</p>`).join('')}
-if(SUPABASE_PROJECT_URL.startsWith('YOUR'))status.textContent='請先在 index.html 填入 Supabase URL 和 Publishable key。';else run(async()=>{db=supabase.createClient(SUPABASE_PROJECT_URL,KEY);await home()});
+run(async () => {
+    const projectUrl = new window.URL(SUPABASE_PROJECT_URL.trim()).origin;
+    db = window.supabase.createClient(projectUrl, KEY);
+    await home();
+});
 </script></html>
