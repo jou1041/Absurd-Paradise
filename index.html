@@ -128,7 +128,7 @@ async function plazaView(top){const all=check(await db.from('entries').select('i
  const cnt={};all.forEach(x=>{if(x.parent)cnt[x.parent]=(cnt[x.parent]||0)+1});
  const mons=all.filter(x=>!x.parent&&!SAD.test(x.body)&&!CRISIS.test(x.body)).sort((a,b)=>(cnt[b.id]||0)-(cnt[a.id]||0)||b.created_at.localeCompare(a.created_at)).slice(0,6);
  const keeps=(await safe(db.from('obs_keeps').select('game_id,card,text,user_id,created_at,obs_games(park_id)')))||[];const disc={};keeps.filter(k=>k.obs_games?.park_id===park.id).forEach(k=>{const key=k.game_id+':'+k.card;(disc[key]=disc[key]||{text:k.text,at:k.created_at,u:new Set()}).u.add(k.user_id)});const finds=Object.values(disc).filter(d=>d.u.size>=2).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,8);
- const dreams=((await safe(db.from('daydreams').select('id,body,profiles(name),daydream_shares(user_id)').eq('park_id',park.id)))||[]).filter(d=>d.daydream_shares?.length).sort((a,b)=>b.daydream_shares.length-a.daydream_shares.length).slice(0,4);
+ const dreams=((await safe(db.from('daydreams').select('id,body,profiles!daydreams_author_fkey(name),daydream_shares(user_id)').eq('park_id',park.id)))||[]).filter(d=>d.daydream_shares?.length).sort((a,b)=>b.daydream_shares.length-a.daydream_shares.length).slice(0,4);
  app.innerHTML=`${top}${finds.length?`<h3>🔎 共同發現</h3><div class="mons">${finds.map(d=>`<article class="mon find"><p>${esc(d.text)}</p><small>人類觀察事務所・雙方同意收藏</small></article>`).join('')}</div>`:''}${dreams.length?`<h3>🏢 白日夢股份有限公司</h3><div class="mons">${dreams.map(d=>`<article class="mon"><h3>「${esc(cut(d.body,16))}」</h3><small>創辦人：${esc(d.profiles?.name)}・股東 ${d.daydream_shares.length} 人</small></article>`).join('')}</div>`:''}<h3>🗿 紀念碑</h3>${mons.length?`<div class="mons">${mons.map((x,i)=>`<article class="mon"><div class="stone">🗿</div><h3>「${esc(cut(x.body,14))}」紀念碑</h3><small>${i===0&&cnt[x.id]?'🏆 本園最多回應　':''}立碑人：${esc(x.profiles?.name)}　${cnt[x.id]||0} 則回應</small><p>${esc(cut(x.body,120))}</p></article>`).join('')}</div>`:'<section><p>廣場還空空的。去其他設施分享點東西，被朋友回應越多，就越有機會在這裡立碑。</p></section>'}`}
 
 // ===== 荒謬日報 =====
@@ -199,7 +199,7 @@ Object.assign(TALK,{
  ddEmpty:[['j','貨架目前是空的。這在業界稱為「供不應求」。'],['b','你可以先投一顆！當第一個也很棒！']]});
 const DDLINE=['恭喜。這個項目目前完全沒有成本估算，非常有潛力。','本人看好這個夢想。理由是我看好所有夢想。','這顆的風險很高，回報也很高。兩者都是想像出來的。','建議立即入股。本公司從不提供任何保證，這點非常有保障。'];
 const NEED_SQL='<section class="notice"><b>🔧 這個設施還在施工中</b><p>需要先在 Supabase 執行一次資料庫更新（專案裡的 sql/2026-12-02-observe-daydream-rest.sql）。</p></section>';
-const missing=e=>/schema cache|does not exist|42P01|42883|PGRST20|Could not find/i.test((e?.message||'')+' '+(e?.code||''));
+const missing=e=>/schema cache|does not exist|42P01|42883|PGRST205|PGRST202|Could not find/i.test((e?.message||'')+' '+(e?.code||''));
 async function safe(q){try{const r=await q;return r.error?null:r.data}catch(e){return null}}
 async function parkPeople(){const m=check(await db.from('members').select('user_id,profiles(name,avatar)').eq('park_id',park.id));return Object.fromEntries(m.map(x=>[x.user_id,x.profiles||{}]))}
 
@@ -208,7 +208,7 @@ const ROLES=['遊艇乘客','貓咪廚師助理','書店股東','無薪共同創
 let ddDrawn=null,ddPool=[];
 const shares=d=>`<p class="hint">${d.daydream_shares?.length?'📈 股東名冊：'+d.daydream_shares.map(s=>`${esc(s.profiles?.name)}（${esc(s.role)}）`).join('、'):'目前還沒有股東。'}</p>`;
 async function daydreamView(top){
- const r=await db.from('daydreams').select('id,body,author,created_at,profiles(name,avatar),daydream_shares(user_id,role,profiles(name))').eq('park_id',park.id).order('created_at',{ascending:false});
+ const r=await db.from('daydreams').select('id,body,author,created_at,profiles!daydreams_author_fkey(name,avatar),daydream_shares(user_id,role,profiles(name))').eq('park_id',park.id).order('created_at',{ascending:false});
  if(r.error){if(missing(r.error)){app.innerHTML=top+NEED_SQL;return}throw r.error}
  const mine=r.data.filter(d=>d.author===user.id);ddPool=r.data.filter(d=>d.author!==user.id);
  app.innerHTML=`${top}<section class="machine"><div id="ball" class="ball"></div><button class="big" onclick="ddDraw()">🎰 扭出一顆朋友的白日夢</button><div id="dd"></div></section><section><h3>投入自己的白日夢</h3><p class="hint">不用合理，也不用實現。想像一件會讓你開心的事就好。</p><textarea id="ddb" maxlength="300" placeholder="例：在海邊開一間只賣布丁的店，每天只營業兩小時"></textarea><br>${btn('把想像裝進扭蛋','await ddPut()')}</section><section><h3>我的白日夢</h3>${mine.length?mine.map(d=>`<article><p>${esc(d.body)}</p>${shares(d)}${btn('收回',`if(confirm('收回這顆白日夢？')){check(await db.from('daydreams').delete().eq('id','${d.id}'));await openFac('daydream')}`)}</article>`).join(''):'<p class="hint">還沒有。老賈正在等你的第一個「投資標的」。</p>'}</section>`;
