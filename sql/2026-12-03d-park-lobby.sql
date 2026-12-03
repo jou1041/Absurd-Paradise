@@ -1,10 +1,6 @@
 -- 荒謬樂園 資料庫更新（第十一批）：樂園大廳・短邀請碼、加入前預覽、改名、換碼、刪除與離開
 -- 需先執行過前十批更新。可重複執行，不會刪除既有資料。
 
--- 樂園名稱不能是空白（既有資料不檢查）
-alter table public.parks drop constraint if exists parks_name_check;
-alter table public.parks add constraint parks_name_check check (char_length(btrim(name)) between 1 and 30) not valid;
-
 -- 6 碼短邀請碼（不含 0 O 1 I 這些容易看錯的字）
 alter table public.parks add column if not exists code text;
 create unique index if not exists parks_code_key on public.parks(code);
@@ -23,6 +19,11 @@ begin
   return c;
 end $$;
 update public.parks set code = public.park_new_code() where code is null;
+
+-- 樂園名稱不能是空白（既有資料不檢查）
+alter table public.parks drop constraint if exists parks_name_check;
+alter table public.parks add constraint parks_name_check check (char_length(btrim(name)) between 1 and 30) not valid;
+
 
 -- 建立樂園：名稱必填，同時產生短碼
 create or replace function public.create_park(n text) returns uuid
