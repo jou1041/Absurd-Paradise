@@ -492,8 +492,8 @@ const QUICK2={get:'我懂',hug:'抱抱',thanks:'謝謝你願意放進來',metoo:
 const QUICK={taste:'品味不錯',same:'我也喜歡這個',curious:'你成功引起我的好奇',weird:'你這人有點怪'};
 const FEEL2={understand:'我好像更懂你了',hold:'它也陪了我一下',again:'我想再體驗一次'};
 const FEEL={hold:'它也陪了我一下',love:'我也愛上了它',understand:'我好像更懂你了',fun:'不是我的菜，但很有趣',changed:'它改變了我的想法',different:'我們的品味完全不同',again:'我想再體驗一次'};
-const CASS={put:{music:'收到。有些歌是開心時聽的，有些歌是難過時陪著你的。本機兩種都收。',read:'本機接受書籍推薦，不接受買了三年還沒拆封的書所提供的人生建議。',habit:'經過本機審查，這個習慣沒有違法。至於合不合理，不在本機的業務範圍內。'},
- putDefault:'收到。這一小部分的你，已經被包進扭蛋裡了。',putSoft:'收到了。願意把這種心情放進來，很不容易。本機會好好保管它。',openSoft:'這顆蛋有一點重量。本機今天不開玩笑，陪你一起看。',later:'收好了，在「📦 我的收藏」裡。想看的時候再打開就好，它不會跑掉。',draw:'轉蛋出貨。本機不保證你會喜歡，但保證它曾經讓某個人有感覺。',
+const CASS={put:{music:'人類真有趣。明明心情已經不好了，還會特地找一首歌讓自己更不好。',read:'本機接受書籍推薦，不接受買了三年還沒拆封的書所提供的人生建議。',habit:'經過本機審查，這個習慣沒有違法。至於合不合理，不在本機的業務範圍內。'},
+ putDefault:'收到。這一小部分的你，已經被包進扭蛋裡了。',putSoft:'收到。本機檢查過了，這顆比一般的重一點。沒關係，本機的手臂是金屬做的。',openSoft:'這顆蛋有點重。根據本機統計，人類難過的時候會去聽更難過的歌。本機不懂，但本機尊重。',later:'收好了，在「📦 我的收藏」裡。想看的時候再打開就好，它不會跑掉。',draw:'轉蛋出貨。本機不保證你會喜歡，但保證它曾經讓某個人有感覺。',
  open:{music:'根據本機的調查，人類在凌晨聽的歌，通常不利於隔天準時起床。',film:'本機無法播放電影。但可以告訴你：有人為它花了兩個小時，而且不後悔。',read:'書是人類把自己的腦袋影印給別人的方式。本機很佩服。',food:'本機無法品嘗。但根據描述，這東西的熱量應該對人生有正面影響。',habit:'恭喜。你剛剛取得了一份別人不太會說出口的生活方式。',place:'本機從沒離開過這個位置，所以每一個「地方」對本機來說都是傳說。',thing:'人類會莫名喜歡一些小東西。本機就是其中一件，只是目前還沒人喜歡。',exp:'這是一張邀請函。寄件人匿名，有效期限：一輩子。',etc:'本機也無法分類。這是本機今年第一次承認自己能力不足。'},
  weird:'恭喜，你剛剛免費體驗了別人的品味危機。',quick:'回應已匿名寄出。放蛋的人會知道有人收到了，但不會知道是誰。',
  wrong:'你對朋友的認識非常具有原創性，與本人幾乎毫無關聯。',right:'推理正確。本機懷疑你們私下交換過播放清單。',
@@ -519,6 +519,34 @@ async function gDraw(){const k=$('knob');k.classList.remove('spin');void k.offse
  const x=r.data?.[0];if(!x){cassSay(CASS.empty);return}
  gCur=x;gStage=0;$('gcard').innerHTML='';const c=FCAT[x.category];safe(db.rpc('fr_status',{p:park.id})).then(d=>{const t=d?.[0],el=document.querySelector('.gm-info');if(t&&el)el.innerHTML=`今天還可以轉 <b>${t.draws_left}</b> 次｜沒看過的片段 <b>${t.unseen}</b> 顆`;const dome=document.querySelector('.gm-dome');if(t&&dome){const caps=dome.querySelectorAll('.cap');if(caps.length>t.unseen)caps[caps.length-1].remove()}});
  setTimeout(()=>{if(!$('gout'))return;const hv=gHeavy(x);$('gout').innerHTML=`<button class="egg drop" style="--c:${c[2]}" onclick="gEggOpen()"><span>${c[0]}</span><small>${c[1]}・${hv?'這顆蛋有點'+hv:'點我打開'}</small></button>`;if(hv)$('gcard').innerHTML=`<div class="eggask"><p>這顆蛋上面貼著一張小紙條：「<b>有點${hv}</b>」。<br>你想現在打開，還是先收著？</p><p><button onclick="gEggOpen()">現在打開</button><button onclick="gEggLater()">先收著，晚點再打開</button></p></div>`;cassSay(CASS.draw)},500)}
+const gCardC={};let gImg={id:null,blob:null,url:null};
+async function gMakeImg(g){const c=FCAT[g.category]||FCAT.etc,W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const serif="'Noto Serif TC','Songti TC','PMingLiU','Source Han Serif TC',serif",sans="'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif",emo="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+ const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+ x.fillStyle='#2b2f45';x.fillRect(0,0,W,H);x.fillStyle=c[2];for(let k=0;k<26;k++){const sx=(k*397)%W,sy=(k*733)%H;x.globalAlpha=.18;x.beginPath();x.arc(sx,sy,18+(k%5)*8,0,7);x.fill()}x.globalAlpha=1;
+ x.textAlign='center';x.fillStyle='#f0c94a';x.font=`700 28px ${sans}`;x.fillText('FRAGMENTS OF LIFE',W/2,150);x.fillStyle='#efe9dd';x.font=`900 74px ${serif}`;x.fillText('人生轉蛋機',W/2,245);x.fillStyle='#cfc6b0';x.font=`34px ${sans}`;x.fillText('我轉到了一顆別人的人生片段',W/2,305);
+ const cx=90,cy=380,cw=900,ch=1310;x.fillStyle='rgba(0,0,0,.3)';rr(cx+10,cy+18,cw,ch,40);x.fill();x.fillStyle='#fffdf7';x.strokeStyle='#40382e';x.lineWidth=8;rr(cx,cy,cw,ch,40);x.fill();x.stroke();
+ x.save();rr(cx,cy,cw,ch,40);x.clip();x.fillStyle=c[2];x.fillRect(cx,cy,cw,110);x.restore();x.beginPath();x.moveTo(cx,cy+110);x.lineTo(cx+cw,cy+110);x.stroke();
+ x.fillStyle='#40382e';x.textAlign='left';x.font=`800 36px ${sans}`;x.fillText(`${c[0]} ${c[1]}`,cx+44,cy+70);x.textAlign='right';x.font=`30px ${sans}`;x.fillText('一位匿名居民放進來的',cx+cw-44,cy+70);x.textAlign='center';
+ const ex=W/2,ey=cy+260,R=105;x.fillStyle=c[2];x.beginPath();x.arc(ex,ey,R,Math.PI,0);x.closePath();x.fill();x.fillStyle='#fffaf0';x.beginPath();x.arc(ex,ey,R,0,Math.PI);x.closePath();x.fill();x.lineWidth=7;x.beginPath();x.arc(ex,ey,R,0,7);x.stroke();x.beginPath();x.moveTo(ex-R,ey);x.lineTo(ex+R,ey);x.stroke();
+ x.fillStyle='#000';x.font=`90px ${emo}`;x.textBaseline='middle';x.fillText(c[0],ex,ey+4);x.textBaseline='alphabetic';
+ let y=ey+R+110;x.fillStyle='#40382e';x.font=`900 64px ${serif}`;for(const l of bfWrap(x,g.title,780).slice(0,2)){x.fillText(l,W/2,y);y+=82}
+ if(g.extra){x.fillStyle='#75644f';x.font=`36px ${sans}`;x.fillText(cut(g.extra,26),W/2,y);y+=60}
+ y+=20;x.strokeStyle='#d9c9a8';x.lineWidth=3;x.setLineDash([12,10]);x.beginPath();x.moveTo(cx+90,y);x.lineTo(cx+cw-90,y);x.stroke();x.setLineDash([]);y+=70;
+ x.fillStyle='#9a8a70';x.font=`700 32px ${sans}`;x.fillText('為什麼是它',W/2,y);y+=70;
+ const tags=(g.tags||[]).slice(0,5),bottom=cy+ch-(tags.length?150:70);let fs=46,lines;
+ for(;;){x.font=`${fs}px ${serif}`;lines=bfWrap(x,g.reason,760);if(lines.length*fs*1.6<=bottom-y||fs<=32)break;fs-=2}
+ const maxL=Math.floor((bottom-y)/(fs*1.6));if(lines.length>maxL){lines=lines.slice(0,maxL);lines[maxL-1]=lines[maxL-1].slice(0,-1)+'……'}
+ y+=Math.max(0,(bottom-y-lines.length*fs*1.6)/2-20);x.fillStyle='#40382e';for(const l of lines){x.fillText(l,W/2,y+fs*.4);y+=fs*1.6}
+ if(tags.length){x.font=`32px ${sans}`;const ws=tags.map(t=>x.measureText(t).width+48),tot=ws.reduce((a,b)=>a+b,0)+(tags.length-1)*16;let tx=W/2-tot/2;const ty=cy+ch-110;
+  tags.forEach((t,k)=>{x.fillStyle='#f3ead6';rr(tx,ty,ws[k],60,30);x.fill();x.fillStyle='#5d5444';x.fillText(t,tx+ws[k]/2,ty+41);tx+=ws[k]+16})}
+ x.fillStyle='#cfc6b0';x.font=`30px ${sans}`;x.fillText('🏷️ 荒謬樂園・人生轉蛋機',W/2,H-110);
+ return await new Promise(r=>cv.toBlob(r,'image/png'))}
+async function gPrepImg(id){if(gImg.id===id&&gImg.blob)return;const g=gCardC[id];if(!g)return;gImg={id,blob:null,url:null};try{const bl=await gMakeImg(g);if(gImg.id===id){gImg.blob=bl;gImg.url=URL.createObjectURL(bl)}}catch(e){console.warn(e)}}
+async function gShareImg(id,el){const o=el?.textContent;if(!(gImg.id===id&&gImg.blob)){if(el)el.textContent='📸 準備圖片中……';await gPrepImg(id)}if(el)el.textContent=o;if(!gImg.blob){status.textContent='圖片做不出來，請改用截圖。';return}
+ const name=`人生轉蛋機-${cut(gCardC[id]?.title||'片段',12)}.png`,f=new File([gImg.blob],name,{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'人生轉蛋機'});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=gImg.url;a.download=name;document.body.appendChild(a);a.click();a.remove();cassSay('圖片存好了。本機的作品第一次要上限動，本機有點緊張。')}
 function gEggOpen(){gStage=1;gOpenMark(gCur.id);if($('gout'))$('gout').innerHTML='<small>出口</small>';$('gcard').innerHTML=gCard(gCur,1)}
 function gEggLater(){if($('gout'))$('gout').innerHTML='<small>出口</small>';$('gcard').innerHTML='';gCur=null;gStage=0;cassSay(CASS.later)}
 function gSoftT(t){return (t||[]).some(x=>FSOFT.includes(x))}
@@ -526,19 +554,18 @@ function gOpened(id){try{return JSON.parse(localStorage.getItem('ap-gopen-'+user
 function gOpenMark(id){try{const a=JSON.parse(localStorage.getItem('ap-gopen-'+user.id)||'[]');if(!a.includes(id)){a.push(id);localStorage.setItem('ap-gopen-'+user.id,JSON.stringify(a.slice(-300)))}}catch(e){}}
 function gFolded(x){gFoldC[x.id]=x;const c=FCAT[x.category]||FCAT.etc;return `<article class="frag folded" id="gc-${x.id}"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民放進來的</small></div><p>🥚 這顆蛋還收著，上面貼著：「<b>有點${gHeavy(x)}</b>」</p><p><button onclick="gUnfold('${x.id}')">準備好了，打開它</button></p></article>`}
 const gFoldC={};function gUnfold(id){const x=gFoldC[id];if(!x)return;gOpenMark(id);const el=$('gc-'+id);if(el)el.outerHTML=gCard(x,2);cassSay(CASS.openSoft)}
-function gCard(x,stage){const c=FCAT[x.category]||FCAT.etc;
+function gCard(x,stage){gCardC[x.id]=x;const c=FCAT[x.category]||FCAT.etc;
  const head=`<div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民放進來的</small></div><h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}`;
  if(stage<2)return `<article class="frag open" id="gc-${x.id}">${head}<p><button onclick="gStage=2;this.closest('.frag').outerHTML=gCard(gCur,2);cassSay(gSoft(gCur)?CASS.openSoft:(CASS.open[gCur.category]||CASS.putDefault))">📜 展開朋友的心得</button></p></article>`;
- const QS=gSoft(x)?QUICK2:QUICK;const quick=x.quick?`<p class="hint">你回應了：「${QUICK[x.quick]||QUICK2[x.quick]||''}」</p>`:`<p class="hint">寄給匿名放蛋的人一句話：</p><div>${Object.entries(QS).map(([k,t])=>`<button class="chip" onclick="run(()=>gQuick('${x.id}','${k}'))">${t}</button>`).join('')}</div>`;
- const echo=x.echoed?'<p>🔊 你已經寄出人生回音。</p>':x.want?(gEcho===x.id?`<div class="echo"><b>人生回音 · LIFE ECHO</b><p class="hint">你體驗了一位居民喜歡的東西。你的感受是什麼？</p><div>${Object.entries(gSoft(x)?FEEL2:FEEL).map(([k,t])=>`<button class="chip" onclick="document.querySelectorAll('.echo .chip').forEach(b=>b.classList.remove('on'));this.classList.add('on');this.closest('.echo').dataset.f='${k}'">${t}</button>`).join('')}</div><input id="echom" maxlength="300" placeholder="還有什麼想告訴放蛋的人？（選填）"><button onclick="run(()=>gEchoSend('${x.id}'))">🔊 寄出人生回音</button></div>`:`<button onclick="gEcho='${x.id}';gRedraw('${x.id}')">✅ 我體驗過了，寄出人生回音</button>`):'';
+ const quick='',echo='';
  let det='';
  if(!x.revealable)det='<p class="hint">🔒 這顆是永久匿名的扭蛋，放蛋的人選擇不被揭曉。</p>';
  else if(x.reveal_status==='accepted')det=`<p class="reveal">🕵️ 放蛋的人是 <b>${esc(x.author_name)}</b>！${x.guess_name?`你猜的是 ${esc(x.guess_name)}，${x.guessed_right?'猜對了':'猜錯了'}。`:''}</p>`;
  else if(x.reveal_status==='declined')det=`<p class="hint">🕵️ 放蛋的人想繼續保持神秘。${x.guess_name?`（你猜的是 ${esc(x.guess_name)}）`:''}</p>`;
  else if(x.reveal_status==='pending')det=`<p class="hint">🕵️ 已送出揭曉邀請，等放蛋的人決定。${x.guess_name?`你猜：${esc(x.guess_name)}`:''}</p>`;
  else det=gGuess===x.id?`<div class="guess"><b>🕵️ 品味偵探</b><p class="hint">你認為這是哪一位居民放的？每顆扭蛋只能猜一次。送出後放蛋的人會知道是你在好奇，他同意才會揭曉。</p><div id="gwho"></div></div>`:`<button onclick="gGuess='${x.id}';gRedraw('${x.id}').then(gWho)">🕵️ 品味偵探：猜猜是誰放的</button>`;
- return `<article class="frag open" id="gc-${x.id}">${head}<div class="fc-body"><b>為什麼是它</b><p>${esc(x.reason)}</p>${x.tags?.length?`<p>${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${okLink(x.link)?`<p><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">🔗 去體驗看看</a></p>`:''}${gSoft(x)?'<p class="softnote">🫶 不用急著回應，也不用說「加油」。讓對方知道你看到了，就很好。</p>':''}</div>
- <p><button class="${x.collected?'on':''}" onclick="run(()=>gFlag('${x.id}','collected',${!x.collected}))">${x.collected?'⭐ 已收藏':'☆ 收藏片段'}</button><button class="${x.want?'on':''}" onclick="run(()=>gFlag('${x.id}','want',${!x.want}))">${x.want?'🪁 在體驗清單裡':'🪁 我想試試看'}</button></p>${quick}${echo}${det}${gTab==='draw'?`<p><button onclick="run(gDraw)">🎰 再抽一顆人生扭蛋</button></p>`:''}</article>`}
+ return `<article class="frag open" id="gc-${x.id}">${head}<div class="fc-body"><b>為什麼是它</b><p>${esc(x.reason)}</p>${x.tags?.length?`<p>${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${okLink(x.link)?`<p><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">🔗 去體驗看看</a></p>`:''}</div>
+ <p><button class="${x.collected?'on':''}" onclick="run(()=>gFlag('${x.id}','collected',${!x.collected}))">${x.collected?'⭐ 已收藏':'☆ 收藏片段'}</button><button class="${x.want?'on':''}" onclick="run(()=>gFlag('${x.id}','want',${!x.want}))">${x.want?'🪁 在體驗清單裡':'🪁 我想試試看'}</button><button class="gsave" onpointerdown="gPrepImg('${x.id}')" onclick="run(()=>gShareImg('${x.id}',this))">📸 存成限動圖片</button></p>${quick}${echo}${det}${gTab==='draw'?`<p><button onclick="run(gDraw)">🎰 再抽一顆人生扭蛋</button></p>`:''}</article>`}
 async function gRedraw(id){const x=check(await db.rpc('fr_draws',{p:park.id,only_id:id}))[0];if(!x)return;if(gCur?.id===id)gCur=x;const el=$('gc-'+id);if(el)el.outerHTML=gCard(x,2)}
 async function gFlag(id,f,v){check(await db.from('fragment_draws').update({[f]:v}).eq('fragment_id',id).eq('user_id',user.id));await gRedraw(id)}
 async function gQuick(id,k){check(await db.from('fragment_replies').insert({fragment_id:id,kind:'quick',quick:k}));await gRedraw(id);cassSay(k==='weird'?CASS.weird:CASS.quick)}
@@ -565,9 +592,9 @@ async function gSubmit(){gSave();const cat=gForm.cat,tg=gForm.tags.slice();check
 // --- 我的收藏 ---
 let gFilter='all';
 async function gBoxPane(){const all=check(await db.rpc('fr_draws',{p:park.id}));const f=all.filter(x=>gFilter==='all'||x.category===gFilter);
- const want=f.filter(x=>x.want&&!x.echoed),col=f.filter(x=>x.collected&&!(x.want&&!x.echoed)),rest=f.filter(x=>!x.collected&&!(x.want&&!x.echoed));
+ const want=f.filter(x=>x.want),col=f.filter(x=>x.collected&&!x.want),rest=f.filter(x=>!x.collected&&!x.want);
  const sec=(t,h,a)=>a.length?`<h3>${t}</h3><p class="hint">${h}</p>${a.map(x=>gHeavy(x)&&!gOpened(x.id)&&!x.quick&&!x.collected&&!x.want?gFolded(x):gCard(x,2)).join('')}`:'';
- $('gpane').innerHTML=`<section><div>${[['all','全部'],...Object.entries(FCAT).map(([k,v])=>[k,v[0]+' '+v[1]])].map(([k,t])=>`<button class="chip ${gFilter===k?'on':''}" onclick="gFilter='${k}';gBoxPane()">${t}</button>`).join('')}</div></section>${all.length?sec('🪁 人生體驗清單','體驗過之後，可以寄一張人生回音給放蛋的人。',want)+sec('⭐ 收藏的人生片段','',col)+sec('🗂️ 其他抽過的片段','',rest):'<section><p class="hint">還沒有抽過任何扭蛋。去轉一顆吧。</p></section>'}`;
+ $('gpane').innerHTML=`<section><div>${[['all','全部'],...Object.entries(FCAT).map(([k,v])=>[k,v[0]+' '+v[1]])].map(([k,t])=>`<button class="chip ${gFilter===k?'on':''}" onclick="gFilter='${k}';gBoxPane()">${t}</button>`).join('')}</div></section>${all.length?sec('🪁 人生體驗清單','你想親自體驗看看的人生片段。',want)+sec('⭐ 收藏的人生片段','',col)+sec('🗂️ 其他抽過的片段','',rest):'<section><p class="hint">還沒有抽過任何扭蛋。去轉一顆吧。</p></section>'}`;
  if(all.filter(x=>x.collected).length>=10)cassSay(CASS.hoard)}
 // --- 我的人生扭蛋（放蛋的人收件匣） ---
 async function gMinePane(inbox){const mine=check(await db.rpc('fr_mine',{p:park.id}));const by=id=>inbox.filter(i=>i.fragment_id===id);
@@ -1469,7 +1496,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-07h';
+const APP_BUILD='2026-12-07i';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
