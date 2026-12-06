@@ -1356,4 +1356,11 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
  ${talkHTML([['a','她寫信的時候，我在旁邊一直撞牆。'],['b','我在旁邊哭。']])}
  <p class="center"><button class="big lt-go" onclick="introDone()">${again?'回到樂園 →':'走進樂園 →'}</button></p>`;scrollTo(0,0)}
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(show)}
+
+// ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
+const APP_BUILD='2026-12-07a';
+async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
+ if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}
+  if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
+setTimeout(apCheckUpdate,1500);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')apCheckUpdate()});
 </script></html>
