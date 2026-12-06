@@ -78,7 +78,7 @@ body.racing .parkbar{display:none}
 .mailbox{max-width:680px;margin:10px auto}.mitem{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0;text-align:left;background:#fffdf7}.mitem b{flex:1}.mitem small{color:#7a6f5d}.mitem.new{background:#fff3c4;border-color:#c98a1b}.mitem.pin{background:#f3ead6}
 .fbitem{background:#fffdf7;border:2px solid #40382e;border-radius:14px;padding:10px 14px;margin:10px 0}.fbitem.new{border-color:#c98a1b;box-shadow:0 0 0 3px #ffe3a0}.fbitem p{margin:4px 0}.fbitem small{color:#7a6f5d;margin-left:6px}.fbst{font-weight:700}.fbbody{white-space:pre-wrap}.fbreply{background:#f3ead6;border-radius:10px;padding:8px 12px;margin-top:6px;line-height:1.8}.fbitem textarea{width:100%;box-sizing:border-box;min-height:80px}.late{color:#b3372c}
 .fbpromise{list-style:none;padding:10px 14px;margin:8px 0;background:#fff3c4;border-radius:12px;line-height:1.9}.fbform select,.fbform textarea{width:100%;box-sizing:border-box}
-.lt-try{background:#fff3c4}.lt-ask{margin-top:18px;padding-top:14px;border-top:2px dashed #d9c9a8;font-family:inherit}.lt-q{font-weight:700;margin:0 0 8px}.lt-ask textarea{width:100%;box-sizing:border-box;margin-top:8px}.admin input:not([type=checkbox]){width:100%;box-sizing:border-box}.admin .chk{display:flex;align-items:center;gap:8px;margin:10px 0}</style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+.lt-try{background:#fff3c4}.lt-ask{margin-top:18px;padding-top:14px;border-top:2px dashed #d9c9a8;font-family:inherit}.lt-q{font-weight:700;margin:0 0 8px}.lt-ask textarea{width:100%;box-sizing:border-box;margin-top:8px}.admin input:not([type=checkbox]){width:100%;box-sizing:border-box}.admin .chk{display:flex;align-items:center;gap:8px;margin:10px 0}.softnote{background:#f3ead6;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.8;color:#5d5444}.eggask{background:#fffdf7;border:2px dashed #b9a98a;border-radius:14px;padding:12px 14px;text-align:center}.frag.folded{opacity:.95}</style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -118,7 +118,7 @@ function drawEdit(){const n=$('name');if(n)draft.name=n.value;app.innerHTML=`${p
 const FAC={
  lab:{name:'胡思亂想研究所',kind:'thought',desc:'交換腦袋裡那些奇怪的念頭、疑問和理論。',ph:'例：鴿子走路為什麼要點頭？'},
  factory:{name:'不可能發明工廠',kind:'build',desc:'丟出一個點子，朋友一起把它變得更荒謬、更不可能。',ph:'例：一台會幫你說「好喔」的回訊息機'},
- gacha:{name:'人生轉蛋機',kind:'exchange',desc:'投入一張你推薦的東西（歌、電影、食物、怪習慣），抽一張朋友的人生片段。',ph:'例：我推薦凌晨兩點吃泡麵加起司'},
+ gacha:{name:'人生轉蛋機',kind:'exchange',desc:'放進一個讓你有感覺的東西（歌、電影、食物、怪習慣），開心的、難過的都可以；再抽一顆朋友的人生片段。',ph:'例：最近一直重複聽的那首歌'},
  museum:{name:'不重要事物博物館',kind:'memory',desc:'收藏你們一起經歷過的事，美好、失敗、尷尬、莫名其妙的都算。',ph:'例：那次我們吃到史上最難吃的晚餐'},
  fridge:{name:'時空冰箱',kind:'capsule',desc:'把一段話冰起來，到了你設定的時間才會解凍。',ph:'寫給未來的你們'},
  rest:{name:'無所事事休息區',kind:null,desc:'這裡不需要任何成就。坐著就好。'},
@@ -148,7 +148,7 @@ const TALK={
       [['b','任何想法都可以！包括「鴿子到底在想什麼」！'],['a','我們研究那題三年了。結論是牠們什麼都沒在想。跟某些會議一樣。']]],
  factory:[[['a','不可能發明工廠。本廠出品的東西，沒有一件能用。'],['b','但每一件都很可愛！把點子丟進來，大家會一起讓它更不可能！']],
       [['a','上一個發明是會在星期一自動嘆氣的咖啡機。'],['b','大受好評！因為大家都懂！']]],
- gacha:[[['b','人生轉蛋機！投入你推薦的東西，就能抽到朋友的人生片段！'],['a','沒有保底、沒有機率公告、也不收錢。本園最有良心的轉蛋。']]],
+ gacha:[[['b','人生轉蛋機！放進讓你有感覺的東西，開心的、難過的都可以，就能抽到朋友的人生片段！'],['a','沒有保底、沒有機率公告、也不收錢。本園最有良心的轉蛋。']]],
  museum:[[['a','不重要事物博物館。收藏一些……真的不太重要的東西。'],['b','像是你們一起吃過最難吃的晚餐！那可是國寶等級！']]],
  fridge:[[['b','時空冰箱！把話冰起來，時間到了才會解凍給大家看！'],['a','冷凍庫有點結霜，但你的話應該能保存到未來。比你冰箱裡那盒剩菜好。']]],
  rest:[[['a','無所事事休息區。在這裡不需要任何成就。'],['b','什麼都不做也很棒！你成功抵抗了資本主義一整天！']]],
@@ -482,21 +482,24 @@ async function inviteSeen(goRest){check(await db.from('rest_invites').update({se
 // ===== 人生轉蛋機 Fragments of Life（卡帶先生 c） =====
 Object.assign(NPCNAME,{c:'卡帶先生'});
 EXTRA_NPC.c=s=>`<svg viewBox="0 0 120 110" width="${s}" height="${s}" aria-label="卡帶先生"><g ${G4}><rect x="10" y="26" width="100" height="70" rx="8" fill="#e8d9b5"/><rect x="22" y="36" width="76" height="18" rx="3" fill="#fffaf0"/><path d="M30 45h40" stroke-width="2.5"/><circle cx="40" cy="70" r="12" fill="#fff"/><circle cx="80" cy="70" r="12" fill="#fff"/><circle cx="40" cy="74" r="4" fill="#40382e"/><circle cx="80" cy="74" r="4" fill="#40382e"/><path d="M28 70A12 12 0 0 1 52 70Z" fill="#e8d9b5"/><path d="M68 70A12 12 0 0 1 92 70Z" fill="#e8d9b5"/><path d="M52 88h16"/><path d="M30 96l6-7h48l6 7" fill="none"/></g></svg>`;
-FAC.gacha={name:'人生轉蛋機',kind:null,desc:'收藏一些你喜歡的東西，隨機體驗另一個人的人生。本機不保證你會喜歡，但保證曾經有人喜歡。'};
+FAC.gacha={name:'人生轉蛋機',kind:null,desc:'收藏讓你有感覺的東西，開心的、難過的都可以，隨機體驗另一個人的人生。本機不保證你會喜歡，但保證它曾經讓某個人有感覺。'};
 TALK.gacha=[[['c','歡迎來到本機。我們不交換靈魂，主要是因為法律上有點麻煩。']],[['c','你問一個人是怎樣的人，他可能會騙你。但你看看他凌晨三點在聽什麼歌，事情就比較有意思了。'],['k','本所對此持保留意見。但本所確實也很想知道。']]];
 const FCAT={music:['🎧','音樂','#b0a3cc','歌曲名稱','歌手／樂團'],film:['🎬','影視','#e07a6a','作品名稱','導演／平台'],read:['📖','閱讀','#adc8a4','書名、文章或一句話','作者'],food:['🍜','食物','#f0c94a','食物或吃法','店家／地點'],habit:['🪑','怪習慣','#f2a7ad','你的怪習慣',''],place:['📍','地方','#9cc3c8','地方名稱','在哪裡'],thing:['🧸','物品','#e8d9b5','物品名稱','哪裡找得到'],exp:['🪁','體驗','#cfe3c4','值得嘗試的事',''],etc:['🛸','無法分類','#d9cfb4','它是什麼','']};
-const FPROMPT={music:['你通常在什麼時候聽它？','這首歌在什麼時候特別適合聽？','第一次聽到它時，你在做什麼？'],film:['有哪個畫面至今還留在你的腦海？','你希望朋友看完後想到什麼？'],read:['它有沒有改變你對某件事的看法？','你最想劃線的是哪一句？'],food:['它讓你想到什麼人或回憶？','最適合在什麼心情下吃？'],habit:['如果別人看到你這樣做，會覺得奇怪嗎？','你是怎麼開始這個習慣的？'],place:['在這裡的你，和平常有什麼不同？','你通常在這裡做什麼？'],thing:['它為什麼莫名其妙地讓你開心？','你是怎麼得到它的？'],exp:['你希望朋友也感受到什麼？','做完之後，你有什麼不一樣？'],etc:['連你自己都說不清楚為什麼喜歡嗎？','請試著向一位外星人解釋它。']};
-const FTAGS=['平靜','快樂','自由','被理解','懷念','震撼','莫名其妙','重新思考人生'];
+const FPROMPT={music:['它陪你度過了什麼時候？','你通常在什麼時候聽它？','這首歌在什麼時候特別適合聽？','第一次聽到它時，你在做什麼？'],film:['有哪個畫面至今還留在你的腦海？','你希望朋友看完後想到什麼？'],read:['它有沒有改變你對某件事的看法？','你最想劃線的是哪一句？'],food:['它讓你想到什麼人或回憶？','最適合在什麼心情下吃？'],habit:['如果別人看到你這樣做，會覺得奇怪嗎？','你是怎麼開始這個習慣的？'],place:['在這裡的你，和平常有什麼不同？','你通常在這裡做什麼？'],thing:['它為什麼一直留在你身邊？','你是怎麼得到它的？'],exp:['你希望朋友也感受到什麼？','做完之後，你有什麼不一樣？'],etc:['連你自己都說不清楚為什麼喜歡嗎？','請試著向一位外星人解釋它。']};
+const FTAGS=['快樂','難過','平靜','生氣','自由','孤單','被理解','心疼','懷念','釋懷','震撼','莫名其妙','重新思考人生','說不出來'];
+const FHEAVY=['難過','生氣','孤單','心疼'],FSOFT=[...FHEAVY,'釋懷'];const gHeavy=x=>(x?.tags||[]).find(t=>FHEAVY.includes(t)),gSoft=x=>(x?.tags||[]).some(t=>FSOFT.includes(t));
+const QUICK2={get:'我懂',hug:'抱抱',thanks:'謝謝你願意放進來',metoo:'我也有過這種時候'};
 const QUICK={taste:'品味不錯',same:'我也喜歡這個',curious:'你成功引起我的好奇',weird:'你這人有點怪'};
-const FEEL={love:'我也愛上了它',understand:'我好像更懂你了',fun:'不是我的菜，但很有趣',changed:'它改變了我的想法',different:'我們的品味完全不同',again:'我想再體驗一次'};
-const CASS={put:{music:'人類真有趣。明明心情已經不好了，還會特地找一首歌讓自己更不好。',read:'本機接受書籍推薦，不接受買了三年還沒拆封的書所提供的人生建議。',habit:'經過本機審查，這個習慣沒有違法。至於合不合理，不在本機的業務範圍內。'},
- putDefault:'收到。這一小部分的你，已經被包進扭蛋裡了。',draw:'轉蛋出貨。本機不保證你會喜歡，但保證曾經有人喜歡。',
+const FEEL2={understand:'我好像更懂你了',hold:'它也陪了我一下',again:'我想再體驗一次'};
+const FEEL={hold:'它也陪了我一下',love:'我也愛上了它',understand:'我好像更懂你了',fun:'不是我的菜，但很有趣',changed:'它改變了我的想法',different:'我們的品味完全不同',again:'我想再體驗一次'};
+const CASS={put:{music:'收到。有些歌是開心時聽的，有些歌是難過時陪著你的。本機兩種都收。',read:'本機接受書籍推薦，不接受買了三年還沒拆封的書所提供的人生建議。',habit:'經過本機審查，這個習慣沒有違法。至於合不合理，不在本機的業務範圍內。'},
+ putDefault:'收到。這一小部分的你，已經被包進扭蛋裡了。',putSoft:'收到了。願意把這種心情放進來，很不容易。本機會好好保管它。',openSoft:'這顆蛋有一點重量。本機今天不開玩笑，陪你一起看。',later:'收好了，在「📦 我的收藏」裡。想看的時候再打開就好，它不會跑掉。',draw:'轉蛋出貨。本機不保證你會喜歡，但保證它曾經讓某個人有感覺。',
  open:{music:'根據本機的調查，人類在凌晨聽的歌，通常不利於隔天準時起床。',film:'本機無法播放電影。但可以告訴你：有人為它花了兩個小時，而且不後悔。',read:'書是人類把自己的腦袋影印給別人的方式。本機很佩服。',food:'本機無法品嘗。但根據描述，這東西的熱量應該對人生有正面影響。',habit:'恭喜。你剛剛取得了一份別人不太會說出口的生活方式。',place:'本機從沒離開過這個位置，所以每一個「地方」對本機來說都是傳說。',thing:'人類會莫名喜歡一些小東西。本機就是其中一件，只是目前還沒人喜歡。',exp:'這是一張邀請函。寄件人匿名，有效期限：一輩子。',etc:'本機也無法分類。這是本機今年第一次承認自己能力不足。'},
- weird:'恭喜，你剛剛免費體驗了別人的品味危機。',quick:'回應已匿名寄出。推薦者會知道有人收到了，但不會知道是誰。',
+ weird:'恭喜，你剛剛免費體驗了別人的品味危機。',quick:'回應已匿名寄出。放蛋的人會知道有人收到了，但不會知道是誰。',
  wrong:'你對朋友的認識非常具有原創性，與本人幾乎毫無關聯。',right:'推理正確。本機懷疑你們私下交換過播放清單。',
- echo:'回音已寄出。推薦者會知道，有一位居民因為他而稍微改變了生活軌跡。',echoIn:'有人因為你而浪費了兩個小時。這在某些文化中被稱為友情。',
+ echo:'回音已寄出。放蛋的人會知道，有一位居民因為他而稍微改變了生活軌跡。',echoIn:'有人因為你而浪費了兩個小時。這在某些文化中被稱為友情。',
  hoard:'人類將這種行為稱為收藏。本機通常稱之為尚未處理的待辦事項。',limit:'今天的額度用完了。本機也需要休息，雖然本機的休息看起來跟工作一模一樣。',
- empty:'今日暫無新片段。本機拒絕生產假的人生，這是本機少數的原則。',guess:'偵探申請已送出。推薦者會知道是你在好奇，他同意了才會揭曉。'};
+ empty:'今日暫無新片段。本機拒絕生產假的人生，這是本機少數的原則。',guess:'偵探申請已送出。放蛋的人會知道是你在好奇，他同意了才會揭曉。'};
 const NEED_SQL4='<section class="notice"><b>🔧 人生轉蛋機改裝中</b><p>需要先在 Supabase 執行資料庫更新（專案裡的 sql/2026-12-02d-life-gacha.sql）。</p></section>';
 let gTab='draw',gCur=null,gStage=0,gForm={cat:'music',tags:[],revealable:false,title:'',extra:'',reason:'',link:'',pi:0},gTop='',gEcho=null,gGuess=null;
 const cassSay=(t,extra)=>{const el=document.querySelector('.talk');if(el)el.outerHTML=talkHTML([['c',t],...(extra||[])])};
@@ -509,25 +512,32 @@ async function gachaView(top){gTop=top;
  if(gTab==='draw')gDrawPane(s);else if(gTab==='make')gMakePane();else if(gTab==='box')await gBoxPane();else await gMinePane(inbox)}
 // --- 轉蛋 ---
 function gDrawPane(s){const caps=Array.from({length:Math.min(s.unseen,14)},(_,i)=>`<span class="cap" style="background:${Object.values(FCAT)[i%9][2]}"></span>`).join('');
- $('gpane').innerHTML=`<section class="gacha"><div class="gm"><div class="gm-title">FRAGMENTS OF LIFE<small>本機不保證你會喜歡，但保證曾經有人喜歡。</small></div><div class="gm-dome">${caps||'<span class="hint">空空的</span>'}</div><div class="gm-body"><div class="gm-info">今天還可以轉 <b>${s.draws_left}</b> 次｜沒看過的片段 <b>${s.unseen}</b> 顆</div><button id="knob" class="knob" onclick="run(gDraw)" aria-label="轉動旋鈕">轉</button><small>轉動旋鈕</small><div class="gm-out" id="gout"><small>出口</small></div></div></div><p class="hint">每天免費轉 1 次；當天每投入一顆人生扭蛋，多 1 次（最多多 2 次）。沒登入不會損失任何東西。</p><div id="gcard">${gCur&&gStage?gCard(gCur,gStage):''}</div></section>`}
+ $('gpane').innerHTML=`<section class="gacha"><div class="gm"><div class="gm-title">FRAGMENTS OF LIFE<small>本機不保證你會喜歡，但保證它曾經讓某個人有感覺。</small></div><div class="gm-dome">${caps||'<span class="hint">空空的</span>'}</div><div class="gm-body"><div class="gm-info">今天還可以轉 <b>${s.draws_left}</b> 次｜沒看過的片段 <b>${s.unseen}</b> 顆</div><button id="knob" class="knob" onclick="run(gDraw)" aria-label="轉動旋鈕">轉</button><small>轉動旋鈕</small><div class="gm-out" id="gout"><small>出口</small></div></div></div><p class="hint">每天免費轉 1 次；當天每投入一顆人生扭蛋，多 1 次（最多多 2 次）。沒登入不會損失任何東西。</p><div id="gcard">${gCur&&gStage?gCard(gCur,gStage):''}</div></section>`}
 async function gDraw(){const k=$('knob');k.classList.remove('spin');void k.offsetWidth;k.classList.add('spin');
  const r=await db.rpc('fr_draw',{p:park.id});
  if(r.error){if(/DAILY_LIMIT/.test(r.error.message)){cassSay(CASS.limit);return}throw r.error}
  const x=r.data?.[0];if(!x){cassSay(CASS.empty);return}
  gCur=x;gStage=0;$('gcard').innerHTML='';const c=FCAT[x.category];safe(db.rpc('fr_status',{p:park.id})).then(d=>{const t=d?.[0],el=document.querySelector('.gm-info');if(t&&el)el.innerHTML=`今天還可以轉 <b>${t.draws_left}</b> 次｜沒看過的片段 <b>${t.unseen}</b> 顆`;const dome=document.querySelector('.gm-dome');if(t&&dome){const caps=dome.querySelectorAll('.cap');if(caps.length>t.unseen)caps[caps.length-1].remove()}});
- setTimeout(()=>{if(!$('gout'))return;$('gout').innerHTML=`<button class="egg drop" style="--c:${c[2]}" onclick="gStage=1;$('gout').innerHTML='<small>出口</small>';$('gcard').innerHTML=gCard(gCur,1)"><span>${c[0]}</span><small>${c[1]}・點我打開</small></button>`;cassSay(CASS.draw)},500)}
+ setTimeout(()=>{if(!$('gout'))return;const hv=gHeavy(x);$('gout').innerHTML=`<button class="egg drop" style="--c:${c[2]}" onclick="gEggOpen()"><span>${c[0]}</span><small>${c[1]}・${hv?'這顆蛋有點'+hv:'點我打開'}</small></button>`;if(hv)$('gcard').innerHTML=`<div class="eggask"><p>這顆蛋上面貼著一張小紙條：「<b>有點${hv}</b>」。<br>你想現在打開，還是先收著？</p><p><button onclick="gEggOpen()">現在打開</button><button onclick="gEggLater()">先收著，晚點再打開</button></p></div>`;cassSay(CASS.draw)},500)}
+function gEggOpen(){gStage=1;gOpenMark(gCur.id);if($('gout'))$('gout').innerHTML='<small>出口</small>';$('gcard').innerHTML=gCard(gCur,1)}
+function gEggLater(){if($('gout'))$('gout').innerHTML='<small>出口</small>';$('gcard').innerHTML='';gCur=null;gStage=0;cassSay(CASS.later)}
+function gSoftT(t){return (t||[]).some(x=>FSOFT.includes(x))}
+function gOpened(id){try{return JSON.parse(localStorage.getItem('ap-gopen-'+user.id)||'[]').includes(id)}catch(e){return true}}
+function gOpenMark(id){try{const a=JSON.parse(localStorage.getItem('ap-gopen-'+user.id)||'[]');if(!a.includes(id)){a.push(id);localStorage.setItem('ap-gopen-'+user.id,JSON.stringify(a.slice(-300)))}}catch(e){}}
+function gFolded(x){gFoldC[x.id]=x;const c=FCAT[x.category]||FCAT.etc;return `<article class="frag folded" id="gc-${x.id}"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民放進來的</small></div><p>🥚 這顆蛋還收著，上面貼著：「<b>有點${gHeavy(x)}</b>」</p><p><button onclick="gUnfold('${x.id}')">準備好了，打開它</button></p></article>`}
+const gFoldC={};function gUnfold(id){const x=gFoldC[id];if(!x)return;gOpenMark(id);const el=$('gc-'+id);if(el)el.outerHTML=gCard(x,2);cassSay(CASS.openSoft)}
 function gCard(x,stage){const c=FCAT[x.category]||FCAT.etc;
- const head=`<div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民的推薦</small></div><h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}`;
- if(stage<2)return `<article class="frag open" id="gc-${x.id}">${head}<p><button onclick="gStage=2;this.closest('.frag').outerHTML=gCard(gCur,2);cassSay(CASS.open[gCur.category]||CASS.putDefault)">📜 展開朋友的心得</button></p></article>`;
- const quick=x.quick?`<p class="hint">你回應了：「${QUICK[x.quick]}」</p>`:`<p class="hint">寄給匿名推薦者一句話：</p><div>${Object.entries(QUICK).map(([k,t])=>`<button class="chip" onclick="run(()=>gQuick('${x.id}','${k}'))">${t}</button>`).join('')}</div>`;
- const echo=x.echoed?'<p>🔊 你已經寄出人生回音。</p>':x.want?(gEcho===x.id?`<div class="echo"><b>人生回音 · LIFE ECHO</b><p class="hint">你體驗了一位居民喜歡的東西。你的感受是什麼？</p><div>${Object.entries(FEEL).map(([k,t])=>`<button class="chip" onclick="document.querySelectorAll('.echo .chip').forEach(b=>b.classList.remove('on'));this.classList.add('on');this.closest('.echo').dataset.f='${k}'">${t}</button>`).join('')}</div><input id="echom" maxlength="300" placeholder="還有什麼想告訴推薦者？（選填）"><button onclick="run(()=>gEchoSend('${x.id}'))">🔊 寄出人生回音</button></div>`:`<button onclick="gEcho='${x.id}';gRedraw('${x.id}')">✅ 我體驗過了，寄出人生回音</button>`):'';
+ const head=`<div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民放進來的</small></div><h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}`;
+ if(stage<2)return `<article class="frag open" id="gc-${x.id}">${head}<p><button onclick="gStage=2;this.closest('.frag').outerHTML=gCard(gCur,2);cassSay(gSoft(gCur)?CASS.openSoft:(CASS.open[gCur.category]||CASS.putDefault))">📜 展開朋友的心得</button></p></article>`;
+ const QS=gSoft(x)?QUICK2:QUICK;const quick=x.quick?`<p class="hint">你回應了：「${QUICK[x.quick]||QUICK2[x.quick]||''}」</p>`:`<p class="hint">寄給匿名放蛋的人一句話：</p><div>${Object.entries(QS).map(([k,t])=>`<button class="chip" onclick="run(()=>gQuick('${x.id}','${k}'))">${t}</button>`).join('')}</div>`;
+ const echo=x.echoed?'<p>🔊 你已經寄出人生回音。</p>':x.want?(gEcho===x.id?`<div class="echo"><b>人生回音 · LIFE ECHO</b><p class="hint">你體驗了一位居民喜歡的東西。你的感受是什麼？</p><div>${Object.entries(gSoft(x)?FEEL2:FEEL).map(([k,t])=>`<button class="chip" onclick="document.querySelectorAll('.echo .chip').forEach(b=>b.classList.remove('on'));this.classList.add('on');this.closest('.echo').dataset.f='${k}'">${t}</button>`).join('')}</div><input id="echom" maxlength="300" placeholder="還有什麼想告訴放蛋的人？（選填）"><button onclick="run(()=>gEchoSend('${x.id}'))">🔊 寄出人生回音</button></div>`:`<button onclick="gEcho='${x.id}';gRedraw('${x.id}')">✅ 我體驗過了，寄出人生回音</button>`):'';
  let det='';
- if(!x.revealable)det='<p class="hint">🔒 這顆是永久匿名的扭蛋，推薦者選擇不被揭曉。</p>';
- else if(x.reveal_status==='accepted')det=`<p class="reveal">🕵️ 推薦者是 <b>${esc(x.author_name)}</b>！${x.guess_name?`你猜的是 ${esc(x.guess_name)}，${x.guessed_right?'猜對了':'猜錯了'}。`:''}</p>`;
- else if(x.reveal_status==='declined')det=`<p class="hint">🕵️ 推薦者想繼續保持神秘。${x.guess_name?`（你猜的是 ${esc(x.guess_name)}）`:''}</p>`;
- else if(x.reveal_status==='pending')det=`<p class="hint">🕵️ 已送出揭曉邀請，等推薦者決定。${x.guess_name?`你猜：${esc(x.guess_name)}`:''}</p>`;
- else det=gGuess===x.id?`<div class="guess"><b>🕵️ 品味偵探</b><p class="hint">你認為這是哪一位居民的推薦？每顆扭蛋只能猜一次。送出後推薦者會知道是你在好奇，他同意才會揭曉。</p><div id="gwho"></div></div>`:`<button onclick="gGuess='${x.id}';gRedraw('${x.id}').then(gWho)">🕵️ 品味偵探：猜猜是誰推薦的</button>`;
- return `<article class="frag open" id="gc-${x.id}">${head}<div class="fc-body"><b>我喜歡它的原因</b><p>${esc(x.reason)}</p>${x.tags?.length?`<p>${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${okLink(x.link)?`<p><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">🔗 去體驗看看</a></p>`:''}</div>
+ if(!x.revealable)det='<p class="hint">🔒 這顆是永久匿名的扭蛋，放蛋的人選擇不被揭曉。</p>';
+ else if(x.reveal_status==='accepted')det=`<p class="reveal">🕵️ 放蛋的人是 <b>${esc(x.author_name)}</b>！${x.guess_name?`你猜的是 ${esc(x.guess_name)}，${x.guessed_right?'猜對了':'猜錯了'}。`:''}</p>`;
+ else if(x.reveal_status==='declined')det=`<p class="hint">🕵️ 放蛋的人想繼續保持神秘。${x.guess_name?`（你猜的是 ${esc(x.guess_name)}）`:''}</p>`;
+ else if(x.reveal_status==='pending')det=`<p class="hint">🕵️ 已送出揭曉邀請，等放蛋的人決定。${x.guess_name?`你猜：${esc(x.guess_name)}`:''}</p>`;
+ else det=gGuess===x.id?`<div class="guess"><b>🕵️ 品味偵探</b><p class="hint">你認為這是哪一位居民放的？每顆扭蛋只能猜一次。送出後放蛋的人會知道是你在好奇，他同意才會揭曉。</p><div id="gwho"></div></div>`:`<button onclick="gGuess='${x.id}';gRedraw('${x.id}').then(gWho)">🕵️ 品味偵探：猜猜是誰放的</button>`;
+ return `<article class="frag open" id="gc-${x.id}">${head}<div class="fc-body"><b>為什麼是它</b><p>${esc(x.reason)}</p>${x.tags?.length?`<p>${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${okLink(x.link)?`<p><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">🔗 去體驗看看</a></p>`:''}${gSoft(x)?'<p class="softnote">🫶 不用急著回應，也不用說「加油」。讓對方知道你看到了，就很好。</p>':''}</div>
  <p><button class="${x.collected?'on':''}" onclick="run(()=>gFlag('${x.id}','collected',${!x.collected}))">${x.collected?'⭐ 已收藏':'☆ 收藏片段'}</button><button class="${x.want?'on':''}" onclick="run(()=>gFlag('${x.id}','want',${!x.want}))">${x.want?'🪁 在體驗清單裡':'🪁 我想試試看'}</button></p>${quick}${echo}${det}${gTab==='draw'?`<p><button onclick="run(gDraw)">🎰 再抽一顆人生扭蛋</button></p>`:''}</article>`}
 async function gRedraw(id){const x=check(await db.rpc('fr_draws',{p:park.id,only_id:id}))[0];if(!x)return;if(gCur?.id===id)gCur=x;const el=$('gc-'+id);if(el)el.outerHTML=gCard(x,2)}
 async function gFlag(id,f,v){check(await db.from('fragment_draws').update({[f]:v}).eq('fragment_id',id).eq('user_id',user.id));await gRedraw(id)}
@@ -539,30 +549,30 @@ async function gGuessSend(id,u){check(await db.from('fragment_reveals').insert({
 function gSave(){['title','extra','reason','link'].forEach(k=>{if($('gf_'+k))gForm[k]=$('gf_'+k).value})}
 function gMakePane(){const c=FCAT[gForm.cat],pr=FPROMPT[gForm.cat],q=pr[gForm.pi%pr.length];
  $('gpane').innerHTML=`<section class="make"><h3>製作一顆人生扭蛋</h3><p class="hint">請交出一小部分你的人生。</p>
- <h4>01. 你想推薦什麼？</h4><div>${Object.entries(FCAT).map(([k,v])=>`<button class="chip ${gForm.cat===k?'on':''}" onclick="gSave();gForm.cat='${k}';gForm.pi=0;gMakePane()">${v[0]} ${v[1]}</button>`).join('')}</div>
+ <h4>01. 最近有什麼東西，讓你有感覺？</h4><p class="hint">開心的、難過的、生氣的、說不出來的，都可以放進來。</p><div>${Object.entries(FCAT).map(([k,v])=>`<button class="chip ${gForm.cat===k?'on':''}" onclick="gSave();gForm.cat='${k}';gForm.pi=0;gMakePane()">${v[0]} ${v[1]}</button>`).join('')}</div>
  <label>${c[3]} *<input id="gf_title" maxlength="100" value="${esc(gForm.title)}"></label>${c[4]?`<label>${c[4]}（選填）<input id="gf_extra" maxlength="100" value="${esc(gForm.extra)}"></label>`:''}
- <h4>02. 為什麼是它？</h4><p class="prompt">💭 ${q} <button class="link" onclick="gSave();gForm.pi++;gMakePane()">換一個問題</button></p><textarea id="gf_reason" maxlength="500" placeholder="一句話就夠了，例如：因為它讓我很開心。" oninput="$('gcount').textContent=this.value.length">${esc(gForm.reason)}</textarea><small class="hint"><span id="gcount">${gForm.reason.length}</span> / 500</small>
- <h4>03. 它帶給你什麼感覺？<small class="hint">（選填，可複選）</small></h4><div>${FTAGS.map(t=>`<button class="chip ${gForm.tags.includes(t)?'on':''}" onclick="gSave();gForm.tags=gForm.tags.includes('${t}')?gForm.tags.filter(x=>x!=='${t}'):[...gForm.tags,'${t}'];gMakePane()">${t}</button>`).join('')}</div>
+ <h4>02. 為什麼是它？</h4><p class="prompt">💭 ${q} <button class="link" onclick="gSave();gForm.pi++;gMakePane()">換一個問題</button></p><textarea id="gf_reason" maxlength="500" placeholder="一句話就夠了。例如：昨天聽到這首歌，突然很想哭。" oninput="$('gcount').textContent=this.value.length">${esc(gForm.reason)}</textarea><small class="hint"><span id="gcount">${gForm.reason.length}</span> / 500</small>
+ <h4>03. 它帶給你什麼感覺？<small class="hint">（選填，可複選）</small></h4><div>${FTAGS.map(t=>`<button class="chip ${gForm.tags.includes(t)?'on':''}" onclick="gSave();gForm.tags=gForm.tags.includes('${t}')?gForm.tags.filter(x=>x!=='${t}'):[...gForm.tags,'${t}'];gMakePane()">${t}</button>`).join('')}</div>${gSoftT(gForm.tags)?'<p class="softnote">🫶 謝謝你願意把這種心情放進來。如果真的很難受，記得也讓身邊的人知道，或找專業的人陪你。</p>':''}
  <label>相關連結（選填）<input id="gf_link" maxlength="300" placeholder="https://" value="${esc(gForm.link)}"></label>
  <h4>04. 身分保密方式</h4><div><button class="chip ${!gForm.revealable?'on':''}" onclick="gSave();gForm.revealable=false;gMakePane()">🔒 永久匿名</button><button class="chip ${gForm.revealable?'on':''}" onclick="gSave();gForm.revealable=true;gMakePane()">🕵️ 匿名，但允許朋友提出揭曉邀請</button></div>
- <p class="hint">${gForm.revealable?'朋友可以猜是誰推薦的並提出揭曉邀請，只有你同意才會揭曉給那一位朋友。':'系統永遠不會揭曉你是推薦者。朋友仍然可以匿名回應你。'}匿名不代表一定認不出來：文筆、生活細節或連結都可能透露你是誰。</p>
+ <p class="hint">${gForm.revealable?'朋友可以猜是誰放的並提出揭曉邀請，只有你同意才會揭曉給那一位朋友。':'系統永遠不會揭曉你是放蛋的人。朋友仍然可以匿名回應你。'}匿名不代表一定認不出來：文筆、生活細節或連結都可能透露你是誰。</p>
  <p><button onclick="gPreview()">👀 預覽我的人生扭蛋</button></p><div id="gprev"></div></section>`}
 function gPreview(){gSave();if(!gForm.title.trim()||!gForm.reason.trim()){status.textContent='名稱和喜歡的理由是必填的（理由一句話就夠）。';return}if(gForm.link&&!okLink(gForm.link)){status.textContent='連結需要以 http:// 或 https:// 開頭。';return}status.textContent='';
  const x={id:'preview',category:gForm.cat,title:gForm.title.trim(),extra:gForm.extra.trim(),reason:gForm.reason.trim(),tags:gForm.tags,link:gForm.link.trim(),revealable:gForm.revealable};
- const c=FCAT[x.category];$('gprev').innerHTML=`<article class="frag open preview"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民的推薦</small></div><h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<div class="fc-body"><b>我喜歡它的原因</b><p>${esc(x.reason)}</p>${x.tags.length?`<p>${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${okLink(x.link)?'<p>🔗 去體驗看看</p>':''}</div><p class="hint">${x.revealable?'🕵️ 允許揭曉邀請':'🔒 永久匿名'}</p></article><p>${btn('🎁 投入轉蛋機','await gSubmit()')}</p>`}
-async function gSubmit(){gSave();const cat=gForm.cat;check(await db.from('fragments').insert({park_id:park.id,category:cat,title:gForm.title.trim(),extra:gForm.extra.trim()||null,reason:gForm.reason.trim(),tags:gForm.tags,link:gForm.link.trim()||null,revealable:gForm.revealable}));
- gForm={cat,tags:[],revealable:gForm.revealable,title:'',extra:'',reason:'',link:'',pi:0};gMakePane();$('gprev').innerHTML='<p class="okmsg">🎁 已投入轉蛋機。今天多了一次轉蛋機會（每天最多多 2 次）。</p>';cassSay(CASS.put[cat]||CASS.putDefault)}
+ const c=FCAT[x.category];$('gprev').innerHTML=`<article class="frag open preview"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民放進來的</small></div><h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<div class="fc-body"><b>為什麼是它</b><p>${esc(x.reason)}</p>${x.tags.length?`<p>${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${okLink(x.link)?'<p>🔗 去體驗看看</p>':''}</div><p class="hint">${x.revealable?'🕵️ 允許揭曉邀請':'🔒 永久匿名'}</p></article><p>${btn('🎁 投入轉蛋機','await gSubmit()')}</p>`}
+async function gSubmit(){gSave();const cat=gForm.cat,tg=gForm.tags.slice();check(await db.from('fragments').insert({park_id:park.id,category:cat,title:gForm.title.trim(),extra:gForm.extra.trim()||null,reason:gForm.reason.trim(),tags:gForm.tags,link:gForm.link.trim()||null,revealable:gForm.revealable}));
+ gForm={cat,tags:[],revealable:gForm.revealable,title:'',extra:'',reason:'',link:'',pi:0};gMakePane();$('gprev').innerHTML='<p class="okmsg">🎁 已投入轉蛋機。今天多了一次轉蛋機會（每天最多多 2 次）。</p>';cassSay(gSoftT(tg)?CASS.putSoft:(CASS.put[cat]||CASS.putDefault))}
 // --- 我的收藏 ---
 let gFilter='all';
 async function gBoxPane(){const all=check(await db.rpc('fr_draws',{p:park.id}));const f=all.filter(x=>gFilter==='all'||x.category===gFilter);
  const want=f.filter(x=>x.want&&!x.echoed),col=f.filter(x=>x.collected&&!(x.want&&!x.echoed)),rest=f.filter(x=>!x.collected&&!(x.want&&!x.echoed));
- const sec=(t,h,a)=>a.length?`<h3>${t}</h3><p class="hint">${h}</p>${a.map(x=>gCard(x,2)).join('')}`:'';
- $('gpane').innerHTML=`<section><div>${[['all','全部'],...Object.entries(FCAT).map(([k,v])=>[k,v[0]+' '+v[1]])].map(([k,t])=>`<button class="chip ${gFilter===k?'on':''}" onclick="gFilter='${k}';gBoxPane()">${t}</button>`).join('')}</div></section>${all.length?sec('🪁 人生體驗清單','體驗過之後，可以寄一張人生回音給推薦者。',want)+sec('⭐ 收藏的人生片段','',col)+sec('🗂️ 其他抽過的片段','',rest):'<section><p class="hint">還沒有抽過任何扭蛋。去轉一顆吧。</p></section>'}`;
+ const sec=(t,h,a)=>a.length?`<h3>${t}</h3><p class="hint">${h}</p>${a.map(x=>gHeavy(x)&&!gOpened(x.id)&&!x.quick&&!x.collected&&!x.want?gFolded(x):gCard(x,2)).join('')}`:'';
+ $('gpane').innerHTML=`<section><div>${[['all','全部'],...Object.entries(FCAT).map(([k,v])=>[k,v[0]+' '+v[1]])].map(([k,t])=>`<button class="chip ${gFilter===k?'on':''}" onclick="gFilter='${k}';gBoxPane()">${t}</button>`).join('')}</div></section>${all.length?sec('🪁 人生體驗清單','體驗過之後，可以寄一張人生回音給放蛋的人。',want)+sec('⭐ 收藏的人生片段','',col)+sec('🗂️ 其他抽過的片段','',rest):'<section><p class="hint">還沒有抽過任何扭蛋。去轉一顆吧。</p></section>'}`;
  if(all.filter(x=>x.collected).length>=10)cassSay(CASS.hoard)}
-// --- 我的人生扭蛋（推薦者收件匣） ---
+// --- 我的人生扭蛋（放蛋的人收件匣） ---
 async function gMinePane(inbox){const mine=check(await db.rpc('fr_mine',{p:park.id}));const by=id=>inbox.filter(i=>i.fragment_id===id);
  const echoes=inbox.filter(i=>i.kind==='echo').length,draws=mine.reduce((n,x)=>n+x.draws,0);
- $('gpane').innerHTML=`<section><p>你投入了 <b>${mine.length}</b> 顆人生扭蛋，被抽了 <b>${draws}</b> 次，收到 <b>${echoes}</b> 個人生回音。</p><p class="hint">🔒 只有你看得到這一區。回應和回音都是匿名的；只有提出揭曉邀請的人，你才會知道是誰。</p></section>${mine.length?mine.map(x=>{const c=FCAT[x.category]||FCAT.etc,it=by(x.id);return `<article class="frag"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>${x.revealable?'🕵️ 允許揭曉邀請':'🔒 永久匿名'}・被抽了 ${x.draws} 次</small></div><h3 class="fc-title">${esc(x.title)}</h3>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<p class="hint">${esc(cut(x.reason,80))}</p>${it.length?`<div class="inbox">${it.map(i=>i.kind==='quick'?`<p>💬 一位居民說：「${QUICK[i.quick]||''}」</p>`:i.kind==='echo'?`<p>🔊 一位居民體驗了它：「${FEEL[i.feeling]||''}」${i.message?` ——「${esc(i.message)}」`:''}</p>`:`<p>🕵️ <b>${esc(i.requester_name)}</b> 想知道這是誰推薦的${i.guess_me===true?'（他猜是你）':i.guess_me===false?'（他猜是別人）':'（他沒有猜）'}。${i.status==='pending'?`${btn('揭曉給他',`check(await db.rpc('fr_answer',{target:'${x.id}',who:'${i.requester}',accept:true}));await openFac('gacha')`)}${btn('繼續保持神秘',`check(await db.rpc('fr_answer',{target:'${x.id}',who:'${i.requester}',accept:false}));await openFac('gacha')`)}`:i.status==='accepted'?'<span class="hint">已揭曉給他。</span>':'<span class="hint">你選擇保持神秘。</span>'}</p>`).join('')}</div>`:'<p class="hint">還沒有回應。</p>'}${btn('撤回這顆扭蛋',`if(confirm('撤回後朋友將無法再抽到它，收到的回應也會一起刪除。確定嗎？')){check(await db.from('fragments').delete().eq('id','${x.id}'));await openFac('gacha')}`)}</article>`}).join(''):'<section><p class="hint">你還沒有投入任何人生扭蛋。</p></section>'}`;
+ $('gpane').innerHTML=`<section><p>你投入了 <b>${mine.length}</b> 顆人生扭蛋，被抽了 <b>${draws}</b> 次，收到 <b>${echoes}</b> 個人生回音。</p><p class="hint">🔒 只有你看得到這一區。回應和回音都是匿名的；只有提出揭曉邀請的人，你才會知道是誰。</p></section>${mine.length?mine.map(x=>{const c=FCAT[x.category]||FCAT.etc,it=by(x.id);return `<article class="frag"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>${x.revealable?'🕵️ 允許揭曉邀請':'🔒 永久匿名'}・被抽了 ${x.draws} 次</small></div><h3 class="fc-title">${esc(x.title)}</h3>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<p class="hint">${esc(cut(x.reason,80))}</p>${it.length?`<div class="inbox">${it.map(i=>i.kind==='quick'?`<p>💬 一位居民說：「${QUICK[i.quick]||QUICK2[i.quick]||''}」</p>`:i.kind==='echo'?`<p>🔊 一位居民體驗了它：「${FEEL[i.feeling]||''}」${i.message?` ——「${esc(i.message)}」`:''}</p>`:`<p>🕵️ <b>${esc(i.requester_name)}</b> 想知道這是誰放的${i.guess_me===true?'（他猜是你）':i.guess_me===false?'（他猜是別人）':'（他沒有猜）'}。${i.status==='pending'?`${btn('揭曉給他',`check(await db.rpc('fr_answer',{target:'${x.id}',who:'${i.requester}',accept:true}));await openFac('gacha')`)}${btn('繼續保持神秘',`check(await db.rpc('fr_answer',{target:'${x.id}',who:'${i.requester}',accept:false}));await openFac('gacha')`)}`:i.status==='accepted'?'<span class="hint">已揭曉給他。</span>':'<span class="hint">你選擇保持神秘。</span>'}</p>`).join('')}</div>`:'<p class="hint">還沒有回應。</p>'}${btn('撤回這顆扭蛋',`if(confirm('撤回後朋友將無法再抽到它，收到的回應也會一起刪除。確定嗎？')){check(await db.from('fragments').delete().eq('id','${x.id}'));await openFac('gacha')}`)}</article>`}).join(''):'<section><p class="hint">你還沒有投入任何人生扭蛋。</p></section>'}`;
  if(echoes)cassSay(CASS.echoIn)}
 // ===== 荒謬人生法庭：案件庫 =====
 const CK=(id,no,tag,depth,title,def,p,d,objP,objD,inv,ev,evP,evD,clerk,laws)=>({id,no,tag,depth,title,def,p,d,objP,objD,inv,ev,evP,evD,clerk,laws});
@@ -1459,7 +1469,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-07f';
+const APP_BUILD='2026-12-07g';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
