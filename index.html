@@ -187,7 +187,7 @@ function toLobby(){leavePark();run(async()=>{park=null;await lobbyHome();scrollT
 function switchPark(id){if(!id||id===park?.id)return;leavePark();run(async()=>{await enter(id);scrollTo(0,0)})}
 function parkBar(where){const others=(lobbyCards||[]).filter(c=>c.id!==park?.id);document.body.classList.add('inpark');document.body.classList.toggle('onmap',!where);
  return `<nav class="parkbar" aria-label="樂園導覽">${where?`<button class="nb-back" onclick="go('map')" aria-label="回到樂園地圖">← 地圖</button>`:`<button class="nb-back" onclick="toLobby()" aria-label="回到大廳">← 大廳</button>`}<span class="pb-name"><small>荒謬樂園・${esc(park?.name||'')}</small>${where?esc(where):'樂園地圖'}</span>${others.length?`<label class="nb-sw" title="切換到其他樂園"><span aria-hidden="true">🔀</span><select aria-label="切換到其他樂園" onchange="switchPark(this.value)"><option value="">切換樂園</option>${others.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label>`:''}${where?`<button class="nb-icon" onclick="fbView(fac)" aria-label="意見回饋：告訴小昀這裡哪裡怪怪的" title="這裡怪怪的？告訴小昀">📮</button><button class="nb-icon" onclick="toLobby()" aria-label="回到大廳" title="回到大廳">🏠</button>`:`<button class="nb-icon mail-btn" onclick="mailView()" aria-label="信箱${mailUnread()?'，有 '+mailUnread()+' 封新的':''}" title="信箱">✉️${mailUnread()?`<b class="nbadge">${mailUnread()}</b>`:''}</button><button class="nb-icon pack-btn" onclick="togglePack()" aria-label="我的背包" title="我的背包">🎒</button>`}</nav>`}
-async function enter(id){parkLaws=null;try{localStorage.setItem('lastPark-'+user.id,id)}catch(e){};park=check(await db.from('parks').select('*').eq('id',id).single());if(!lobbyCards?.length)await lobbyLoad().catch(()=>{});await mailLoad();const nl=(LT||[])[0];if(nl&&!ltRead(nl.id))letterView(nl);else introView();}
+async function enter(id){parkLaws=null;try{localStorage.setItem('lastPark-'+user.id,id)}catch(e){};park=check(await db.from('parks').select('*').eq('id',id).single());if(!lobbyCards?.length)await lobbyLoad().catch(()=>{});await mailLoad();const nl=ltNextUnread();if(nl)letterView(nl);else introView();}
 
 async function openFac(k,ev,text){if(k!=='race'&&typeof raceStop==='function')raceStop();fac=k;noteVisit(k);const f=FAC[k];const top=`${parkBar(f.name)}<section class="fachead"><h2>${f.name}</h2><p>${f.desc}</p></section>${talkHTML(talkFor(k,ev,text))}`;
  if(k==='rest')return restView(top);if(k==='gacha')return gachaView(top);if(k==='observe')return observeView(top);if(k==='daydream')return daydreamView(top);if(k==='cafe')return cafeView(top);if(k==='office')return courtView(top);if(k==='race')return raceView(top);if(k==='news')return newsView(top);
@@ -1469,7 +1469,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-07g';
+const APP_BUILD='2026-12-07h';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -1498,19 +1498,20 @@ const FB_ST={sent:['📨','已送到'],seen:['👀','小昀看過了'],replied:[
 function lsJ(k,d){try{return JSON.parse(localStorage.getItem(k+user.id)||'null')??d}catch(e){return d}}
 function lsS(k,v){try{localStorage.setItem(k+user.id,JSON.stringify(v))}catch(e){}}
 async function mailLoad(){const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
- const [l,f,a]=await Promise.all([sv(db.from('letters').select('*').order('day',{ascending:false}).order('id',{ascending:false})),sv(db.from('feedback').select('*').order('created_at',{ascending:false})),sv(db.rpc('ap_is_admin'))]);
+ const [l,f,a]=await Promise.all([sv(db.from('letters').select('*').order('created_at',{ascending:false})),sv(db.from('feedback').select('*').order('created_at',{ascending:false})),sv(db.rpc('ap_is_admin'))]);
  LT=l||[];fbMine=f||[];amAdmin=a===true}
 function ltRead(id){return lsJ('ap-lread-',[]).includes(id)}
 function ltMark(id){const r=lsJ('ap-lread-',[]);if(!r.includes(id)){r.push(id);lsS('ap-lread-',r)}}
 function fbNew(){const seen=lsJ('ap-fbseen-',{});return (fbMine||[]).filter(f=>f.replied_at&&seen[f.id]!==f.replied_at)}
 function mailUnread(){return (LT||[]).filter(l=>!ltRead(l.id)).length+fbNew().length}
-function ltDate(d){const x=new Date(d+'T00:00:00');return `${x.getMonth()+1} 月 ${x.getDate()} 日`}
+function ltDate(L){const x=new Date(L.created_at||(L.day+'T00:00:00'));return `${x.getMonth()+1} 月 ${x.getDate()} 日 ${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`}
+function ltNextUnread(){return (LT||[]).filter(l=>!ltRead(l.id)).slice(-1)[0]||null}
 function ltParas(t){return esc(t).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')}
 function letterView(L,again){fac=null;ltMark(L.id);const my=lsJ('ap-lreact-',{})[L.id];
- app.innerHTML=`<section class="letter"><small class="lt-k">小昀的信・${ltDate(L.day)}</small><h2>${esc(L.title)}</h2>${ltParas(L.body)}<p class="lt-sign"><b>小昀 Jessica</b></p>
+ app.innerHTML=`<section class="letter"><small class="lt-k">小昀的信・${ltDate(L)}</small><h2>${esc(L.title)}</h2>${ltParas(L.body)}<p class="lt-sign"><b>小昀 Jessica</b></p>
  ${L.try_fac&&FAC[L.try_fac]?`<p class="center"><button class="lt-try" onclick="ltTry('${esc(L.try_fac)}')">🚶 ${esc(L.try_label||'去'+FAC[L.try_fac].name+'試試看')}</button></p>`:''}
  <div class="lt-ask" id="ltask">${ltAskHTML(L,my)}</div></section>
- <p class="center"><button class="big lt-go" onclick="${again?'mailView()':'introDone()'}">${again?'← 回到信箱':'走進樂園 →'}</button></p>
+ ${!again&&ltNextUnread()?`<p class="center"><button class="big lt-go" onclick="letterView(ltNextUnread())">讀下一封信 →</button></p><p class="center hint">小昀還寫了 ${(LT||[]).filter(l=>!ltRead(l.id)).length} 封信給你。<button class="link" onclick="introDone()">先走進樂園，晚點再看</button></p>`:`<p class="center"><button class="big lt-go" onclick="${again?'mailView()':'introDone()'}">${again?'← 回到信箱':'走進樂園 →'}</button></p>`}
  <p class="center"><button class="link" onclick="introView(true)">📜 也想再看一次〈給來到樂園的你〉</button></p>`;scrollTo(0,0)}
 function ltAskHTML(L,my){if(my)return `<p class="lt-q">✉️ 你的回應已經寄給小昀了${my.pick?`：「${esc(my.pick)}」`:''}</p>${my.note?`<p class="hint">「${esc(my.note)}」</p>`:''}<button class="link" onclick="ltReask(${L.id})">想改一下</button>`;
  return `<p class="lt-q">${esc(L.question||'你覺得呢？')}</p><div class="ropp">${(L.opts||[]).map((o,k)=>`<button class="chip" onclick="ltPick(this)" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
@@ -1523,7 +1524,7 @@ function ltTry(k){run(async()=>{await show();go(k)})}
 function mailView(){fac=null;const seen=lsJ('ap-fbseen-',{}),nw=new Set(fbNew().map(f=>f.id));
  app.innerHTML=`${parkBar('✉️ 信箱')}<section class="mailbox"><h2>✉️ 信箱</h2><p class="hint">小昀寫給大家的每一封信，和她給你的回覆，都收在這裡。</p>
  <button class="mitem pin" onclick="introView(true)"><span>📌</span><b>給來到樂園的你</b><small>樂園的由來</small></button>
- ${(LT||[]).map(l=>`<button class="mitem ${ltRead(l.id)?'':'new'}" onclick="letterView(LT.find(x=>x.id===${l.id}),true)"><span>${ltRead(l.id)?'📄':'✉️'}</span><b>${esc(l.title)}</b><small>${ltDate(l.day)}</small></button>`).join('')}
+ ${(LT||[]).map(l=>`<button class="mitem ${ltRead(l.id)?'':'new'}" onclick="letterView(LT.find(x=>x.id===${l.id}),true)"><span>${ltRead(l.id)?'📄':'✉️'}</span><b>${esc(l.title)}</b><small>${ltDate(l)}</small></button>`).join('')}
  <h3>📮 我寄給小昀的回饋</h3>${(fbMine||[]).length?fbMine.map(f=>{const k=FB_KIND.find(x=>x[0]===f.kind)||FB_KIND[0],st=FB_ST[f.status]||FB_ST.sent;return `<div class="fbitem ${nw.has(f.id)?'new':''}"><p><span class="fbst">${st[0]} ${st[1]}</span><small>${relT(f.created_at)}・${k[1]} ${k[2]}${f.fac&&FAC[f.fac]?'・'+FAC[f.fac].name:''}</small></p>${f.body?`<p class="fbbody">${esc(f.body)}</p>`:''}${f.reply?`<div class="fbreply"><b>小昀回覆：</b>${esc(f.reply).replace(/\n/g,'<br>')}</div>`:`<p class="hint">小昀會在 ${fbDue(f.created_at)} 前回覆你。</p>`}</div>`}).join(''):'<p class="hint">還沒有寄過。玩到哪裡怪怪的，按每棟建築右上角的 📮 就能告訴小昀。</p>'}
  <p class="center"><button onclick="fbView(null)">📮 寫回饋給小昀</button>${amAdmin?'<button onclick="adminView()">📥 回饋箱管理</button>':''}</p></section>`;
  fbNew().forEach(f=>seen[f.id]=f.replied_at);lsS('ap-fbseen-',seen);scrollTo(0,0)}
@@ -1558,7 +1559,7 @@ function adFbCard(f){const k=FB_KIND.find(x=>x[0]===f.kind)||FB_KIND[0],st=FB_ST
  <p class="row">${btn('💬 送出回覆',`await adSet(${f.id},'replied')`)}${btn('✅ 已經改好了',`await adSet(${f.id},'fixed')`)}${f.status==='sent'?btn('👀 標記看過了',`await adSet(${f.id},'seen')`):''}</p></div>`}
 async function adSet(id,st){const rep=($('adr'+id)?.value||'').trim();if(st==='replied'&&!rep)throw new Error('先寫幾句回覆再送出。');check(await db.rpc('fb_admin_set',{fid:id,st,rep:rep||null}));await adminView()}
 function adLtHTML(){if(!(LT||[]).length)return '<p class="hint">還沒有寄出任何信。</p>';return LT.map(l=>{const rs=adRe.filter(r=>r.letter_id===l.id),cnt={};rs.forEach(r=>{if(r.pick)cnt[r.pick]=(cnt[r.pick]||0)+1});
- return `<div class="fbitem"><p><b>${esc(l.title)}</b><small>${ltDate(l.day)}・${rs.length} 人回應</small></p>${Object.keys(cnt).length?`<p>${Object.entries(cnt).map(([k,n])=>`<span class="chip on">${esc(k)}・${n}</span>`).join(' ')}</p>`:''}${rs.filter(r=>r.note).map(r=>`<p class="fbbody">「${esc(r.note)}」</p>`).join('')}</div>`}).join('')}
+ return `<div class="fbitem"><p><b>${esc(l.title)}</b><small>${ltDate(l)}・${rs.length} 人回應</small></p>${Object.keys(cnt).length?`<p>${Object.entries(cnt).map(([k,n])=>`<span class="chip on">${esc(k)}・${n}</span>`).join(' ')}</p>`:''}${rs.filter(r=>r.note).map(r=>`<p class="fbbody">「${esc(r.note)}」</p>`).join('')}</div>`}).join('')}
 function adNewHTML(){return `<div class="propose"><p class="hint">寫好就會寄給所有樂園的居民，大家下次走進樂園就會先看到。段落之間空一行。</p>
  <p class="lbl">標題</p><input id="nl_t" maxlength="60" placeholder="例：今天想聊聊人生轉蛋機">
  <p class="lbl">內容</p><textarea id="nl_b" maxlength="6000" style="min-height:240px" placeholder="嗨，我是小昀。"></textarea>
