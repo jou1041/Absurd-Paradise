@@ -410,7 +410,38 @@ async function obsResult(gid){const g=obsGames.find(x=>x.id===gid);const ans=che
   const row=(x,y,h)=>`<div class="flip ${skip?'':h?'hit':'miss'}"><span>${nm(x.user_id)} 猜 ${nm(y.user_id)} 會選</span><b>${labOf(c,x.guess_choice)}</b><span>${nm(y.user_id)} 實際選了</span><b>${labOf(c,y.self_choice)}</b></div>`;
   const k=keeps.filter(x=>x.card===ci),mine=k.some(x=>x.user_id===me),both=new Set(k.map(x=>x.user_id)).size>=2;
   return `<article class="result"><h3>${esc(c.q)}</h3><div class="flips">${row(a,b,hAB)}${row(b,a,hBA)}</div>${talkHTML([['k',line]])}<p>${both?'🔎 雙方都收藏了，已放上共同發現牆。':mine?'🔎 你已收藏，等對方也收藏後就會放上共同發現牆。':`<button onclick="run(()=>obsKeep('${gid}',${ci}))">🔎 收藏這個發現</button>${k.length?'<span class="hint">　對方想收藏這個發現</span>':''}`}</p></article>`}).join('');
- app.innerHTML=`<button onclick="go('observe')">← 回到人類觀察事務所</button><section class="fachead"><h2>研究報告</h2><p>${nm(g.a)} × ${nm(g.b)}・${D.name}・不計分，不評判誰比較了解誰。</p></section>${cards}${talkHTML([['k',rnd(KONG.end)]])}`}
+ app.innerHTML=`<button onclick="go('observe')">← 回到人類觀察事務所</button><section class="fachead"><h2>研究報告</h2><p>${nm(g.a)} × ${nm(g.b)}・${D.name}・不計分，不評判誰比較了解誰。</p></section><p class="center"><button class="big osave" onclick="run(()=>obsShareImg('${gid}',this))">📸 把研究報告分享到限動</button></p>${cards}${talkHTML([['k',rnd(KONG.end)]])}`;obsPrepImg(gid)}
+let obsImg={id:null,blob:null,url:null};
+function obsScore(g,ans){let h=0,n=0;g.cards.forEach(ci=>{const a=ans.find(x=>x.user_id===g.a&&x.card===ci),b=ans.find(x=>x.user_id===g.b&&x.card===ci);if(!a||!b||a.self_choice<0||b.self_choice<0)return;[[a,b],[b,a]].forEach(([x,y])=>{if(x.guess_choice<0)return;n++;if(x.guess_choice===y.self_choice)h++})});return {h,n}}
+function obsVerdict(h,n){if(!n)return ['默契？本所無法判定','兩位都選擇保持神秘。本所尊重，並在報告上寫下「謎」。'];if(h===n)return ['我們超有默契！','雙向全猜中。孔博士懷疑我們私下串供。'];if(h===0)return ['我們的默契是 0','孔博士證實：我們確實不是同一個人。'];if(h/n>=.5)return ['默契還不錯喔','猜中了一大半。剩下的，就留給下次繼續觀察。'];return ['我們有一點友情的時差','猜中的不多，但這正是還可以繼續認識彼此的地方。']}
+function svgImg(svg,sz){return new Promise(r=>{const im=new Image();const t=svg.replace(/<svg /,`<svg xmlns="http://www.w3.org/2000/svg" `).replace(/width="\d+"/,`width="${sz}"`).replace(/height="\d+"/,`height="${sz}"`);im.onload=()=>r(im);im.onerror=()=>r(null);im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(t)})}
+async function obsMakeImg(gid){const {g,ans}=obsRes,D=DECKS[g.deck],nmR=u=>obsP[u]?.name||'某位居民',W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const serif="'Noto Serif TC','Songti TC','PMingLiU','Source Han Serif TC',serif",sans="'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif",emo="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+ const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+ x.fillStyle='#dde7f3';x.fillRect(0,0,W,H);x.strokeStyle='rgba(64,56,46,.08)';x.lineWidth=2;for(let k=0;k<W;k+=60){x.beginPath();x.moveTo(k,0);x.lineTo(k,H);x.stroke()}for(let k=0;k<H;k+=60){x.beginPath();x.moveTo(0,k);x.lineTo(W,k);x.stroke()}
+ x.textAlign='center';x.fillStyle='#5d6f8a';x.font=`700 28px ${sans}`;x.fillText('人類觀察事務所・RESEARCH REPORT',W/2,120);x.fillStyle='#40382e';x.font=`900 72px ${serif}`;x.fillText('研究報告',W/2,205);x.fillStyle='#5d5444';x.font=`32px ${sans}`;x.fillText(`「${D.name}」牌組`,W/2,256);
+ const [ia,ib]=await Promise.all([svgImg(avatarSVG(obsP[g.a]?.avatar,150),150),svgImg(avatarSVG(obsP[g.b]?.avatar,150),150)]);
+ const ax=W/2-230,bx=W/2+230,ay=300;[[ia,ax,g.a],[ib,bx,g.b]].forEach(([im,cx,u])=>{x.fillStyle='#fffdf7';x.strokeStyle='#40382e';x.lineWidth=6;x.beginPath();x.arc(cx,ay+90,95,0,7);x.fill();x.stroke();if(im)x.drawImage(im,cx-75,ay+15,150,150);x.fillStyle='#40382e';x.font=`800 40px ${sans}`;x.fillText(cut(nmR(u),8),cx,ay+250)});
+ x.font=`900 60px ${serif}`;x.fillStyle='#c98a1b';x.fillText('×',W/2,ay+110);
+ const {h,n}=obsScore(g,ans),[v1,v2]=obsVerdict(h,n);let y=ay+300;
+ x.fillStyle='#40382e';rr(90,y,900,220,36);x.fill();x.fillStyle='#f0c94a';x.font=`900 66px ${serif}`;x.fillText(v1,W/2,y+95);x.fillStyle='#efe9dd';x.font=`34px ${sans}`;x.fillText(n?`互相猜中 ${h} / ${n} 次`:'這次沒有可以比對的答案',W/2,y+150);x.fillStyle='#cfc6b0';x.font=`28px ${sans}`;x.fillText(v2,W/2,y+195);
+ y+=260;const cards=g.cards.filter(ci=>ans.some(a=>a.user_id===g.a&&a.card===ci)&&ans.some(a=>a.user_id===g.b&&a.card===ci)),ch=Math.min(300,(H-170-y)/Math.max(1,cards.length)-24);
+ for(const ci of cards){const c=D.cards[ci],a=ans.find(q=>q.user_id===g.a&&q.card===ci),b=ans.find(q=>q.user_id===g.b&&q.card===ci);
+  x.fillStyle='#fffdf7';x.strokeStyle='#40382e';x.lineWidth=5;rr(90,y,900,ch,28);x.fill();x.stroke();
+  x.fillStyle='#40382e';x.font=`800 36px ${sans}`;x.textAlign='center';x.fillText(cut(c.q,24),W/2,y+60);
+  [[a,b,270],[b,a,810]].forEach(([p,q,cx])=>{const o=p.self_choice<0?['🤫','沒有回答']:optsOf(c)[p.self_choice];x.fillStyle='#75644f';x.font=`28px ${sans}`;x.fillText(`${cut(nmR(p.user_id),10)} 選了`,cx,y+112);
+   x.font=`48px ${emo}`;x.fillStyle='#000';x.fillText(o[0],cx-((o[1].length>6?6:o[1].length)*17)-18,y+178);x.fillStyle='#40382e';x.font=`800 36px ${sans}`;x.textAlign='left';x.fillText(cut(o[1],7),cx-((o[1].length>6?6:o[1].length)*17)+18,y+172);x.textAlign='center';
+   const hit=p.self_choice>=0&&q.self_choice>=0&&p.guess_choice>=0&&p.guess_choice===q.self_choice,gs=p.guess_choice<0||p.self_choice<0||q.self_choice<0;
+   x.fillStyle=gs?'#9a8a70':hit?'#4f8a3c':'#b3372c';x.font=`700 28px ${sans}`;x.fillText(gs?'沒有猜':hit?'✓ 猜中對方':'✗ 猜錯對方',cx,y+228)});
+  x.strokeStyle='#d9c9a8';x.lineWidth=3;x.setLineDash([10,8]);x.beginPath();x.moveTo(W/2,y+95);x.lineTo(W/2,y+ch-25);x.stroke();x.setLineDash([]);
+  y+=ch+24}
+ x.fillStyle='#5d6f8a';x.font=`30px ${sans}`;x.fillText('🏷️ 荒謬樂園・你以為你很了解我嗎？',W/2,H-90);
+ return await new Promise(r=>cv.toBlob(r,'image/png'))}
+async function obsPrepImg(gid){if(obsImg.id===gid&&obsImg.blob)return;obsImg={id:gid,blob:null,url:null};try{const bl=await obsMakeImg(gid);if(obsImg.id===gid){obsImg.blob=bl;obsImg.url=URL.createObjectURL(bl)}}catch(e){console.warn(e)}}
+async function obsShareImg(gid,el){const o=el?.textContent;if(!(obsImg.id===gid&&obsImg.blob)){if(el)el.textContent='📸 準備圖片中……';await obsPrepImg(gid)}if(el)el.textContent=o;if(!obsImg.blob){status.textContent='圖片做不出來，請改用截圖。';return}
+ const {g}=obsRes,other=obsP[obsOther(g)]?.name||'朋友',name=`研究報告-我和${cut(other,8)}.png`,f=new File([obsImg.blob],name,{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'人類觀察事務所研究報告'});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=obsImg.url;a.download=name;document.body.appendChild(a);a.click();a.remove();const t=document.querySelectorAll('.talk');const last=t[t.length-1];if(last)last.outerHTML=talkHTML([['k','報告已存檔。本所提醒：公開發表後，請做好被其他朋友要求一起受測的心理準備。']])}
 async function obsKeep(gid,ci){const {g,ans}=obsRes,c=DECKS[g.deck].cards[ci],get=u=>ans.find(x=>x.user_id===u&&x.card===ci),n=u=>obsP[u]?.name||'某位居民';
  const text=cut(`「${c.q}」${n(g.a)} 選了 ${labOf(c,get(g.a).self_choice)}，${n(g.b)} 選了 ${labOf(c,get(g.b).self_choice)}。`,200);
  check(await db.from('obs_keeps').insert({game_id:gid,card:ci,text}));await obsResult(gid)}
@@ -1508,7 +1539,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-07j';
+const APP_BUILD='2026-12-07k';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
