@@ -740,7 +740,8 @@ const NEED_SQL4='<section class="notice"><b>🔧 人生轉蛋機改裝中</b><p>
 let gTab='draw',gCur=null,gStage=0,gForm={cat:'music',tags:[],revealable:false,title:'',extra:'',reason:'',link:'',pi:0},gTop='',gEcho=null,gGuess=null;
 const cassSay=(t,extra)=>{const el=document.querySelector('.talk');if(el)el.outerHTML=talkHTML([['c',t],...(extra||[])])};
 const okLink=u=>/^https?:\/\//i.test(u||'');
-async function gachaView(top){gTop=top;
+let gOff=new Set();const gFrom=x=>gOff.has(x?.id)?'🌟 小昀放的':'一位匿名居民放進來的';
+async function gachaView(top){gTop=top;gOff=new Set(((await safe(db.rpc('fr_official',{p:park.id})))||[]).map(r=>typeof r==='string'?r:(r.fr_official||r.id)));
  const st=await db.rpc('fr_status',{p:park.id});if(st.error){if(missing(st.error)){app.innerHTML=top+NEED_SQL4;return}throw st.error}
  const s=st.data?.[0]||{draws_left:0,unseen:0,mine:0},inbox=(await safe(db.rpc('fr_inbox',{p:park.id})))||[],pend=inbox.filter(i=>i.kind==='reveal'&&i.status==='pending').length;
  const tabs=[['draw','🎰 轉蛋'],['make','✍️ 製作扭蛋'],['box','📦 我的收藏'],['mine',`📮 我的人生扭蛋${pend?`<span class="badge">${pend}</span>`:''}`]];
@@ -763,7 +764,7 @@ async function gMakeImg(g){const c=FCAT[g.category]||FCAT.etc,W=1080,H=1920,cv=d
  x.textAlign='center';x.fillStyle='#f0c94a';x.font=`700 28px ${sans}`;x.fillText('FRAGMENTS OF LIFE',W/2,150);x.fillStyle='#efe9dd';x.font=`900 74px ${serif}`;x.fillText('人生轉蛋機',W/2,245);x.fillStyle='#cfc6b0';x.font=`34px ${sans}`;x.fillText('我轉到了一顆別人的人生片段',W/2,305);
  const cx=90,cy=380,cw=900,ch=1310;x.fillStyle='rgba(0,0,0,.3)';rr(cx+10,cy+18,cw,ch,40);x.fill();x.fillStyle='#fffdf7';x.strokeStyle='#40382e';x.lineWidth=8;rr(cx,cy,cw,ch,40);x.fill();x.stroke();
  x.save();rr(cx,cy,cw,ch,40);x.clip();x.fillStyle=c[2];x.fillRect(cx,cy,cw,110);x.restore();x.beginPath();x.moveTo(cx,cy+110);x.lineTo(cx+cw,cy+110);x.stroke();
- x.fillStyle='#40382e';x.textAlign='left';x.font=`800 36px ${sans}`;x.fillText(`${c[0]} ${c[1]}`,cx+44,cy+70);x.textAlign='right';x.font=`30px ${sans}`;x.fillText('一位匿名居民放進來的',cx+cw-44,cy+70);x.textAlign='center';
+ x.fillStyle='#40382e';x.textAlign='left';x.font=`800 36px ${sans}`;x.fillText(`${c[0]} ${c[1]}`,cx+44,cy+70);x.textAlign='right';x.font=`30px ${sans}`;x.fillText(gFrom(g),cx+cw-44,cy+70);x.textAlign='center';
  const ex=W/2,ey=cy+260,R=105;x.fillStyle=c[2];x.beginPath();x.arc(ex,ey,R,Math.PI,0);x.closePath();x.fill();x.fillStyle='#fffaf0';x.beginPath();x.arc(ex,ey,R,0,Math.PI);x.closePath();x.fill();x.lineWidth=7;x.beginPath();x.arc(ex,ey,R,0,7);x.stroke();x.beginPath();x.moveTo(ex-R,ey);x.lineTo(ex+R,ey);x.stroke();
  x.fillStyle='#000';x.font=`90px ${emo}`;x.textBaseline='middle';x.fillText(c[0],ex,ey+4);x.textBaseline='alphabetic';
  let y=ey+R+110;x.fillStyle='#40382e';x.font=`900 64px ${serif}`;for(const l of bfWrap(x,g.title,780).slice(0,2)){x.fillText(l,W/2,y);y+=82}
@@ -788,10 +789,10 @@ function gEggLater(){if($('gout'))$('gout').innerHTML='<small>出口</small>';$(
 function gSoftT(t){return (t||[]).some(x=>FSOFT.includes(x))}
 function gOpened(id){try{return JSON.parse(localStorage.getItem('ap-gopen-'+user.id)||'[]').includes(id)}catch(e){return true}}
 function gOpenMark(id){try{const a=JSON.parse(localStorage.getItem('ap-gopen-'+user.id)||'[]');if(!a.includes(id)){a.push(id);localStorage.setItem('ap-gopen-'+user.id,JSON.stringify(a.slice(-300)))}}catch(e){}}
-function gFolded(x){gFoldC[x.id]=x;const c=FCAT[x.category]||FCAT.etc;return `<article class="frag folded" id="gc-${x.id}"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民放進來的</small></div><p>🥚 這顆蛋還收著，上面貼著：「<b>有點${gHeavy(x)}</b>」</p><p><button onclick="gUnfold('${x.id}')">準備好了，打開它</button></p></article>`}
+function gFolded(x){gFoldC[x.id]=x;const c=FCAT[x.category]||FCAT.etc;return `<article class="frag folded" id="gc-${x.id}"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>${gFrom(x)}</small></div><p>🥚 這顆蛋還收著，上面貼著：「<b>有點${gHeavy(x)}</b>」</p><p><button onclick="gUnfold('${x.id}')">準備好了，打開它</button></p></article>`}
 const gFoldC={};function gUnfold(id){const x=gFoldC[id];if(!x)return;gOpenMark(id);const el=$('gc-'+id);if(el)el.outerHTML=gCard(x,2);cassSay(CASS.openSoft)}
 function gCard(x,stage){gCardC[x.id]=x;const c=FCAT[x.category]||FCAT.etc;
- const head=`<div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民放進來的</small></div><h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}`;
+ const head=`<div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>${gFrom(x)}</small></div><h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}`;
  if(stage<2)return `<article class="frag open" id="gc-${x.id}">${head}<p><button onclick="gStage=2;this.closest('.frag').outerHTML=gCard(gCur,2);cassSay(gSoft(gCur)?CASS.openSoft:(CASS.open[gCur.category]||CASS.putDefault))">📜 展開朋友的心得</button></p></article>`;
  const quick='',echo='';
  let det='';
@@ -1733,7 +1734,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-07r';
+const APP_BUILD='2026-12-07s';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
