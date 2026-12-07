@@ -215,7 +215,7 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 .mapside .growcard .gc-next small{display:block;color:#75644f;font-size:12px;margin-top:2px}.mapside .growcard .gc-next{font-weight:700}
 @media(prefers-reduced-motion:reduce){.wc-ghost{animation:none}}
 @media(max-width:899px){.mapgrid{display:flex!important;flex-direction:column;gap:14px}.mapgrid>.mapside{display:contents}.mapside>*{order:3;margin:0!important}.mapside>.wcard{order:0}.mapside>.hint1{order:1}.mapgrid>.mapbox{order:2}}
-</style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+.gc-cert{font-style:normal;font-size:10px;border:1px solid #a99a7c;border-radius:8px;padding:0 5px;margin-left:4px;color:#75644f;vertical-align:middle}.cer-deadpan{font-weight:700;color:#5d5444}.asign{cursor:help}</style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -798,9 +798,10 @@ async function gachaView(top){gTop=top;gOff=new Set(((await safe(db.rpc('fr_offi
  if(gTab==='draw')gDrawPane(s);else if(gTab==='make')gMakePane();else if(gTab==='box')await gBoxPane();else await gMinePane(inbox)}
 // --- 轉蛋 ---
 // ===== 今日一題 =====
+const GQX=[['etc','最近一次很想辭職（或退學）的瞬間？'],['food','如果明天是世界末日，今晚想吃什麼？'],['etc','一句你很想說、但說了會被開除的話？'],['etc','你最擅長的一種拖延方式？'],['etc','最近假裝很忙、其實在發呆的時刻？'],['etc','一個你已經放棄、而且放棄得很開心的目標？'],['etc','如果可以請一天「不想當人假」，你會拿來做什麼？'],['habit','你墓碑上想刻哪一句話？']];
 const GQ=[['music','最近一直重複聽的一首歌？'],['food','今天吃到最好吃的東西是什麼？'],['exp','今天做了什麼小事，讓自己開心了一下？'],['etc','今天讓你皺眉的一件小事？'],['place','最近讓你覺得放鬆的一個地方？'],['film','最近看過最有感覺的一部劇或電影？'],['read','最近看到、很想記下來的一句話？'],['thing','你包包裡一直帶著的一樣東西？'],['etc','這週讓你笑出來的一件事？'],['music','一首會讓你想起某個人的歌？'],['food','最近很想念的一個味道？'],['habit','一個別人可能覺得奇怪的小習慣？'],['place','一個你常經過、但從來沒走進去的地方？'],['etc','最近很想對誰說聲謝謝？為什麼？'],['etc','這週最累的一刻，是什麼時候？'],['exp','最近第一次做的一件事？'],['thing','最近買過最值得的一樣東西？'],['music','心情不好的時候，你會聽什麼？'],['etc','今天的天空是什麼顏色？'],['habit','你睡前最後做的一件事是什麼？'],['place','現在最想逃去哪裡？'],['etc','最近改變了想法的一件事？'],['food','一個人的時候最常吃什麼？'],['etc','最近一個說不太出口的小煩惱？'],['film','一個到現在還記得的電影畫面？'],['exp','如果明天放假一天，你最想做什麼？'],['etc','今天有沒有一個瞬間，覺得「還好有你」？'],['thing','你房間裡最捨不得丟的一樣東西？'],['etc','最近讓你有點羨慕的一件事？'],['read','一本你會推薦給十年前自己的書？']];
 const gqDay=()=>new Date(Date.now()+8*36e5).toISOString().slice(0,10);
-const gqNow=()=>GQ[Math.floor(Date.parse(gqDay())/864e5)%GQ.length];
+const gqNow=()=>{const d=Math.floor(Date.parse(gqDay())/864e5),L=d<20795?GQ:GQ.concat(GQX);return L[d%L.length]};
 let gqMine=null,gqAns=[],gqN=0,gqOpen=false;
 function gqSkipped(){try{return localStorage.getItem('ap-gqskip-'+user.id)===gqDay()}catch(e){return false}}
 async function gqLoad(){const d=gqDay();const [m,n]=await Promise.all([safe(db.from('fragments').select('*').eq('park_id',park.id).eq('author',user.id).eq('qday',d).limit(1)),safe(db.rpc('fr_q_count',{p:park.id}))]);
@@ -1454,11 +1455,19 @@ const BASE_TREES=[[92,86,'g'],[928,86,'p'],[46,320,'g'],[54,420,'d'],[956,320,'p
 function treeSVG(x,y,t,sc=1){const c=t==='p'?['#f3b6c4','#e99aac']:t==='d'?['#6f9e64','#5d8a54']:['#8fbf78','#7aab65'];return `<g transform="translate(${x} ${y}) scale(${sc})" stroke="#40382e" stroke-width="3" stroke-linejoin="round"><rect x="-4" y="-8" width="8" height="18" rx="2" fill="#8a5a3b"/><path d="M-22 -12a18 18 0 0 1 8 -26a20 20 0 0 1 30 -2a16 16 0 0 1 6 26a14 14 0 0 1 -10 6h-26a12 12 0 0 1 -8 -4z" fill="${c[0]}"/><path d="M-8 -26q6 -6 12 -2" fill="none" stroke="${c[1]}" stroke-width="3"/></g>`}
 function moundsSVG(sky){const I=ISL[sky];return Object.keys(DPOS).filter(k=>BLD[k]).map(k=>{const [x,y]=DPOS[k];return `<ellipse cx="${x}" cy="${y-8}" rx="122" ry="54" fill="${I.grass2}" stroke="#40382e" stroke-width="3" stroke-dasharray="1 12" stroke-linecap="round" opacity=".9"/>`}).join('')}
 function ghostSVG(sz){return `<svg viewBox="-24 -30 48 52" width="${sz}" height="${sz}" aria-hidden="true"><path d="M-16 18V-8a16 16 0 0 1 32 0V18l-6 -5-5 5-5 -5-5 5-5 -5z" fill="#fffdf7" stroke="#40382e" stroke-width="3" stroke-linejoin="round"/><circle cx="-6" cy="-6" r="2.6" fill="#40382e"/><circle cx="6" cy="-6" r="2.6" fill="#40382e"/><ellipse cx="-10" cy="1" rx="3" ry="1.8" fill="#f3b6c4"/><ellipse cx="10" cy="1" rx="3" ry="1.8" fill="#f3b6c4"/><path d="M-3 2q3 3 6 0" fill="none" stroke="#40382e" stroke-width="2" stroke-linecap="round"/></svg>`}
+const ASIGN=(x,y,lines,tip,arrow,fs=15)=>{const w=Math.max(...lines.map(l=>l.length))*fs+16,h=lines.length*18+12;return [y,`<g class="asign" transform="translate(${x} ${y})" stroke="#40382e" stroke-width="3" stroke-linejoin="round"><title>${tip}</title><path d="M0 0V${-h-8}" stroke-width="4" stroke-linecap="round" fill="none"/><path d="${arrow?`M${-w/2} ${-h-24}h${w}l12 ${h/2}l-12 ${h/2}h${-w}z`:`M${-w/2} ${-h-24}h${w}v${h}h${-w}z`}" fill="#fbf3d6"/>${lines.map((l,i)=>`<text x="${arrow?4:0}" y="${-h-24+20+i*18}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#40382e" stroke="none">${l}</text>`).join('')}</g>`]};
+function ABSURD_SIGNS(sky){return [
+ ASIGN(660,860,['前方懸崖','請勿在此圓夢'],'前方懸崖，請勿在此實現夢想。',false,13),
+ ASIGN(912,580,['努力'],'努力 → 這邊走不通。',true),
+ [300,`<g class="asign" transform="translate(340 300)" stroke="#40382e" stroke-width="3" stroke-linejoin="round"><title>這裡長眠著我的新年新希望。享年 11 天。</title><ellipse cx="0" cy="4" rx="26" ry="6" fill="${ISL[sky].grass2}" stroke="none"/><path d="M-18 4V-30a18 18 0 0 1 36 0V4z" fill="#c9c3b8"/><text y="-22" text-anchor="middle" font-size="11" font-weight="700" fill="#40382e" stroke="none">R.I.P.</text><text y="-8" text-anchor="middle" font-size="9" fill="#40382e" stroke="none">新年新希望</text></g>`],
+ [300,`<g class="asign" transform="translate(650 300)" stroke="#40382e" stroke-width="3" stroke-linejoin="round"><title>反省專用長椅。請面壁，謝謝。</title><rect x="-30" y="-46" width="60" height="30" rx="3" fill="#d9cfb4"/><path d="M-30 -36h60M-30 -26h60M-10 -46v10M10 -36v10M-20 -26v10M0 -26v10M20 -26v10" stroke-width="1.5" opacity=".6"/><rect x="-22" y="-6" width="44" height="7" rx="3" fill="#c99a5e"/><path d="M-16 1v8M16 1v8" stroke-linecap="round"/><rect x="-22" y="-14" width="44" height="5" rx="2" fill="#b5844c"/></g>`]
+]}
 function landmarks(P,sky){if(P)return '';const st=growStage(),out=[];
  out.push(...BASE_TREES.map(([x,y,t])=>[y,treeSVG(x,y,t,t==='p'?1.05:1)]));
- out.push([PLAZA[1]-24,`<g transform="translate(${PLAZA[0]-24} ${PLAZA[1]-62})">${ghostSVG(48)}</g>`]);
+ out.push([PLAZA[1]-24,`<g transform="translate(${PLAZA[0]-24} ${PLAZA[1]-62})"><title>許願池管理員（已故）。KPI 為零，心情很好。</title>${ghostSVG(48)}</g>`]);
+ out.push(...ABSURD_SIGNS(sky));
  out.push([560,`<g transform="translate(760 560)" stroke="#40382e" stroke-width="3"><ellipse cx="0" cy="6" rx="12" ry="5" fill="#9aa1a8"/><ellipse cx="22" cy="10" rx="8" ry="4" fill="#b5bbc0"/><ellipse cx="-18" cy="12" rx="7" ry="3.5" fill="#b5bbc0"/></g>`]);
- if(st>=2)out.push([760,`<g class="lm" transform="translate(630 770)" stroke="#40382e" stroke-width="3" stroke-linejoin="round"><path d="M-46 14q46 -40 92 0z" fill="${ISL[sky].grass2}"/><path d="M-4 -4l22 -26M-4 -4l-10 16M-4 -4l8 16" stroke-width="4" stroke-linecap="round"/><rect x="10" y="-40" width="24" height="10" rx="4" transform="rotate(-48 22 -35)" fill="#e8c66d"/><title>觀星山丘（樂園長到熱鬧小鎮時出現）</title></g>`]);
+ if(st>=2)out.push([760,`<g class="lm" transform="translate(630 770)" stroke="#40382e" stroke-width="3" stroke-linejoin="round"><path d="M-46 14q46 -40 92 0z" fill="${ISL[sky].grass2}"/><path d="M-4 -4l22 -26M-4 -4l-10 16M-4 -4l8 16" stroke-width="4" stroke-linecap="round"/><rect x="10" y="-40" width="24" height="10" rx="4" transform="rotate(-48 22 -35)" fill="#e8c66d"/><title>一座看不到星星的觀星台（樂園長到熱鬧小鎮時出現）</title></g>`]);
  return out.sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('')}
 function plazaSVG(sky){const I=ISL[sky],[x,y]=PLAZA,bench=(bx,by,f)=>`<g transform="translate(${bx} ${by})${f?' scale(-1 1)':''}" stroke="#40382e" stroke-width="3" stroke-linejoin="round"><rect x="-22" y="-14" width="44" height="8" rx="3" fill="#c99a5e"/><rect x="-22" y="-4" width="44" height="7" rx="3" fill="#b5844c"/><path d="M-16 3v8M16 3v8" stroke-linecap="round"/></g>`;
  return `<ellipse cx="${x}" cy="${y}" rx="96" ry="58" fill="${I.path}" stroke="#40382e" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><g stroke="#40382e" stroke-width="4" stroke-linejoin="round"><ellipse cx="${x}" cy="${y+8}" rx="54" ry="26" fill="#d9d2c3"/><ellipse cx="${x}" cy="${y+4}" rx="40" ry="17" fill="${I.pond}"/><path d="M${x-8} ${y+2}q8 -40 16 0" fill="#bfe3ef"/></g><path d="M${x} ${y-30}q-14 -6 -18 6M${x} ${y-30}q14 -6 18 6" fill="none" stroke="#bfe3ef" stroke-width="3" stroke-linecap="round"/>${bench(x-118,y-14)}${bench(x+118,y-14,1)}${bench(x-84,y+56)}${bench(x+84,y+56,1)}`}
@@ -1474,7 +1483,7 @@ function landsHTML(){const P={};GROW.forEach(g=>P[g.user_id]=g.name||'某位居�
   return `<button class="land ${ok?'':'locked'}" onclick="landTip('${L.id}')" title="${esc(L.n)}">${landScene(L)}<b>${L.i} ${L.n}</b><small>${ok?`${who.slice(0,2).map(esc).join('、')}${who.length>2?` 等 ${who.length} 人`:''}一起打造`:`還差 ${L.need-it.length} 個${L.id==='grove'?'扭蛋':L.id==='lake'?'今日一題':L.id==='glow'?'早餐或宵夜':'白日夢'}`}</small></button>`}).join('')}</div></section>`}
 function landTip(id){const L=LANDS.find(x=>x.id===id),it=GROW.filter(g=>L.k.includes(g.kind));const P=[...new Set(it.map(g=>g.name||'某位居民'))];status.textContent=it.length>=L.need?`${L.n}：由 ${P.join('、')} 一起打造，目前有 ${it.length} 樣東西。`:`${L.n}還在長大，再 ${L.need-it.length} 次分享就會完成。`}
 function welcomeCard(people,sky){const today=GROW.filter(g=>Date.now()-new Date(g.at).getTime()<864e5).length;
- return `<section class="wcard"><div class="wc-top"><div class="wc-ghost">${ghostSVG(64)}</div><div><h2>歡迎回到 ${esc(park.name)} ${sky==='night'?'🌙':sky==='dusk'?'🌇':sky==='dawn'?'🌅':'☀️'}</h2><p>${today?`今天的樂園，又長出了 ${today} 樣美好的東西。`:'今天的樂園很安靜，等著有人來種點什麼。'}</p></div></div><div class="wc-people">${people.slice(0,8).map(p=>`<span title="${esc(p.profiles?.name)}">${avatarSVG(p.profiles?.avatar,30)}</span>`).join('')}<small>${people.length} 位居民</small></div></section>`}
+ return `<section class="wcard"><div class="wc-top"><div class="wc-ghost">${ghostSVG(64)}</div><div><h2>歡迎回到 ${esc(park.name)} ${sky==='night'?'🌙':sky==='dusk'?'🌇':sky==='dawn'?'🌅':'☀️'}</h2><p>${today?`今天樂園又多了 ${today} 樣沒什麼用、但很好看的東西。`:'今天的樂園很安靜。許願池管理員（已故）表示這樣也很好。'}</p></div></div><div class="wc-people">${people.slice(0,8).map(p=>`<span title="${esc(p.profiles?.name)}">${avatarSVG(p.profiles?.avatar,30)}</span>`).join('')}<small>${people.length} 位居民</small></div></section>`}
 function footprints(friends,people){const P={};(people||[]).forEach(p=>P[p.user_id]=p.profiles);
  const verb={tree:'放了一顆扭蛋，種下一棵樹',flower:'回答了今日一題，開了一叢花',cloud:'存了一個白日夢，天上多一朵雲',lamp:'幫朋友帶了早餐，點亮一盞路燈',lantern:'替朋友留了宵夜，掛上一盞燈籠',balloon:'實現了一個白日夢，放了一顆熱氣球'};
  const ev0=GROW.filter(g=>g.user_id!==user.id);const ev=ev0.slice(-5).reverse().map(g=>({at:g.at,av:P[g.user_id]?.avatar,name:g.name||'某位居民',t:g.first?`種下了${GK[g.kind][4]} ${GK[g.kind][3]}`:verb[g.kind],k:'map'}));
@@ -1858,7 +1867,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-08a';
+const APP_BUILD='2026-12-08b';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -1877,7 +1886,7 @@ function questSet(q){try{localStorage.setItem('ap-quest-'+user.id,JSON.stringify
 function questDone(k){const q=questGet();if(!q[k]){q[k]=1;questSet(q)}}
 function questClose(){const q=questGet();q.closed=1;questSet(q);const el=document.querySelector('.quest');if(el)el.remove()}
 function questHTML(){const q=questGet();if(q.closed)return '';const n=QUESTS.filter(x=>q[x[0]]).length;
- return `<section class="quest"><h3>${n===3?'🎉 三件都完成了！':'📎 今天可以做的事'}</h3>${n===3?'<p class="hint">你已經是正式居民了。接下來想去哪裡都可以。</p>':''}${QUESTS.map(([k,e,t,f])=>`<button class="qitem ${q[k]?'done':''}" onclick="go('${f}')"><i class="qbox">${q[k]?'✓':''}</i>${t}<span class="qe">${e}</span></button>`).join('')}<button class="link" onclick="questClose()">${n===3?'收起來':'我知道了，先收起來'}</button></section>`}
+ return `<section class="quest"><h3>${n===3?'🎉 三件都做了（其實不用的）':'📎 今天可以不做的事'}</h3><p class="hint">${n===3?'你已經是正式居民了。居民證正在印，印表機壞了三年。':'但做了也沒關係。'}</p>${QUESTS.map(([k,e,t,f])=>`<button class="qitem ${q[k]?'done':''}" onclick="go('${f}')"><i class="qbox">${q[k]?'✓':''}</i>${t}<span class="qe">${e}</span></button>`).join('')}<button class="link" onclick="questClose()">${n===3?'收起來':'我知道了，先收起來'}</button></section>`}
 function cSeenGo(id,n){try{const sn=JSON.parse(localStorage.getItem('ap-cseen-'+user.id)||'{}');sn[id]=n;localStorage.setItem('ap-cseen-'+user.id,JSON.stringify(sn))}catch(e){}go('office')}
 
 // ===== 小昀的信箱：每日的信、意見回饋箱 =====
@@ -2065,19 +2074,19 @@ function ntLightsOff(){ntSound(false);const n=document.querySelector('.nite');if
 
 // ===== 一起打造樂園：繁華度、第一次的驚喜、小昀的明信片 =====
 const GK={tree:['🌳','樹','放了一顆扭蛋','🌸','第一棵樹'],flower:['🌼','花','回答了今日一題','🌻','第一株向日葵'],cloud:['☁️','雲','存了一個白日夢','☁️','第一朵夢之雲'],lamp:['🏮','路燈','幫朋友帶了早餐','🏮','第一盞路燈'],lantern:['🕯️','燈籠','替朋友留了宵夜','🕯️','第一盞燈籠'],balloon:['🎈','熱氣球','實現了一個白日夢','🎈','第一顆熱氣球']};
-const GSTAGE=[[0,'荒地','🏜️',''],[1,'小村落','🌱','噴泉小幽靈'],[15,'熱鬧小鎮','🏡','觀星山丘'],[45,'繁華樂園','🎡','天上的彩虹']];
+const GSTAGE=[[0,'荒地','🏜️',''],[1,'小村落','🌱','許願池管理員（已故）'],[15,'熱鬧小鎮','🏡','一座看不到星星的觀星台'],[45,'繁華樂園','🎡','一道沒有人申請的彩虹']];
 let GROW=[];
 async function growLoad(){GROW=(await safe(db.rpc('park_growth',{p:park.id})))||[];return GROW}
 function growStage(n=GROW.length){let i=0;GSTAGE.forEach((s,k)=>{if(n>=s[0])i=k});return i}
 const GACT={tree:['放一顆扭蛋','+1 棵樹'],flower:['回答今日一題','+1 叢花'],cloud:['存一個白日夢','+1 朵雲'],lamp:['幫朋友帶早餐','+1 盞路燈'],lantern:['替朋友留宵夜','+1 盞燈籠'],balloon:['實現一個白日夢','+1 顆熱氣球']};
 let growOpen=false;
 function growLine(){const n=GROW.length,i=growStage(n),nx=GSTAGE[i+1],seg=k=>{const a=GSTAGE[k][0],b=GSTAGE[k+1][0];return Math.max(0,Math.min(1,(n-a)/(b-a)))};
- return `<div class="growcard"><div class="gc-top"><span class="gc-k">樂園繁華度</span><b class="gc-stage">${GSTAGE[i][2]} ${GSTAGE[i][1]}</b><span class="gc-n">${n} 次分享</span></div>
+ return `<div class="growcard"><div class="gc-top"><span class="gc-k" title="由都市計畫委員會認證，該委員會目前無人上班">樂園繁華度 <i class="gc-cert">委員會認證*</i></span><b class="gc-stage">${GSTAGE[i][2]} ${GSTAGE[i][1]}</b><span class="gc-n">${n} 次分享</span></div>
  <div class="gc-track" role="progressbar" aria-valuemin="0" aria-valuemax="${GSTAGE[3][0]}" aria-valuenow="${n}" aria-label="樂園繁華度">${GSTAGE.map((s,k)=>`<span class="gc-node ${k<=i?'on':''} ${k===i?'cur':''}" title="${s[1]}">${s[2]}</span>${k<3?`<span class="gc-seg"><i style="width:${Math.round(seg(k)*100)}%"></i></span>`:''}`).join('')}</div>
  <div class="gc-labels">${GSTAGE.map((s,k)=>`<small class="${k===i?'cur':''}">${s[1]}</small>`).join('')}</div>
- <p class="gc-next">${nx?`下一個成長：解鎖「${nx[3]}」<br><small>大家再分享 <b>${nx[0]-n}</b> 次，就會變成 ${nx[2]} ${nx[1]}</small>`:'所有景觀都解鎖了。謝謝每一位居民。'}</p>
+ <p class="gc-next">${nx?`下一個成長：${nx[3]}<br><small>再 <b>${nx[0]-n}</b> 次分享。委員會表示：不急。</small>`:'所有景觀都解鎖了。委員會表示這已經超出預算。'}</p>
  <button class="gc-toggle" aria-expanded="${growOpen}" onclick="growOpen=!growOpen;this.closest('.growcard').outerHTML=growLine()">${growOpen?'收起來 ▲':'怎麼讓樂園長大？ ▼'}</button>
- ${growOpen?`<div class="gc-grid">${Object.entries(GACT).map(([k,[a,r]])=>`<div class="gc-tile"><span>${GK[k][0]}</span><b>${a}</b><small>${r}</small></div>`).join('')}</div><p class="gc-foot">每個人每天最多種 3 個・種下的東西不會枯萎・第一次會長出特別款 ✨</p>`:''}</div>`}
+ ${growOpen?`<div class="gc-grid">${Object.entries(GACT).map(([k,[a,r]])=>`<div class="gc-tile"><span>${GK[k][0]}</span><b>${a}</b><small>${r}</small></div>`).join('')}</div><p class="gc-foot">每人每天最多種 3 個・種下的東西不會枯萎（園藝部門已放棄管理）・第一次會長出特別款 ✨</p><p class="gc-foot">* 都市計畫委員會目前無人上班。</p>`:''}</div>`}
 function growHelp(){growOpen=true;const el=document.querySelector('.growcard');if(el)el.outerHTML=growLine()}
 function growSprite(k,first,sc){const f=first?' first':'';const S={
  tree:first?`<circle cy="-22" r="18" fill="#f3b6c4"/><circle cx="-10" cy="-28" r="5" fill="#fffaf0" stroke="none"/><circle cx="8" cy="-16" r="4" fill="#fffaf0" stroke="none"/><rect x="-4" y="-6" width="8" height="14" fill="#8a5a3b"/>`:`<circle cy="-20" r="15" fill="#7fae6b"/><rect x="-3" y="-6" width="6" height="12" fill="#8a5a3b"/>`,
@@ -2118,12 +2127,13 @@ function growLayer(P,W,H,pos){if(!GROW.length)return {sky:'',ground:''};const L=
  ground=gItems.sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
  if(lanterns.length){const xs=lanterns.slice().sort((a,b)=>a-b),y0=P?132:104;sky=`<path d="M${xs[0]-30} ${y0} ${xs.map(x=>`Q${x-15} ${y0+14} ${x} ${y0}`).join(' ')} T${xs[xs.length-1]+30} ${y0}" fill="none" stroke="#8a7b5a" stroke-width="2"/>`+sky}
  return {sky:`<g class="grow sky">${sky}</g>`,ground:`<g class="grow">${ground}</g>`}}
-function growText(g){const K=GK[g.kind],d=new Date(g.at);if(g.more)return `${K[0]} 這裡還有 ${g.more} 個${K[1]}收在樂園的倉庫裡，等樂園擴建就會擺出來。`;return `${g.first?K[3]:K[0]} ${g.first?`${g.name||'某位居民'}的${K[4]}`:`${g.name||'某位居民'}${K[2]}`}・${d.getMonth()+1}/${d.getDate()}`}
+function growText(g){const K=GK[g.kind],d=new Date(g.at);if(g.more)return `${K[0]} 還有 ${g.more} 個${K[1]}收在倉庫裡。擴建計畫已送審，審查委員正在午睡。`;return `${g.first?K[3]:K[0]} ${g.first?`${g.name||'某位居民'}的${K[4]}`:`${g.name||'某位居民'}${K[2]}`}・${d.getMonth()+1}/${d.getDate()}`}
 function growTip(ev,i){ev.stopPropagation();const g=GDEC[i];if(!g)return;let t=$('dectip');if(!t){t=document.createElement('div');t.id='dectip';document.body.appendChild(t);document.addEventListener('click',()=>{const x=$('dectip');if(x)x.remove()},{once:true})}
  t.textContent=growText(g);const r=ev.currentTarget.getBoundingClientRect();t.style.left=Math.max(8,Math.min(innerWidth-240,r.left+r.width/2-110))+'px';t.style.top=(r.top-46)+'px'}
 async function growFirst(kind){try{await pcLoad();const me=GROW.find(g=>g.user_id===user.id&&g.kind===kind&&g.first);if(!me||Date.now()-new Date(me.at).getTime()>5*60e3)return;const k='ap-cer-'+kind+'-'+user.id;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');growCeremony(kind,me)}catch(e){}}
+const CER_LINE={tree:'恭喜。這棵樹不會結果，也不提供遮蔭，它只是決定待在這裡。',flower:'這株向日葵拒絕面向太陽。它說它有自己的想法。',cloud:'這朵雲不會下雨。氣象局已經放棄預報它了。',lamp:'這盞路燈不太亮，但它很努力。電費目前沒有人付。',lantern:'這盞燈籠只有在你不看它的時候比較亮。',balloon:'這顆熱氣球沒有目的地，所以永遠不會迷路。'};
 function growCeremony(kind,g){const K=GK[kind],d=new Date(g.at),pc=PCARDS.find(p=>p.first===kind);const o=document.createElement('div');o.id='cer';o.className='cer';
- o.innerHTML=`<div class="cer-box" role="dialog" aria-label="${K[4]}"><div class="cer-stage"><i class="cer-seed"></i><svg class="cer-grow" viewBox="-40 -60 80 80" width="160" height="160">${growSprite(kind,true,1.3)}</svg></div><p class="cer-k">第一次</p><h2>你種下了${K[4]}！</h2><div class="cer-sign">${esc(g.name||'你')}的${K[4]}・${d.getMonth()+1}/${d.getDate()}</div><p>它會一直留在樂園裡，不會枯萎。<br>朋友下次走進地圖，就會看見它。</p>${pc?'<p class="cer-pc">✉️ 小昀寄了一張明信片給你，在信箱裡。</p>':''}<p class="row center"><button class="cta" onclick="growCerClose(true)">去樂園看看</button><button class="link" onclick="growCerClose(false)">先留在這裡</button></p></div>`;
+ o.innerHTML=`<div class="cer-box" role="dialog" aria-label="${K[4]}"><div class="cer-stage"><i class="cer-seed"></i><svg class="cer-grow" viewBox="-40 -60 80 80" width="160" height="160">${growSprite(kind,true,1.3)}</svg></div><p class="cer-k">第一次</p><h2>你種下了${K[4]}！</h2><div class="cer-sign">${esc(g.name||'你')}的${K[4]}・${d.getMonth()+1}/${d.getDate()}</div><p class="cer-deadpan">${CER_LINE[kind]||''}</p><p>它不會枯萎。朋友下次走進地圖，就會看見它。</p>${pc?'<p class="cer-pc">✉️ 小昀寄了一張明信片給你，在信箱裡。</p>':''}<p class="row center"><button class="cta" onclick="growCerClose(true)">去樂園看看</button><button class="link" onclick="growCerClose(false)">先留在這裡</button></p></div>`;
  document.body.appendChild(o);setTimeout(()=>o.classList.add('on'),30)}
 function growCerClose(goMap){const o=$('cer');if(o)o.remove();if(goMap)go('map')}
 function growSeen(){try{return JSON.parse(localStorage.getItem('ap-gseen-'+user.id)||'[]')}catch(e){return []}}
