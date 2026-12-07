@@ -178,6 +178,19 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 .gq input,.gq textarea{width:100%;box-sizing:border-box}.gq input{font-size:17px;min-height:48px}.gq details{margin:8px 0}.gq summary{color:#75644f;cursor:pointer}.gq-lock{font-size:14px;color:#75644f;background:#f3ead6;border-radius:12px;padding:8px 12px;margin:10px 0 0}
 .gq-me{background:#fff3c4;border-radius:14px;padding:10px 14px}.gq-me small,.gq-a small{display:block;color:#9a8a70;font-size:12px}.gq-me b,.gq-a b{font-size:17px}.gq-me p,.gq-a p{margin:4px 0 0}.gq-sub{font-weight:800;margin:16px 0 6px}.gq-a{background:#fffdf7;border:2px solid #d9c9a8;border-radius:14px;padding:10px 14px;margin:8px 0}
 .gq.mini{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:10px 14px;box-shadow:none;border-width:2px;font-size:14px}
+.grow-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;margin:10px 0 0;font-size:15px}.grow-line small{color:#5d5444}.grow-line .link{font-size:13px;min-height:auto;padding:2px 4px}
+.grow-help{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:13px;margin:6px 0 0;color:#40382e}.grow-help small{flex-basis:100%;text-align:center;color:#75644f}
+.map .dec{cursor:pointer}.map .dec:hover .gs,.map .dec:focus .gs{filter:brightness(1.08)}.map .gs.first{filter:drop-shadow(0 0 6px rgba(255,230,150,.9))}.map .gcloud{animation:gcl 6s ease-in-out infinite}@keyframes gcl{50%{transform:translateX(6px)}}
+#dectip{position:fixed;z-index:70;max-width:220px;background:#40382e;color:#fff3c4;font-size:13px;line-height:1.5;padding:6px 10px;border-radius:10px;pointer-events:none}
+.cer{position:fixed;inset:0;z-index:90;background:rgba(43,47,69,.55);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .3s}.cer.on{opacity:1}
+.cer-box{max-width:380px;width:100%;background:#fffaf0;border:4px solid #40382e;border-radius:28px;padding:20px 20px 16px;text-align:center;box-shadow:0 8px 0 #40382e}.cer-box h2{margin:2px 0 10px}.cer-k{margin:0;font-size:12px;letter-spacing:4px;color:#c98a1b;font-weight:800}
+.cer-stage{position:relative;height:170px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(closest-side at 50% 90%,#cfe3c4,transparent);border-radius:20px}.cer-seed{position:absolute;top:0;left:calc(50% - 6px);width:12px;height:16px;border-radius:50%;background:#8a5a3b;animation:seed 1s ease-in forwards}
+@keyframes seed{0%{transform:translateY(-20px)}80%{transform:translateY(130px);opacity:1}100%{transform:translateY(140px);opacity:0}}.cer-grow{transform:scale(0);transform-origin:50% 100%;animation:grow .9s 1s cubic-bezier(.3,1.6,.5,1) forwards}@keyframes grow{to{transform:scale(1)}}
+.cer-sign{display:inline-block;margin:0 0 10px;padding:6px 14px;background:#c99a5e;color:#fffaf0;border:3px solid #40382e;border-radius:6px;font-weight:800}.cer-pc{background:#f3ead6;border-radius:12px;padding:8px 12px;font-size:14px}
+.pcard-post{position:relative;max-width:560px;margin:16px auto;background:#fffdf7;border:3px solid #40382e;border-radius:10px;padding:26px 24px;box-shadow:6px 6px 0 #d9c9a8;background-image:linear-gradient(90deg,transparent 64%,#d9c9a8 64% calc(64% + 2px),transparent calc(64% + 2px))}.pc-stamp{position:absolute;right:18px;top:16px;width:56px;height:64px;border:3px dashed #c98a7c;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#fff3c4}
+.pc-k{font-size:11px;letter-spacing:3px;color:#9a8a70;margin:0 0 8px}.pcard-post h2{margin:0 80px 14px 0;font-size:22px}.pc-body{font-family:'Noto Serif TC',serif;font-size:17px;line-height:2;max-width:62%}.pc-sign{text-align:left;font-weight:700;margin-top:18px}
+@media(max-width:480px){.pcard-post{background-image:none}.pc-body{max-width:none}}
+@media(prefers-reduced-motion:reduce){.cer-seed,.cer-grow,.map .gcloud{animation:none}.cer-grow{transform:none}}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -479,7 +492,7 @@ function ddPlanCard(p){const fn=p.friend?ddPeople[p.friend]?.name:null,w=p.with_
 function ddDoneForm(id){$('dn-'+id).innerHTML=`<p class="lbl">恭喜！想留一句話給未來的自己嗎？（選填）</p><input id="dnote-${id}" maxlength="300" placeholder="例：海很冷，但布丁很好吃。">${btn('✅ 記下來',`await ddPlanSet('${id}','done',val('dnote-${id}').trim()||null)`)}`}
 async function ddPlanSet(id,st,note){const up={status:st,updated_at:new Date().toISOString()};if(st==='done')up.note=note??null;check(await db.from('dd_plans').update(up).eq('id',id));const p=ddPlans.find(x=>x.id===id);Object.assign(p,up);
  if(st==='dropped'){const k=p.box||('d:'+p.daydream_id);if(p.box||p.daydream_id){if(!ddKept(k)){await db.from('dd_collect').insert({box:k});if(p.box)ddCol.unshift(+p.box.slice(1));else ddKeepD.unshift(p.daydream_id)}}}
- ddRenderLists();ddRepaintActs(p.box||('d:'+p.daydream_id));const t=document.querySelector('.talk');
+ ddRenderLists();ddRepaintActs(p.box||('d:'+p.daydream_id));if(st==='done')growFirst('balloon');const t=document.querySelector('.talk');
  if(t)t.outerHTML=talkHTML([['j',st==='done'?'本店營業這麼久，最喜歡聽到這句。這個夢，現在是真的了。':st==='dropped'?'放下也算數。它已經放回你的夢想收藏裡，想回來隨時都可以。':'好，又拿起來了。慢慢來。']]);if(st==='done')$('pl-'+id)?.scrollIntoView({block:'center'})}
 function ddInboxHTML(){if(!ddInbox.length)return '';const pend=ddInbox.filter(v=>v.status==='pending'),yes=ddInbox.filter(v=>v.status==='yes');
  return `<section class="invite"><h3>💌 有人想跟你一起實現白日夢</h3>${pend.map(v=>`<div class="ddinvbox"><p>你的白日夢「${esc(cut(v.body,40))}」</p><p>一位居民想一起實現它。${v.step?`他的第一小步是「${esc(v.step)}」，`:''}時間是「${DD_WHEN[v.when_]||''}」。</p><input id="ivr-${v.plan_id}" maxlength="200" placeholder="想回他一句話嗎？（選填）"><p class="row">${btn('🤝 好，一起來！',`check(await db.rpc('dd_inv_answer',{pid:'${v.plan_id}',ok:true,msg:val('ivr-${v.plan_id}').trim()||null}));await ddReload('一個夢讓兩個人約好了。接下來的部分本店不參與，請兩位自行聊天。')`)}${btn('🌱 我想自己先做做看',`check(await db.rpc('dd_inv_answer',{pid:'${v.plan_id}',ok:false}));await ddReload('好。對方只會知道你想用自己的方式靠近這個夢，不會知道你是誰。')`)}</p></div>`).join('')}
@@ -548,7 +561,7 @@ async function ddDoneShare(id,el){const p=ddPlans.find(x=>x.id===id);if(!p)retur
 async function ddMeet(id){const r=await db.from('dd_meets').insert({daydream_id:id});if(r.error&&r.error.code!=='23505'){if(missing(r.error))throw new Error('這個功能還沒啟用（需要執行 sql/2026-12-03b-daydream-boxes.sql）。');throw r.error}
  ddMM.unshift({daydream_id:id,body:ddDrawn?.body||'',status:'pending'});if(ddDrawn)$('dd').innerHTML=ddCard(ddDrawn);const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['j','已經轉告作者：有人因為這個夢想認識他。要不要揭曉身分，由他決定。'],['b','好緊張！！']])}
 async function ddInvest(id){const role=val('role').trim();if(!role)throw new Error('先選一個你在這個夢裡的身分吧。');check(await db.from('daydream_shares').insert({daydream_id:id,role}));await openFac('daydream','ddInvest')}
-async function ddPut(){const body=val('ddb').trim();if(!body)throw new Error('白日夢不能是空的。老賈說：空氣我們已經賣過了。');check(await db.from('daydreams').insert({park_id:park.id,body}));await openFac('daydream','ddPut')}
+async function ddPut(){const body=val('ddb').trim();if(!body)throw new Error('白日夢不能是空的。老賈說：空氣我們已經賣過了。');check(await db.from('daydreams').insert({park_id:park.id,body}));await openFac('daydream','ddPut');growFirst('cloud')}
 
 // ===== 人類觀察事務所：你以為你很了解我嗎？ =====
 const C=(q,...o)=>({q,o:o.map(s=>[s.split(' ')[0],s.split(' ').slice(1).join(' ')])});
@@ -776,7 +789,7 @@ function gqRender(){const el=$('gq');if(!el)return;const [cat,q]=gqNow(),c=FCAT[
  <p>${cta('🥚 放進今天的答案','await gqSend()')}<button class="link" onclick="gqSkip()">今天先不要</button></p><p class="gq-lock">🔒 ${others?`已經有 <b>${others}</b> 位朋友回答了。回答後就能看到他們的答案。`:'你可能是今天第一個回答的人。'}</p></section>`}
 function gqSkip(){try{localStorage.setItem('ap-gqskip-'+user.id,gqDay())}catch(e){}gqOpen=false;gqRender();cassSay('好。明天會換一題，今天的不會跑去哪裡。')}
 async function gqSend(){const t=val('gq-t').trim();if(!t)throw new Error('寫一句話就好。不想回答也沒關係，按「今天先不要」。');const [cat,q]=gqNow(),r=val('gq-r').trim(),tags=[...document.querySelectorAll('#gq-tags .chip.on')].map(b=>b.textContent).slice(0,8);
- check(await db.from('fragments').insert({park_id:park.id,category:cat,title:t,extra:('今日一題：'+q).slice(0,100),reason:(r||t).slice(0,500),tags,link:null,revealable:false,qday:gqDay()}));gqOpen=false;await gqLoad();
+ check(await db.from('fragments').insert({park_id:park.id,category:cat,title:t,extra:('今日一題：'+q).slice(0,100),reason:(r||t).slice(0,500),tags,link:null,revealable:false,qday:gqDay()}));gqOpen=false;await gqLoad();growFirst('flower');
  cassSay(gqAns.length?'收到。來看看大家今天怎麼回答。':'收到。你是今天第一個回答的，等等朋友來了就看得到他們的。');safe(db.rpc('fr_status',{p:park.id})).then(d=>{const x=d?.[0],el=document.querySelector('.gm-info');if(x&&el)el.innerHTML=`今天還可以轉 <b>${x.draws_left}</b> 次｜沒看過的片段 <b>${x.unseen}</b> 顆`})}
 function gDrawPane(s){const caps=Array.from({length:Math.min(s.unseen,14)},(_,i)=>`<span class="cap" style="background:${Object.values(FCAT)[i%9][2]}"></span>`).join('');
  $('gpane').innerHTML=`<div id="gq"></div><section class="gacha"><div class="gm"><div class="gm-title">FRAGMENTS OF LIFE<small>本機不保證你會喜歡，但保證它曾經讓某個人有感覺。</small></div><div class="gm-dome">${caps||'<span class="hint">空空的</span>'}</div><div class="gm-body"><div class="gm-info">今天還可以轉 <b>${s.draws_left}</b> 次｜沒看過的片段 <b>${s.unseen}</b> 顆</div><button id="knob" class="knob" onclick="run(gDraw)" aria-label="轉動旋鈕">轉</button><small>轉動旋鈕</small><div class="gm-out" id="gout"><small>出口</small></div></div></div><p class="center"><button class="link" onclick="run(gTryMine)">👀 試轉我自己放的蛋</button></p><p class="hint">每天免費轉 1 次；當天每投入一顆人生扭蛋，多 1 次（最多多 2 次）。沒登入不會損失任何東西。</p><div id="gcard">${gCur&&gStage?gCard(gCur,gStage):''}</div></section>`;gqLoad()}
@@ -861,7 +874,7 @@ function gPreview(){gSave();if(!gForm.title.trim()||!gForm.reason.trim()){status
  const x={id:'preview',category:gForm.cat,title:gForm.title.trim(),extra:gForm.extra.trim(),reason:gForm.reason.trim(),tags:gForm.tags,link:gForm.link.trim(),revealable:gForm.revealable};
  const c=FCAT[x.category];$('gprev').innerHTML=`<article class="frag open preview"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民放進來的</small></div><h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<div class="fc-body"><b>為什麼是它</b><p>${esc(x.reason)}</p>${x.tags.length?`<p>${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${okLink(x.link)?'<p>🔗 去體驗看看</p>':''}</div><p class="hint">${x.revealable?'🕵️ 允許揭曉邀請':'🔒 永久匿名'}</p></article><p>${cta('🎁 投入轉蛋機','await gSubmit()')}</p>`}
 async function gSubmit(){gSave();const cat=gForm.cat,tg=gForm.tags.slice();check(await db.from('fragments').insert({park_id:park.id,category:cat,title:gForm.title.trim(),extra:gForm.extra.trim()||null,reason:gForm.reason.trim(),tags:gForm.tags,link:gForm.link.trim()||null,revealable:gForm.revealable}));
- gForm={cat,tags:[],revealable:gForm.revealable,title:'',extra:'',reason:'',link:'',pi:0};gMakePane();$('gprev').innerHTML='<p class="okmsg">🎁 已投入轉蛋機。今天多了一次轉蛋機會（每天最多多 2 次）。</p>';cassSay(gSoftT(tg)?CASS.putSoft:(CASS.put[cat]||CASS.putDefault))}
+ gForm={cat,tags:[],revealable:gForm.revealable,title:'',extra:'',reason:'',link:'',pi:0};gMakePane();$('gprev').innerHTML='<p class="okmsg">🎁 已投入轉蛋機。今天多了一次轉蛋機會（每天最多多 2 次）。</p>';cassSay(gSoftT(tg)?CASS.putSoft:(CASS.put[cat]||CASS.putDefault));growFirst('tree')}
 // --- 我的收藏 ---
 let gFilter='all';
 async function gBoxPane(){const all=check(await db.rpc('fr_draws',{p:park.id}));const f=all.filter(x=>gFilter==='all'||x.category===gFilter);
@@ -1276,7 +1289,7 @@ const LID='<g class="lid" stroke="#40382e" stroke-width="5"><path d="M24 120Q24 
 function dishSVG(k,w,lid){return `<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><g stroke="#6b4a2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="110" cy="128" rx="100" ry="14" fill="#fffaf0"/><ellipse cx="110" cy="127" rx="74" ry="8" fill="none" stroke-width="2" opacity=".3"/>${DISH[k]||''}${lid?LID:''}</g></svg>`}
 const BAG='<svg viewBox="0 0 120 120" width="96" aria-hidden="true"><g stroke="#6b4a2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M50 18q-4-6 0-12M64 18q-4-6 0-12" fill="none" stroke-width="3" opacity=".45"/><path d="M28 40l6-14h52l6 14" fill="#c99a5e"/><path d="M28 40h64l6 70H22z" fill="#d9b07a"/><path d="M46 40q0-14 14-14q14 0 14 14" fill="none"/><path d="M46 70q14 10 28 0" fill="none" stroke-width="3"/><circle cx="48" cy="60" r="2.5" fill="#6b4a2b"/><circle cx="72" cy="60" r="2.5" fill="#6b4a2b"/></g></svg>';
 function bfOpened(day){try{return localStorage.getItem('bfo-'+user.id)===day}catch(e){return false}}
-function bfLift(){questDone('bf');const day=dayKey(Date.now());try{localStorage.setItem('bfo-'+user.id,day)}catch(e){};const done=()=>{bfStage='open';bfFresh=true;cfBreakfast()};const c=document.querySelector('.cloche');if(c){if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(done,750)}else done()}
+function bfLift(){questDone('bf');const day=dayKey(Date.now());try{const l='ap-bfl-'+user.id;if(localStorage.getItem(l)!==String(day)){localStorage.setItem(l,day);localStorage.setItem('ap-bfcnt-'+user.id,(+localStorage.getItem('ap-bfcnt-'+user.id)||0)+1)}}catch(e){}try{localStorage.setItem('bfo-'+user.id,day)}catch(e){};const done=()=>{bfStage='open';bfFresh=true;cfBreakfast()};const c=document.querySelector('.cloche');if(c){if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(done,750)}else done()}
 let bfNap=null,bfBring=false,bfTo=null,bfStage=null,bfFresh=false,bfSlide=false;
 const PAN='<svg viewBox="0 0 220 160" width="300" aria-hidden="true"><g stroke="#6b4a2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g class="steam" fill="none" stroke-width="3"><path d="M76 58q-7-9 0-18q7-9 0-18"/><path d="M98 54q-7-9 0-18q7-9 0-18"/><path d="M120 58q-7-9 0-18q7-9 0-18"/></g><path d="M40 150h120" stroke-width="6"/><g class="flame" fill="#f0a04a" stroke="#e07a6a" stroke-width="2"><path d="M70 146q-6-10 2-20q2 10 8 12q2 6-10 8z"/><path d="M94 146q-8-12 4-26q2 14 8 16q2 8-12 10z"/><path d="M120 146q-6-10 2-20q2 10 8 12q2 6-10 8z"/></g><g class="pan"><path d="M154 104l52-8" stroke-width="10"/><path d="M34 100q0 26 62 26q62 0 62-26z" fill="#5d5444"/><ellipse cx="96" cy="100" rx="62" ry="16" fill="#3f3a33"/><g class="spit" fill="#f6d36b" stroke="none"><circle cx="70" cy="96" r="3"/><circle cx="104" cy="94" r="3"/><circle cx="124" cy="98" r="2.5"/><circle cx="88" cy="100" r="2.5"/></g></g></g></svg>';
 function bfCook(){bfStage='cooking';cfBreakfast();const lines=[...BF_COOK].sort(()=>Math.random()-.5).slice(0,3).concat('裝盤中……');let n=0;
@@ -1381,7 +1394,7 @@ async function cfTakeout(){const r=await db.from('takeouts').select('*').eq('par
  ${sent.length?`<section><h3>你送出的外帶早餐</h3>${sent.map(x=>`<p>→ <b>${esc(P[x.to_user]?.name||'某位居民')}</b>：${esc(cut(tkText(x),40))}　<small class="hint">${x.received?'✓ 對方收下了':'對方還沒打開'}</small></p>`).join('')}</section>`:''}`}
 async function tkSend(){if(!tkTo)throw new Error('先選一位朋友。');if(!tkCard)throw new Error('先選一張卡，或自己寫一句。');const row={park_id:park.id,to_user:tkTo,card:tkCard,custom:null,story:val('tks').trim()||null};
  if(tkCard==='custom'){row.custom=val('tkc').trim().replace(/^你可能沒發現[，,]?/,'');if(!row.custom)throw new Error('寫下你想讓他知道的那一句。')}
- check(await db.from('takeouts').insert(row));const to=cfP[tkTo]?.name;tkTo=null;tkCard=null;await openFac('cafe');const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['eg',`打包好了，已經送到 ${to} 那裡。這份早餐不是我做的，是你做的。`],['b','這是全樂園最好吃的外帶！！']])}
+ check(await db.from('takeouts').insert(row));growFirst('lamp');const to=cfP[tkTo]?.name;tkTo=null;tkCard=null;await openFac('cafe');const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['eg',`打包好了，已經送到 ${to} 那裡。這份早餐不是我做的，是你做的。`],['b','這是全樂園最好吃的外帶！！']])}
 async function takeoutBanner(){const n=(await safe(db.from('takeouts').select('id').eq('park_id',park.id).eq('to_user',user.id).eq('received',false)))||[];if(!n.length)return '';
  return `<section class="invite">🥡 有人留了 ${n.length} 份外帶早餐給你。<br><button onclick="cfTab='takeout';go('cafe')">去早餐店看看</button></section>`}
 run(async () => {
@@ -1407,7 +1420,7 @@ function mapSVG(resting=[],st={},friends=[]){const P=innerWidth<640,sky=skyNow()
  const trees=(P?[[30,40],[570,40],[30,1690],[570,1690],[40,780],[560,780],[60,1520],[540,1520]]:[[40,60],[960,60],[40,740],[960,740],[60,600],[940,600]]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="${tree}"/>`).join('');
  const stars=sky==='night'?Array.from({length:22},(_,i)=>`<circle class="star" style="animation-delay:${(i%7)*.4}s" cx="${(i*137)%W}" cy="${(i*71)%H}" r="${i%3?1.6:2.4}" fill="#fff6c8"/>`).join(''):'';
  const byFac={};friends.forEach(f=>{if(BLD[f.fac])(byFac[f.fac]=byFac[f.fac]||[]).push(f)});
- return `<svg class="map ${sky}" viewBox="0 0 ${W} ${H}" role="group" aria-label="樂園地圖"><rect width="${W}" height="${H}" rx="28" fill="${bg}"/>${stars}<path d="${roads}" fill="none" stroke="${road}" stroke-width="34" stroke-linecap="round"/>${trees}${Object.entries(BLD).map(([k,[,,g]])=>{const [x,y]=pos(k);return `<g class="bld" tabindex="0" role="button" aria-label="${FAC[k].name}" onclick="go('${k}')" onkeydown="if(event.key==='Enter')go('${k}')"><g transform="translate(${x} ${y})" stroke="#40382e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-100" y="-180" width="200" height="200" fill="transparent" stroke="none"/>${sky==='night'?'<ellipse cx="0" cy="-50" rx="90" ry="70" fill="#ffd96b" opacity=".18" stroke="none"/>':''}${g}${bldFx(k,st)}${k==='rest'?resting.slice(0,4).map((a,i)=>`<g transform="translate(${-62+i*34} -96)">${avatarSVG(a,48)}</g>`).join(''):''}${(byFac[k]||[]).slice(0,3).map((f,i)=>`<g transform="translate(${k==='rest'?-118-i*34:74+i*26} -32)"><g class="visitor" style="animation-delay:${i*.5}s"><title>${esc(f.name)}・${relT(f.at)}來過</title>${avatarSVG(f.avatar,40)}</g></g>`).join('')}</g>${SIGN(x,y+18,FAC[k].name,0,P)}${(byFac[k]||[]).length?`<text x="${x}" y="${y+(P?92:78)}" text-anchor="middle" font-size="${P?24:16}" fill="${sky==='night'?'#fff6c8':'#5d5444'}">${esc(byFac[k][0].name)}${byFac[k].length>1?` 等 ${byFac[k].length} 人`:''}・${relT(byFac[k][0].at)}來過</text>`:''}</g>`}).join('')}</svg>`}
+ return `<svg class="map ${sky}" viewBox="0 0 ${W} ${H}" role="group" aria-label="樂園地圖"><rect width="${W}" height="${H}" rx="28" fill="${bg}"/>${stars}<path d="${roads}" fill="none" stroke="${road}" stroke-width="34" stroke-linecap="round"/>${trees}${growLayer(P,W,H,pos)}${Object.entries(BLD).map(([k,[,,g]])=>{const [x,y]=pos(k);return `<g class="bld" tabindex="0" role="button" aria-label="${FAC[k].name}" onclick="go('${k}')" onkeydown="if(event.key==='Enter')go('${k}')"><g transform="translate(${x} ${y})" stroke="#40382e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-100" y="-180" width="200" height="200" fill="transparent" stroke="none"/>${sky==='night'?'<ellipse cx="0" cy="-50" rx="90" ry="70" fill="#ffd96b" opacity=".18" stroke="none"/>':''}${g}${bldFx(k,st)}${k==='rest'?resting.slice(0,4).map((a,i)=>`<g transform="translate(${-62+i*34} -96)">${avatarSVG(a,48)}</g>`).join(''):''}${(byFac[k]||[]).slice(0,3).map((f,i)=>`<g transform="translate(${k==='rest'?-118-i*34:74+i*26} -32)"><g class="visitor" style="animation-delay:${i*.5}s"><title>${esc(f.name)}・${relT(f.at)}來過</title>${avatarSVG(f.avatar,40)}</g></g>`).join('')}</g>${SIGN(x,y+18,FAC[k].name,0,P)}${(byFac[k]||[]).length?`<text x="${x}" y="${y+(P?92:78)}" text-anchor="middle" font-size="${P?24:16}" fill="${sky==='night'?'#fff6c8':'#5d5444'}">${esc(byFac[k][0].name)}${byFac[k].length>1?` 等 ${byFac[k].length} 人`:''}・${relT(byFac[k][0].at)}來過</text>`:''}</g>`}).join('')}</svg>`}
 function noteVisit(k){if(!park||!FAC[k])return;try{const key='lv-'+user.id+'-'+park.id,m=JSON.parse(localStorage.getItem(key)||'{}');m[k]=new Date().toISOString();localStorage.setItem(key,JSON.stringify(m))}catch(e){}
  db.from('visits').upsert({park_id:park.id,user_id:user.id,fac:k,at:new Date().toISOString()},{onConflict:'park_id,user_id'}).then(()=>{},()=>{})}
 function lastVisit(k){try{return JSON.parse(localStorage.getItem('lv-'+user.id+'-'+park.id)||'{}')[k]||'1970-01-01'}catch(e){return '1970-01-01'}}
@@ -1429,6 +1442,7 @@ async function mapState(){const me=user.id,S={},H=[];const sv=async q=>{try{cons
  try{const ng=await sv(db.from('night_gifts').select('id').eq('park_id',park.id).eq('to_user',me).eq('opened',false));if(ng?.length){S.night={emoji:'🎁'};H.push({u:1,w:'nb',t:'有人替你在宵夜店留了一份宵夜。不急，睡不著的時候再來拿。',k:'night'})}}catch(e){}
  if(fbNew().length)H.unshift({u:1,w:'b',t:`小昀回信給你了！就在你背包裡的 ✉️ 信箱。`,k:'mail',act:'mailView()'});
  const friends=(vis||[]).map(v=>({...v,name:v.profiles?.name||'某位居民',avatar:v.profiles?.avatar}));
+ try{await growLoad();const nw=growNews();if(nw.length){const g=nw[0];H.push({u:1,w:'b',t:`${g.name||'有位居民'} 在樂園種下了${GK[g.kind][4]} ${GK[g.kind][3]}！${nw.length>1?`還有 ${nw.length-1} 個新的第一次。`:''}`,k:'map',act:'growAck()'})}}catch(e){}
  friends.slice(0,2).forEach(f=>{if(FAC[f.fac])H.push({w:'b',t:`${f.name} ${relT(f.at)}在${FAC[f.fac].name}！要不要也去看看？`,k:f.fac})});
  const urgent=H.filter(h=>h.u),rest=H.filter(h=>!h.u);return {S,friends,hint:urgent[0]||(rest.length?rnd(rest):null)}}
 function hintHTML(h){return `<div class="talk hint1"><div class="line ${h.w}">${npcSVG(h.w,56)}<p><b>${NPCNAME[h.w]}</b>${esc(h.t)}${h.k?`<button class="walk" onclick="${h.act?`run(()=>${h.act})`:`go('${h.k}')`}">🚶 走過去</button>`:''}</p></div></div>`}
@@ -1436,7 +1450,7 @@ function togglePack(){const p=$('pack');if(p)p.hidden=!p.hidden}
 async function show(){fac=null;const people=check(await db.from('members').select('user_id,profiles(name,avatar)').eq('park_id',park.id));
  const [resting,ms]=await Promise.all([safe(db.from('rest_presence').select('last_seen,profiles(avatar)').eq('park_id',park.id).gt('last_seen',new Date(Date.now()-120000).toISOString())),mapState().catch(e=>({S:{},friends:[],hint:null})),loadLaws()]);
  const hint=restLeft?{w:'s',t:STONE.leave}:ms.hint;const talk=hint?hintHTML(hint):talkHTML(talkFor('park'));restLeft=false;const sky=skyNow();
- app.innerHTML=`${parkBar()}<section class="gate ${sky}"><small>ABSURD PARADISE・${SKYNAME[sky]}</small><h2>歡迎來到 ${esc(park.name)}</h2><div class="residents">${people.map(p=>`<span title="${esc(p.profiles?.name)}">${avatarSVG(p.profiles?.avatar,34)}<small>${esc(cut(p.profiles?.name||'',6))}</small></span>`).join('')}</div></section>
+ app.innerHTML=`${parkBar()}<section class="gate ${sky}"><small>ABSURD PARADISE・${SKYNAME[sky]}</small><h2>歡迎來到 ${esc(park.name)}</h2><div class="residents">${people.map(p=>`<span title="${esc(p.profiles?.name)}">${avatarSVG(p.profiles?.avatar,34)}<small>${esc(cut(p.profiles?.name||'',6))}</small></span>`).join('')}</div>${growLine()}</section>
  <section id="pack" class="pack" hidden><h3>🎒 我的背包</h3><p><b>邀請朋友</b>　<span class="hint">只有這座樂園的居民看得到</span></p>${park.code?`<div class="bigcode">${fmtCode(park.code)}</div><div class="row center"><button onclick="copyTxt('${park.code}',this)">📋 複製邀請碼</button><button onclick="copyTxt('${joinLink(park.code)}',this)">🔗 複製邀請連結</button>${navigator.share?`<button onclick="shareInv('${park.code}',park.name)">📤 分享</button>`:''}</div>`:`<p><input readonly value="${esc(park.invite)}" onclick="this.select()"></p>`}<p><b>私人隨手記</b>　<span class="hint">不分享給其他居民</span></p><textarea id="note" placeholder="寫給自己的話"></textarea>${btn('私人保存',"check(await db.from('private_notes').insert({author:user.id,body:val('note')}));await notes()")}${btn('查看私人紀錄','await notes()')}<div id="notes"></div><p class="row">${btn('🗺️ 切換樂園','await home()')}<button onclick="edit()">🎨 修改我的角色</button></p><p class="row"><button class="mailbtn" onclick="mailView()">✉️ 信箱${mailUnread()?`<b class="badge">${mailUnread()}</b>`:''}</button><button onclick="fbView(null)">📮 意見回饋箱</button>${amAdmin?'<button onclick="adminView()">📥 回饋箱管理</button>':''}</p></section>
  <div class="mapgrid"><aside class="mapside">${questHTML()}${talk}${ms.friends.length?`<section class="feed"><h3>朋友最近去了哪裡</h3>${ms.friends.slice(0,6).map(f=>FAC[f.fac]?`<button class="feeditem" onclick="go('${f.fac}')">${avatarSVG(f.avatar,32)}<span><b>${esc(f.name)}</b><small>${relT(f.at)}・${FAC[f.fac].name}</small></span></button>`:'').join('')}</section>`:''}</aside><section class="mapbox ${sky}">${mapSVG((resting||[]).map(r=>r.profiles?.avatar),ms.S,ms.friends)}<nav class="sr" aria-label="建築列表">${Object.entries(FAC).map(([k,f])=>`<button onclick="go('${k}')">${f.name}</button>`).join('')}</nav></section></div>`;setTimeout(mailTip,400)}
 if(!window._mapMQ){window._mapMQ=matchMedia('(max-width:639px)');window._mapMQ.addEventListener?.('change',()=>{if(park&&fac===null&&document.querySelector('.map'))run(show)})}
@@ -1775,7 +1789,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-07u';
+const APP_BUILD='2026-12-07v';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -1805,11 +1819,11 @@ function lsJ(k,d){try{return JSON.parse(localStorage.getItem(k+user.id)||'null')
 function lsS(k,v){try{localStorage.setItem(k+user.id,JSON.stringify(v))}catch(e){}}
 async function mailLoad(){const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
  const [l,f,a]=await Promise.all([sv(db.from('letters').select('*').order('created_at',{ascending:false})),sv(db.from('feedback').select('*').order('created_at',{ascending:false})),sv(db.rpc('ap_is_admin'))]);
- LT=l||[];fbMine=f||[];amAdmin=a===true}
+ LT=l||[];fbMine=f||[];amAdmin=a===true;try{await pcLoad()}catch(e){}}
 function ltRead(id){return lsJ('ap-lread-',[]).includes(id)}
 function ltMark(id){const r=lsJ('ap-lread-',[]);if(!r.includes(id)){r.push(id);lsS('ap-lread-',r)}}
 function fbNew(){const seen=lsJ('ap-fbseen-',{});return (fbMine||[]).filter(f=>f.replied_at&&seen[f.id]!==f.replied_at)}
-function mailUnread(){return (LT||[]).filter(l=>!ltRead(l.id)).length+fbNew().length}
+function mailUnread(){return (LT||[]).filter(l=>!ltRead(l.id)).length+fbNew().length+(typeof pcUnread==='function'?pcUnread():0)}
 function ltDate(L){const x=new Date(L.created_at||(L.day+'T00:00:00'));return `${x.getMonth()+1} 月 ${x.getDate()} 日 ${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`}
 function ltNextUnread(){return (LT||[]).filter(l=>!ltRead(l.id)).slice(-1)[0]||null}
 function ltParas(t){return esc(t).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')}
@@ -1829,7 +1843,7 @@ async function ltSend(id){const pick=document.querySelector('#ltask .chip.on')?.
 function ltTry(k){run(async()=>{await show();go(k)})}
 function mailView(){fac=null;const seen=lsJ('ap-fbseen-',{}),nw=new Set(fbNew().map(f=>f.id));
  app.innerHTML=`${parkBar('✉️ 信箱')}<section class="mailbox"><h2>✉️ 信箱</h2><p class="hint">小昀寫給大家的每一封信，和她給你的回覆，都收在這裡。</p>
- <button class="mitem pin" onclick="introView(true)"><span>📌</span><b>給來到樂園的你</b><small>樂園的由來</small></button>
+ <button class="mitem pin" onclick="introView(true)"><span>📌</span><b>給來到樂園的你</b><small>樂園的由來</small></button>${pcGot().length?`<h3>📮 小昀的明信片</h3>${pcGot().map(p=>`<button class="mitem ${pcRead(p.id)?'':'new'}" onclick="pcView('${p.id}')"><span>${pcRead(p.id)?'🖼️':'📮'}</span><b>${esc(p.t)}</b><small>明信片</small></button>`).join('')}<h3>✉️ 小昀的信</h3>`:''}
  ${(LT||[]).map(l=>`<button class="mitem ${ltRead(l.id)?'':'new'}" onclick="letterView(LT.find(x=>x.id===${l.id}),true)"><span>${ltRead(l.id)?'📄':'✉️'}</span><b>${esc(l.title)}</b><small>${ltDate(l)}</small></button>`).join('')}
  <h3>📮 我寄給小昀的回饋</h3>${(fbMine||[]).length?fbMine.map(f=>{const k=FB_KIND.find(x=>x[0]===f.kind)||FB_KIND[0],st=FB_ST[f.status]||FB_ST.sent;return `<div class="fbitem ${nw.has(f.id)?'new':''}"><p><span class="fbst">${st[0]} ${st[1]}</span><small>${relT(f.created_at)}・${k[1]} ${k[2]}${f.fac&&FAC[f.fac]?'・'+FAC[f.fac].name:''}</small></p>${f.body?`<p class="fbbody">${esc(f.body)}</p>`:''}${f.reply?`<div class="fbreply"><b>小昀回覆：</b>${esc(f.reply).replace(/\n/g,'<br>')}</div>`:`<p class="hint">小昀會在 ${fbDue(f.created_at)} 前回覆你。</p>`}</div>`}).join(''):'<p class="hint">還沒有寄過。玩到哪裡怪怪的，按每棟建築右上角的 📮 就能告訴小昀。</p>'}
  <p class="center"><button onclick="fbView(null)">📮 寫回饋給小昀</button>${amAdmin?'<button onclick="adminView()">📥 回饋箱管理</button>':''}</p></section>`;
@@ -1932,7 +1946,7 @@ async function nightView(top){top=top.replace(/<div class="talk">[\s\S]*$/,'');
  const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
  const [g,aw,P]=await Promise.all([sv(db.from('night_gifts').select('*').eq('park_id',park.id).order('created_at',{ascending:false})),sv(db.from('visits').select('user_id,at,profiles(name,avatar)').eq('park_id',park.id).eq('fac','night').neq('user_id',user.id).gt('at',new Date(Date.now()-20*60e3).toISOString())),parkPeople().catch(()=>({}))]);
  ntState.gifts=(g||[]).filter(x=>x.to_user===user.id);ntState.sent=(g||[]).filter(x=>x.from_user===user.id);ntState.awake=aw||[];ntState.P=P||{};ntState.pane=null;
- const greet=ntGreet();ntSet('last',Date.now());const unopened=ntState.gifts.filter(x=>!x.opened);
+ const greet=ntGreet();if(!ntGet('last',0)||Date.now()-ntGet('last',0)>3*36e5)try{localStorage.setItem('ap-ntcnt-'+user.id,(+localStorage.getItem('ap-ntcnt-'+user.id)||0)+1)}catch(e){};ntSet('last',Date.now());const unopened=ntState.gifts.filter(x=>!x.opened);
  app.innerHTML=`${top}<section class="nite"><div class="nt-hero">${ntWindow()}<div class="nt-counter"><div class="nt-host">${npcSVG('nb',86)}</div><div class="nt-lamp"></div></div>${ntSeats()}</div>
  <div class="nt-scenes" role="group" aria-label="換窗外的風景">${Object.entries(NT_SCENE).map(([k,[e,t]])=>`<button class="chip ${k===ntState.scene?'on':''}" onclick="ntScene('${k}')">${e} ${t}</button>`).join('')}</div>
  <p class="nt-row"><button id="ntsnd" class="soft" onclick="ntSound(!ntAudio)">🔈 打開環境音</button><span class="hint">${ntState.awake.length?`🕯️ ${ntState.awake.map(a=>esc(a.profiles?.name||'某位居民')).join('、')} 也在店裡。不用說話，坐在旁邊就好。`:'今晚的店裡很安靜。'}</span></p>
@@ -1970,7 +1984,7 @@ function ntGiveForm(){const P=ntState.P,others=Object.entries(P).filter(([u])=>u
  <p>${cta('🎁 交給夜班先生保管','await ntGive()')}</p>`:'<p class="hint">樂園裡還沒有其他居民。</p>'}${ntState.sent.length?`<p class="hint">你留過的宵夜：${ntState.sent.slice(0,5).map(x=>`${NT_SNACK[x.snack][0]} 給 ${esc(P[x.to_user]?.name||'某位居民')}${x.opened?'（他已經收到了）':'（還放在店裡）'}`).join('、')}</p>`:''}</section>`;ntSay('交給我吧。我會放在保溫箱裡，等他來。')}
 const NT_NOTES=['不知道你今天過得怎麼樣，反正希望你現在有一個舒服的晚上。','如果你睡不著，就先喝這個吧。下次見面再一起去吃好吃的。','今天想到你，所以先幫你留了一份。','不用回我。喝完就去睡，或不睡也可以。'];
 async function ntGive(){if(!ntState.to)throw new Error('先選一位要留給他的朋友。');const note=val('ntnote').trim()||null;
- const r=check(await db.from('night_gifts').insert({park_id:park.id,to_user:ntState.to,snack:ntState.gsnack,note}).select('*').single());ntState.sent.unshift(r);const nm=ntState.P[ntState.to]?.name||'他';
+ const r=check(await db.from('night_gifts').insert({park_id:park.id,to_user:ntState.to,snack:ntState.gsnack,note}).select('*').single());ntState.sent.unshift(r);growFirst('lantern');const nm=ntState.P[ntState.to]?.name||'他';
  $('ntpane').innerHTML=`<section class="nt-pane center"><p style="font-size:44px;margin:6px 0">${NT_SNACK[ntState.gsnack][0]}</p><h3>放進保溫箱了。</h3><p>${esc(nm)} 下次睡不著來店裡的時候，就會看到你留的這份${NT_SNACK[ntState.gsnack][1]}。</p></section>`;ntSay('收好了。我會跟他說，是你特地來過。')}
 function ntGiftCard(x){const P=ntState.P,[e,t]=NT_SNACK[x.snack]||['🍵','宵夜'];const nm=esc(P[x.from_user]?.name||'某位居民'),d=new Date(x.created_at);
  return `<article class="nt-letter"><p class="nt-gk">宵夜店・私人預留</p><p class="nt-big">${e}</p><p><b>${nm}</b> 在 ${d.getMonth()+1}/${d.getDate()} 來過，說如果你睡不著，就把這份${t}給你。</p>${x.note?`<p class="nt-note">${esc(x.note).replace(/\n/g,'<br>')}</p><p class="nt-sign">—— ${nm}</p>`:''}<p class="hint">不需要立即回覆，這份宵夜沒有有效期限。</p></article>`}
@@ -1979,4 +1993,70 @@ async function ntOpenGift(id){await db.rpc('night_gift_open',{gid:id});const x=n
 function ntBye(){$('ntpane').innerHTML=`<section class="nt-pane center bye"><h3>準備回去休息了嗎？</h3><p class="hint">夜班先生正在慢慢收拾你的餐桌。</p><p class="row center"><button class="cta" onclick="ntLightsOff()">💡 幫我關掉桌上的燈</button></p><p class="center"><button class="link" onclick="ntOpen('snack')">再坐一下</button></p></section>`;ntSay('杯子放著就好，我來收。')}
 function ntLightsOff(){ntSound(false);const n=document.querySelector('.nite');if(n)n.classList.add('off');
  setTimeout(()=>{app.innerHTML=`<section class="nt-night"><div class="nt-moonbig"></div><p class="nt-gn">晚安。</p><p class="nt-gn2">杯子放著就好，我來收。</p><p class="nt-back"><button class="link" onclick="go('map')">回到樂園地圖</button></p></section>`;scrollTo(0,0)},1400)}
+
+// ===== 一起打造樂園：繁華度、第一次的驚喜、小昀的明信片 =====
+const GK={tree:['🌳','樹','放了一顆扭蛋','🌸','第一棵樹'],flower:['🌼','花','回答了今日一題','🌻','第一株向日葵'],cloud:['☁️','雲','存了一個白日夢','☁️','第一朵夢之雲'],lamp:['🏮','路燈','幫朋友帶了早餐','🏮','第一盞路燈'],lantern:['🕯️','燈籠','替朋友留了宵夜','🕯️','第一盞燈籠'],balloon:['🎈','熱氣球','實現了一個白日夢','🎈','第一顆熱氣球']};
+const GSTAGE=[[0,'荒地','🏜️'],[1,'小村落','🌱'],[15,'熱鬧小鎮','🏡'],[45,'繁華樂園','🎡']];
+let GROW=[];
+async function growLoad(){GROW=(await safe(db.rpc('park_growth',{p:park.id})))||[];return GROW}
+function growStage(n=GROW.length){let i=0;GSTAGE.forEach((s,k)=>{if(n>=s[0])i=k});return i}
+function growLine(){const n=GROW.length,i=growStage(n),s=GSTAGE[i],nx=GSTAGE[i+1];
+ return `<p class="grow-line"><span>${s[2]} 樂園繁華度：<b>${s[1]}</b></span>${nx?`<small>大家再分享 ${nx[0]-n} 次，就會變成「${nx[1]}」</small>`:`<small>這座樂園已經很熱鬧了。謝謝每一位居民。</small>`}<button class="link" onclick="growHelp()">怎麼讓樂園長大？</button></p>`}
+function growHelp(){const el=document.querySelector('.grow-line');if(!el||el.nextElementSibling?.classList.contains('grow-help'))return;el.insertAdjacentHTML('afterend',`<div class="grow-help">${Object.values(GK).map(k=>`<span>${k[0]} ${k[2]}，就會多一${k[1]==='路燈'||k[1]==='燈籠'?'盞':k[1]==='熱氣球'?'顆':k[1]==='雲'?'朵':k[1]==='花'?'叢':'棵'}${k[1]}</span>`).join('')}<small>每個人每天最多種 3 個。種下的東西不會枯萎。</small></div>`)}
+function growSlots(P,W,H,pos){const key=P?'p':'d';if(growSlots[key])return growSlots[key];const out=[],step=P?56:58;
+ const blds=Object.keys(BLD).map(k=>pos(k));
+ for(let y=P?60:70;y<H-40;y+=step)for(let x=40;x<W-30;x+=step){const jx=x+((y/step)%2?step/2:0);if(jx>W-30)continue;
+  if(blds.some(([bx,by])=>Math.abs(jx-bx)<(P?150:125)&&jx-bx>-(P?150:125)&&jy(by,y)))continue;
+  if(P){if([330,660,990,1320].some(r=>Math.abs(y-r)<34)||(Math.abs(jx-300)<34&&y>300&&y<1460))continue}
+  else{const r1=290+40*Math.sin(Math.PI*jx/1000),r2=540+30*Math.sin(Math.PI*jx/1000);if(Math.abs(y-r1)<40||Math.abs(y-r2)<40)continue}
+  out.push([jx,y])}
+ function jy(by,y){return y>by-(P?210:200)&&y<by+(P?110:75)}
+ out.sort((a,b)=>((a[0]*7919+a[1]*104729)%997)-((b[0]*7919+b[1]*104729)%997));return growSlots[key]=out}
+function growSprite(k,first,sc){const f=first?' first':'';const S={
+ tree:first?`<circle cy="-22" r="18" fill="#f3b6c4"/><circle cx="-10" cy="-28" r="5" fill="#fffaf0" stroke="none"/><circle cx="8" cy="-16" r="4" fill="#fffaf0" stroke="none"/><rect x="-4" y="-6" width="8" height="14" fill="#8a5a3b"/>`:`<circle cy="-20" r="15" fill="#7fae6b"/><rect x="-3" y="-6" width="6" height="12" fill="#8a5a3b"/>`,
+ flower:first?`<path d="M0 8V-12" stroke="#5d8a4c" stroke-width="4"/><circle cy="-20" r="12" fill="#f0c94a"/><circle cy="-20" r="5" fill="#8a5a3b" stroke="none"/>`:`<path d="M0 8V-6" stroke="#5d8a4c" stroke-width="3"/><circle cy="-10" r="7" fill="#f6d36b"/><circle cx="-8" cy="-4" r="5" fill="#f2a7ad"/>`,
+ cloud:`<g class="gcloud"><path d="M-18 -10a10 10 0 0 1 10 -12a12 12 0 0 1 22 2a9 9 0 0 1 4 16h-34a8 8 0 0 1 -2 -6z" fill="#fffdf7"/>${first?'<rect x="-6" y="-34" width="12" height="11" rx="2" fill="#c9a0a0"/><path d="M0 -34v11M-6 -29h12" stroke="#f6ead2" stroke-width="2"/>':''}</g>`,
+ lamp:`<path d="M0 10V-22" stroke-width="4"/><rect x="-7" y="-34" width="14" height="14" rx="3" fill="${first?'#ffd77a':'#f3e3b5'}"/>${first?'<circle cy="-27" r="14" fill="#ffd77a" opacity=".35" stroke="none"/>':''}`,
+ lantern:`<path d="M0 -30v4" stroke-width="3"/><rect x="-9" y="-26" width="18" height="22" rx="8" fill="#e2765c"/><path d="M-9 -15h18" stroke="#ffd77a" stroke-width="2"/>`,
+ balloon:`<path d="M-14 -30a14 16 0 1 1 28 0q-4 12 -14 18q-10 -6 -14 -18z" fill="${first?'#e8c66d':'#c9a0a0'}"/><path d="M-6 -11l3 9h6l3 -9" fill="none" stroke-width="2"/><rect x="-5" y="-2" width="10" height="7" fill="#8a5a3b"/>`}[k];
+ return `<g class="gs${f}" transform="scale(${sc})" stroke="#40382e" stroke-width="2.5" stroke-linejoin="round">${S}${first?'<path d="M14 -40l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff6c8" stroke-width="1.5"/>':''}</g>`}
+let GDEC=[];
+function growLayer(P,W,H,pos){if(!GROW.length)return '';const slots=growSlots(P,W,H,pos),firsts=GROW.filter(g=>g.first),rest=GROW.filter(g=>!g.first),free=Math.max(0,slots.length-firsts.length);
+ let items=firsts.map(g=>({...g,n:1}));
+ if(rest.length<=free)items=items.concat(rest.map(g=>({...g,n:1})));
+ else{const per=Math.ceil(rest.length/Math.max(1,free));for(let i=0;i<rest.length;i+=per){const grp=rest.slice(i,i+per);items.push({...grp[grp.length-1],n:grp.length,grp})}}
+ GDEC=items.slice(0,slots.length);
+ return `<g class="grow">${GDEC.map((g,i)=>{const [x,y]=slots[i],sc=(P?1.45:1.15)*(g.n>1?Math.min(1.5,1+Math.log2(g.n)*.15):1)*(g.first?1.2:1);return `<g class="dec" transform="translate(${x} ${y})" onclick="growTip(event,${i})" tabindex="0" role="button" aria-label="${GK[g.kind][1]}"><title>${esc(growText(g))}</title>${growSprite(g.kind,g.first,sc)}</g>`}).join('')}</g>`}
+function growText(g){const K=GK[g.kind],d=new Date(g.at);if(g.n>1)return `${K[0]} ${g.n} ${K[1]==='路燈'||K[1]==='燈籠'?'盞':'個'}${K[1]}：大家${K[2]}時種下的`;return `${g.first?K[3]:K[0]} ${g.first?`${g.name||'某位居民'}的${K[4]}`:`${g.name||'某位居民'}${K[2]}`}・${d.getMonth()+1}/${d.getDate()}`}
+function growTip(ev,i){ev.stopPropagation();const g=GDEC[i];if(!g)return;let t=$('dectip');if(!t){t=document.createElement('div');t.id='dectip';document.body.appendChild(t);document.addEventListener('click',()=>{const x=$('dectip');if(x)x.remove()},{once:true})}
+ t.textContent=growText(g);const r=ev.currentTarget.getBoundingClientRect();t.style.left=Math.max(8,Math.min(innerWidth-240,r.left+r.width/2-110))+'px';t.style.top=(r.top-46)+'px'}
+async function growFirst(kind){try{await pcLoad();const me=GROW.find(g=>g.user_id===user.id&&g.kind===kind&&g.first);if(!me||Date.now()-new Date(me.at).getTime()>5*60e3)return;const k='ap-cer-'+kind+'-'+user.id;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');growCeremony(kind,me)}catch(e){}}
+function growCeremony(kind,g){const K=GK[kind],d=new Date(g.at),pc=PCARDS.find(p=>p.first===kind);const o=document.createElement('div');o.id='cer';o.className='cer';
+ o.innerHTML=`<div class="cer-box" role="dialog" aria-label="${K[4]}"><div class="cer-stage"><i class="cer-seed"></i><svg class="cer-grow" viewBox="-40 -60 80 80" width="160" height="160">${growSprite(kind,true,1.3)}</svg></div><p class="cer-k">第一次</p><h2>你種下了${K[4]}！</h2><div class="cer-sign">${esc(g.name||'你')}的${K[4]}・${d.getMonth()+1}/${d.getDate()}</div><p>它會一直留在樂園裡，不會枯萎。<br>朋友下次走進地圖，就會看見它。</p>${pc?'<p class="cer-pc">✉️ 小昀寄了一張明信片給你，在信箱裡。</p>':''}<p class="row center"><button class="cta" onclick="growCerClose(true)">去樂園看看</button><button class="link" onclick="growCerClose(false)">先留在這裡</button></p></div>`;
+ document.body.appendChild(o);setTimeout(()=>o.classList.add('on'),30)}
+function growCerClose(goMap){const o=$('cer');if(o)o.remove();if(goMap)go('map')}
+function growSeen(){try{return JSON.parse(localStorage.getItem('ap-gseen-'+user.id)||'[]')}catch(e){return []}}
+function growNews(){const seen=growSeen();return GROW.filter(g=>g.first&&g.user_id!==user.id&&Date.now()-new Date(g.at).getTime()<4*864e5&&!seen.includes(g.user_id+g.kind))}
+function growAck(){const s=growSeen();growNews().forEach(g=>s.push(g.user_id+g.kind));try{localStorage.setItem('ap-gseen-'+user.id,JSON.stringify(s.slice(-200)))}catch(e){}const h=document.querySelector('.hint1');if(h)h.remove()}
+// ----- 小昀的明信片 -----
+const PCARDS=[
+ {id:'egg1',first:'tree',t:'謝謝你放進第一顆蛋',b:'謝謝你放進第一顆蛋。我知道要分享一件自己的事，比想像中還難。這座樂園從今天起，多了你的一部分。'},
+ {id:'dream1',first:'cloud',t:'你的第一個白日夢',b:'你存進了第一個白日夢。不管它看起來多荒謬、多遙遠，我都很高興它有了一個地方可以待。說不定哪天，它會在某個朋友手上發芽。'},
+ {id:'q1',first:'flower',t:'你回答了第一題',b:'謝謝你回答了第一題。有時候，一個很小的問題，就能讓我們更認識彼此一點。明天見，或者後天見，都可以。'},
+ {id:'tk1',first:'lamp',t:'你第一次替朋友帶了早餐',b:'你第一次替朋友帶了早餐。透過你的眼睛，他會看見一個不一樣的自己。這大概是我做這座樂園最想看到的事。'},
+ {id:'ng1',first:'lantern',t:'你替朋友留了一份宵夜',b:'你替朋友留了一份宵夜。他可能今晚就會發現，也可能好幾天後才發現，但不管什麼時候，那都會是很溫暖的一刻。'},
+ {id:'done1',first:'balloon',t:'你實現了一個白日夢',b:'你實現了一個白日夢！不管它大或小，你真的去做了。我好想知道那是什麼感覺。'},
+ {id:'bf7',st:'bf',n:7,t:'第七份早餐',b:'這是你第七次來掀開早餐了。謝謝你常常來坐坐。不管今天的早餐合不合胃口，我都很高興你來了。'},
+ {id:'bf30',st:'bf',n:30,t:'第三十份早餐',b:'第三十份早餐。你已經是這間早餐店的老朋友了。店長說，你的位子他都幫你留著。'},
+ {id:'ct5',st:'court',n:5,t:'第五次當陪審員',b:'你在沒有明天事務所當了第五次陪審員。謝謝你願意花時間，認真想一些沒有標準答案的事。答案不重要，你願意想，就很好。'},
+ {id:'ct20',st:'court',n:20,t:'第二十次當陪審員',b:'第二十個案件了。我常常在想，這些沒有答案的問題，你是怎麼想的。謝謝你一直來。'},
+ {id:'nt5',st:'night',n:5,t:'第五次來宵夜店',b:'這是你第五次來宵夜店了。夜班先生說，他已經記得你喜歡坐哪裡。希望你最近，也有好好睡覺。'}];
+let PSTAT={};
+async function pcLoad(){const g=await growLoad();const ct=await safe(db.from('court_verdicts').select('case_id').eq('park_id',park.id).eq('user_id',user.id));
+ PSTAT={bf:+(localStorage.getItem('ap-bfcnt-'+user.id)||0),court:(ct||[]).length,night:+(localStorage.getItem('ap-ntcnt-'+user.id)||0)};PSTAT.firsts=new Set(g.filter(x=>x.user_id===user.id&&x.first).map(x=>x.kind))}
+function pcGot(){return PCARDS.filter(p=>p.first?PSTAT.firsts?.has(p.first):(PSTAT[p.st]||0)>=p.n)}
+function pcRead(id){return lsJ('ap-pcread-',[]).includes(id)}
+function pcUnread(){return pcGot().filter(p=>!pcRead(p.id)).length}
+function pcView(id){const p=PCARDS.find(x=>x.id===id);if(!p)return;const r=lsJ('ap-pcread-',[]);if(!r.includes(id)){r.push(id);lsS('ap-pcread-',r)}
+ app.innerHTML=`${parkBar('✉️ 信箱')}<section class="pcard-post"><div class="pc-stamp">🌸</div><p class="pc-k">ABSURD PARADISE・POSTCARD</p><h2>${esc(p.t)}</h2><p class="pc-body">${esc(p.b)}</p><p class="pc-sign">—— 小昀</p></section><p class="center"><button onclick="mailView()">← 回到信箱</button></p>`;scrollTo(0,0)}
 </script></html>
