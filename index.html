@@ -94,42 +94,46 @@ button.ins{display:flex;align-items:center;gap:4px;width:fit-content;margin:6px 
 button.ins:hover{background:#fff3c4;border-color:#40382e}
 .ddcol>div>p.row{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:6px}
 .ddcol .colsave{margin:0;min-height:40px;width:100%;display:flex;align-items:center;justify-content:center}
-/* ===== 白日夢販賣機 改版 ===== */
-.vend .vm{max-width:400px;margin:0 auto;background:linear-gradient(160deg,#3a4166,#262b45);border:4px solid #1b1f33;border-radius:28px 28px 18px 18px;padding:16px 16px 18px;box-shadow:0 10px 0 #1b1f33,0 20px 40px rgba(31,36,64,.35);position:relative}
+/* ===== 白日夢販賣機（鼠尾草綠插畫風） ===== */
+.vend{--ink:#5a4e40;--sage:#a9b8a4;--cream:#f3e9d6}
+.vm-stage{position:relative;max-width:380px;margin:0 auto;padding:10px 0 0}
+.spk{position:absolute;font-style:normal;font-size:44px;font-weight:200;color:#b8a272;line-height:1;pointer-events:none}.spk.s1{left:-34px;top:150px}.spk.s2{right:-30px;top:330px}.spk.s3{right:-6px;top:-4px;font-size:28px}
+.vend .vm{position:relative;z-index:1;max-width:none;margin:0;background:var(--sage);border:5px solid var(--ink);border-radius:36px;padding:22px 20px 26px;box-shadow:none}
 .vend .vm.shake{animation:vmshake .45s}
-@keyframes vmshake{0%,100%{transform:none}20%{transform:translateX(-4px) rotate(-.6deg)}40%{transform:translateX(4px) rotate(.6deg)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
-.vm-sign{text-align:center;padding:10px 8px 12px;margin-bottom:12px;background:#1b1f33;border-radius:16px;box-shadow:inset 0 0 0 2px #4a5280}
-.vm-sign b{display:block;font-size:26px;letter-spacing:6px;color:#ffe08a;text-shadow:0 0 6px rgba(255,214,102,.9),0 0 18px rgba(255,180,60,.6)}
-.vm-sign small{display:block;margin-top:2px;font-size:11px;letter-spacing:3px;color:#8f9bd1}
-.vend .vm-glass{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);gap:0 6px;padding:10px 10px 0;margin:0;min-height:0;background:radial-gradient(120% 80% at 50% 0%,#fff9e3,#f6e6b8);border:4px solid #1b1f33;border-radius:14px;box-shadow:inset 0 0 24px rgba(255,200,90,.45)}
-.vm-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 38%,transparent 46%);pointer-events:none}
-.vm-slot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 6px;border-bottom:6px solid #c9b48a;margin-bottom:10px}
-.vm-slot .vcap{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;border:3px solid #40382e;background:linear-gradient(var(--c) 50%,#fffdf7 50%);box-shadow:inset -5px -5px 0 rgba(0,0,0,.08),0 3px 0 rgba(64,56,46,.25)}
-.vm-slot .vcap:after{content:'';position:absolute;left:-3px;right:-3px;top:calc(50% - 1.5px);height:3px;background:#40382e}
-.vm-slot .vcap em{font-style:normal;font-size:24px;position:relative;z-index:1}
-.vm-slot .vcap.fr{background:#fffdf7;border-style:dashed;font-weight:900;font-size:22px;color:#40382e}
-.vm-slot .vcap.fr:after{display:none}
-.vm-slot i{font-style:normal;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;background:#40382e;color:#fff3c4;white-space:nowrap}
-.vm-ctl{display:flex;gap:10px;margin:14px 0 12px;align-items:stretch}
-.vm-led{flex:1;display:flex;justify-content:space-around;background:#0f1220;border-radius:12px;padding:8px 6px;box-shadow:inset 0 0 0 2px #4a5280}
-.vm-led span{display:flex;flex-direction:column;align-items:center}
-.vm-led small{font-size:11px;color:#8f9bd1}
-.vm-led b{font-family:ui-monospace,Menlo,monospace;font-size:24px;color:#7fffb0;text-shadow:0 0 8px rgba(127,255,176,.7);letter-spacing:2px}
-.vm-coin{width:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#1b1f33;border-radius:12px;box-shadow:inset 0 0 0 2px #4a5280}
-.vm-coin i{width:8px;height:30px;border-radius:4px;background:#000;box-shadow:0 0 0 3px #8f9bd1}
-.vm-coin small{font-size:10px;letter-spacing:2px;color:#8f9bd1}
-.vend .vm-go{max-width:none;background:#ffd45c;border-color:#1b1f33;box-shadow:0 5px 0 #1b1f33}
-.vend .vm-tray{margin-top:14px;min-height:110px;border-radius:14px;background:linear-gradient(#0f1220,#1b1f33);box-shadow:inset 0 10px 16px rgba(0,0,0,.6);border-top:8px solid #4a5280;color:#8f9bd1}
-.vend .vm-tray>small{letter-spacing:2px}
-.vend .bxbig span{border-radius:50%;width:66px;height:66px;background:linear-gradient(var(--c) 50%,#fffdf7 50%);border-color:#40382e;position:relative}
-.vend .bxbig small{color:#fff3c4}
-.vm-info{max-width:520px;margin:18px auto 0}
+@keyframes vmshake{0%,100%{transform:none}20%{transform:translateX(-4px) rotate(-.8deg)}40%{transform:translateX(4px) rotate(.8deg)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.vm-sign{text-align:center;padding:12px 10px 10px;margin-bottom:18px;background:#e8d099;border:4px solid var(--ink);border-radius:14px}
+.vm-sign b{display:block;font-size:30px;font-weight:700;letter-spacing:1px;color:var(--ink);line-height:1.1}
+.vm-sign small{display:block;margin-top:6px;font-size:13px;letter-spacing:5px;color:#75644f}
+.vend .vm-glass{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px;padding:18px 16px;margin:0;min-height:0;background:#e3e7dc;border:4px solid var(--ink);border-radius:16px;box-shadow:none}
+.vm-shine{position:absolute;left:8px;top:10px;width:90px;height:36px;background:linear-gradient(160deg,transparent 30%,rgba(255,255,255,.85) 31%,rgba(255,255,255,.85) 40%,transparent 41%,transparent 55%,rgba(255,255,255,.7) 56%,rgba(255,255,255,.7) 62%,transparent 63%);pointer-events:none;z-index:2}
+.vm-slot{display:flex;align-items:center;justify-content:center}
+.dgift{position:relative;display:block;width:100%;max-width:92px;aspect-ratio:1.08;background:var(--c);border:3px solid var(--ink);border-radius:9px;transform:rotate(var(--r));transition:transform .2s}
+.dgift:before{content:'';position:absolute;left:calc(50% - 5px);top:0;bottom:0;width:10px;background:#f6ead6}
+.dgift:after{content:'';position:absolute;top:calc(28% - 5px);left:0;right:0;height:10px;background:#f6ead6;transform:rotate(-2deg)}
+.dgift em{position:absolute;right:16%;bottom:10%;font-style:normal;font-size:22px;color:#75644f;z-index:1}
+.dgift u{position:absolute;left:-8px;top:-10px;text-decoration:none;font-size:16px;z-index:1;transform:rotate(-12deg)}
+.vm-glass .dgift:hover{transform:rotate(0) scale(1.05)}
+.vend .vm-go{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;width:100%;max-width:none;min-height:60px;margin:18px 0 0;padding:8px 14px 8px 18px;background:var(--cream);border:4px solid var(--ink);border-radius:14px;box-shadow:none;text-align:left;cursor:pointer}
+.vm-go span{display:flex;flex-direction:column}.vm-go b{font-size:19px;font-weight:500;letter-spacing:.5px;color:var(--ink)}.vm-go small{font-size:12px;color:#75644f}
+.vm-btn{flex:none;width:38px;height:38px;border-radius:50%;background:#c98a7c;border:3px solid var(--ink);box-shadow:inset -3px -3px 0 rgba(0,0,0,.12);transition:transform .08s}
+.vm-go:hover .vm-btn{background:#d6968a}.vm-go:active .vm-btn{transform:scale(.88)}
+.vend .vm-tray{margin:22px auto 0;width:62%;min-height:54px;padding:8px;background:#5a4e40;border:none;border-radius:12px;box-shadow:inset 0 0 0 8px #5a4e40,inset 0 0 0 30px #33403a;color:#a9b8a4;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.vend .vm-tray:has(.bxbig){width:80%;min-height:150px;background:#33403a;box-shadow:inset 0 0 0 8px #5a4e40,inset 0 12px 18px rgba(0,0,0,.35)}
+.vm-glass .dgift.pick{animation:gpick 1.4s ease-in forwards}
+@keyframes gpick{0%{transform:rotate(var(--r))}18%{transform:rotate(-9deg) scale(1.12)}34%{transform:rotate(9deg) scale(1.12)}55%{transform:translateY(40px) scale(.5);opacity:0}85%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){.vm-glass .dgift.pick,.vend .vm.shake{animation:none}}
+.vend .vm-tray>small{font-size:11px;letter-spacing:3px;color:#8fa08a}
+.vend .vm-tray .bxbig{background:none;border:none;color:var(--cream);padding:6px;min-height:0}
+.vend .vm-tray .bxbig .dgift{width:74px}.vend .vm-tray .bxbig small{color:var(--cream);margin-top:8px}
+.vm-floor{height:26px;margin:-12px 6% 0;background:#ddd2bd;border-radius:50%}
+.vm-stock{text-align:center;font-size:13px;color:#75644f;margin:10px 0 0}
+.vm-info{max-width:520px;margin:22px auto 0}
 .vm-q{font-size:22px;font-weight:900;line-height:1.4;margin:0 0 6px;text-align:center}
 .vm-motto{color:#75644f;text-align:center;margin:0 0 12px;line-height:1.7}
 .vm-notes{list-style:none;padding:12px 14px;margin:0 0 12px;background:#fffdf7;border:2px dashed #d9c9a8;border-radius:14px;font-size:14px;line-height:1.7;color:#5d5444}
 .vm-notes li{display:flex;gap:8px}.vm-notes li span{flex:none}
-@media(min-width:900px){.vend{display:grid;grid-template-columns:400px 1fr;gap:32px;align-items:start}.vend .vm{margin:0;position:sticky;top:90px}.vm-info{margin:0;max-width:none}.vm-q,.vm-motto{text-align:left}}
-@media(max-width:380px){.vm-slot .vcap{width:44px;height:44px}.vm-slot .vcap em{font-size:20px}.vm-sign b{font-size:22px;letter-spacing:4px}}
+@media(min-width:900px){.vend{display:grid;grid-template-columns:380px 1fr;gap:56px;align-items:start}.vm-stage{margin:0;position:sticky;top:90px}.vm-info{margin:0;max-width:none}.vm-q,.vm-motto{text-align:left}}
+@media(max-width:420px){.vm-stage{max-width:330px}.spk.s1{left:-22px}.spk.s2{right:-18px}.vend .vm{padding:18px 16px 22px}.vend .vm-glass{gap:12px 10px;padding:14px 12px}.vm-sign b{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.vend .vm.shake{animation:none}}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
@@ -371,8 +375,9 @@ async function ddShareImg(i,el){const b=el||$('ddsave'),o=b?.textContent;if(!(dd
 async function ddJoinBox(i){const r=await db.from('dd_collect').insert({box:'n'+i});if(r.error&&r.error.code!=='23505'){if(missing(r.error))throw new Error('夢想收藏還沒啟用（需要執行 sql/2026-12-03b-daydream-boxes.sql）。');throw r.error}
  if(!ddCol.includes(i))ddCol.push(i);$('dd').innerHTML=ddBoxCard(i);const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['j',rnd(['收進你的夢想收藏了。本店不保證實現，但保證不會弄丟。','登記完成。你現在正式是這個夢的一份子了。以前在審核局，這種東西我會蓋「不予受理」。','好。這個夢從今天起多了一個人。'])]])}
 function ddInspire(){const t=$('ddb');if(!t)return;t.placeholder='寫下你剛剛想到的那個夢。不用合理，也不會有人知道是你。';t.scrollIntoView({behavior:'smooth',block:'center'});t.focus();const el=document.querySelector('.talk');if(el)el.outerHTML=talkHTML([['j','原廠庫存是用來啟發客人的。本店真正想收的，是你的那一顆。']])}
-const DD_SHORT=['超支','小確幸','反物理','連結','探索','平行','自由','彩蛋'];
-const boxes=n=>{const f=Math.min(n,4);return Array.from({length:f},()=>'<div class="vm-slot"><span class="vcap fr">?</span><i>朋友投稿</i></div>').join('')+Array.from({length:12-f},(_,i)=>{const S=DD_SERIES[i%8];return `<div class="vm-slot"><span class="vcap" style="--c:${S[5]}"><em>${S[6]}</em></span><i>${DD_SHORT[i%8]}</i></div>`}).join('')};
+const GIFT_C=['#c9a0a0','#e6c17f','#a9bccb','#b6a6cc','#a3b89a','#e0b3a0','#d8c7a0','#a9c6c4','#c7aac4'],GIFT_R=[-4,3,-2,2,-3,4,-1,3,-3];
+const giftHTML=(c,r,fr)=>`<span class="dgift ${fr?'fr':''}" style="--c:${c};--r:${r}deg"><em>?</em>${fr?'<u>✉️</u>':''}</span>`;
+const boxes=n=>{const f=Math.min(n,3);return Array.from({length:9},(_,i)=>`<div class="vm-slot">${giftHTML(GIFT_C[i],GIFT_R[i],i<f)}</div>`).join('')};
 const DDSIGN='<section class="ddsign"><small>ABSURD PARADISE</small><h2>白日夢販賣機</h2><p>出售各種人生，不負責實現。</p></section>';
 function ddMeetLine(m){const b=`「${esc(cut(m.body,30))}」`;return m.status==='accepted'?`<p>🤝 ${b} 的作者是 ${avatarSVG(m.author_avatar,22)} <b>${esc(m.author_name)}</b>。去找他聊聊這個夢吧。</p>`:m.status==='declined'?`<p class="hint">🤝 ${b} 的作者想再保持神秘一下。夢還是可以算你一份。</p>`:`<p class="hint">🤝 ${b}：已經告訴作者你想認識他，等他決定。</p>`}
 let ddKeepD=[],ddPlans=[],ddInv=[],ddInvMine=[],ddFD=[],ddMine=[],ddPeople={},ddInbox=[];
@@ -446,11 +451,10 @@ async function ddReload(line){await ddFetch();ddRenderLists();const t=document.q
 async function daydreamView(top){top=top.replace(/<section class="fachead">[\s\S]*?<\/section>/,DDSIGN);
  const cnt=await db.rpc('dd_count',{p:park.id});if(cnt.error){if(missing(cnt.error)){app.innerHTML=top+NEED_SQL3;return}throw cnt.error}
  const n=cnt.data||0;ddFriendN=n;await ddFetch();const inbox=ddMeetIn(),pend=inbox.filter(m=>m.status==='pending');
- app.innerHTML=`${top}<section class="vend"><div class="vm" id="vm"><div class="vm-sign"><b>白日夢販賣機</b><small>DAYDREAM DISPENSER・24H</small></div>
+ app.innerHTML=`${top}<section class="vend"><div class="vm-stage"><i class="spk s1">+</i><i class="spk s2">+</i><i class="spk s3">+</i><div class="vm" id="vm"><div class="vm-sign"><b>DAYDREAMS</b><small>人生可能性販售中</small></div>
  <div class="vm-glass">${boxes(n)}<i class="vm-shine"></i></div>
- <div class="vm-ctl"><div class="vm-led" aria-label="庫存"><span><small>朋友投稿</small><b>${String(n).padStart(2,'0')}</b></span><span><small>原廠庫存</small><b>${DD_BOX.length}</b></span></div><div class="vm-coin" aria-hidden="true"><i></i><small>COIN</small></div></div>
- <button class="cta vm-go" onclick="run(ddDraw)">🪙 投幣，抽一個白日夢</button>
- <div class="vm-tray" id="tray"><small>▼ 取物口</small></div></div>
+ <button class="vm-go" onclick="run(ddDraw)" aria-label="投入好奇心，抽一個白日夢"><span><b>INSERT CURIOSITY</b><small>投入好奇心，抽一個白日夢</small></span><i class="vm-btn"></i></button>
+ <div class="vm-tray" id="tray"><small>取物口</small></div></div><div class="vm-floor"></div><p class="vm-stock">朋友投稿 ${n} 顆・原廠庫存 ${DD_BOX.length} 顆</p></div>
  <div class="vm-info"><p class="vm-q">今天想體驗一下<br>別種人生嗎？</p><p class="vm-motto">本店販賣的不是你應該擁有的人生，<br>而是你可能從未想過的人生。</p><ul class="vm-notes"><li><span>🔒</span>朋友存的盲盒都是匿名的，連老賈也不知道是誰。</li><li><span>🏷️</span>標著「樂園提供」的是原廠庫存，不是真人投稿。</li><li><span>⚖️</span>沒有稀有度：一片完美的披薩和一艘遊艇，在本機一樣珍貴。</li></ul><div id="dd"></div></div></section>
  ${pend.length?`<section class="invite">${pend.map(m=>`<p>${avatarSVG(m.avatar,26)} <b>${esc(m.name)}</b> 抽到了你的白日夢「${esc(cut(m.body,30))}」，想認識做這個夢的人。</p><p>${btn('🤝 好，讓他知道是我',`check(await db.rpc('dd_meet_answer',{target:'${m.daydream_id}',who:'${m.requester}',ok:true}));await openFac('daydream')`)}${btn('先不要',`check(await db.rpc('dd_meet_answer',{target:'${m.daydream_id}',who:'${m.requester}',ok:false}));await openFac('daydream')`)}</p>`).join('')}</section>`:''}
  <div id="ddlists"></div>
@@ -460,12 +464,12 @@ async function daydreamView(top){top=top.replace(/<section class="fachead">[\s\S
  if(ddDrawn){const r=await db.rpc('dd_get',{target:ddDrawn.id});if(!r.error&&r.data?.[0]&&$('dd')){ddDrawn=r.data[0];$('dd').innerHTML=ddCard(ddDrawn)}}}
 let ddMeetInCache=[];function ddMeetIn(){return ddMeetInCache}
 const shares_=d=>`<p class="hint">${d.daydream_shares?.length?'🙋 算我一份：'+d.daydream_shares.map(s=>`${esc(s.profiles?.name)}（${esc(s.role)}）`).join('、'):'還沒有人說「算我一份」。'}</p>`;
-async function ddDraw(){let x=null;const vm=$('vm');if(vm){vm.classList.remove('shake');void vm.offsetWidth;vm.classList.add('shake')}const t=document.querySelector('.talk');$('dd').innerHTML='';
+async function ddDraw(){let x=null;const vm=$('vm');if(vm){vm.classList.remove('shake');void vm.offsetWidth;vm.classList.add('shake');const gb=[...vm.querySelectorAll('.vm-glass .dgift')],g=gb[Math.floor(Math.random()*gb.length)];if(g){g.classList.add('pick');setTimeout(()=>g.classList.remove('pick'),1400)}}const t=document.querySelector('.talk');$('dd').innerHTML='';
  const r=await db.rpc('dd_draw_new',{p:park.id});
  if(!r.error)x=r.data?.[0]||null;else if(!missing(r.error))throw r.error;
  if(!x&&ddFriendN&&Math.random()<(r.error?.5:.2))x=check(await db.rpc('dd_draw',{p:park.id,skip:ddDrawn?.id||null}))[0]||null;
- if(x){ddBox=null;ddDrawn=x;db.from('dd_seen').insert({daydream_id:x.id}).then(()=>{},()=>{});$('tray').innerHTML=`<button class="bxbig drop" onclick="ddOpen()" style="--c:#fffaf0"><span>?</span><small>✉️ 朋友投稿・點我打開</small></button>`;if(t)t.outerHTML=talkHTML([['j','這顆是真人投稿。作者是誰，本店不提供，我自己也不知道。']]);return}
- const i=ddPickBox(),s=ddSer(i);ddBox=i;ddDrawn=null;$('tray').innerHTML=`<button class="bxbig drop" onclick="ddOpen()" style="--c:${s[5]}"><span>${s[6]}</span><small>${s[1]}・點我打開</small></button>`;
+ if(x){ddBox=null;ddDrawn=x;db.from('dd_seen').insert({daydream_id:x.id}).then(()=>{},()=>{});$('tray').innerHTML=`<button class="bxbig drop" onclick="ddOpen()">${giftHTML('#c9a0a0',-3,true)}<small>✉️ 朋友投稿・點我打開</small></button>`;if(t)t.outerHTML=talkHTML([['j','這顆是真人投稿。作者是誰，本店不提供，我自己也不知道。']]);return}
+ const i=ddPickBox(),s=ddSer(i);ddBox=i;ddDrawn=null;$('tray').innerHTML=`<button class="bxbig drop" onclick="ddOpen()">${giftHTML(s[5],3,false)}<small>${s[6]} ${s[1]}・點我打開</small></button>`;
  if(t)t.outerHTML=talkHTML([['j',`原廠庫存出貨。這顆來自「${s[1]}」，${s[2]}。`]])}
 function ddOpen(){questDone('dd');$('tray').innerHTML='<small>取物口</small>';const t=document.querySelector('.talk');
  if(ddBox!==null){ddMarkBox(ddBox);$('dd').innerHTML=ddBoxCard(ddBox);setTimeout(()=>ddPrepImg(ddBox),200);if(t)t.outerHTML=talkHTML([['j',rnd(['我以前的工作，是在這種夢上面蓋「不切實際」的章。現在我只負責把它包好。','這個夢沒有經過可行性評估。這是它最可貴的地方。','如果你看完覺得「這也太荒謬了吧，但我有點想要」，那就對了。'])]]);return}
@@ -1681,7 +1685,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-07o';
+const APP_BUILD='2026-12-07p';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
