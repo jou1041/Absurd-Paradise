@@ -178,9 +178,16 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 .gq input,.gq textarea{width:100%;box-sizing:border-box}.gq input{font-size:17px;min-height:48px}.gq details{margin:8px 0}.gq summary{color:#75644f;cursor:pointer}.gq-lock{font-size:14px;color:#75644f;background:#f3ead6;border-radius:12px;padding:8px 12px;margin:10px 0 0}
 .gq-me{background:#fff3c4;border-radius:14px;padding:10px 14px}.gq-me small,.gq-a small{display:block;color:#9a8a70;font-size:12px}.gq-me b,.gq-a b{font-size:17px}.gq-me p,.gq-a p{margin:4px 0 0}.gq-sub{font-weight:800;margin:16px 0 6px}.gq-a{background:#fffdf7;border:2px solid #d9c9a8;border-radius:14px;padding:10px 14px;margin:8px 0}
 .gq.mini{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:10px 14px;box-shadow:none;border-width:2px;font-size:14px}
-.grow-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;margin:10px 0 0;font-size:15px}.grow-line small{color:#5d5444}.grow-line .link{font-size:13px;min-height:auto;padding:2px 4px}
-.grow-help{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:13px;margin:6px 0 0;color:#40382e}.grow-help small{flex-basis:100%;text-align:center;color:#75644f}
-.map .dec{cursor:pointer}.map .dec:hover .gs,.map .dec:focus .gs{filter:brightness(1.08)}.map .gs.first{filter:drop-shadow(0 0 6px rgba(255,230,150,.9))}.map .gcloud{animation:gcl 6s ease-in-out infinite}@keyframes gcl{50%{transform:translateX(6px)}}
+.growcard{max-width:560px;margin:14px auto 0;background:#fffaf0;color:#40382e;border:3px solid #40382e;border-radius:20px;padding:14px 16px 12px;text-align:left;box-shadow:0 4px 0 rgba(64,56,46,.85)}
+.gc-top{display:flex;align-items:baseline;gap:10px}.gc-k{font-size:12px;letter-spacing:2px;color:#9a8a70;font-weight:700}.gc-stage{font-size:20px;flex:1}.gc-n{font-size:13px;color:#75644f}
+.gc-track{display:flex;align-items:center;margin:12px 2px 4px}.gc-node{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;background:#efe9dd;border:3px solid #cfc6b0;filter:grayscale(1);opacity:.6}.gc-node.on{filter:none;opacity:1;border-color:#40382e;background:#fff3c4}.gc-node.cur{transform:scale(1.18);box-shadow:0 0 0 4px rgba(232,198,109,.45)}
+.gc-seg{flex:1;height:10px;margin:0 4px;border-radius:5px;background:#efe9dd;border:2px solid #cfc6b0;overflow:hidden}.gc-seg i{display:block;height:100%;background:#7fae6b;border-radius:3px}
+.gc-labels{display:flex;justify-content:space-between;font-size:12px;color:#9a8a70;margin:0 -6px}.gc-labels small{width:48px;text-align:center}.gc-labels small.cur{color:#40382e;font-weight:800}
+.gc-next{margin:10px 0 6px;font-size:15px}.gc-next b{color:#c98a1b;font-size:18px}
+.gc-toggle{background:transparent;border:none;box-shadow:none;padding:4px 0;min-height:36px;color:#5d5444;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.gc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.gc-tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;background:#fffdf7;border:2px solid #d9c9a8;border-radius:14px;text-align:center}.gc-tile span{font-size:26px}.gc-tile b{font-size:14px}.gc-tile small{font-size:13px;color:#4f8a3c;font-weight:700}
+.gc-foot{margin:4px 0 0;font-size:12px;color:#75644f;text-align:center}
+@media(max-width:480px){.gc-grid{grid-template-columns:repeat(2,1fr)}.gc-stage{font-size:18px}}
 #dectip{position:fixed;z-index:70;max-width:220px;background:#40382e;color:#fff3c4;font-size:13px;line-height:1.5;padding:6px 10px;border-radius:10px;pointer-events:none}
 .cer{position:fixed;inset:0;z-index:90;background:rgba(43,47,69,.55);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .3s}.cer.on{opacity:1}
 .cer-box{max-width:380px;width:100%;background:#fffaf0;border:4px solid #40382e;border-radius:28px;padding:20px 20px 16px;text-align:center;box-shadow:0 8px 0 #40382e}.cer-box h2{margin:2px 0 10px}.cer-k{margin:0;font-size:12px;letter-spacing:4px;color:#c98a1b;font-weight:800}
@@ -1789,7 +1796,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-07v';
+const APP_BUILD='2026-12-07w';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2000,9 +2007,16 @@ const GSTAGE=[[0,'荒地','🏜️'],[1,'小村落','🌱'],[15,'熱鬧小鎮','
 let GROW=[];
 async function growLoad(){GROW=(await safe(db.rpc('park_growth',{p:park.id})))||[];return GROW}
 function growStage(n=GROW.length){let i=0;GSTAGE.forEach((s,k)=>{if(n>=s[0])i=k});return i}
-function growLine(){const n=GROW.length,i=growStage(n),s=GSTAGE[i],nx=GSTAGE[i+1];
- return `<p class="grow-line"><span>${s[2]} 樂園繁華度：<b>${s[1]}</b></span>${nx?`<small>大家再分享 ${nx[0]-n} 次，就會變成「${nx[1]}」</small>`:`<small>這座樂園已經很熱鬧了。謝謝每一位居民。</small>`}<button class="link" onclick="growHelp()">怎麼讓樂園長大？</button></p>`}
-function growHelp(){const el=document.querySelector('.grow-line');if(!el||el.nextElementSibling?.classList.contains('grow-help'))return;el.insertAdjacentHTML('afterend',`<div class="grow-help">${Object.values(GK).map(k=>`<span>${k[0]} ${k[2]}，就會多一${k[1]==='路燈'||k[1]==='燈籠'?'盞':k[1]==='熱氣球'?'顆':k[1]==='雲'?'朵':k[1]==='花'?'叢':'棵'}${k[1]}</span>`).join('')}<small>每個人每天最多種 3 個。種下的東西不會枯萎。</small></div>`)}
+const GACT={tree:['放一顆扭蛋','+1 棵樹'],flower:['回答今日一題','+1 叢花'],cloud:['存一個白日夢','+1 朵雲'],lamp:['幫朋友帶早餐','+1 盞路燈'],lantern:['替朋友留宵夜','+1 盞燈籠'],balloon:['實現一個白日夢','+1 顆熱氣球']};
+let growOpen=false;
+function growLine(){const n=GROW.length,i=growStage(n),nx=GSTAGE[i+1],seg=k=>{const a=GSTAGE[k][0],b=GSTAGE[k+1][0];return Math.max(0,Math.min(1,(n-a)/(b-a)))};
+ return `<div class="growcard"><div class="gc-top"><span class="gc-k">樂園繁華度</span><b class="gc-stage">${GSTAGE[i][2]} ${GSTAGE[i][1]}</b><span class="gc-n">${n} 次分享</span></div>
+ <div class="gc-track" role="progressbar" aria-valuemin="0" aria-valuemax="${GSTAGE[3][0]}" aria-valuenow="${n}" aria-label="樂園繁華度">${GSTAGE.map((s,k)=>`<span class="gc-node ${k<=i?'on':''} ${k===i?'cur':''}" title="${s[1]}">${s[2]}</span>${k<3?`<span class="gc-seg"><i style="width:${Math.round(seg(k)*100)}%"></i></span>`:''}`).join('')}</div>
+ <div class="gc-labels">${GSTAGE.map((s,k)=>`<small class="${k===i?'cur':''}">${s[1]}</small>`).join('')}</div>
+ <p class="gc-next">${nx?`大家再分享 <b>${nx[0]-n}</b> 次，就會變成「${nx[2]} ${nx[1]}」`:'這座樂園已經很熱鬧了。謝謝每一位居民。'}</p>
+ <button class="gc-toggle" aria-expanded="${growOpen}" onclick="growOpen=!growOpen;this.closest('.growcard').outerHTML=growLine()">${growOpen?'收起來 ▲':'怎麼讓樂園長大？ ▼'}</button>
+ ${growOpen?`<div class="gc-grid">${Object.entries(GACT).map(([k,[a,r]])=>`<div class="gc-tile"><span>${GK[k][0]}</span><b>${a}</b><small>${r}</small></div>`).join('')}</div><p class="gc-foot">每個人每天最多種 3 個・種下的東西不會枯萎・第一次會長出特別款 ✨</p>`:''}</div>`}
+function growHelp(){growOpen=true;const el=document.querySelector('.growcard');if(el)el.outerHTML=growLine()}
 function growSlots(P,W,H,pos){const key=P?'p':'d';if(growSlots[key])return growSlots[key];const out=[],step=P?56:58;
  const blds=Object.keys(BLD).map(k=>pos(k));
  for(let y=P?60:70;y<H-40;y+=step)for(let x=40;x<W-30;x+=step){const jx=x+((y/step)%2?step/2:0);if(jx>W-30)continue;
