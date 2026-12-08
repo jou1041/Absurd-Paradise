@@ -1896,7 +1896,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-08f';
+const APP_BUILD='2026-12-08g';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -1938,8 +1938,34 @@ function letterView(L,again){fac=null;ltMark(L.id);const my=lsJ('ap-lreact-',{})
  app.innerHTML=`<section class="letter"><small class="lt-k">小昀的信・${ltDate(L)}</small><h2>${esc(L.title)}</h2>${ltParas(L.body)}<p class="lt-sign"><b>小昀 Jessica</b></p>
  ${L.try_fac&&FAC[L.try_fac]?`<p class="center"><button class="lt-try" onclick="ltTry('${esc(L.try_fac)}')">🚶 ${esc(L.try_label||'去'+FAC[L.try_fac].name+'試試看')}</button></p>`:''}
  <div class="lt-ask" id="ltask">${ltAskHTML(L,my)}</div></section>
+ <p class="center"><button class="soft" onclick="run(()=>ltSave(${L.id},this))">💾 儲存這封信</button></p>
  ${!again&&ltNextUnread()?`<p class="center"><button class="big lt-go" onclick="letterView(ltNextUnread())">讀下一封信 →</button></p><p class="center hint">小昀還寫了 ${(LT||[]).filter(l=>!ltRead(l.id)).length} 封信給你。<button class="link" onclick="introDone()">先走進樂園，晚點再看</button></p>`:`<p class="center"><button class="big lt-go" onclick="${again?'mailView()':'introDone()'}">${again?'← 回到信箱':'走進樂園 →'}</button></p>`}
  <p class="center"><button class="link" onclick="introView(true)">📜 也想再看一次〈給來到樂園的你〉</button></p>`;scrollTo(0,0)}
+function ltWrap(c,t,maxW){const tk=t.match(/[A-Za-z0-9'’.,!?\-]+ ?|[\s\S]/gu)||[],out=[];let line='';for(const w of tk){const tl=line+w;if(c.measureText(tl.trimEnd()).width>maxW&&line.trim()){if(w.length===1&&'，。、」』！？：；）〉～…'.includes(w)){out.push(tl);line='';continue}out.push(line.trimEnd());line=w.trimStart()}else line=tl}if(line)out.push(line);return out}
+// --- 把信存成 9:16 圖片（太長會自動分成好幾張） ---
+async function ltMakeImgs(L){const W=1080,H=1920,M=110,TW=W-M*2,serif="'Noto Serif TC','Songti TC','PMingLiU','Source Han Serif TC',serif",sans="'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif";
+ try{await document.fonts?.ready}catch(e){}
+ const meas=document.createElement('canvas').getContext('2d'),paras=String(L.body||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean);
+ const layout=fs=>{meas.font=`400 ${fs}px ${serif}`;const lh=Math.round(fs*1.75),rows=[];paras.forEach((p,i)=>{p.split('\n').forEach(l=>ltWrap(meas,l,TW).forEach(t=>rows.push(t)));if(i<paras.length-1)rows.push('')});return {fs,lh,rows}};
+ const top0=430,top=220,bot=H-260;let Lo=null;for(const fs of [40,38,36,34,32]){Lo=layout(fs);if(top0+Lo.rows.length*Lo.lh+150<=bot)break}
+ const pages=[];let cur=[],y=top0;Lo.rows.forEach(r=>{const start=pages.length?top:top0;if(cur.length===0)y=start;if(y+Lo.lh>bot-(0)){pages.push(cur);cur=[];y=top}if(!(cur.length===0&&r===''))cur.push(r),y+=Lo.lh});pages.push(cur);
+ const lastY=(pages.length>1?top:top0)+pages[pages.length-1].length*Lo.lh;if(lastY+150>bot)pages.push([]);
+ const out=[];for(let pi=0;pi<pages.length;pi++){const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#fbf3e0';x.fillRect(0,0,W,H);x.fillStyle='#f3e6c8';for(let yy=0;yy<H;yy+=46)x.fillRect(0,yy,W,2);
+  x.strokeStyle='#40382e';x.lineWidth=6;x.strokeRect(40,40,W-80,H-80);
+  x.fillStyle='#40382e';x.textAlign='left';let y0=top;
+  if(pi===0){x.font=`500 30px ${sans}`;x.fillStyle='#8a7a62';x.fillText(`小昀的信・${ltDate(L)}`,M,190);x.fillStyle='#40382e';x.font=`700 58px ${serif}`;const tl=bfWrap(x,L.title||'',TW);tl.slice(0,2).forEach((t,i)=>x.fillText(t,M,280+i*74));y0=top0+(tl.length>1?74:0)}
+  x.font=`400 ${Lo.fs}px ${serif}`;x.fillStyle='#40382e';pages[pi].forEach((r,i)=>x.fillText(r,M,y0+i*Lo.lh+Lo.fs));
+  if(pi===pages.length-1){x.font=`700 40px ${serif}`;x.textAlign='right';x.fillText('小昀 Jessica',W-M,Math.min(bot+40,y0+pages[pi].length*Lo.lh+110))}
+  x.textAlign='center';x.font=`500 28px ${sans}`;x.fillStyle='#8a7a62';x.fillText(`荒謬樂園 ABSURD PARADISE 🌙${pages.length>1?`　${pi+1} / ${pages.length}`:''}`,W/2,H-110);
+  out.push(await new Promise(r=>c.toBlob(r,'image/png')))}
+ return out}
+async function ltSave(id,el){const L=(LT||[]).find(l=>l.id===id);if(!L)return;const o=el?.textContent;if(el)el.textContent='📸 準備圖片中……';let bl;try{bl=(await ltMakeImgs(L)).filter(Boolean)}finally{if(el)el.textContent=o}
+ if(!bl.length){status.textContent='圖片做不出來，請改用截圖。';return}
+ const files=bl.map((b,i)=>new File([b],`小昀的信-${ltDate(L).replace(/[\/: ]/g,'')}${bl.length>1?'-'+(i+1):''}.png`,{type:'image/png'}));
+ if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:L.title||'小昀的信'});return}catch(e){if(e.name==='AbortError')return}}
+ for(const f of files){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);await new Promise(r=>setTimeout(r,350))}
+ status.textContent=files.length>1?`信比較長，存成了 ${files.length} 張圖。`:'已存好這封信。'}
 function ltAskHTML(L,my){if(my)return `<p class="lt-q">✉️ 你的回應已經寄給小昀了${my.pick?`：「${esc(my.pick)}」`:''}</p>${my.note?`<p class="hint">「${esc(my.note)}」</p>`:''}<button class="link" onclick="ltReask(${L.id})">想改一下</button>`;
  return `<p class="lt-q">${esc(L.question||'你覺得呢？')}</p><div class="ropp">${(L.opts||[]).map((o,k)=>`<button class="chip" onclick="ltPick(this)" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
  <textarea id="ltnote" maxlength="300" placeholder="想多說一點也可以（選填）"></textarea>${cta('✉️ 回信給小昀',`await ltSend(${L.id})`)}`}
