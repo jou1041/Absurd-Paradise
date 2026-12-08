@@ -793,7 +793,7 @@ const NEED_SQL4='<section class="notice"><b>🔧 人生轉蛋機改裝中</b><p>
 let gTab='draw',gCur=null,gStage=0,gForm={cat:'music',tags:[],revealable:false,title:'',extra:'',reason:'',link:'',pi:0},gTop='',gEcho=null,gGuess=null;
 const cassSay=(t,extra)=>{const el=document.querySelector('.talk');if(el)el.outerHTML=talkHTML([['c',t],...(extra||[])])};
 const okLink=u=>/^https?:\/\//i.test(u||'');
-let gOff=new Set();const gFrom=x=>gOff.has(x?.id)?'🌟 小昀放的':'一位匿名居民放進來的';
+let gOff=new Set();const gFrom=x=>gOff.has(x?.id)?'🌟 小昀特製蛋':'一位匿名居民放進來的';
 async function gachaView(top){gTop=top;gOff=new Set(((await safe(db.rpc('fr_official',{p:park.id})))||[]).map(r=>typeof r==='string'?r:(r.fr_official||r.id)));
  const st=await db.rpc('fr_status',{p:park.id});if(st.error){if(missing(st.error)){app.innerHTML=top+NEED_SQL4;return}throw st.error}
  const s=st.data?.[0]||{draws_left:0,unseen:0,mine:0},inbox=(await safe(db.rpc('fr_inbox',{p:park.id})))||[],pend=inbox.filter(i=>i.kind==='reveal'&&i.status==='pending').length;
@@ -1570,7 +1570,7 @@ function copyTxt(t,el){const done=()=>{if(el){const o=el.textContent;el.textCont
 function shareInv(code,name){navigator.share?.({title:'荒謬樂園邀請',text:`來加入我的樂園「${name}」！邀請碼：${fmtCode(code)}`,url:joinLink(code)}).catch(()=>{})}
 function invitePanel(c){if(!c.code)return '<p class="hint">邀請碼還在準備中（需要執行資料庫更新 sql/2026-12-03d-park-lobby.sql）。</p>';
  return `<div class="invpanel"><p class="hint">把邀請碼傳給朋友，他就能進來。只有這座樂園的居民看得到這組碼。</p><div class="bigcode">${fmtCode(c.code)}</div><div class="row center"><button onclick="copyTxt('${c.code}',this)">📋 複製邀請碼</button><button onclick="copyTxt('${joinLink(c.code)}',this)">🔗 複製邀請連結</button>${navigator.share?`<button onclick="shareInv('${c.code}',lobbyCards.find(x=>x.id==='${c.id}')?.name)">📤 分享</button>`:''}</div>${c.is_owner?`<p class="hint">傳錯人了嗎？${btn('🔄 換一組新的邀請碼',`await lobbyRegen('${c.id}')`)}舊的那組會立刻失效。</p>`:''}</div>`}
-const PARK_OPTS=[['dd_stock','opt_dd_stock','🎰 白日夢販賣機：原廠庫存',`樂園提供的 ${typeof DD_BOX!=='undefined'?DD_BOX.length:64} 顆盲盒。關掉後，只會抽到居民投稿的白日夢。`],['fr_official','opt_fr_official','🥚 人生轉蛋機：小昀放的範本扭蛋','標示「🌟 小昀放的」那幾顆。關掉後，只會轉到居民自己放的扭蛋。']];
+const PARK_OPTS=[['dd_stock','opt_dd_stock','🎰 白日夢販賣機：原廠庫存',`樂園提供的 ${typeof DD_BOX!=='undefined'?DD_BOX.length:64} 顆盲盒。關掉後，只會抽到居民投稿的白日夢。`],['fr_official','opt_fr_official','🥚 人生轉蛋機：小昀特製蛋','標示「🌟 小昀特製蛋」那幾顆。關掉後，只會轉到居民自己放的扭蛋。']];
 async function parkOptLoad(id){const el=$('opt-'+id);if(!el)return;const r=await db.from('parks').select('opt_dd_stock,opt_fr_official').eq('id',id).single();
  if(r.error){el.innerHTML='<p class="hint">這個設定需要先執行資料庫更新 sql/2026-12-07g-park-defaults.sql。</p>';return}
  el.innerHTML=PARK_OPTS.map(([k,col,t,d])=>`<label class="opt"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" role="switch" ${r.data[col]!==false?'checked':''} onchange="run(()=>parkOptSet('${id}','${k}',this.checked))"><i class="sw" aria-hidden="true"></i></label>`).join('')}
@@ -1896,7 +1896,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-08g';
+const APP_BUILD='2026-12-08h';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
