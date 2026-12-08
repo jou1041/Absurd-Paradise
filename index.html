@@ -325,7 +325,7 @@ function toLobby(){leavePark();run(async()=>{park=null;await lobbyHome();scrollT
 function switchPark(id){if(!id||id===park?.id)return;leavePark();run(async()=>{await enter(id);scrollTo(0,0)})}
 function parkBar(where){const others=(lobbyCards||[]).filter(c=>c.id!==park?.id);document.body.classList.add('inpark');document.body.classList.toggle('onmap',!where);
  return `<nav class="parkbar" aria-label="樂園導覽">${where?`<button class="nb-back" onclick="go('map')" aria-label="回到樂園地圖">← 地圖</button>`:`<button class="nb-back" onclick="toLobby()" aria-label="回到大廳">← 大廳</button>`}<span class="pb-name"><small>荒謬樂園・${esc(park?.name||'')}</small>${where?esc(where):'樂園地圖'}</span>${where?'':`<span class="pb-brand">ABSURD PARADISE ${skyNow()==='night'?'🌙':'☀️'}</span>`}${others.length?`<label class="nb-sw" title="切換到其他樂園"><span aria-hidden="true">🔀</span><select aria-label="切換到其他樂園" onchange="switchPark(this.value)"><option value="">切換樂園</option>${others.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label>`:''}${where?`<button class="nb-icon" onclick="fbView(fac)" aria-label="意見回饋：告訴小昀這裡哪裡怪怪的" title="這裡怪怪的？告訴小昀">📮</button><button class="nb-icon" onclick="toLobby()" aria-label="回到大廳" title="回到大廳">🏠</button>`:`<button class="nb-icon mail-btn ${mailUnread()?'wig':''}" onclick="mailTipOff();mailView()" aria-label="信箱${mailUnread()?'，有 '+mailUnread()+' 封新的':''}" title="信箱">✉️${mailUnread()?`<b class="nbadge">${mailUnread()}</b>`:''}</button><button class="nb-icon pack-btn" onclick="togglePack()" aria-label="我的背包" title="我的背包">🎒</button>`}</nav>`}
-async function enter(id){parkLaws=null;try{localStorage.setItem('lastPark-'+user.id,id)}catch(e){};park=check(await db.from('parks').select('*').eq('id',id).single());if(!lobbyCards?.length)await lobbyLoad().catch(()=>{});await mailLoad();const nl=ltNextUnread();if(nl)letterView(nl);else if(introSeenN()<3){introBump();introView()}else{await show();scrollTo(0,0)}}
+async function enter(id){parkLaws=null;try{localStorage.setItem('lastPark-'+user.id,id)}catch(e){};park=check(await db.from('parks').select('*').eq('id',id).single());if(!lobbyCards?.length)await lobbyLoad().catch(()=>{});await mailLoad();const nl=(introSeenN()||LTR.size)?ltNextUnread():null;if(nl)letterView(nl);else if(introSeenN()<3){introBump();introView()}else{await show();scrollTo(0,0)}}
 
 // 賽車場維修中：只有管理員（小昀）可以進去測試。改成 false 就重新開放。
 const RACE_MAINT=true;
@@ -1905,7 +1905,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-08j';
+const APP_BUILD='2026-12-08k';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -1928,27 +1928,28 @@ function questHTML(){const q=questGet();if(q.closed)return '';const n=QUESTS.fil
 function cSeenGo(id,n){try{const sn=JSON.parse(localStorage.getItem('ap-cseen-'+user.id)||'{}');sn[id]=n;localStorage.setItem('ap-cseen-'+user.id,JSON.stringify(sn))}catch(e){}go('office')}
 
 // ===== 小昀的信箱：每日的信、意見回饋箱 =====
-let LT=null,fbMine=[],amAdmin=false,fbFrom=null;const FB_DAYS=3;
+let LT=null,LTR=new Set(),fbMine=[],amAdmin=false,fbFrom=null;const FB_DAYS=3;
 const FB_KIND=[['stuck','😵','卡住了'],['confused','🤔','看不懂'],['boring','😐','不太好玩'],['idea','💡','我有點子'],['love','💛','想誇一下']];
 const FB_ST={sent:['📨','已送到'],seen:['👀','小昀看過了'],replied:['💬','小昀回覆了'],fixed:['✅','已經改好了']};
 function lsJ(k,d){try{return JSON.parse(localStorage.getItem(k+user.id)||'null')??d}catch(e){return d}}
 function lsS(k,v){try{localStorage.setItem(k+user.id,JSON.stringify(v))}catch(e){}}
 async function mailLoad(){const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
- const [l,f,a]=await Promise.all([sv(db.from('letters').select('*').order('created_at',{ascending:false})),sv(db.from('feedback').select('*').order('created_at',{ascending:false})),sv(db.rpc('ap_is_admin'))]);
- LT=l||[];fbMine=f||[];amAdmin=a===true;try{await pcLoad()}catch(e){}}
-function ltRead(id){return lsJ('ap-lread-',[]).includes(id)}
-function ltMark(id){const r=lsJ('ap-lread-',[]);if(!r.includes(id)){r.push(id);lsS('ap-lread-',r)}}
+ const [l,f,a,rd]=await Promise.all([sv(db.from('letters').select('*').order('created_at',{ascending:false})),sv(db.from('feedback').select('*').order('created_at',{ascending:false})),sv(db.rpc('ap_is_admin')),sv(db.from('letter_reads').select('letter_id'))]);
+ LT=l||[];LTR=new Set((rd||[]).map(r=>r.letter_id));const loc=lsJ('ap-lread-',[]).filter(id=>!LTR.has(id)&&LT.some(x=>x.id===id));if(rd&&loc.length){loc.forEach(id=>LTR.add(id));safe(db.from('letter_reads').upsert(loc.map(id=>({letter_id:id})),{onConflict:'letter_id,user_id',ignoreDuplicates:true}))}fbMine=f||[];amAdmin=a===true;try{await pcLoad()}catch(e){}}
+function ltRead(id){return LTR.has(id)||lsJ('ap-lread-',[]).includes(id)}
+function ltMark(id){const r=lsJ('ap-lread-',[]);if(!r.includes(id)){r.push(id);lsS('ap-lread-',r)}if(!LTR.has(id)){LTR.add(id);safe(db.from('letter_reads').upsert({letter_id:id},{onConflict:'letter_id,user_id',ignoreDuplicates:true}))}}
 function fbNew(){const seen=lsJ('ap-fbseen-',{});return (fbMine||[]).filter(f=>f.replied_at&&seen[f.id]!==f.replied_at)}
 function mailUnread(){return (LT||[]).filter(l=>!ltRead(l.id)).length+fbNew().length+(typeof pcUnread==='function'?pcUnread():0)}
 function ltDate(L){const x=new Date(L.created_at||(L.day+'T00:00:00'));return `${x.getMonth()+1} 月 ${x.getDate()} 日 ${String(x.getHours()).padStart(2,'0')}:${String(x.getMinutes()).padStart(2,'0')}`}
-function ltNextUnread(){return (LT||[]).filter(l=>!ltRead(l.id)).slice(-1)[0]||null}
+function ltNextUnread(){const n=(LT||[])[0];return n&&!ltRead(n.id)?n:null}
+const ltOldUnread=()=>(LT||[]).slice(1).filter(l=>!ltRead(l.id)).length;
 function ltParas(t){return esc(t).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')}
 function letterView(L,again){fac=null;ltMark(L.id);const my=lsJ('ap-lreact-',{})[L.id];
  app.innerHTML=`<section class="letter"><small class="lt-k">小昀的信・${ltDate(L)}</small><h2>${esc(L.title)}</h2>${ltParas(L.body)}<p class="lt-sign"><b>小昀 Jessica</b></p>
  ${L.try_fac&&FAC[L.try_fac]?`<p class="center"><button class="lt-try" onclick="ltTry('${esc(L.try_fac)}')">🚶 ${esc(L.try_label||'去'+FAC[L.try_fac].name+'試試看')}</button></p>`:''}
  <div class="lt-ask" id="ltask">${ltAskHTML(L,my)}</div></section>
  <p class="center"><button class="soft" onclick="run(()=>ltSave(${L.id},this))">💾 儲存這封信</button></p>
- ${!again&&ltNextUnread()?`<p class="center"><button class="big lt-go" onclick="letterView(ltNextUnread())">讀下一封信 →</button></p><p class="center hint">小昀還寫了 ${(LT||[]).filter(l=>!ltRead(l.id)).length} 封信給你。<button class="link" onclick="introDone()">先走進樂園，晚點再看</button></p>`:`<p class="center"><button class="big lt-go" onclick="${again?'mailView()':'introDone()'}">${again?'← 回到信箱':'走進樂園 →'}</button></p>`}
+ <p class="center"><button class="big lt-go" onclick="${again?'mailView()':'introDone()'}">${again?'← 回到信箱':'走進樂園 →'}</button></p>${!again&&ltOldUnread()?`<p class="center hint">信箱裡還有 ${ltOldUnread()} 封以前的信，想看的時候隨時都在。<button class="link" onclick="mailView()">打開信箱</button></p>`:''}
  <p class="center"><button class="link" onclick="introView(true)">📜 也想再看一次〈給來到樂園的你〉</button></p>`;scrollTo(0,0)}
 function ltWrap(c,t,maxW){const tk=t.match(/[A-Za-z0-9'’.,!?\-]+ ?|[\s\S]/gu)||[],out=[];let line='';for(const w of tk){const tl=line+w;if(c.measureText(tl.trimEnd()).width>maxW&&line.trim()){if(w.length===1&&'，。、」』！？：；）〉～…'.includes(w)){out.push(tl);line='';continue}out.push(line.trimEnd());line=w.trimStart()}else line=tl}if(line)out.push(line);return out}
 // --- 把信存成 9:16 圖片（太長會自動分成好幾張） ---
