@@ -198,7 +198,7 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 .pc-k{font-size:11px;letter-spacing:3px;color:#9a8a70;margin:0 0 8px}.pcard-post h2{margin:0 80px 14px 0;font-size:22px}.pc-body{font-family:'Noto Serif TC',serif;font-size:17px;line-height:2;max-width:62%}.pc-sign{text-align:left;font-weight:700;margin-top:18px}
 @media(max-width:480px){.pcard-post{background-image:none}.pc-body{max-width:none}}
 @media(prefers-reduced-motion:reduce){.cer-seed,.cer-grow,.map .gcloud{animation:none}.cer-grow{transform:none}}
-.map .grow .dec{cursor:pointer}.map .grow .dec .gs{transition:transform .15s}.map .grow .dec:hover .gs{transform:translateY(-2px)}.map .grow.sky .cloud,.map .grow.sky .balloon{animation:drift 9s ease-in-out infinite}.map .grow.sky .balloon{animation-duration:7s}@keyframes drift{50%{transform:translate(8px,-3px)}}
+.map .grow .dec{cursor:pointer}.map .grow .dec .gs{transition:transform .15s}.map .grow .dec:hover .gs{transform:translateY(-2px)}.map .grow.sky .balloon{animation:drift 7s ease-in-out infinite}@keyframes drift{50%{transform:translate(8px,-3px)}}
 .mapside>*{margin:0 0 14px!important}.mapside .growcard{max-width:none;margin:0 0 14px;box-shadow:none;border-width:2px;padding:12px 14px}.mapside .growcard .gc-grid{grid-template-columns:repeat(2,1fr)}.mapside .gc-stage{font-size:18px}
 .gate{padding:14px 16px 12px}.gate h2{margin:4px 0 8px}
 @media(prefers-reduced-motion:reduce){.map .grow.sky .cloud,.map .grow.sky .balloon{animation:none}}
@@ -1896,7 +1896,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-08e';
+const APP_BUILD='2026-12-08f';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
