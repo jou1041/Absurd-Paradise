@@ -715,13 +715,13 @@ async function restView(top){restTopHTML=top;
  if(prev.error){if(missing(prev.error)){app.innerHTML=top+NEED_SQL;return}throw prev.error}
  const now=new Date().toISOString();check(await db.from('rest_presence').upsert({park_id:park.id,user_id:user.id,since:now,last_seen:now},{onConflict:'park_id,user_id'}));
  restT0=Date.now();restSince=now;restHere=0;restSaid={};
- app.innerHTML=`${top}<section class="rest"><h3 id="hereN">無所事事中……</h3><div id="bench" class="bench"></div><div id="menu"></div><p id="idle" class="hint"></p></section><section class="gmentry"><h3>🪨 石先生的五子棋角落</h3><p class="hint">反正都無所事事了，不如下一盤。石先生說他四億年來都在等這一刻。</p><p class="row"><button onclick="gmEnter('npc')">跟石先生下</button><button onclick="gmEnter('friends')">跟朋友下<span id="gmbadge"></span></button></p></section><section><h3>今天在這裡發生的事</h3><div id="acts" class="hint">還沒有。這很正常。</div></section><section id="trace"></section><details class="bin"><summary>🗑️ 腦袋裡掉出來的東西</summary><p class="hint">突然想到什麼可以丟進來，也可以什麼都不留下。只有你看得到，不會提醒、不會計數。</p><textarea id="binb" maxlength="1000"></textarea>${btn('丟進去',"const t=val('binb').trim();if(t){check(await db.from('private_notes').insert({author:user.id,body:t}));$('binb').value='';$('binok').textContent='丟進去了。'}")}<span id="binok" class="hint"></span></details><div id="invbox"></div>`;
+ app.innerHTML=`${top}<section class="rest"><h3 id="hereN">無所事事中……</h3><div id="bench" class="bench"></div><div id="menu"></div><p id="idle" class="hint"></p><p class="center"><button onclick="gmEnter(gmFriendTurn?'friends':'npc')">🪨 跟石先生下一盤五子棋<span id="gmbadge"></span></button></p></section><section id="actsec" hidden><h3>今天在這裡發生的事</h3><div id="acts" class="hint"></div></section><section id="trace"></section><details class="bin"><summary>🗑️ 腦袋裡掉出來的東西</summary><p class="hint">突然想到什麼可以丟進來，也可以什麼都不留下。只有你看得到，不會提醒、不會計數。</p><textarea id="binb" maxlength="1000"></textarea>${btn('丟進去',"const t=val('binb').trim();if(t){check(await db.from('private_notes').insert({author:user.id,body:t}));$('binb').value='';$('binok').textContent='丟進去了。'}")}<span id="binok" class="hint"></span></details><div id="invbox"></div>`;
  const h=new Date().getHours(),pl=prev.data?.last_seen;
  const lt=lawTalk('rest');if(lt&&Math.random()<.6){const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML(lt)}else if(h<5)stoneSay('late');else if(pl&&pl>=todayStart()&&Date.now()-new Date(pl)>120000&&Math.random()<.5)stoneSay('back');
  await restRefresh();inviteHTML().then(h=>{if($('invbox'))$('invbox').innerHTML=h}).catch(()=>{});
  restPoll=setInterval(()=>{if(!$('bench'))return stopRest();run(async()=>{await db.from('rest_presence').update({last_seen:new Date().toISOString()}).eq('park_id',park.id).eq('user_id',user.id);await restRefresh()})},15000);
  restClock=setInterval(()=>{const el=$('idle');if(!el)return stopRest();const s=Math.floor((Date.now()-restT0)/1000);el.textContent=`你已經無所事事了 ${s>=60?Math.floor(s/60)+' 分 ':''}${s%60} 秒。`;if(s===60)stoneSay('minute')},1000);
- safe(db.from('gomoku_games').select('black,white,moves').eq('park_id',park.id).eq('status','play')).then(L=>{const n=(L||[]).filter(g=>((g.moves||[]).length%2?g.white:g.black)===user.id).length;if(n&&$('gmbadge'))$('gmbadge').innerHTML=`<span class="badge">${n}</span>`});
+ safe(db.from('gomoku_games').select('black,white,moves').eq('park_id',park.id).eq('status','play')).then(L=>{const n=(L||[]).filter(g=>((g.moves||[]).length%2?g.white:g.black)===user.id).length;gmFriendTurn=n;if(n&&$('gmbadge'))$('gmbadge').innerHTML=` <span class="badge">朋友在等你 ${n}</span>`});
  if(gmWant){const t=gmWant;gmWant=null;gmEnter(t)}}
 async function restRefresh(){
  const [pres,acts,P]=await Promise.all([db.from('rest_presence').select('user_id,seat,since,last_seen').eq('park_id',park.id).then(check),db.from('rest_actions').select('*').eq('park_id',park.id).gte('created_at',todayStart()).order('created_at',{ascending:false}).limit(30).then(check),parkPeople()]);
@@ -732,12 +732,12 @@ async function restRefresh(){
  $('bench').innerHTML=here.map(p=>`<button class="sitter ${p.user_id===user.id?'me':''}" ${p.user_id===user.id?'disabled':`onclick="restMenu('${p.user_id}')"`}>${avatarSVG(P[p.user_id]?.avatar,64)}<small>${p.user_id===user.id?'你':esc(P[p.user_id]?.name)}</small></button>`).join('')+`<span class="sitter npc">${npcSVG('s',58)}<small>石先生</small></span>`;
  $('trace').innerHTML=left.length?`<h3>今天曾經來過的居民</h3>${left.map(p=>`<p class="ghost">${avatarSVG(P[p.user_id]?.avatar,36)} <b>${esc(P[p.user_id]?.name)}</b>　${ago(p.last_seen)}離開，${TRACES[[...p.user_id].reduce((n,c)=>n+c.charCodeAt(0),0)%TRACES.length]}</p>`).join('')}`:'';
  const txt=a=>{const x=ACTS[a.action]||['✨','對',' 做了點什麼'],f=a.from_user===user.id?'你':esc(P[a.from_user]?.name||'某人'),t=a.to_user===user.id?'你':esc(P[a.to_user]?.name||'某人');return `${x[0]} ${f} ${x[1]} ${t}${x[2]}　<small>${ago(a.created_at)}</small>`};
- if(acts.length)$('acts').innerHTML=acts.slice(0,10).map(a=>`<p class="${a.to_user===user.id?'tome':''}">${txt(a)}</p>`).join('');
+ if(acts.length&&$('actsec'))$('actsec').hidden=false;if(acts.length)$('acts').innerHTML=acts.slice(0,10).map(a=>`<p class="${a.to_user===user.id?'tome':''}">${txt(a)}</p>`).join('');
  const fresh=acts.find(a=>a.to_user===user.id&&a.created_at>restSince&&!restSaid[a.id]);
  if(fresh){restSaid[fresh.id]=1;stoneSay(fresh.action in STONE?fresh.action:'seat',[['b',`${P[fresh.from_user]?.name||'有人'}${ACTS[fresh.action]?.[1]||''}你${ACTS[fresh.action]?.[2]||''}！！好溫暖！！`]])}
  else if(here.length!==restHere&&restHere){if(here.length===2)stoneSay('two');else if(here.length>=3)stoneSay('three')}
  restHere=here.length}
-function restMenu(u){$('menu').innerHTML=`<div class="acts">${Object.entries(ACTS).map(([k,x])=>`<button onclick="run(()=>restAct('${u}','${k}'))">${x[0]} ${k==='seat'?'坐到旁邊':k==='water'?'遞一杯水':k==='blanket'?'蓋毯子':k==='umbrella'?'撐傘':'一起看天空'}</button>`).join('')}</div>`}
+function restMenu(u){$('menu').innerHTML=`<div class="acts">${Object.entries(ACTS).filter(([k])=>k==='seat'||k==='water').map(([k,x])=>`<button onclick="run(()=>restAct('${u}','${k}'))">${x[0]} ${k==='seat'?'坐到旁邊':k==='water'?'遞一杯水':k==='blanket'?'蓋毯子':k==='umbrella'?'撐傘':'一起看天空'}</button>`).join('')}</div>`}
 async function restAct(u,k){check(await db.from('rest_actions').insert({park_id:park.id,to_user:u,action:k}));
  if(k==='seat'){const p=check(await db.from('rest_presence').select('seat').eq('park_id',park.id).eq('user_id',u).maybeSingle());check(await db.from('rest_presence').update({seat:p?.seat??0,last_seen:new Date().toISOString()}).eq('park_id',park.id).eq('user_id',user.id))}
  $('menu').innerHTML='';restSince=new Date().toISOString();await restRefresh();stoneSay(k)}
@@ -1919,7 +1919,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-09c';
+const APP_BUILD='2026-12-09d';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2074,7 +2074,7 @@ function mailTip(){if(mailTipSeen()||!document.querySelector('.map')||!document.
 
 // ===== 石先生的五子棋館 =====
 const GM_SAY={start:['你先。我是石頭，我不急。','請。本館規則只有一條：不能把館長拿去下。','我下了四億年，但每一局都還是第一次。'],think:['嗯……','讓我想想。石頭想事情比較慢。','這一手我考慮了大約一個地質年代。','你下得很好。我是說，以人類來說。'],block:['這裡不行。','擋一下。沒有惡意，只是石頭天性。','你差點就贏了。差點。'],win:['我贏了。請不要難過，我比你多練了四億年。','五顆。抱歉，石頭不會放水，水會自己流走。'],lose:['你贏了。石頭不會難過，只會慢慢風化。','恭喜。我會把這一局刻在我身上，用大約一萬年。'],draw:['平手。這是本館最常見的結局。']};
-let gmIn=false,gmWant=null,restTopHTML='',gmTab='npc',gmNpc=null,gmPick=null,gmSay='',gmGame=null,gmList=null,gmPeople=null,gmPoll=null;
+let gmFriendTurn=0,gmIn=false,gmWant=null,restTopHTML='',gmTab='npc',gmNpc=null,gmPick=null,gmSay='',gmGame=null,gmList=null,gmPeople=null,gmPoll=null;
 const gmBoard=mv=>{const b=new Array(225).fill(0);(mv||[]).forEach((c,i)=>b[c]=i%2?2:1);return b};
 function gmLine(b,c){const me=b[c];if(!me)return null;for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){let L=[c];for(const k of [1,-1]){let x=c%15+dx*k,y=Math.floor(c/15)+dy*k;while(x>=0&&x<15&&y>=0&&y<15&&b[y*15+x]===me){L.push(y*15+x);x+=dx*k;y+=dy*k}}if(L.length>=5)return L}return null}
 function gmEval(b,c,me){let sc=0;for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){let n=1,open=0;for(const k of [1,-1]){let x=c%15+dx*k,y=Math.floor(c/15)+dy*k;while(x>=0&&x<15&&y>=0&&y<15&&b[y*15+x]===me){n++;x+=dx*k;y+=dy*k}if(x>=0&&x<15&&y>=0&&y<15&&b[y*15+x]===0)open++}
