@@ -220,6 +220,26 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 @media(prefers-reduced-motion:reduce){.wc-ghost{animation:none}}
 @media(max-width:899px){.mapgrid{display:flex!important;flex-direction:column;gap:14px}.mapgrid>.mapside{display:contents}.mapside>*{order:3;margin:0!important}.mapside>.wcard{order:0}.mapside>.hint1{order:1}.mapgrid>.mapbox{order:2}}
 .gc-cert{font-style:normal;font-size:10px;border:1px solid #a99a7c;border-radius:8px;padding:0 5px;margin-left:4px;color:#75644f;vertical-align:middle}.cer-deadpan{font-weight:700;color:#5d5444}.asign{cursor:help}.gmwrap{max-width:620px;margin:0 auto}.gmb{display:block;width:100%;max-width:600px;margin:8px auto;touch-action:manipulation;border:3px solid #40382e;border-radius:16px}.gmb.on{cursor:pointer}.gmsay{background:#fffaf0;border:2px solid #40382e;border-radius:14px;padding:10px 14px;margin:8px 0}.gmsay b{display:block;font-size:13px;color:#7a6f5d}.gmturn{color:#c0392b}#gmopp{min-width:160px}.glcard{background:#fffaf0;border:2px solid #40382e;border-radius:15px;padding:10px 14px;margin:0 0 12px}.glcard h3{margin:2px 0 6px}.glcard p{margin:4px 0}.glcard small{color:#7a6f5d}.landed{font-size:14px;color:#5d5444;margin:6px 0}.landed .lnew{background:#fff3c4;border-radius:6px;padding:0 4px}.frag.xy{position:relative;background:#fffaf0;box-shadow:0 0 0 3px #f3d98b,0 0 0 6px #40382e}.frag.xy .fc-head small{font-weight:700;color:#7a5a10}.xy-seal{position:absolute;top:40px;right:14px;width:46px;height:46px;border-radius:50%;background:#b8453a;color:#fbe9d0;font:900 22px/46px 'Noto Serif TC',serif;text-align:center;font-style:normal;transform:rotate(-12deg);box-shadow:0 0 0 3px #e0a090 inset,0 2px 0 #8c2f27}.frag.xy .fc-title{padding-right:56px}.frag.xy .fc-body>b{color:#b07f12}.xy-sign{text-align:right;font-family:'Noto Serif TC',serif;font-weight:700;color:#7a5a10;margin-top:-4px}.egg.xy span{position:relative;border-color:#f3d98b;box-shadow:0 0 0 3px #d4a72c,0 0 18px 4px rgba(240,201,74,.7);background:linear-gradient(#f3d98b 50%,#fffaf0 50%)}.xy-wax{position:absolute;right:-8px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:#b8453a;color:#fbe9d0;font:900 13px/24px serif;font-style:normal;text-align:center}.egg.xy small{color:#f3d98b;font-weight:700}.bld .lbl rect{transition:fill .15s}.bld:hover .lbl rect,.bld:focus .lbl rect{fill:#fffaf0}.maintbox{text-align:center;background:#fbf3d6;border:3px solid #40382e;padding:0 0 4px;overflow:hidden}.maintbox h2{margin:4px 0}.maintbox p{margin:8px 16px}.maint-ico{font-size:52px;margin:10px 0 0!important}.maint-tape{height:18px;background:repeating-linear-gradient(-45deg,#f0c94a 0 16px,#40382e 16px 32px)}.gedit{border-top:2px dashed #a99a7c;margin-top:8px;padding-top:4px}.gedit label{display:block;font-weight:700;margin-top:10px}.gedit label input,.gedit label textarea{display:block;width:95%;font-weight:400}.gedit .lbl{font-weight:700;margin:12px 0 4px}.pushcard{background:#fffaf0;border:2px solid #40382e;border-radius:15px;padding:10px 14px;margin:0 0 12px}.pushcard h3{margin:2px 0 6px;font-size:16px}.pushcard ol{margin:4px 0 6px;padding-left:22px}.pushcard li{margin:3px 0}.pushcard .row{gap:8px;margin:6px 0 2px}
+.map.art .bld.art:hover>g,.map.art .bld.art:focus>g{filter:none}.map.art .hov{opacity:0;transition:opacity .2s}.map.art .bld.art:hover .hov,.map.art .bld.art:focus .hov{opacity:.2}.map.art .bld.art:focus-visible .hov{opacity:.3}
+.map.art .fx-ring{animation:fxring 2.4s ease-in-out infinite}@keyframes fxring{50%{opacity:.15}}
+.map.art .cpuff{animation:cbreath 16s ease-in-out infinite}@keyframes cbreath{50%{transform:translate(var(--dx),var(--dy))}}
+.map.art .cshift{opacity:0;animation:cshift 22s ease-in-out infinite}@keyframes cshift{50%{opacity:.85}}
+.map.art .cdrift{animation:cdrift 30s ease-in-out infinite}@keyframes cdrift{25%{transform:translate(18px,-4px)}75%{transform:translate(-16px,3px)}}
+.map.art .cbob{animation:cdrift 24s ease-in-out infinite}
+.map.art .bbob{animation:bbob 6s ease-in-out infinite}@keyframes bbob{50%{transform:translateY(-7px)}}
+.map.art .bdrift{animation:cdrift 40s ease-in-out infinite}
+.map.art .lsway{transform-box:fill-box;transform-origin:50% 0;animation:lsway 4s ease-in-out infinite}@keyframes lsway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.map.art .lsway .lglow{animation:fxring 3s ease-in-out infinite}
+.map.art .skyl{animation:skyl 12s linear infinite;opacity:0}@keyframes skyl{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(-160px);opacity:0}}
+.map.art .mote{animation:mote 6s linear infinite;opacity:0}@keyframes mote{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(46px);opacity:0}}
+.map.art .petal{animation:petal 9s linear infinite;opacity:0}@keyframes petal{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}100%{transform:translate(30px,90px);opacity:0}}
+.map.art .bfly{animation:bfly 7s ease-in-out infinite}@keyframes bfly{25%{transform:translate(20px,-12px)}50%{transform:translate(36px,4px)}75%{transform:translate(12px,10px)}}
+.map.art .ffly{animation:ffly 5s ease-in-out infinite}@keyframes ffly{0%,100%{transform:translate(0,0);opacity:.2}50%{transform:translate(10px,-14px);opacity:1}}
+.map.art .bwave{animation:fxring 2.2s ease-in-out infinite}.map.art .fglow{animation:fxring 4s ease-in-out infinite}
+.map.art .fsway{transform-box:fill-box;transform-origin:50% 100%;animation:fsway 5s ease-in-out infinite}@keyframes fsway{0%,100%{transform:skewX(-3deg)}50%{transform:skewX(3deg)}}
+.map.art .tw{animation:twinkle 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.map.art *{animation:none!important}.map.art .skyl,.map.art .mote,.map.art .petal,.map.art .cshift{opacity:0}}
+.glv{display:grid;gap:6px}.glv-i{display:flex;gap:8px;align-items:flex-start;line-height:1.35}.glv-i.zero{opacity:.55}.glv-e{font-size:20px;width:26px;text-align:center}.glv-i small{color:#75644f}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -1527,9 +1547,8 @@ function landScene(L){const t=(x,y,c='g')=>treeSVG(x,y,c,.6);
  glow:`<path d="M96 14a10 10 0 1 0 8 16a8 8 0 1 1 -8 -16z" fill="#ffe7a0"/>${[28,60,92].map(x=>`<path d="M${x} 66V40" stroke="#40382e" stroke-width="3"/><rect x="${x-6}" y="30" width="12" height="12" rx="3" fill="#ffd77a" stroke="#40382e" stroke-width="2"/><circle cx="${x}" cy="36" r="12" fill="#ffd77a" opacity=".3"/>`).join('')}`,
  sky:`${[[30,30],[84,22]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M-14 -6a8 8 0 0 1 8 -9a10 10 0 0 1 17 2a7 7 0 0 1 3 12h-26z" fill="#fffdf7" stroke="#40382e" stroke-width="2"/>`).join('')}<path d="M52 56a11 13 0 1 1 22 0q-3 9 -11 14q-8 -5 -11 -14z" fill="#e8c66d" stroke="#40382e" stroke-width="2"/>`}[L.id];
  return `<svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><rect width="120" height="80" rx="12" fill="${L.bg}"/><rect y="62" width="120" height="18" fill="${L.id==='glow'?'#566f62':'#bad79c'}"/>${sc}</svg>`}
-function landsHTML(){const P={};GROW.forEach(g=>P[g.user_id]=g.name||'某位居民');
- return `<section class="sidecard lands"><h3>🍃 樂園的樣子</h3><div class="lands-row">${LANDS.map(L=>{const it=GROW.filter(g=>L.k.includes(g.kind)),ok=it.length>=L.need,who=[...new Set(it.map(g=>P[g.user_id]))];
-  return `<button class="land ${ok?'':'locked'}" onclick="landTip('${L.id}')" title="${esc(L.n)}">${landScene(L)}<b>${L.i} ${L.n}</b><small>${ok?`${who.slice(0,2).map(esc).join('、')}${who.length>2?` 等 ${who.length} 人`:''}一起打造`:`還差 ${L.need-it.length} 個${L.id==='grove'?'扭蛋':L.id==='lake'?'今日一題':L.id==='glow'?'早餐或宵夜':'白日夢'}`}</small></button>`}).join('')}</div></section>`}
+function landsHTML(){const c={};GKIND.forEach(k=>c[k]=0);GROW.forEach(g=>c[g.kind]!==undefined&&c[g.kind]++);
+ return `<section class="sidecard lands"><h3>🍃 樂園的樣子</h3><div class="glv">${GKIND.map(k=>{const n=c[k],t=gTier(n),nx=GTIER[t+1];return `<div class="glv-i ${n?'':'zero'}"><span class="glv-e">${GK[k][0]}</span><span><b>${n?GTNAME[k][t]:GK[k][1]}</b> <small>${n}</small><br><small class="hint">${nx?`再 ${nx-n} ${GTWHAT[k]} → ${GTNAME[k][t+1]}`:'已經是最美的樣子了'}</small></span></div>`}).join('')}</div></section>`}
 function landTip(id){const L=LANDS.find(x=>x.id===id),it=GROW.filter(g=>L.k.includes(g.kind));const P=[...new Set(it.map(g=>g.name||'某位居民'))];status.textContent=it.length>=L.need?`${L.n}：由 ${P.join('、')} 一起打造，目前有 ${it.length} 樣東西。`:`${L.n}還在長大，再 ${L.need-it.length} 次分享就會完成。`}
 function welcomeCard(people,sky){const today=GROW.filter(g=>Date.now()-new Date(g.at).getTime()<864e5).length;
  return `<section class="wcard"><div class="wc-top"><div class="wc-ghost">${ghostSVG(64)}</div><div><h2>歡迎回到 ${esc(park.name)} ${sky==='night'?'🌙':sky==='dusk'?'🌇':sky==='dawn'?'🌅':'☀️'}</h2><p>${today?`今天樂園又多了 ${today} 樣沒什麼用、但很好看的東西。`:'今天的樂園很安靜。許願池管理員（已故）表示這樣也很好。'}</p></div></div><div class="wc-people">${people.slice(0,8).map(p=>`<span title="${esc(p.profiles?.name)}">${avatarSVG(p.profiles?.avatar,30)}</span>`).join('')}<small>${people.length} 位居民</small></div></section>`}
@@ -1541,7 +1560,7 @@ function footprints(friends,people){const P={};(people||[]).forEach(p=>P[p.user_
  return `<section class="feed fp"><h3>👣 朋友的足跡</h3>${all.map(e=>`<button class="feeditem" onclick="${e.k==='map'?'':`go('${e.k}')`}">${avatarSVG(e.av,30)}<span><b>${esc(e.name)}</b> ${esc(e.t)}<small>${relT(e.at)}</small></span></button>`).join('')}</section>`}
 function bldScale(y){return innerWidth<640?1:Math.round((0.84+Math.max(0,Math.min(1,(y-190)/620))*0.24)*100)/100}
 function fgLeaves(W,H,sky){const c=sky==='night'?['#2c4637','#365443']:['#5d8a54','#6f9e64'],clump=(x,y,f)=>`<g transform="translate(${x} ${y}) scale(${f} 1)" stroke="#40382e" stroke-width="3" stroke-linejoin="round"><path d="M0 40C-10 0 10 -40 60 -60C50 -20 40 10 0 40z" fill="${c[0]}"/><path d="M-10 40C-40 0 -30 -50 10 -80C20 -40 20 0 -10 40z" fill="${c[1]}"/><path d="M20 40C30 0 70 -10 110 -10C90 20 60 40 20 40z" fill="${c[1]}"/><path d="M12 30Q30 -20 54 -52M-4 30Q-14 -20 6 -70" fill="none" stroke-width="2" opacity=".35"/></g>`;return `<g pointer-events="none">${clump(-10,H-24,1.1)}${clump(W+10,H-24,-1.1)}</g>`}
-function mapSVG(resting=[],st={},friends=[]){const P=innerWidth<640,sky=skyNow(),[bg,road,tree]=SKY[sky],W=P?600:1000,H=P?1760:900,pos=k=>P?(POS_P[k]||[BLD[k][0]*.6,BLD[k][1]*1.8]):(DPOS[k]||[BLD[k][0],BLD[k][1]]);
+function mapSVG0(resting=[],st={},friends=[]){const P=innerWidth<640,sky=skyNow(),[bg,road,tree]=SKY[sky],W=P?600:1000,H=P?1760:900,pos=k=>P?(POS_P[k]||[BLD[k][0]*.6,BLD[k][1]*1.8]):(DPOS[k]||[BLD[k][0],BLD[k][1]]);
  const roads=P?'M40 330H560M40 660H560M40 990H560M40 1320H560M300 330V1440':Object.keys(DPOS).filter(k=>BLD[k]).map(k=>{const [x,y]=DPOS[k];return `M${PLAZA[0]} ${PLAZA[1]}Q${(x+PLAZA[0])/2+(x<PLAZA[0]?-40:x>PLAZA[0]?40:0)} ${(y+PLAZA[1])/2} ${x} ${y+8}`}).join('');
  const trees='';
  const stars=sky==='night'?Array.from({length:22},(_,i)=>`<circle class="star" style="animation-delay:${(i%7)*.4}s" cx="${(i*137)%W}" cy="${(i*71)%H}" r="${i%3?1.6:2.4}" fill="#fff6c8"/>`).join(''):'';
@@ -1549,6 +1568,148 @@ function mapSVG(resting=[],st={},friends=[]){const P=innerWidth<640,sky=skyNow()
  const SH=P?160:120,gl=growLayer(P,W,H,pos),I=ISL[sky];
  const VC=sky==='night'?'#0b1020':'#3a3226',VO=sky==='night'?.55:.16,HZ=SKYBAND[sky];
  return `<svg class="map ${sky}" viewBox="0 0 ${W} ${H+SH}" role="group" aria-label="樂園地圖"><defs><linearGradient id="mhaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${HZ}" stop-opacity="${sky==='night'?.32:.42}"/><stop offset="1" stop-color="${HZ}" stop-opacity="0"/></linearGradient><radialGradient id="mvig" cx="${PLAZA[0]/W}" cy="${P?.5:PLAZA[1]/H}" r="${P?.9:.75}"><stop offset=".55" stop-color="${VC}" stop-opacity="0"/><stop offset="1" stop-color="${VC}" stop-opacity="${VO}"/></radialGradient></defs><rect width="${W}" height="${H+SH}" rx="28" fill="${I.water}"/><rect width="${W}" height="${SH+40}" rx="28" fill="${SKYBAND[sky]}"/>${skyDeco(sky,W,SH)}${GROW.some(g=>g.kind==='cloud')?'':`<g opacity=".9">${[[W*.22,52],[W*.5,40],[W*.74,60]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-18 -10a10 10 0 0 1 10 -12a12 12 0 0 1 22 2a9 9 0 0 1 4 16h-34a8 8 0 0 1 -2 -6z" fill="#fffdf7" stroke="#40382e" stroke-width="2.5"/></g>`).join('')}</g>`}${gl.sky}<g transform="translate(0 ${SH})">${islandBase(P,W,H,sky)}${stars}${P?'':moundsSVG(sky)}<path d="${roads}" fill="none" stroke="#40382e" stroke-width="${P?36:54}" stroke-linecap="round" stroke-linejoin="round" opacity=".18"/><path d="${roads}" fill="none" stroke="${I.path}" stroke-width="${P?30:46}" stroke-linecap="round" stroke-linejoin="round"/>${P?'':plazaSVG(sky)}${landmarks(P,sky)}${trees}${gl.ground}${Object.entries(BLD).sort((a,b)=>pos(a[0])[1]-pos(b[0])[1]).map(([k,[,,g]],bi,arr)=>{const [x,y]=pos(k),sc=bldScale(y),haze=!P&&y<300&&(arr[bi+1]?pos(arr[bi+1][0])[1]>=300:true)?`<rect width="${W}" height="380" fill="url(#mhaze)" pointer-events="none"/>`:'';return `<g class="bld" tabindex="0" role="button" aria-label="${FAC[k].name}" onclick="go('${k}')" onkeydown="if(event.key==='Enter')go('${k}')"><g transform="translate(${x} ${y}) scale(${sc})" stroke="#40382e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="-100" y="-180" width="200" height="200" fill="transparent" stroke="none"/>${sky==='night'&&k==='night'?'<ellipse cx="0" cy="-50" rx="120" ry="90" fill="#ffd96b" opacity=".28" stroke="none"/><ellipse cx="0" cy="-50" rx="70" ry="54" fill="#ffd96b" opacity=".22" stroke="none"/>':''}${g}${bldFx(k,st)}${k==='race'&&RACE_MAINT?MAINT_SVG:''}${k==='rest'?resting.slice(0,4).map((a,i)=>`<g transform="translate(${-62+i*34} -96)">${avatarSVG(a,48)}</g>`).join(''):''}${(byFac[k]||[]).slice(0,3).map((f,i)=>`<g transform="translate(${k==='rest'?-118-i*34:74+i*26} -32)"><g class="visitor" style="animation-delay:${i*.5}s"><title>${esc(f.name)}・${relT(f.at)}來過</title>${avatarSVG(f.avatar,40)}</g></g>`).join('')}</g>${SIGN(x,y+18,FAC[k].name,0,P)}${(byFac[k]||[]).length?`<text x="${x}" y="${y+(P?92:78)}" text-anchor="middle" font-size="${P?24:16}" fill="${sky==='night'?'#fff6c8':'#5d5444'}">${esc(byFac[k][0].name)}${byFac[k].length>1?` 等 ${byFac[k].length} 人`:''}・${relT(byFac[k][0].at)}來過</text>`:''}</g>${haze}`}).join('')}<rect x="-20" y="-20" width="${W+40}" height="${H+40}" fill="url(#mvig)" pointer-events="none"/>${P?'':fgLeaves(W,H,sky)}</g></svg>`}
+// ===== 插畫地圖＋層次成長（2026-12-10） =====
+// 每張圖的座標都是原圖像素。b：建築可點範圍 [x,y,w,h]，lb：名牌位置（可省略，預設在建築下方）
+const MART={
+ d_day:{W:1536,H:1024,u:1,
+  b:{factory:[310,90,230,190],daydream:[680,60,220,190],observe:[985,80,245,195],gacha:[265,300,215,190],race:[590,280,330,150,652,424],cafe:[1010,320,250,170],rest:[110,540,230,180],night:[620,620,210,200],office:[960,540,190,190]},
+  ghost:[765,470],z:{tree:[232,330,92,40],flower:[1222,768,132,52],lamp:[1362,552,102,44]},obs:[1312,318],
+  cloud:[[175,52],[1420,88],[150,945],[1392,945],[560,978]],balloon:[[340,40],[1110,32],[42,215],[1496,262],[985,24]],
+  lantern:[[[24,118],[300,96]],[[1236,150],[1530,128]],[[30,830],[300,846]],[[1250,836],[1530,820]]],rain:[1400,200,170]},
+ d_night:{W:1536,H:1024,u:1,
+  b:{factory:[340,110,190,155],daydream:[700,65,160,195],observe:[960,95,175,175],gacha:[325,295,140,185],race:[635,285,265,120,668,408],cafe:[1020,290,180,185],rest:[380,560,190,130],night:[655,600,230,180],office:[960,510,200,170]},
+  ghost:[765,452],z:{tree:[232,310,106,50],flower:[1340,590,106,50],lamp:[182,590,106,50]},obs:[1300,312],
+  cloud:[[310,42],[1250,36],[110,790],[1450,730],[130,965]],balloon:[[610,36],[1480,280],[40,330],[1180,30],[430,30]],
+  lantern:[[[40,190],[270,160]],[[1270,190],[1520,210]],[[20,760],[230,790]],[[1330,780],[1530,760]]],rain:[170,250,150]},
+ m_day:{W:941,H:1672,u:1.35,
+  b:{factory:[100,290,200,180],daydream:[400,220,160,230,480,160],observe:[700,300,170,190],gacha:[75,560,195,200],race:[330,570,280,170,470,572],cafe:[670,560,230,220,690,752],rest:[100,920,260,190],night:[360,1080,240,190],office:[640,970,210,180]},
+  ghost:[475,800],z:{tree:[330,540,112,38],flower:[222,852,82,36],lamp:[790,895,118,44,1]},obs:[610,520],
+  cloud:[[190,70],[730,58],[480,150],[150,1540],[800,1570]],balloon:[[560,40],[330,120],[880,262],[90,205],[650,175]],
+  lantern:[[[30,40],[380,22]],[[560,232],[930,205]],[[20,1440],[320,1470]],[[620,1450],[930,1420]]],rain:[720,250,190]},
+ m_night:{W:941,H:1672,u:1.35,
+  b:{factory:[135,300,155,170],daydream:[420,280,140,180,490,222],observe:[680,310,150,170],gacha:[80,560,135,175],race:[360,550,230,150,475,552],cafe:[700,540,190,210],rest:[100,930,190,120],night:[355,970,220,160],office:[665,900,215,200]},
+  ghost:[475,765],z:{tree:[330,540,98,38],flower:[680,1190,118,48],lamp:[220,1210,128,52,1]},obs:[650,540],
+  cloud:[[160,262],[560,40],[880,140],[130,1430],[820,1505]],balloon:[[300,40],[860,302],[60,330],[700,60],[460,210]],
+  lantern:[[[30,30],[330,60]],[[560,250],[930,230]],[[20,1360],[300,1390]],[[640,1370],[930,1340]]],rain:[300,250,170]}
+};
+const GKIND=['cloud','tree','flower','lamp','lantern','balloon'];
+const GTIER=[0,1,4,10,20,40];
+const GTNAME={cloud:['','小雲','雲群','彩雲','會聚散的流光雲','夢之霞'],tree:['','小樹苗','樹叢','四季樹林','落花樹林','故事樹'],flower:['','花苞','花叢','彩色花帶','會發光的花田','隨風起伏的花海'],lamp:['','路燈','燈串','彩色燈串','螢火蟲燈林','流光燈河'],lantern:['','燈籠','燈籠串','彩紙燈籠','會呼吸的燈籠','天燈'],balloon:['','熱氣球','熱氣球隊','彩繪熱氣球','環遊的熱氣球隊','旗艦熱氣球']};
+const GTWHAT={cloud:'個白日夢',tree:'顆扭蛋',flower:'個今日一題',lamp:'份早餐',lantern:'份宵夜',balloon:'個實現的白日夢'};
+const gTier=n=>{let t=0;GTIER.forEach((v,i)=>{if(i&&n>=v)t=i});return t};
+const grnd=s=>{let x=Math.sin(s*12.9898+78.233)*43758.5453;return x-Math.floor(x)};
+const f1=v=>Math.round(v*10)/10;
+function mKey(){const P=innerWidth<640,s=skyNow();return (P?'m_':'d_')+(s==='night'?'night':'day')}
+function zonePts(z,N,seed=0){const [cx,cy,rx,ry]=z,out=[];for(let i=0;i<N;i++){const r=Math.sqrt((i+.5)/N),a=i*2.39996+seed;out.push([cx+rx*.88*r*Math.cos(a),cy+ry*.8*r*Math.sin(a)])}return out.sort((a,b)=>a[1]-b[1])}
+function gNames(arr){const n=[...new Set(arr.map(g=>g.name||'某位居民'))];return n.slice(0,4).join('、')+(n.length>4?` 等 ${n.length} 人`:'')}
+function gDec(txt){GDEC.push({txt});return GDEC.length-1}
+const gHit=(i,label)=>`onclick="growTip(event,${i})" tabindex="0" role="button" aria-label="${esc(label)}"`;
+// --- 雲 ---
+const PUFF=[[[0,0,1],[-1.1,.25,.7],[1.1,.3,.75],[-.4,-.5,.75],[.5,-.45,.7]],[[0,0,1],[-1.3,.3,.6],[1.2,.2,.8],[.3,-.6,.7]],[[0,0,.9],[-.9,.2,.8],[.9,.25,.65],[0,-.55,.75],[1.6,.35,.5]],[[0,0,1],[1,.1,.9],[-.8,.3,.6],[.5,-.6,.65]],[[0,.1,.85],[-1,0,.7],[1,.15,.7],[-.3,-.5,.6],[.45,-.55,.6],[1.7,.35,.45]]];
+const CPAL={day:[['#ffffff','#dbe5f0']],night:[['#cdc6ec','#8c85bf']],tday:[['#fff3e8','#f4b9a0'],['#fff1f7','#eba9c6'],['#f5f0ff','#b9aae8'],['#effff8','#a2d8c3'],['#fffaea','#efcd78']],tnight:[['#f1c3d5','#8c72b6'],['#f6cfb6','#9873a4'],['#cdc2f4','#6c63b0'],['#bde4da','#5c7ca4'],['#f4dda2','#8873a6']]};
+function puffSVG(shape,r,pal,extra=''){const S=PUFF[shape%PUFF.length];const c=(dy,f)=>S.map(([x,y,k])=>`<circle cx="${f1(x*r)}" cy="${f1(y*r+dy)}" r="${f1(k*r)}" fill="${f}"/>`).join('');
+ return `<g>${c(0,pal[1])}${c(-r*.16,pal[0])}<ellipse cx="${f1(-r*.35)}" cy="${f1(-r*.55)}" rx="${f1(r*.3)}" ry="${f1(r*.14)}" fill="#fff" opacity=".55"/>${extra}</g>`}
+function gClouds(M,arr,night){const n=arr.length;if(!n)return '';const t=gTier(n),u=M.u,slots=M.cloud;let out='';
+ const groups=t<2?0:Math.min(5,Math.floor(n/4)),singles=t<2?Math.min(n,3):Math.min(3,n-groups*4);
+ const base=CPAL.day[0],tp=CPAL.tday;
+ for(let g=0;g<groups;g++){const [x,y]=slots[g],mem=arr.slice(g*4,g*4+4),pal=t>=3?tp[g%5]:base,pal2=tp[(g+2)%5],R=30*u;
+  const parts=[[0,0,1.15,g],[-1.9,.35,.8,g+1],[1.9,.3,.85,g+2],[-.9,-.8,.7,g+3],[1,-.75,.7,g+4]].slice(0,t>=4?5:4);
+  const body=parts.map(([dx,dy,k,s],i)=>`<g class="cpuff" style="--dx:${f1(dx*R*.35)}px;--dy:${f1(dy*R*.25)}px;animation-delay:${-(i*2.3+g*1.7)}s"><g transform="translate(${f1(dx*R)} ${f1(dy*R)})">${puffSVG(s,R*k,pal)}${t>=4?`<g class="cshift" style="animation-delay:${-g*4}s">${puffSVG(s,R*k,pal2)}</g>`:''}</g></g>`).join('');
+  const motes=t>=5?Array.from({length:5},(_,i)=>`<circle class="mote" cx="${f1((i-2)*R*.8)}" cy="${f1(R*.6)}" r="${f1(2.4*u)}" fill="${night?'#fff6c8':'#fff'}" style="animation-delay:${-i*1.3-g}s"/>`).join(''):'';
+  const i=gDec(`${t>=5?'🌈':'☁️'} ${GTNAME.cloud[t]}：${gNames(mem)} 的白日夢聚在一起`);
+  out+=`<g class="dec gcl" transform="translate(${x} ${y})" ${gHit(i,GTNAME.cloud[t])}><g class="${t>=4?'cdrift':''}" style="animation-delay:${-g*5}s"><ellipse cx="0" cy="${f1(R*1.05)}" rx="${f1(R*2.6)}" ry="${f1(R*.25)}" fill="${night?'#1b1d3a':'#7d93ad'}" opacity=".12"/>${body}${motes}</g></g>`}
+ for(let s=0;s<singles;s++){const k=groups+s,slot=slots[k%slots.length],off=k>=slots.length?[60*u,24*u]:[0,0],g=arr[groups*4+s],i=gDec(`☁️ ${g.name||'某位居民'}存了一個白日夢・${new Date(g.at).getMonth()+1}/${new Date(g.at).getDate()}`);
+  out+=`<g class="dec gcl" transform="translate(${slot[0]+off[0]} ${slot[1]+off[1]})" ${gHit(i,'雲')}><g class="cbob" style="animation-delay:${-s*3}s">${puffSVG(s+groups,(16+s*3)*u,base)}</g></g>`}
+ return out}
+// --- 熱氣球 ---
+const BPAL=[['#f2a7a0','#fff4e6'],['#9cc9e6','#fff8ea'],['#f6d36b','#e98f6a'],['#b9a7e8','#fff3fb'],['#9fd8b8','#fff6dc'],['#f4b6cf','#a6d3ec']];
+function balloonSVG(s,pal,seed,flag){const st=pal[1],b=pal[0];return `<g transform="scale(${s})"><path d="M0 -46c-26 0-38 20-34 40c3 14 18 26 28 34h12c10-8 25-20 28-34c4-20-8-40-34-40z" fill="${b}"/><path d="M0 -46c-9 0-13 20-12 40c1 14 6 26 8 34h8c2-8 7-20 8-34c1-20-3-40-12-40z" fill="${st}" opacity=".9"/>${seed%2?`<path d="M-33 -12h66M-30 6h60" stroke="${st}" stroke-width="5" opacity=".7"/>`:''}<ellipse cx="-12" cy="-30" rx="7" ry="11" fill="#fff" opacity=".35"/><path d="M-6 28l-4 14M6 28l4 14" stroke="#7a5a3a" stroke-width="1.6"/><rect x="-9" y="42" width="18" height="12" rx="2" fill="#b07a45"/>${flag?`<path d="M0 54v26" stroke="#7a5a3a" stroke-width="1.6"/><path d="M-70 82h140l-10 9 10 9h-140l10-9z" fill="#fffaf0" opacity=".95"/><text x="0" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#6b5a45">${esc(park?.name||'荒謬樂園')}</text>`:''}</g>`}
+function gBalloons(M,arr){const n=arr.length;if(!n)return '';const t=gTier(n),u=M.u*.9,slots=M.balloon;let out='';
+ const groups=t<2?0:Math.min(5,Math.floor(n/4)),singles=t<2?Math.min(n,3):Math.min(3,n-groups*4);
+ const pal=i=>t>=3?BPAL[i%BPAL.length]:BPAL[i%2];
+ for(let g=0;g<groups;g++){const [x,y]=slots[g],mem=arr.slice(g*4,g*4+4),i=gDec(`🎈 ${GTNAME.balloon[t]}：${gNames(mem)} 實現的白日夢`),flag=t>=5&&g===0;
+  const fleet=[[0,0,.62],[-44,16,.42],[40,20,.46]].map(([dx,dy,s],j)=>`<g transform="translate(${dx*u} ${dy*u})"><g class="bbob" style="animation-delay:${-(j+g)*1.6}s">${balloonSVG(s*u*(flag&&!j?1.5:1),pal(g*3+j),g+j,flag&&!j)}</g></g>`).join('');
+  out+=`<g class="dec" transform="translate(${x} ${y})" ${gHit(i,GTNAME.balloon[t])}><g class="${t>=4?'bdrift':''}" style="animation-delay:${-g*6}s">${fleet}</g></g>`}
+ for(let s=0;s<singles;s++){const k=groups+s,slot=slots[k%slots.length],g=arr[groups*4+s],i=gDec(`🎈 ${g.name||'某位居民'}實現了一個白日夢・${new Date(g.at).getMonth()+1}/${new Date(g.at).getDate()}`);
+  out+=`<g class="dec" transform="translate(${slot[0]} ${slot[1]})" ${gHit(i,'熱氣球')}><g class="bbob" style="animation-delay:${-s*2}s">${balloonSVG(.5*u,pal(s+groups),s,0)}</g></g>`}
+ return out}
+// --- 燈籠（天空中的燈籠串） ---
+const LPAL=['#e8604f','#f0a85a','#f4b6cf','#7cc4c0','#b9a7e8','#f6d36b'];
+function lanternSVG(c,s,lit){return `<g transform="scale(${s})">${lit?`<circle r="22" fill="#ffd77a" opacity=".28" class="lglow"/>`:''}<rect x="-6" y="-17" width="12" height="4" rx="1.5" fill="#6b4a32"/><ellipse cx="0" cy="0" rx="11" ry="14" fill="${c}"/><path d="M-6 -12v24M6 -12v24" stroke="#000" stroke-opacity=".12" stroke-width="1.4"/>${lit?`<ellipse cx="0" cy="0" rx="6" ry="9" fill="#fff3c0" opacity=".75"/>`:''}<rect x="-6" y="13" width="12" height="4" rx="1.5" fill="#6b4a32"/><path d="M0 17v7" stroke="#c0392b" stroke-width="1.6"/></g>`}
+function gLanterns(M,arr,night){const n=arr.length;if(!n)return '';const t=gTier(n),u=M.u;let out='';
+ const strings=t<2?1:Math.min(4,Math.ceil(Math.min(n,20)/5)),shown=Math.min(n,t<2?3:20);
+ for(let s=0;s<strings;s++){const [[x1,y1],[x2,y2]]=M.lantern[s],cnt=t<2?shown:Math.min(5,shown-s*5),mem=arr.slice(s*5,s*5+5),sag=26*u;
+  const P=k=>{const q=(k+1)/(cnt+1);return [x1+(x2-x1)*q,y1+(y2-y1)*q+sag*4*q*(1-q)]};
+  const i=gDec(`🏮 ${GTNAME.lantern[t]}：${gNames(mem)} 替朋友留的宵夜`);
+  out+=`<g class="dec" ${gHit(i,GTNAME.lantern[t])}><path d="M${x1} ${y1}Q${(x1+x2)/2} ${(y1+y2)/2+sag*2} ${x2} ${y2}" fill="none" stroke="${night?'#c9b58a':'#8a7b5a'}" stroke-width="${1.6*u}" opacity=".8"/>${Array.from({length:cnt},(_,k)=>{const [x,y]=P(k);return `<g transform="translate(${f1(x)} ${f1(y+4*u)})"><g class="${t>=4?'lsway':''}" style="animation-delay:${-k*.7-s}s">${lanternSVG(t>=3?LPAL[(k+s*2)%LPAL.length]:'#e8604f',u*1.05,night)}</g></g>`}).join('')}</g>`}
+ if(t>=5)out+=Array.from({length:3},(_,k)=>{const [[x1,y1],[x2]]=M.lantern[k%M.lantern.length];return `<g transform="translate(${f1(x1+(x2-x1)*(.3+k*.2))} ${y1+40*u})" pointer-events="none"><g class="skyl" style="animation-delay:${-k*4}s"><circle r="${16*u}" fill="#ffd77a" opacity=".3"/><path d="M${-7*u} ${-9*u}h${14*u}l${-3*u} ${18*u}h${-8*u}z" fill="#ffcf73"/></g></g>`}).join('');
+ return out}
+// --- 樹 ---
+const TPAL={green:['#a9c97a','#7ea35a'],deep:['#86ad68','#5f8a4c'],pine:['#6f9a6c','#4f7a55'],blossom:['#f6cfdc','#e6a8c0'],gold:['#efd890','#d3b062'],maple:['#f0b58c','#d58f68']};
+function treeArt(x,y,s,kind,lights){const [a,b]=TPAL[kind];const can=kind==='pine'?`<path d="M0 -78l26 38h-14l20 30h-64l20 -30h-14z" fill="${b}"/><path d="M0 -78l14 38h-8l12 30h-18z" fill="${a}" opacity=".8"/>`:[[-16,-34,22,b],[16,-36,22,b],[0,-54,26,b],[-12,-42,18,a],[12,-47,18,a],[-2,-62,16,a]].map(([cx,cy,r,f])=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${f}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#gsh)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#ghi)"/>`).join('');
+ const lt=lights?[[-22,-34],[18,-40],[-4,-62],[6,-28],[-14,-52],[24,-54]].map(([lx,ly],i)=>`<circle class="tw" cx="${lx}" cy="${ly}" r="3" fill="#fff1b0" style="animation-delay:${-i*.6}s"/>`).join(''):'';
+ return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(s*100)/100})"><ellipse cx="4" cy="2" rx="30" ry="7" fill="#2d3b22" opacity=".18"/><path d="M-5 0l2 -30h6l2 30z" fill="#8a5a3b"/>${can}${lt}</g>`}
+function sapling(x,y,s){return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})"><ellipse cx="0" cy="1" rx="10" ry="3" fill="#2d3b22" opacity=".18"/><path d="M0 0v-16" stroke="#6b8a3a" stroke-width="3"/><path d="M0 -12c-10 -2-13-10-12-14c6 0 11 4 12 14zM0 -16c8-4 13-2 14 2c-5 4-10 3-14-2z" fill="#8cc06a"/></g>`}
+function gTrees(M,arr){const n=arr.length;if(!n)return {g:'',fx:''};const t=gTier(n),u=M.u,z=M.z.tree;let items=[],fx='';
+ const groups=t<2?0:Math.min(5,Math.floor(n/4)),singles=t<2?Math.min(n,3):Math.min(3,n-groups*4);
+ const pts=zonePts(z,groups+singles+(t>=5?1:0),.7);const kinds=t>=3?['blossom','gold','maple','green','pine','blossom']:['green','deep','pine'];
+ let p=0;
+ if(t>=5){const [cx,cy]=[z[0],z[1]],i=gDec(`🌳 故事樹：${gNames(arr)} 一起放進來的扭蛋，長成了一棵會發光的樹`);items.push([cy+2,`<g class="dec" ${gHit(i,'故事樹')}>${treeArt(cx,cy+z[3]*.2,1.25*u,'blossom',true)}</g>`]);p=-1}
+ const free=pts.filter(q=>!(t>=5&&Math.abs(q[0]-z[0])<z[2]*.25&&Math.abs(q[1]-z[1])<z[3]*.4));
+ for(let g=0;g<groups;g++){const [x,y]=free[g%free.length],mem=arr.slice(g*4,g*4+4),i=gDec(`🌳 ${GTNAME.tree[t]}：${gNames(mem)} 放的扭蛋長成的`);
+  const tr=[[-20,-4,.55],[18,-2,.5],[0,8,.62]].map(([dx,dy,s],j)=>[y+dy*u,treeArt(x+dx*u,y+dy*u,s*u,kinds[(g*3+j)%kinds.length],false)]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
+  items.push([y+8*u,`<g class="dec" ${gHit(i,GTNAME.tree[t])}>${tr}</g>`])}
+ for(let s=0;s<singles;s++){const [x,y]=free[(groups+s)%free.length],g=arr[groups*4+s],i=gDec(`🌱 ${g.name||'某位居民'}放了一顆扭蛋・${new Date(g.at).getMonth()+1}/${new Date(g.at).getDate()}`);
+  items.push([y,`<g class="dec" ${gHit(i,'樹')}>${t<2?sapling(x,y,1.3*u):treeArt(x,y,.36*u,'green',false)}</g>`])}
+ if(t>=4)fx=Array.from({length:7},(_,k)=>`<circle class="petal" cx="${f1(z[0]+(grnd(k)-.5)*z[2]*1.6)}" cy="${f1(z[1]-z[3]*1.2)}" r="${3*u}" fill="#f7c6d6" style="animation-delay:${-k*1.4}s"/>`).join('')+`<g transform="translate(${z[0]+z[2]*.5} ${z[1]-z[3]})"><g class="bfly">${bfly(u,'#f6d36b')}</g></g>`;
+ return {g:items.sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join(''),fx}}
+function bfly(u,c){return `<g transform="scale(${u})"><path d="M0 0c-8 -10 -14 -6 -10 2c-6 4 -2 10 10 -2zM0 0c8 -10 14 -6 10 2c6 4 2 10 -10 -2z" fill="${c}" opacity=".9"/></g>`}
+// --- 花 ---
+const FPAL=['#f4a6c0','#f6b48a','#f6d36b','#c3a6ec','#9cc9e6','#ffffff','#f28b82'];
+function flowerArt(x,y,r,c){return `<g transform="translate(${f1(x)} ${f1(y)})"><path d="M0 0v${f1(r*2.2)}" stroke="#6b9a4a" stroke-width="${f1(r*.35)}"/>${[0,72,144,216,288].map(a=>`<circle cx="${f1(Math.cos(a*Math.PI/180)*r*.7)}" cy="${f1(Math.sin(a*Math.PI/180)*r*.7)}" r="${f1(r*.55)}" fill="${c}"/>`).join('')}<circle r="${f1(r*.38)}" fill="#f2c94c"/></g>`}
+function gFlowers(M,arr,night){const n=arr.length;if(!n)return {g:'',fx:''};const t=gTier(n),u=M.u,z=M.z.flower;let items=[],fx='';
+ const groups=t<2?0:Math.min(6,Math.floor(n/4)),singles=t<2?Math.min(n,3):Math.min(3,n-groups*4);const pts=zonePts(z,groups+singles,1.9);
+ for(let g=0;g<groups;g++){const [x,y]=pts[g],mem=arr.slice(g*4,g*4+4),i=gDec(`🌼 ${GTNAME.flower[t]}：${gNames(mem)} 回答今日一題開出來的`);
+  const col=t>=3?FPAL[g%FPAL.length]:['#ffffff','#f6d36b'][g%2];
+  const fl=Array.from({length:7},(_,k)=>{const a=k*2.4,r=Math.sqrt(k/7)*22*u;return flowerArt(x+Math.cos(a)*r*1.4,y+Math.sin(a)*r*.6-4*u,6.6*u,k%3===2&&t>=3?FPAL[(g+1)%FPAL.length]:col)}).join('');
+  items.push([y,`<g class="dec" ${gHit(i,GTNAME.flower[t])}><g class="${t>=5?'fsway':''}" style="animation-delay:${-g*.8}s"><ellipse cx="${x}" cy="${y+6*u}" rx="${34*u}" ry="${10*u}" fill="#6f9e4f" opacity=".55"/>${t>=4&&night?`<ellipse cx="${x}" cy="${y}" rx="${36*u}" ry="${16*u}" fill="${col}" opacity=".22" class="fglow"/>`:''}${fl}</g></g>`])}
+ for(let s=0;s<singles;s++){const [x,y]=pts[groups+s],g=arr[groups*4+s],i=gDec(`🌼 ${g.name||'某位居民'}回答了今日一題・${new Date(g.at).getMonth()+1}/${new Date(g.at).getDate()}`);
+  items.push([y,`<g class="dec" ${gHit(i,'花')}>${flowerArt(x,y-6*u,(t<2?5:6)*u,FPAL[s%FPAL.length])}</g>`])}
+ if(t>=4)fx=[0,1,2].map(k=>`<g transform="translate(${f1(z[0]+(k-1)*z[2]*.6)} ${f1(z[1]-z[3]*.9)})"><g class="bfly" style="animation-delay:${-k*2}s">${bfly(u,FPAL[k*2])}</g></g>`).join('');
+ return {g:items.sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join(''),fx}}
+// --- 路燈 ---
+const BULB=['#ffd77a','#f4b6cf','#a8e0cf','#ffb37a','#c9b8f4'];
+function gLamps(M,arr,night){const n=arr.length;if(!n)return {g:'',fx:''};const t=gTier(n),u=M.u,z=M.z.lamp,[cx,cy,rx,ry,front]=z;
+ const N=Math.min(t<2?3:6,t<2?n:3+Math.floor(n/4)),posts=Array.from({length:N},(_,k)=>{const a=Math.PI*((front?.08:1.08)+.84*(N<2?.5:(front?1-k/(N-1):k/(N-1))));return [cx+Math.cos(a)*rx*.92,cy+Math.sin(a)*ry*.9+(front?-ry*.1:ry*.15)]});
+ const H=46*u,lit=night||t>=5;let out='',glow='';
+ if(t>=2)for(let k=0;k<N-1;k++){const [x1,y1]=posts[k],[x2,y2]=posts[k+1],sag=16*u;out+=`<path d="M${f1(x1)} ${f1(y1-H)}Q${f1((x1+x2)/2)} ${f1((y1+y2)/2-H+sag*2)} ${f1(x2)} ${f1(y2-H)}" fill="none" stroke="#5a4a36" stroke-width="${1.4*u}" opacity=".7"/>`;
+  for(let j=1;j<6;j++){const q=j/6,x=x1+(x2-x1)*q,y=y1-H+(y2-y1)*q+sag*4*q*(1-q),c=t>=3?BULB[(j+k)%BULB.length]:'#ffd77a';glow+=`<circle class="${t>=5?'bwave':''}" cx="${f1(x)}" cy="${f1(y+3*u)}" r="${f1(3.2*u)}" fill="${c}" opacity="${night?1:.85}" style="animation-delay:${-(k*6+j)*.25}s"/>${night?`<circle cx="${f1(x)}" cy="${f1(y+3*u)}" r="${f1(9*u)}" fill="${c}" opacity=".18"/>`:''}`}}
+ const i=gDec(`💡 ${GTNAME.lamp[t]}：${gNames(arr)} 幫朋友帶的早餐點亮的`);
+ posts.forEach(([x,y])=>{out+=`<ellipse cx="${f1(x)}" cy="${f1(y+2)}" rx="${8*u}" ry="${2.5*u}" fill="#2d3b22" opacity=".2"/><path d="M${f1(x)} ${f1(y)}V${f1(y-H)}" stroke="#3f3a3a" stroke-width="${3*u}"/><rect x="${f1(x-6*u)}" y="${f1(y-H-12*u)}" width="${12*u}" height="${12*u}" rx="${2*u}" fill="${lit?'#ffe39a':'#f3ead2'}" stroke="#3f3a3a" stroke-width="${1.6*u}"/>`;if(lit)glow+=`<circle cx="${f1(x)}" cy="${f1(y-H-6*u)}" r="${20*u}" fill="#ffd77a" opacity=".3"/>`});
+ if(t>=5&&night)glow+=`<ellipse cx="${cx}" cy="${cy+ry*.2}" rx="${rx}" ry="${ry*.7}" fill="#ffd77a" opacity=".14"/>`;
+ const fx=t>=4?Array.from({length:8},(_,k)=>`<circle class="ffly" cx="${f1(cx+(grnd(k+3)-.5)*rx*1.6)}" cy="${f1(cy-(grnd(k+9))*ry*1.6)}" r="${2.4*u}" fill="#fff3a0" style="animation-delay:${-k*.9}s"/>`).join(''):'';
+ return {g:`<g class="dec" ${gHit(i,GTNAME.lamp[t])}>${out}</g>`,fx:glow+fx}}
+function mapArtGrow(M,night){GDEC=[];const by={};GKIND.forEach(k=>by[k]=[]);GROW.forEach(g=>by[g.kind]&&by[g.kind].push(g));
+ const ord=a=>a.filter(g=>g.first).concat(a.filter(g=>!g.first));
+ const tr=gTrees(M,ord(by.tree)),fl=gFlowers(M,ord(by.flower),night),lp=gLamps(M,ord(by.lamp),night);
+ const nf=night?' filter="url(#mnite)"':'';return {sky:`<g class="grow sky"><g${nf}>${gClouds(M,ord(by.cloud),night)}${gBalloons(M,ord(by.balloon))}</g>${gLanterns(M,ord(by.lantern),night)}</g>`,ground:`<g class="grow"><g${nf}>${tr.g}${fl.g}</g>${lp.g}</g>`,fx:`<g class="grow gfx" pointer-events="none">${tr.fx}${fl.fx}${lp.fx}</g>`}}
+function mapSVG(resting=[],st={},friends=[]){const key=mKey(),M=MART[key],sky=skyNow(),night=sky==='night',{W,H,u}=M,P=key[0]==='m';
+ const byFac={};friends.forEach(f=>{if(M.b[f.fac])(byFac[f.fac]=byFac[f.fac]||[]).push(f)});
+ const gl=mapArtGrow(M,night),stg=growStage(),fs=P?38:26;
+ const tint=sky==='dawn'?`<rect width="${W}" height="${H}" fill="#ffc9a8" opacity=".16"/>`:sky==='dusk'?`<rect width="${W}" height="${H}" fill="url(#mdusk)"/>`:'';
+ const [rx,ry,rr]=M.rain,rainbow=stg>=3?`<g opacity="${night?.22:.32}" fill="none" stroke-width="${14*u}">${['#f2a7ad','#f6d36b','#a8dcc8','#9cc3e6'].map((c,i)=>`<path d="M${rx-rr+i*14*u} ${ry}A${rr-i*14*u} ${rr-i*14*u} 0 0 1 ${rx+rr-i*14*u} ${ry}" stroke="${c}"/>`).join('')}</g>`:'';
+ const obs=stg>=2?`<g class="asign" transform="translate(${M.obs[0]} ${M.obs[1]}) scale(${u})"><title>一座看不到星星的觀星台（樂園長到熱鬧小鎮時出現）</title><ellipse cx="0" cy="6" rx="34" ry="9" fill="#2d3b22" opacity=".2"/><path d="M-30 6q30 -26 60 0z" fill="#c9bfa8"/><path d="M-2 -6l20 -26M-2 -6l-9 14M-2 -6l8 14" stroke="#5a4a36" stroke-width="3.5" stroke-linecap="round"/><rect x="8" y="-40" width="24" height="10" rx="4" transform="rotate(-48 20 -35)" fill="#e8c66d"/></g>`:'';
+ const stars=night?Array.from({length:14},(_,i)=>`<circle class="star" style="animation-delay:${(i%7)*.4}s" cx="${f1(grnd(i)*W)}" cy="${f1(grnd(i+40)*H*(P?.16:.12))}" r="${f1((i%3?1.6:2.6)*u)}" fill="#fff6c8"/>`).join(''):'';
+ const label=(k,[x,y,w,h,lx,ly])=>{const t=FAC[k].name,cx=lx??x+w/2,cy=ly??y+h+4,lw=t.length*fs+fs*1.1,lh=fs*1.6;return `<g class="mlabel" pointer-events="none"><rect x="${f1(cx-lw/2)}" y="${cy}" width="${f1(lw)}" height="${f1(lh)}" rx="${f1(lh/2)}" fill="#fffaf0" fill-opacity=".93" stroke="#6b5a45" stroke-width="${2.2*u}"/><text x="${cx}" y="${f1(cy+lh*.7)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#4a3f33">${t}</text>${(byFac[k]||[]).length?`<text x="${cx}" y="${f1(cy+lh+fs*.95)}" text-anchor="middle" font-size="${f1(fs*.72)}" font-weight="700" fill="#fffaf0" stroke="#3a3226" stroke-width="${3.5*u}" paint-order="stroke">${esc(byFac[k][0].name)}${byFac[k].length>1?` 等 ${byFac[k].length} 人`:''}・${relT(byFac[k][0].at)}來過</text>`:''}</g>`};
+ const blds=Object.entries(M.b).filter(([k])=>BLD[k]&&FAC[k]).map(([k,bx])=>{const [x,y,w,h]=bx,f=st[k],cx=x+w/2,av=P?78:58;
+  const fx=f?`<ellipse class="fx-ring" cx="${cx}" cy="${y+h*.55}" rx="${w*.6}" ry="${h*.55}" fill="url(#fxg)" pointer-events="none"/>`+(f.emoji?`<g transform="translate(${f1(x+w*.86)} ${f1(y+h*.38)})"><g class="fx-pop"><circle r="${26*u}" fill="#fffaf0" stroke="#6b5a45" stroke-width="${2.5*u}"/><text text-anchor="middle" dy="${9*u}" font-size="${26*u}">${f.emoji}</text></g></g>`:''):'';
+  const rest=k==='rest'?resting.slice(0,4).map((a,i)=>`<g transform="translate(${f1(x+w*.15+i*av*.7)} ${f1(y-av*.35)})">${avatarSVG(a,av)}</g>`).join(''):'';
+  const vis=(byFac[k]||[]).slice(0,3).map((v,i)=>`<g transform="translate(${f1(x+w-av*.9-i*av*.55)} ${f1(y+h-av*1.05)})"><g class="visitor" style="animation-delay:${i*.5}s"><title>${esc(v.name)}・${relT(v.at)}來過</title>${avatarSVG(v.avatar,av)}</g></g>`).join('');
+  const maint=k==='race'&&RACE_MAINT?`<g transform="translate(${cx} ${y+h*.55}) scale(${1.1*u})" stroke="#40382e" stroke-width="3" stroke-linejoin="round">${MAINT_SVG}</g>`:'';
+  return `<g class="bld art" tabindex="0" role="button" aria-label="${FAC[k].name}" onclick="go('${k}')" onkeydown="if(event.key==='Enter')go('${k}')"><ellipse class="hov" cx="${cx}" cy="${y+h*.55}" rx="${w*.56}" ry="${h*.52}" fill="#fffaf0"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>${fx}${maint}${rest}${vis}</g>${label(k,bx)}`}).join('');
+ const [gx,gy]=M.ghost;
+ return `<svg class="map art ${sky}" viewBox="0 0 ${W} ${H}" role="group" aria-label="樂園地圖"><defs><radialGradient id="ghi" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="gsh" cx=".45" cy=".25" r=".85"><stop offset=".5" stop-color="#23301a" stop-opacity="0"/><stop offset="1" stop-color="#23301a" stop-opacity=".32"/></radialGradient><radialGradient id="fxg"><stop offset="0" stop-color="#fff6c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient><filter id="mnite" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".5 .05 0 0 .03  0 .52 .05 0 .04  .05 .05 .72 0 .12  0 0 0 1 0"/></filter><linearGradient id="mdusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a77a" stop-opacity=".26"/><stop offset="1" stop-color="#b56c8a" stop-opacity=".14"/></linearGradient></defs><rect width="${W}" height="${H}" fill="${night?'#27304d':'#cfe3ee'}"/><image href="map/${key}.jpg" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>${tint}${stars}${rainbow}${gl.sky}${obs}${gl.ground}${blds}<g class="asign" transform="translate(${gx} ${gy})"><title>許願池管理員（已故）。KPI 為零，心情很好。</title><circle r="${34*u}" fill="transparent"/></g>${gl.fx}</svg>`}
+
 function noteVisit(k){if(!park||!FAC[k])return;try{const key='lv-'+user.id+'-'+park.id,m=JSON.parse(localStorage.getItem(key)||'{}');m[k]=new Date().toISOString();localStorage.setItem(key,JSON.stringify(m))}catch(e){}
  db.from('visits').upsert({park_id:park.id,user_id:user.id,fac:k,at:new Date().toISOString()},{onConflict:'park_id,user_id'}).then(()=>{},()=>{})}
 function lastVisit(k){try{return JSON.parse(localStorage.getItem('lv-'+user.id+'-'+park.id)||'{}')[k]||'1970-01-01'}catch(e){return '1970-01-01'}}
@@ -1920,7 +2081,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-10b';
+const APP_BUILD='2026-12-10c';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2308,7 +2469,7 @@ function growLayer(P,W,H,pos){if(!GROW.length)return {sky:'',ground:''};const L=
  ground=gItems.sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
  if(lanterns.length){const xs=lanterns.slice().sort((a,b)=>a-b),y0=P?132:104;sky=`<path d="M${xs[0]-30} ${y0} ${xs.map(x=>`Q${x-15} ${y0+14} ${x} ${y0}`).join(' ')} T${xs[xs.length-1]+30} ${y0}" fill="none" stroke="#8a7b5a" stroke-width="2"/>`+sky}
  return {sky:`<g class="grow sky">${sky}</g>`,ground:`<g class="grow">${ground}</g>`}}
-function growText(g){const K=GK[g.kind],d=new Date(g.at);if(g.more)return `${K[0]} 還有 ${g.more} 個${K[1]}收在倉庫裡。擴建計畫已送審，審查委員正在午睡。`;return `${g.first?K[3]:K[0]} ${g.first?`${g.name||'某位居民'}的${K[4]}`:`${g.name||'某位居民'}${K[2]}`}・${d.getMonth()+1}/${d.getDate()}`}
+function growText(g){if(g.txt)return g.txt;const K=GK[g.kind],d=new Date(g.at);if(g.more)return `${K[0]} 還有 ${g.more} 個${K[1]}收在倉庫裡。擴建計畫已送審，審查委員正在午睡。`;return `${g.first?K[3]:K[0]} ${g.first?`${g.name||'某位居民'}的${K[4]}`:`${g.name||'某位居民'}${K[2]}`}・${d.getMonth()+1}/${d.getDate()}`}
 function growTip(ev,i){ev.stopPropagation();const g=GDEC[i];if(!g)return;let t=$('dectip');if(!t){t=document.createElement('div');t.id='dectip';document.body.appendChild(t);document.addEventListener('click',()=>{const x=$('dectip');if(x)x.remove()},{once:true})}
  t.textContent=growText(g);const r=ev.currentTarget.getBoundingClientRect();t.style.left=Math.max(8,Math.min(innerWidth-240,r.left+r.width/2-110))+'px';t.style.top=(r.top-46)+'px'}
 async function growFirst(kind){try{await pcLoad();const me=GROW.find(g=>g.user_id===user.id&&g.kind===kind&&g.first);if(!me||Date.now()-new Date(me.at).getTime()>5*60e3)return;const k='ap-cer-'+kind+'-'+user.id;if(localStorage.getItem(k))return;localStorage.setItem(k,'1');growCeremony(kind,me)}catch(e){}}
