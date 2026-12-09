@@ -1705,6 +1705,8 @@ function mapFlatSVG(resting=[],st={},friends=[]){const L=innerWidth<640?FLM:FLD,
 
 // ===== 參考圖地圖（桌機）：直接用參考圖當底圖，動態內容疊在上面 =====
 const RFM={vb:[7,3,1055,1091],
+ tree:[[92,612],[1000,660],[330,330],[640,335],[335,214],[592,208],[765,210],[862,700],[640,880],[300,1050],[690,1052],[790,1050],[150,1050],[1012,850]],
+ flower:[[300,566],[742,570],[292,708],[752,724],[420,782],[642,778],[204,578],[862,716],[562,306],[460,306],[88,566],[985,708],[380,1006],[690,1008]],
  b:{factory:{box:[135,160,175,185],tip:[307,242],vis:[218,410],av:[300,330]},
   daydream:{box:[440,170,125,155],tip:[590,250],vis:[532,383],av:[585,300]},
   observe:{box:[715,180,200,165],tip:[927,250],vis:[815,410],av:[900,330]},
@@ -1722,9 +1724,17 @@ function mapRefSVG(resting=[],st={},friends=[]){const [vx,vy,vw,vh]=RFM.vb,sky=s
   const mt=k==='race'&&RACE_MAINT?`<g transform="rotate(-4 536 498)"><path d="M474 486h124l-6 13 6 13h-124l6-13z" fill="#f6d36b" stroke="#3a3530" stroke-width="2.6" stroke-linejoin="round"/><path d="M478 488l10 10-10 10M594 488l-10 10 10 10" fill="none" stroke="#3a3530" stroke-width="3"/><text x="536" y="506" text-anchor="middle" font-size="18" font-weight="800" fill="#3a3530">維修中</text></g>`:'';
   const vt=v.length?`<text x="${b.vis[0]}" y="${b.vis[1]}" text-anchor="middle" font-size="15" font-weight="500" fill="#f3ead2" stroke="#2c3b33" stroke-width="3" stroke-opacity=".35" paint-order="stroke" pointer-events="none">${esc(v[0].name)}${v.length>1?` 等 ${v.length} 人`:''}・${relT(v[0].at)}來過</text>`:'';
   return `<g class="bld art" tabindex="0" role="button" aria-label="${t}" onclick="go('${k}')" onkeydown="if(event.key==='Enter')go('${k}')"><ellipse class="hov" cx="${x+w/2}" cy="${y+h*.55}" rx="${w*.56}" ry="${h*.52}" fill="#fffaf0"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent"/>${mt}${bub}${av}</g>${vt}`}).join('');
- const gl=growLayer(false,1000,900,k=>DPOS[k]||[0,0]);
+ const lampG=GROW.filter(g=>g.kind==='lamp'),allG=GROW;GROW=GROW.filter(g=>g.kind!=='lamp');const gBase=growPlan(false,1000),inv=a=>a.map(([x,y])=>[(x-44)/.98,(y-148)/1.01]);growPlan[false]={...gBase,tree:inv(RFM.tree),flower:inv(RFM.flower)};let gl;try{gl=growLayer(false,1000,900,k=>DPOS[k]||[0,0])}finally{GROW=allG;growPlan[false]=gBase}
+ // 路燈成長：不另外插新燈柱（會壓到噴泉），改成點亮廣場原有四盞燈、在燈與燈之間掛燈串
+ let lampsG='';if(lampG.length){const nL=lampG.length,heads=[[352,503],[333,614],[710,505],[725,617]],BC=['#ffd77a','#f4b6cf','#a8e0cf','#ffb37a','#c9b8f4'],first=lampG.find(g=>g.first)||lampG[0];
+  GDEC.push({...first,n:1,more:nL>1?nL-1:0});const gi=GDEC.length-1;
+  const lit=heads.slice(0,Math.min(4,nL)).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="34" fill="url(#rfglow)"/>`).join('');
+  const pairs=nL>=2?[[0,1],[2,3]].slice(0,nL>=4?2:1):[];
+  const strings=pairs.map(([a,b])=>{const [x1,y1]=heads[a],[x2,y2]=heads[b],sag=18,N=Math.min(7,2+nL);let d=`<path d="M${x1} ${y1-8}Q${(x1+x2)/2-sag} ${(y1+y2)/2} ${x2} ${y2-8}" fill="none" stroke="#3a3530" stroke-width="1.6" opacity=".8"/>`;
+   for(let j=1;j<N;j++){const q=j/N,mx=(x1+x2)/2-sag,my=(y1+y2)/2,x=(1-q)**2*x1+2*(1-q)*q*mx+q*q*x2,y=(1-q)**2*(y1-8)+2*(1-q)*q*my+q*q*(y2-8),c=nL>=8?BC[j%BC.length]:'#ffd77a';d+=`<circle cx="${f1(x)}" cy="${f1(y+3)}" r="3.6" fill="${c}" stroke="#3a3530" stroke-width="1"/><circle cx="${f1(x)}" cy="${f1(y+3)}" r="9" fill="${c}" opacity=".22"/>`}return d}).join('');
+  lampsG=`<g class="dec lamp" onclick="growTip(event,${gi})" tabindex="0" role="button" aria-label="路燈"><title>${esc(growText(GDEC[gi]))}</title>${lit}${strings}</g>`}
  const tip=(x,y,r,t)=>`<g class="asign" transform="translate(${x} ${y})"><title>${t}</title><circle r="${r}" fill="transparent"/></g>`;
- return `<svg class="map art flat ref ${sky}" viewBox="${vx} ${vy} ${vw} ${vh}" role="group" aria-label="樂園地圖"><image href="map/ref_night.webp" x="0" y="0" width="1069" height="1120"/><g transform="${FLD.grow.sky}">${gl.sky}</g><g transform="${FLD.grow.ground}">${gl.ground}</g>${tip(500,600,40,'許願池管理員（已故）。KPI 為零，心情很好。')}${tip(585,705,26,'這裡長眠著我的新年新希望。享年 11 天。')}${tip(688,890,40,'前方懸崖，請勿在此實現夢想。')}${blds}${gl.fx||''}</svg>`}
+ return `<svg class="map art flat ref ${sky}" viewBox="${vx} ${vy} ${vw} ${vh}" role="group" aria-label="樂園地圖"><defs><radialGradient id="rfglow"><stop offset="0" stop-color="#ffe08a" stop-opacity=".55"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs><image href="map/ref_night.webp" x="0" y="0" width="1069" height="1120"/><g transform="${FLD.grow.sky}">${gl.sky}</g><g transform="${FLD.grow.ground}">${gl.ground}</g>${lampsG}${tip(500,600,40,'許願池管理員（已故）。KPI 為零，心情很好。')}${tip(585,705,26,'這裡長眠著我的新年新希望。享年 11 天。')}${tip(688,890,40,'前方懸崖，請勿在此實現夢想。')}${blds}${gl.fx||''}</svg>`}
 function mapSVG(resting=[],st={},friends=[]){return innerWidth<640?mapFlatSVG(resting,st,friends):mapRefSVG(resting,st,friends);const P=innerWidth<640,sky=skyNow(),[bg,road,tree]=SKY[sky],W=P?600:1000,H=P?1760:900,pos=k=>P?(POS_P[k]||[BLD[k][0]*.6,BLD[k][1]*1.8]):(DPOS[k]||[BLD[k][0],BLD[k][1]]);
  const roads=P?'M40 330H560M40 660H560M40 990H560M40 1320H560M300 330V1440':Object.keys(DPOS).filter(k=>BLD[k]).map(k=>{const [x,y]=DPOS[k];return `M${PLAZA[0]} ${PLAZA[1]}Q${(x+PLAZA[0])/2+(x<PLAZA[0]?-40:x>PLAZA[0]?40:0)} ${(y+PLAZA[1])/2} ${x} ${y+8}`}).join('');
  const trees='';
