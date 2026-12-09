@@ -1,6 +1,7 @@
 // 荒謬樂園推播通知（Supabase Edge Function：notify）
 // 第一版：有人在宵夜店留宵夜給你時，通知收件人的手機。
 // Secrets：VAPID_PUBLIC、VAPID_PRIVATE（必填），VAPID_SUBJECT（選填，mailto: 或 https: 網址）。
+// 產生金鑰：npx web-push generate-vapid-keys（公鑰由本函式提供給前端，不用改 index.html）。
 import { createClient } from "npm:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
 
@@ -28,6 +29,7 @@ Deno.serve(async (req) => {
     const { data: { user } } = await admin.auth.getUser(jwt);
     if (!user) return json({ error: "unauthorized" }, 401);
     const { kind, id } = await req.json();
+    if (kind === "vapid") return json({ key: Deno.env.get("VAPID_PUBLIC") });
     if (kind !== "night_gift") return json({ error: "bad kind" }, 400);
 
     const { data: g } = await admin.from("night_gifts")
