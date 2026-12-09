@@ -1919,7 +1919,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-09d';
+const APP_BUILD='2026-12-09e';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2091,6 +2091,14 @@ function gmSVG(mv,clickable,pick,win){const b=gmBoard(mv),last=mv.length?mv[mv.l
  const wl=win?`<path d="M${X(Math.min(...win))} ${Y(Math.min(...win))}L${X(Math.max(...win))} ${Y(Math.max(...win))}" stroke="#d9534f" stroke-width="6" stroke-linecap="round" opacity=".8"/>`:'';
  return `<svg class="gmb${clickable?' on':''}" viewBox="0 0 600 600" role="img" aria-label="五子棋盤" ${clickable?'onclick="gmClick(event)"':''}><rect width="600" height="600" rx="14" fill="#e8c98f"/><g stroke="#8a6a44" stroke-width="1.5">${g}</g>${stars}${st}${pk}${lm}${wl}</svg>`}
 function gmCell(ev){const svg=ev.currentTarget,pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse()),x=Math.round((q.x-20)/40),y=Math.round((q.y-20)/40);return x<0||x>14||y<0||y>14?-1:y*15+x}
+function gmFireworks(){if(document.getElementById('fw'))return;const c=document.createElement('canvas');c.id='fw';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999';document.body.appendChild(c);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,dpr=Math.min(2,devicePixelRatio||1),W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr,x=c.getContext('2d'),P=[],COL=['#e8453c','#f0a020','#2f8fd8','#8e5bd8','#e8559a','#2fa86a','#f6c430'];
+ const burst=(bx,by)=>{const col=COL[Math.floor(Math.random()*COL.length)],n=reduce?24:70;for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.2,v=(reduce?2:3+Math.random()*4.5)*dpr;P.push({x:bx,y:by,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,col:Math.random()<.2?'#f6c430':col,r:(2.4+Math.random()*2.2)*dpr})}};
+ const T0=performance.now(),shots=reduce?[[0,.5,.35]]:[[0,.3,.3],[350,.7,.25],[700,.5,.4],[1100,.2,.45],[1400,.82,.38],[1800,.45,.22],[2200,.62,.33]];let fired=0;
+ (function tick(t){const e=t-T0;while(fired<shots.length&&e>=shots[fired][0]){burst(W*shots[fired][1],H*shots[fired][2]);fired++}
+  x.clearRect(0,0,W,H);for(let i=P.length-1;i>=0;i--){const q=P[i];q.vx*=.985;q.vy=q.vy*.985+.06*dpr;q.x+=q.vx;q.y+=q.vy;q.life-=.012;if(q.life<=0){P.splice(i,1);continue}x.globalAlpha=Math.max(0,q.life);x.fillStyle=q.col;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill()}
+  if(e<4200&&(P.length||fired<shots.length))requestAnimationFrame(tick);else c.remove()})(T0)}
+function gmCelebrate(g){if(!g||g.winner!==user.id||g.status==='play')return;const seen=lsJ('ap-gm-fw-',[]);if(seen.includes(g.id))return;seen.push(g.id);lsS('ap-gm-fw-',seen.slice(-200));gmFireworks()}
 function gmLoadNpc(){gmNpc=lsJ('ap-gm-npc-',null)||{mv:[],over:null};if(!gmSay)gmSay=rnd(GM_SAY.start)}
 function gmSaveNpc(){lsS('ap-gm-npc-',gmNpc)}
 function gmEnter(t){gmTab=t;gmGame=null;gmPick=null;gmIn=true;if(typeof stopRest==='function')stopRest();run(()=>gomokuView(restTopHTML));scrollTo(0,0)}
@@ -2115,12 +2123,12 @@ function gmRender(){const el=$('gmpane');if(!el)return;
  <section><h3>對局</h3>${L.length?L.filter(g=>g.status==='play').map(row).join('')+(L.some(g=>g.status!=='play')?`<h4 class="mgrp">已結束</h4>`+L.filter(g=>g.status!=='play').slice(0,8).map(row).join(''):''):'<p class="hint">還沒有對局。</p>'}</section>`}
 async function gmClick(ev){const c=gmCell(ev);if(c<0)return;
  if(gmTab==='npc'){if(gmNpc.over||gmNpc.mv.length%2)return;const b=gmBoard(gmNpc.mv);if(b[c])return;if(gmPick!==c){gmPick=c;gmRender();return}gmPick=null;gmNpc.mv.push(c);
-  if(gmLine(gmBoard(gmNpc.mv),c)){gmNpc.over='lose';gmSay=rnd(GM_SAY.lose);gmSaveNpc();gmRender();return}if(gmNpc.mv.length>=225){gmNpc.over='draw';gmSay=rnd(GM_SAY.draw);gmSaveNpc();gmRender();return}
+  if(gmLine(gmBoard(gmNpc.mv),c)){gmNpc.over='lose';gmSay=rnd(GM_SAY.lose);gmSaveNpc();gmRender();gmFireworks();return}if(gmNpc.mv.length>=225){gmNpc.over='draw';gmSay=rnd(GM_SAY.draw);gmSaveNpc();gmRender();return}
   gmSaveNpc();gmRender();setTimeout(()=>{if(!gmIn||fac!=='rest'||gmTab!=='npc')return;const bb=gmBoard(gmNpc.mv);const threat=(()=>{for(let k=0;k<225;k++){if(bb[k])continue;bb[k]=1;const w=gmLine(bb,k);bb[k]=0;if(w)return true}return false})();const a=gmAI(gmNpc.mv);gmNpc.mv.push(a);
    if(gmLine(gmBoard(gmNpc.mv),a)){gmNpc.over='win';gmSay=rnd(GM_SAY.win)}else if(gmNpc.mv.length>=225){gmNpc.over='draw';gmSay=rnd(GM_SAY.draw)}else gmSay=threat?rnd(GM_SAY.block):(Math.random()<.35?rnd(GM_SAY.think):gmSay);gmSaveNpc();gmRender()},550);return}
  const g=gmGame;if(!g||g.status!=='play'||gmTurnOf(g)!==user.id)return;if((g.moves||[]).includes(c))return;if(gmPick!==c){gmPick=c;gmRender();return}gmPick=null;
- run(async()=>{const r=await db.rpc('gm_move',{g:g.id,cell:c});if(r.error){if(/NOT_YOUR_TURN|GAME_OVER/.test(r.error.message)){await gmRefresh();return}throw r.error}gmGame=Array.isArray(r.data)?r.data[0]:r.data;gmRender()})}
-async function gmRefresh(){if(!gmGame)return;const r=await safe(db.from('gomoku_games').select('*').eq('id',gmGame.id).single());if(r&&gmGame&&r.id===gmGame.id){const changed=(r.moves||[]).length!==(gmGame.moves||[]).length||r.status!==gmGame.status;gmGame=r;if(changed){clearInterval(gmPoll);gmPoll=null;gmRender()}}}
+ run(async()=>{const r=await db.rpc('gm_move',{g:g.id,cell:c});if(r.error){if(/NOT_YOUR_TURN|GAME_OVER/.test(r.error.message)){await gmRefresh();return}throw r.error}gmGame=Array.isArray(r.data)?r.data[0]:r.data;gmRender();gmCelebrate(gmGame)})}
+async function gmRefresh(){if(!gmGame)return;const r=await safe(db.from('gomoku_games').select('*').eq('id',gmGame.id).single());if(r&&gmGame&&r.id===gmGame.id){const changed=(r.moves||[]).length!==(gmGame.moves||[]).length||r.status!==gmGame.status;gmGame=r;if(changed){clearInterval(gmPoll);gmPoll=null;gmRender()}gmCelebrate(r)}}
 async function gmOpen(id){gmGame=(gmList||[]).find(g=>g.id===id)||null;gmPick=null;await gmRefresh();gmRender();scrollTo(0,0)}
 async function gmNew(){const opp=$('gmopp')?.value;if(!opp)return;const r=await db.rpc('gm_new',{p:park.id,opp});if(r.error){if(/TOO_MANY/.test(r.error.message)){status.textContent='同時進行中的對局最多 10 局，先下完幾局吧。';return}throw r.error}gmList=null;gmGame={id:r.data,moves:[],black:user.id,white:opp,status:'play',updated_at:new Date().toISOString()};await gmRefresh();gmRender()}
 async function gmResign(){check(await db.rpc('gm_resign',{g:gmGame.id}));await gmRefresh();gmRender()}
