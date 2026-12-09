@@ -1920,7 +1920,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-10a';
+const APP_BUILD='2026-12-10b';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2074,7 +2074,7 @@ function mailTip(){if(mailTipSeen()||!document.querySelector('.map')||!document.
 
 
 // ===== 推播通知（第一版：有人留宵夜給你） =====
-const VAPID_PUBLIC='BBFpTOfH8ExBhu9ufdwqTgAaoHHlnLqRkbefmm5HKJLWb_9k505hHHaYFeeTzkBvc3uhIAmPfrHVpRkXJo_4Y4M';
+let VAPID_PUBLIC=null;
 let pushReg=null,pendingGo=new URLSearchParams(location.search).get('go');
 const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -2086,6 +2086,8 @@ async function pushSub(){if(!pushOK())return null;const r=pushReg||await navigat
 async function pushOn(){if(isIOS()&&!isStandalone()){pushCard(true);return}
  if(!pushOK()){status.textContent='這個瀏覽器收不到通知，換成 Chrome 或 Safari 試試看。';return}
  const perm=await Notification.requestPermission();if(perm!=='granted'){status.textContent='通知沒有開啟。之後想開，可以到手機或瀏覽器的設定裡允許荒謬樂園傳送通知。';pushCard();return}
+ if(!VAPID_PUBLIC){const k=await db.functions.invoke('notify',{body:{kind:'vapid'}}).catch(()=>({}));VAPID_PUBLIC=k?.data?.key||null}
+ if(!VAPID_PUBLIC){status.textContent='通知功能還在準備中，過幾天再來開。';return}
  const r=pushReg||await navigator.serviceWorker.ready;let sub=await r.pushManager.getSubscription();if(!sub)try{sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC)})}catch(e){status.textContent='現在連不上通知服務，等一下再按一次試試看。';return}
  const j=sub.toJSON();check(await db.from('push_subs').upsert({endpoint:j.endpoint,user_id:user.id,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,200)},{onConflict:'endpoint'}));
  status.textContent='通知開好了。之後有人替你留宵夜，手機會跳出來。';pushCard()}
