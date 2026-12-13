@@ -207,7 +207,7 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 .gate{padding:14px 16px 12px}.gate h2{margin:4px 0 8px}
 @media(prefers-reduced-motion:reduce){.map .grow.sky .cloud,.map .grow.sky .balloon{animation:none}}
 .wcard{background:#fffaf0;border:2px solid #40382e;border-radius:18px;padding:14px 16px}.wcard small{font-size:11px;letter-spacing:2px;color:#9a8a70}.wcard h2{font-family:'Noto Serif TC','Songti TC',serif;font-size:21px;margin:4px 0 4px}.wcard p{margin:0 0 10px;color:#5d5444;font-size:14px;line-height:1.6}
-.wc-people{display:flex;align-items:center;gap:2px;flex-wrap:wrap}.wc-people small{margin-left:6px;letter-spacing:0;font-size:12px}
+.wc-people{display:flex;align-items:center;gap:2px;flex-wrap:wrap;background:none;border:0;padding:4px 0;min-height:0;width:auto;cursor:pointer;text-align:left;font:inherit;color:inherit}.wc-people:hover small{text-decoration:underline}.wc-people small{margin-left:6px;letter-spacing:0;font-size:12px}
 .mapside .feed.fp{display:block;background:#fffaf0;border:2px solid #40382e;border-radius:18px}.fp .feeditem{border:none;border-bottom:1px dashed #d9c9a8;border-radius:0;background:transparent;padding:8px 2px;margin:0;font-size:14px;line-height:1.5}.fp .feeditem:last-child{border-bottom:none}.fp .feeditem small{display:block;color:#9a8a70;font-size:12px}.fp h3{margin:0 0 4px;font-size:16px}
 .mapbox{padding:0}.mapbox svg.map{display:block;width:100%;height:auto;border-radius:28px;border:3px solid #40382e;box-sizing:border-box}
 @media(min-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr) 340px!important}}
@@ -268,6 +268,10 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 .gmrank{list-style:none;padding:0;margin:10px 0;border:2px solid #40382e;border-radius:14px;overflow:hidden;background:#fffaf0}.gmrank li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid rgba(64,56,46,.15)}.gmrank li:first-child{border-top:0}.gmrank li.me{background:#fff1c9}.gmrk{width:34px;text-align:center;font-weight:900;font-size:20px}.gmrank b{flex:1}.gmrv{text-align:right;font-weight:800;display:flex;flex-direction:column}.gmrv small{font-weight:500;color:#75644f;font-size:12px}
 .map .ftarc{animation:ftflow .75s linear infinite}.map .ftspl{transform-box:fill-box;transform-origin:center;animation:ftspl 1.6s ease-out infinite}@keyframes ftspl{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.6);opacity:0}}.map .ftjet{transform-box:fill-box;transform-origin:50% 100%;animation:ftjet 4.2s ease-in-out infinite}@keyframes ftjet{50%{transform:scaleY(1.16)}}@media(prefers-reduced-motion:reduce){.map .ftarc,.map .ftspl,.map .ftjet{animation:none}.map .ftspl{opacity:0}}
 .vm-pick{display:flex;gap:8px;justify-content:center;margin:10px 0 2px}.vm-pick button{display:flex;flex-direction:column;align-items:center;min-height:0;padding:8px 14px;border-radius:14px;line-height:1.3;font-weight:800}.vm-pick button small{font-weight:500;font-size:12px;opacity:.8}.vm-pick button:disabled{opacity:.45}
+.pplbox{position:fixed;inset:0;z-index:9000;background:rgba(30,25,20,.45);display:flex;align-items:flex-end;justify-content:center}@media(min-width:640px){.pplbox{align-items:center}}
+.pplsheet{background:#fffaf0;border:3px solid #40382e;border-radius:22px 22px 0 0;width:min(720px,100%);max-height:86vh;overflow:auto;padding:14px 16px 22px;box-sizing:border-box}@media(min-width:640px){.pplsheet{border-radius:22px}}
+.pplhead{display:flex;align-items:center;justify-content:space-between}.pplhead h3{margin:4px 0}.pplhead button{font-size:22px;min-height:0;padding:4px 10px}
+.pplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}.pplc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:#fff;border:2px solid #40382e;border-radius:16px;padding:10px 6px}.pplc.me{background:#fff4d6}.pplc b{font-size:15px;line-height:1.25;word-break:break-all}.pplc small{font-size:12px}.ppltag{display:inline-block;background:#40382e;color:#fffaf0;border-radius:999px;padding:0 8px;margin:0 2px;font-size:11px}.ppltag.me{background:#e8645a}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -1589,7 +1593,17 @@ function landsHTML(){const c={};GKIND.forEach(k=>c[k]=0);GROW.forEach(g=>c[g.kin
  return `<section class="sidecard lands"><h3>🍃 樂園的樣子</h3><div class="glv">${GKIND.map(k=>{const n=c[k],t=gTier(n),nx=GTIER[t+1];return `<div class="glv-i ${n?'':'zero'}"><span class="glv-e">${GK[k][0]}</span><span><b>${n?GTNAME[k][t]:GK[k][1]}</b> <small>${n}</small><br><small class="hint">${nx?`再 ${nx-n} ${GTWHAT[k]} → ${GTNAME[k][t+1]}`:'已經是最美的樣子了'}</small></span></div>`}).join('')}</div></section>`}
 function landTip(id){const L=LANDS.find(x=>x.id===id),it=GROW.filter(g=>L.k.includes(g.kind));const P=[...new Set(it.map(g=>g.name||'某位居民'))];status.textContent=it.length>=L.need?`${L.n}：由 ${P.join('、')} 一起打造，目前有 ${it.length} 樣東西。`:`${L.n}還在長大，再 ${L.need-it.length} 次分享就會完成。`}
 function welcomeCard(people,sky){const today=GROW.filter(g=>Date.now()-new Date(g.at).getTime()<864e5).length;
- return `<section class="wcard"><div class="wc-top"><div class="wc-ghost">${ghostSVG(64)}</div><div><h2>歡迎回到 ${esc(park.name)} ${sky==='night'?'🌙':sky==='dusk'?'🌇':sky==='dawn'?'🌅':'☀️'}</h2><p>${today?`今天樂園又多了 ${today} 樣沒什麼用、但很好看的東西。`:'今天的樂園很安靜。許願池管理員（已故）表示這樣也很好。'}</p></div></div><div class="wc-people">${people.slice(0,8).map(p=>`<span title="${esc(p.profiles?.name)}">${avatarSVG(p.profiles?.avatar,30)}</span>`).join('')}<small>${people.length} 位居民</small></div></section>`}
+ return `<section class="wcard"><div class="wc-top"><div class="wc-ghost">${ghostSVG(64)}</div><div><h2>歡迎回到 ${esc(park.name)} ${sky==='night'?'🌙':sky==='dusk'?'🌇':sky==='dawn'?'🌅':'☀️'}</h2><p>${today?`今天樂園又多了 ${today} 樣沒什麼用、但很好看的東西。`:'今天的樂園很安靜。許願池管理員（已故）表示這樣也很好。'}</p></div></div><button class="wc-people" onclick="run(peopleOpen)" aria-label="看樂園居民名冊">${people.slice(0,8).map(p=>`<span title="${esc(p.profiles?.name)}">${avatarSVG(p.profiles?.avatar,30)}</span>`).join('')}<small>${people.length} 位居民・看名冊 ›</small></button></section>`}
+let peopleCache=null;
+async function peopleOpen(){const [m,o]=await Promise.all([db.from('members').select('user_id,profiles(name,avatar)').eq('park_id',park.id).then(check),db.from('parks').select('owner').eq('id',park.id).maybeSingle()]);const owner=o.data?.owner;
+ const cnt={};GROW.forEach(g=>{cnt[g.user_id]=(cnt[g.user_id]||0)+1});
+ const L=m.slice().sort((a,b)=>(b.user_id===owner)-(a.user_id===owner)||(b.user_id===user.id)-(a.user_id===user.id)||(a.profiles?.name||'').localeCompare(b.profiles?.name||'','zh-Hant'));
+ const desc=a=>{const v=normAv(a);return `${AV.species[v.species]||''}${v.color?'・'+v.color:''}`};
+ const el=document.createElement('div');el.id='pplbox';el.className='pplbox';el.setAttribute('role','dialog');el.setAttribute('aria-label','樂園居民名冊');
+ el.innerHTML=`<div class="pplsheet"><div class="pplhead"><h3>📖 ${esc(park.name)}的居民名冊</h3><button class="link" onclick="peopleClose()" aria-label="關閉">✕</button></div><p class="hint">${L.length} 位居民</p><div class="pplgrid">${L.map(x=>{const n=cnt[x.user_id]||0;return `<div class="pplc${x.user_id===user.id?' me':''}">${avatarSVG(x.profiles?.avatar,72)}<b>${esc(x.profiles?.name||'無名居民')}</b><small>${x.user_id===owner?'<span class="ppltag">園長</span>':''}${x.user_id===user.id?'<span class="ppltag me">你</span>':''}</small><small>${esc(desc(x.profiles?.avatar))}</small><small class="hint">${n?`在樂園種下 ${n} 樣東西`:'還在慢慢逛'}</small></div>`}).join('')}</div></div>`;
+ el.onclick=e=>{if(e.target===el)peopleClose()};document.body.appendChild(el);document.addEventListener('keydown',peopleEsc)}
+function peopleEsc(e){if(e.key==='Escape')peopleClose()}
+function peopleClose(){$('pplbox')?.remove();document.removeEventListener('keydown',peopleEsc)}
 function footprints(friends,people){const P={};(people||[]).forEach(p=>P[p.user_id]=p.profiles);
  const verb={tree:'放了一顆扭蛋，種下一棵樹',flower:'回答了今日一題，開了一叢花',cloud:'存了一個白日夢，天上多一朵雲',lamp:'幫朋友帶了早餐，點亮一盞路燈',lantern:'替朋友留了宵夜，掛上一盞燈籠',balloon:'實現了一個白日夢，放了一顆熱氣球'};
  const ev0=GROW.filter(g=>g.user_id!==user.id);const ev=ev0.slice(-5).reverse().map(g=>({at:g.at,av:P[g.user_id]?.avatar,name:g.name||'某位居民',t:g.first?`種下了${GK[g.kind][4]} ${GK[g.kind][3]}`:verb[g.kind],k:'map'}));
@@ -2239,7 +2253,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-14e';
+const APP_BUILD='2026-12-14f';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
