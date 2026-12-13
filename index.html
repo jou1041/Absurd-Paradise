@@ -2264,7 +2264,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-14g';
+const APP_BUILD='2026-12-14h';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2595,12 +2595,33 @@ function ntGreet(){const last=ntGet('last',0),gap=last?Date.now()-last:0,h=new D
  return rnd(['這個時間來宵夜店的人不多。不過燈一直都是亮著的。','白天也可以來。宵夜不一定要在晚上吃。','你來啦。我今天剛好不忙。其實我每天都不忙。'])}
 function ntSay(t){const el=$('ntsay');if(el)el.innerHTML=talkHTML([['nb',t]])}
 let ntAudio=null;
-function ntSound(on){if(!on){if(ntAudio){try{ntAudio.g.gain.setTargetAtTime(0,ntAudio.c.currentTime,.4);const c=ntAudio.c;setTimeout(()=>c.close(),1500)}catch(e){}ntAudio=null}const b=$('ntsnd');if(b)b.textContent='🔈 打開環境音';return}
- try{const c=new (window.AudioContext||window.webkitAudioContext)(),n=c.sampleRate*2,buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);let last=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.5}
-  const src=c.createBufferSource();src.buffer=buf;src.loop=true;const f=c.createBiquadFilter(),g=c.createGain();const sc=ntState.scene;
-  f.type=sc==='sea'?'lowpass':'bandpass';f.frequency.value=sc==='rain'?1200:sc==='sea'?500:sc==='snow'?300:700;g.gain.value=0;src.connect(f);f.connect(g);g.connect(c.destination);src.start();g.gain.setTargetAtTime(sc==='snow'?.12:.22,c.currentTime,.8);
-  if(sc==='sea'){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.12;lg.gain.value=.15;l.connect(lg);lg.connect(g.gain);l.start()}
-  ntAudio={c,g};const b=$('ntsnd');if(b)b.textContent='🔇 關掉環境音'}catch(e){status.textContent='這個瀏覽器放不出環境音。'}}
+// 宵夜店：深夜鋼琴＋窗外環境音（換窗景時環境音跟著換）
+const NT_PROG=[[[53,57,60,64],41],[[52,55,59,62],40],[[50,53,57,60],38],[[55,59,62,65],43]];// Fmaj7 Em7 Dm7 G7（慢、溫暖）
+const NT_MEL=[72,74,76,79,81,84];
+function ntBrown(c,sec){const n=c.sampleRate*sec,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}return b}
+function ntAmb(sc){const A=ntAudio;if(!A)return;const c=A.c;if(A.amb){const o=A.amb;o.g.gain.setTargetAtTime(0,c.currentTime,.6);setTimeout(()=>{try{o.stop()}catch(e){}},2500)}
+ const g=c.createGain();g.gain.value=0;g.connect(A.master);const nodes=[];let tick=null;
+ const noise=(type,fq,lvl)=>{const x=c.createBufferSource();x.buffer=A.brown;x.loop=true;const f=c.createBiquadFilter();f.type=type;f.frequency.value=fq;const gg=c.createGain();gg.gain.value=lvl;x.connect(f).connect(gg).connect(g);x.start();nodes.push(x);return gg};
+ if(sc==='rain'){noise('lowpass',1800,.05);tick=()=>{const t=c.currentTime+Math.random()*.08,x=c.createBufferSource();x.buffer=A.brown;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=2500+Math.random()*2500;const gg=c.createGain();gg.gain.setValueAtTime(0,t);gg.gain.linearRampToValueAtTime(.012+Math.random()*.02,t+.004);gg.gain.exponentialRampToValueAtTime(.0005,t+.05);x.connect(f).connect(gg).connect(g);x.start(t,Math.random());x.stop(t+.08)}}
+ else if(sc==='sea'){const w=noise('lowpass',420,.07),l=c.createOscillator(),lg=c.createGain();l.frequency.value=1/9;lg.gain.value=.06;l.connect(lg).connect(w.gain);l.start();nodes.push(l)}
+ else if(sc==='snow'){const w=noise('lowpass',260,.035),l=c.createOscillator(),lg=c.createGain();l.frequency.value=1/14;lg.gain.value=.025;l.connect(lg).connect(w.gain);l.start();nodes.push(l)}
+ else if(sc==='town'){noise('lowpass',300,.018);tick=()=>{if(Math.random()<.5)return;const t=c.currentTime+Math.random()*.1;[0,.09,.18].forEach(k=>{const o=c.createOscillator(),gg=c.createGain();o.frequency.value=4300+Math.random()*200;gg.gain.setValueAtTime(0,t+k);gg.gain.linearRampToValueAtTime(.004,t+k+.01);gg.gain.linearRampToValueAtTime(0,t+k+.05);o.connect(gg).connect(g);o.start(t+k);o.stop(t+k+.06)})}}
+ else{[0,7.03].forEach(dt=>{const o=c.createOscillator(),gg=c.createGain();o.type='sine';o.frequency.value=(sc==='alien'?110:87.3)*Math.pow(2,dt/12);gg.gain.value=.018;o.connect(gg).connect(g);o.start();nodes.push(o)});if(sc==='alien'){const o=c.createOscillator(),lg=c.createGain();o.frequency.value=.2;lg.gain.value=6;o.connect(lg);nodes.forEach(n=>n.frequency&&lg.connect(n.frequency));o.start();nodes.push(o)}}
+ g.gain.setTargetAtTime(1,c.currentTime,1.2);const iv=tick?setInterval(tick,sc==='rain'?45:1400):null;
+ A.amb={g,stop(){clearInterval(iv);nodes.forEach(n=>{try{n.stop()}catch(e){}});g.disconnect()}}}
+function ntMusic(){const A=ntAudio;if(!A||!A.ep)return;const c=A.c,beat=60/62;
+ while(A.next<c.currentTime+.4){const bar=Math.floor(A.step/8)%4,i=A.step%8,[ch,root]=NT_PROG[bar],t=A.next;
+  if(i===0){A.ep.play(root-12,t,{gain:.32,duration:beat*3.6});ch.forEach((m,k)=>A.ep.play(m,t+k*.06,{gain:.2,duration:beat*3.8}))}
+  if(i===4){ch.slice(1).forEach((m,k)=>A.ep.play(m,t+k*.05,{gain:.12,duration:beat*1.8}))}
+  if((i===2||i===5||i===7)&&Math.random()<.45){A.ep.play(NT_MEL[Math.floor(Math.random()*NT_MEL.length)],t,{gain:.14+Math.random()*.06,duration:beat*1.4})}
+  A.step++;A.next+=beat/2}}
+function ntSound(on){const b=$('ntsnd');
+ if(!on){if(ntAudio){const A=ntAudio;ntAudio=null;clearInterval(A.timer);try{A.master.gain.setTargetAtTime(0,A.c.currentTime,.5);setTimeout(()=>{try{A.amb?.stop();A.c.close()}catch(e){}},2000)}catch(e){}}if(b)b.textContent='🎵 打開宵夜店的音樂';return}
+ try{const c=new (window.AudioContext||window.webkitAudioContext)(),master=c.createGain();master.gain.value=0;const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=2.5;master.connect(comp).connect(c.destination);
+  const len=c.sampleRate*2.6,ir=c.createBuffer(2,len,c.sampleRate);for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}const cv=c.createConvolver();cv.buffer=ir;const wet=c.createGain();wet.gain.value=.35;const mus=c.createGain();mus.gain.value=.9;mus.connect(master);mus.connect(wet).connect(cv).connect(master);
+  ntAudio={c,master,mus,brown:ntBrown(c,3),step:0,next:0,ep:null,timer:null,g:master};master.gain.setTargetAtTime(.9,c.currentTime,.8);ntAmb(ntState.scene);if(b)b.textContent='⏳ 音樂準備中…';
+  const A=ntAudio;bgmScript().then(()=>Soundfont.instrument(c,'electric_piano_1',{destination:mus,nameToUrl:n=>'https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/FluidR3_GM/'+n+'-mp3.js'})).then(ep=>{if(ntAudio!==A)return;A.ep=ep;A.next=c.currentTime+.2;A.timer=setInterval(ntMusic,100);const bb=$('ntsnd');if(bb)bb.textContent='🔇 關掉音樂'}).catch(()=>{const bb=$('ntsnd');if(bb)bb.textContent='🔇 關掉環境音'})}
+ catch(e){status.textContent='這個瀏覽器放不出聲音。'}}
 setInterval(()=>{if(ntAudio&&!document.querySelector('.nite'))ntSound(false)},1000);
 function ntWindow(){const s=ntState.scene,h=new Date().getHours(),deep=h>=22||h<5;let inner='';
  if(s==='rain')inner=`<div class="nw-city"></div>${Array.from({length:26},(_,i)=>`<i class="nw-rain" style="left:${(i*37)%100}%;animation-delay:${(i%9)*.13}s"></i>`).join('')}`;
@@ -2620,14 +2641,14 @@ async function nightView(top){top=top.replace(/<div class="talk">[\s\S]*$/,'');
  const greet=ntGreet();if(!ntGet('last',0)||Date.now()-ntGet('last',0)>3*36e5)try{localStorage.setItem('ap-ntcnt-'+user.id,(+localStorage.getItem('ap-ntcnt-'+user.id)||0)+1)}catch(e){};ntSet('last',Date.now());const unopened=ntState.gifts.filter(x=>!x.opened);
  app.innerHTML=`${top}<section class="nite"><div class="nt-hero">${ntWindow()}<div class="nt-counter"><div class="nt-host">${npcSVG('nb',86)}</div><div class="nt-lamp"></div></div>${ntSeats()}</div>
  <div class="nt-scenes" role="group" aria-label="換窗外的風景">${Object.entries(NT_SCENE).map(([k,[e,t]])=>`<button class="chip ${k===ntState.scene?'on':''}" onclick="ntScene('${k}')">${e} ${t}</button>`).join('')}</div>
- <p class="nt-row"><button id="ntsnd" class="soft" onclick="ntSound(!ntAudio)">🔈 打開環境音</button><span class="hint">${ntState.awake.length?`🕯️ ${ntState.awake.map(a=>esc(a.profiles?.name||'某位居民')).join('、')} 也在店裡。不用說話，坐在旁邊就好。`:'今晚的店裡很安靜。'}</span></p>
+ <p class="nt-row"><button id="ntsnd" class="soft" onclick="ntSound(!ntAudio)">${ntAudio?(ntAudio.ep?'🔇 關掉音樂':'⏳ 音樂準備中…'):'🎵 打開宵夜店的音樂'}</button><span class="hint">${ntState.awake.length?`🕯️ ${ntState.awake.map(a=>esc(a.profiles?.name||'某位居民')).join('、')} 也在店裡。不用說話，坐在旁邊就好。`:'今晚的店裡很安靜。'}</span></p>
  <div id="ntsay">${talkHTML([['nb',greet]])}</div>
  ${unopened.length?`<div class="nt-gift" id="ntgift"><p class="nt-gk">宵夜店・私人預留</p><h3>有人替你留了一份宵夜。</h3><button class="cta" onclick="run(()=>ntOpenGift('${unopened[0].id}'))">打開它</button></div>`:''}
  <div class="nt-menu">${[['snack','🥛','來點宵夜','有人替你準備，不用排隊'],['topic','💬','深夜話題','一個奇怪的問題'],['fact','✨','今晚的一件小事','夜班先生最近的發現'],['story','📖','聽一個故事','微型的成人睡前故事'],['give','🎁','替朋友留一份宵夜','他睡不著的時候會收到'],['bye','🌙','今晚就先到這裡','溫柔地離開']].map(([k,e,t,d])=>`<button class="nt-card" onclick="ntOpen('${k}')"><span>${e}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
  <div id="ntpane"></div>
  ${ntState.gifts.filter(x=>x.opened).length?`<details class="bin nt-old"><summary>🫙 朋友替你留過的宵夜（${ntState.gifts.filter(x=>x.opened).length}）</summary>${ntState.gifts.filter(x=>x.opened).map(ntGiftCard).join('')}</details>`:''}
  <p class="hint center">本店不保證改善失眠，也不希望你為了來這裡而熬夜。累了就去睡，燈會一直亮著。</p></section>`}
-function ntScene(k){ntState.scene=k;const w=document.querySelector('.nw');if(w)w.outerHTML=ntWindow();document.querySelectorAll('.nt-scenes .chip').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').includes(`'${k}'`)));if(ntAudio){ntSound(false);setTimeout(()=>ntSound(true),300)}
+function ntScene(k){ntState.scene=k;if(ntAudio)ntAmb(k);const w=document.querySelector('.nw');if(w)w.outerHTML=ntWindow();document.querySelectorAll('.nt-scenes .chip').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').includes(`'${k}'`)));if(ntAudio){ntSound(false);setTimeout(()=>ntSound(true),300)}
  ntSay({rain:'雨聲是我最喜歡的背景音。它會幫你把安靜填滿，又不會吵。',sea:'今天的海很平靜。月亮在上面值班，我在這裡值班。',snow:'下雪的時候，全世界的聲音都變小了。',saturn:'土星的環是冰和石頭做的。從這裡看過去，很像一張沒有放完的唱片。',town:'整個小鎮都睡著了，只剩那一扇窗還亮著。不知道裡面的人在做什麼。',alien:'我也不知道這是哪裡。但是窗外的風景，不一定要知道名字才能看。'}[k])}
 function ntOpen(k){const p=$('ntpane');ntState.pane=k;document.querySelectorAll('.nt-card').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').includes(`'${k}'`)));
  if(k==='snack'){ntState.snack=null;p.innerHTML=`<section class="nt-pane"><h3>🥛 深夜菜單</h3><div class="nt-snacks">${Object.entries(NT_SNACK).map(([s,[e,t]])=>`<button onclick="ntSnack('${s}')"><span>${e}</span>${t}</button>`).join('')}</div><p class="hint">不設分數、不會失敗，也不用吃完。</p></section>`;ntSay(rnd(['想吃點什麼嗎？我今天剛好不忙。','慢慢選。我們店沒有排隊這回事。']))}
