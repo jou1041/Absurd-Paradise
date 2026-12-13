@@ -283,6 +283,7 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 .lt-feat:hover{transform:translateY(1px);box-shadow:0 4px 0 #40382e!important}
 .lt-older{font-size:14px;color:#8a7a62;margin:0 0 2px;font-weight:700}
 .mrow b{font-size:15px;color:#5d5444}.mrow small{font-size:12px}.mrow:not(.new):not(.pin){opacity:.85}
+.gmend{border:3px solid #40382e;border-radius:18px;box-shadow:0 4px 0 #40382e;padding:14px 16px;margin:12px 0;text-align:center;background:#fffaf0}.gmend.win{background:#fff1c4}.gmend.lose{background:#eef1f6}.gmend h3{margin:2px 0 4px;font-size:24px}.gmend p{margin:4px 0}.gmend ul{list-style:none;padding:0;margin:8px 0;display:flex;flex-direction:column;gap:3px;font-weight:700}.gmend-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px!important}.gmauto{display:flex;gap:10px;justify-content:center;align-items:center;font-size:14px;color:#5d5444;margin-top:10px!important}.gmauto b{display:inline-block;min-width:1.4em;background:#40382e;color:#fffaf0;border-radius:999px;padding:0 6px}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -2264,7 +2265,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-14h';
+const APP_BUILD='2026-12-14i';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2476,7 +2477,7 @@ function gmNpcLv(l){if(l===gmNpc.lvl)return;if(!gmNpc.over&&gmNpc.mv.length>(gmN
 function gmNpcWon(){gmNpc.sent=1;gmSaveNpc();const mv=gmNpc.mv.slice(),lvl=gmNpc.lvl;db.rpc('gm_npc_win',{p:park.id,lvl,mv}).then(r=>{if(!r.error){gmWall=null}}).catch(()=>{})}
 const gmBeat=l=>(gmWall?.npc||[]).some(w=>w.user_id===user.id&&w.level===l);
 function gmSaveNpc(){lsS('ap-gm-npc-',gmNpc)}
-function gmEnter(t){gmTab=t;gmGame=null;gmPick=null;gmIn=true;if(typeof stopRest==='function')stopRest();run(()=>gomokuView(restTopHTML));scrollTo(0,0)}
+function gmEnter(t){if(typeof gmAutoStop==='function')gmAutoStop();gmEnd=null;gmTab=t;gmGame=null;gmPick=null;gmIn=true;if(typeof stopRest==='function')stopRest();run(()=>gomokuView(restTopHTML));scrollTo(0,0)}
 function gmBack(){gmIn=false;gmGame=null;gmPick=null;go('rest')}
 async function gomokuView(top){gmTop=top;clearInterval(gmPoll);gmPoll=null;gmPeople=gmPeople||await parkPeople();gmLoadNpc();if(gmNpc.over==='lose'&&!gmNpc.sent&&gmNpc.mv.length>=9){gmNpc.sent=1;gmSaveNpc();gmNpcWon()}
  if(!gmWall)gmWall=(await safe(db.rpc('gm_wall',{p:park.id})))||{games:[],npc:[],hidden:[]};
@@ -2549,26 +2550,47 @@ async function gmHide(h){check(await db.rpc('gm_hide',{p:park.id,h}));gmWall=nul
 function gmRender(){const el=$('gmpane');if(!el)return;
  if(gmTab==='wall'){el.innerHTML=gmWallHTML();return}
  if(gmTab==='npc'){gmLoadNpc();const mv=gmNpc.mv,win=gmNpc.over==='lose'||gmNpc.over==='win'?gmLine(gmBoard(mv),mv[mv.length-1]):null,live=!gmNpc.over&&mv.length%2===gmPT(),col=gmNpc.lvl===3?'白':'黑';
-  el.innerHTML=`<nav class="gmlv" aria-label="石先生的難度">${[1,2,3].map(l=>`<button class="${gmNpc.lvl===l?'on':''}" onclick="gmNpcLv(${l})">${GM_LV[l].name}${gmBeat(l)?' <span class="gmstamp" title="你贏過這一段">勝</span>':''}</button>`).join('')}</nav><p class="hint center">${GM_LV[gmNpc.lvl].d}</p><section class="gmwrap"><p class="gmsay"><b>🪨 石先生</b>${esc(gmSay)}</p>${gmSVG(mv,live,gmPick,win)}<p class="hint center">${gmNpc.over?(gmNpc.over==='win'?'石先生贏了。':gmNpc.over==='lose'?`你贏了。${gmBeat(gmNpc.lvl)?'':'你的名字會寫進石先生的手下敗將簿。'}`:'平手。'):live?(gmPick!=null?'再點一次同一個位置就會落子。':`你下${col}子。點棋盤選位置，再點一次確定。`):'石先生在想……'}</p></section><p class="center">${btn(gmNpc.over?'再下一局':'重新開始',"gmNpcNew()",gmNpc.over?'big':'')}</p>`;return}
+  el.innerHTML=`<nav class="gmlv" aria-label="石先生的難度">${[1,2,3].map(l=>`<button class="${gmNpc.lvl===l?'on':''}" onclick="gmNpcLv(${l})">${GM_LV[l].name}${gmBeat(l)?' <span class="gmstamp" title="你贏過這一段">勝</span>':''}</button>`).join('')}</nav><p class="hint center">${GM_LV[gmNpc.lvl].d}</p><section class="gmwrap"><p class="gmsay"><b>🪨 石先生</b>${esc(gmSay)}</p>${gmSVG(mv,live,gmPick,win)}<p class="hint center">${gmNpc.over?(gmNpc.over==='win'?'石先生贏了。':gmNpc.over==='lose'?`你贏了。${gmBeat(gmNpc.lvl)?'':'你的名字會寫進石先生的手下敗將簿。'}`:'平手。'):live?(gmPick!=null?'再點一次同一個位置就會落子。':`你下${col}子。點棋盤選位置，再點一次確定。`):'石先生在想……'}</p></section><p class="center">${btn(gmNpc.over?'🔁 再下一局':'重新開始',"gmNpcNew()",gmNpc.over?'cta':'')}${gmNpc.over?`<button onclick="gmBT='n';gmWall=null;gmEnter('wall')">🏆 看石先生挑戰榜</button>`:''}</p>${gmNpc.over&&gmNextTurn({id:null})?`<p class="center"><button class="link" onclick="gmTab='friends';gmOpen('${gmNextTurn({id:null}).id}')">朋友在等你：你 vs ${esc(gmName(gmNextTurn({id:null}).black===user.id?gmNextTurn({id:null}).white:gmNextTurn({id:null}).black))} →</button></p>`:''}`;return}
  if(gmGame){const g=gmGame,mv=g.moves||[],meB=g.black===user.id,opp=meB?g.white:g.black,turn=gmTurnOf(g),mine=g.status==='play'&&turn===user.id,win=g.status==='done'?gmLine(gmBoard(mv),mv[mv.length-1]):null;
   const head=g.status==='play'?(mine?`輪到你了（你下${meB?'黑':'白'}子）`:`等 ${gmName(opp)} 下（你下${meB?'黑':'白'}子）`):g.status==='draw'?'平手。':g.winner===user.id?(g.status==='resign'?`${gmName(opp)} 認輸了。你贏了。`:'你贏了。'):(g.status==='resign'&&g.winner===opp?`你認輸了。`:`${gmName(opp)} 贏了。`);
-  el.innerHTML=`<section class="gmwrap"><p class="gmsay"><b>你 vs ${gmName(opp)}</b>${head}</p>${gmSVG(mv,mine,gmPick,win)}<p class="hint center">${mine?(gmPick!=null?'再點一次同一個位置就會落子。':'點棋盤選位置，再點一次確定。'):`第 ${mv.length} 手・${relT(g.updated_at)}更新`}</p></section><p class="center"><button onclick="gmEnter('friends')">← 回到對局列表</button>${g.status==='play'?`<button class="link" onclick="if(confirm('確定要認輸嗎？'))run(gmResign)">認輸</button>`:''}</p>`;
+  el.innerHTML=`<section class="gmwrap"><p class="gmsay"><b>你 vs ${gmName(opp)}</b>${head}</p>${gmSVG(mv,mine,gmPick,win)}<p class="hint center">${mine?(gmPick!=null?'再點一次同一個位置就會落子。':'點棋盤選位置，再點一次確定。'):`第 ${mv.length} 手・${relT(g.updated_at)}更新`}</p></section>${g.status!=='play'?gmEndHTML(g):''}${g.status==='play'&&!mine&&gmNextTurn(g)?`<p class="center"><button class="link" onclick="gmOpen('${gmNextTurn(g).id}')">趁對方在想，先去下一局：你 vs ${esc(gmName(gmNextTurn(g).black===user.id?gmNextTurn(g).white:gmNextTurn(g).black))} →</button></p>`:''}<p class="center"><button onclick="gmAutoStop();gmEnter('friends')">← 回到對局列表</button>${g.status==='play'?`<button class="link" onclick="if(confirm('確定要認輸嗎？'))run(gmResign)">認輸</button>`:''}</p>`;
   if(!mine&&g.status==='play'&&!gmPoll)gmPoll=setInterval(()=>{if(!gmIn||fac!=='rest'||!gmGame){clearInterval(gmPoll);gmPoll=null;return}gmRefresh()},8000);return}
  const L=gmList||[],row=g=>{const meB=g.black===user.id,opp=meB?g.white:g.black,t=g.status==='play'?(gmTurnOf(g)===user.id?'<b class="gmturn">輪到你</b>':'等對方下'):g.status==='draw'?'平手':g.winner===user.id?'你贏了':'對方贏了';return `<button class="mrow ${g.status==='play'&&gmTurnOf(g)===user.id?'new':''}" onclick="gmOpen('${g.id}')"><i class="mdot2"></i><b>你 vs ${gmName(opp)}</b><small>${t}・${relT(g.updated_at)}</small></button>`};
  const opts=Object.entries(gmPeople||{}).filter(([u])=>u!==user.id);
  el.innerHTML=`<section><h3>邀請朋友下一局</h3>${opts.length?`<p class="row"><select id="gmopp">${opts.map(([u,p])=>`<option value="${u}">${esc(p.name||'居民')}</option>`).join('')}</select>${btn('開一局','await gmNew()','cta')}</p><p class="hint">你下黑子先下。不用同時在線，輪到誰，誰有空再下。</p>`:'<p class="hint">樂園裡還沒有其他居民。先邀請朋友來樂園吧。</p>'}</section>
  <section><h3>對局</h3>${L.length?L.filter(g=>g.status==='play').map(row).join('')+(L.some(g=>g.status!=='play')?`<h4 class="mgrp">已結束</h4>`+L.filter(g=>g.status!=='play').slice(0,8).map(row).join(''):''):'<p class="hint">還沒有對局。</p>'}</section>`}
-async function gmClick(ev){const c=gmCell(ev);if(c<0)return;
+// ===== 賽後流程：結果卡＋下一步＋自動前往 =====
+let gmEnd=null,gmAuto=null;
+const gmNextTurn=g=>(gmList||[]).find(x=>x.id!==g.id&&x.status==='play'&&gmTurnOf(x)===user.id)||null;
+function gmAutoStop(){if(gmAuto){clearInterval(gmAuto.t);gmAuto=null;const e=$('gmauto');if(e)e.remove()}}
+async function gmEndLoad(g,fresh){gmEnd={id:g.id,loading:true};gmRender();
+ const [W,L]=await Promise.all([safe(db.rpc('gm_wall',{p:park.id})),safe(db.from('gomoku_games').select('*').eq('park_id',park.id).order('updated_at',{ascending:false}).limit(40))]);
+ if(W)gmWall=W;if(L)gmList=L;const before=gmEnd?.prev;
+ const C=gmWallCalc(gmWall||{}),K=gmRanks(gmWall||{}),opp=g.black===user.id?g.white:g.black,h=C.h2h[opp]||{w:0,l:0,d:0},rk=K.f.find(x=>x.u===user.id)?.rank||null;
+ const next=(gmList||[]).find(x=>x.id!==g.id&&x.status==='play'&&gmTurnOf(x)===user.id)||null;
+ gmEnd={id:g.id,h,rk,king:C.king,next,fresh};
+ if(fresh&&gmGame?.id===g.id){gmAutoStop();gmAuto={id:g.id,n:10,t:setInterval(()=>{if(!gmAuto)return;gmAuto.n--;const e=$('gmauto-n');if(e)e.textContent=gmAuto.n;if(gmAuto.n<=0){const nx=gmEnd?.next;gmAutoStop();if(!gmIn||fac!=='rest'||gmGame?.id!==g.id)return;if(nx)gmOpen(nx.id);else gmEnter('friends')}},1000)}}
+ gmRender()}
+function gmEndHTML(g){const E=gmEnd&&gmEnd.id===g.id?gmEnd:null,opp=g.black===user.id?g.white:g.black,won=g.winner===user.id,draw=g.status==='draw'||!g.winner,on=gmName(opp);
+ const title=draw?'🤝 平手':won?'🎉 你贏了！':'🌧️ 差一點點';const sub=draw?'棋盤滿了，誰也沒贏。':won?(g.status==='resign'?`${on} 認輸了。`:`你連成了五子。`):(g.status==='resign'&&g.winner===opp?'你認輸了。下次再來。':`${on} 連成了五子。`);
+ const lines=E&&!E.loading?[`你 vs ${on}　${E.h.w} 勝 ${E.h.l} 敗${E.h.d?` ${E.h.d} 和`:''}`,E.king===user.id?'👑 你現在是樂園棋王':E.king?`👑 現任棋王：${gmName(E.king)}`:'',E.rk?`🏆 朋友對戰榜第 ${E.rk} 名`:''].filter(Boolean):['正在更新戰績……'];
+ const nx=E?.next,auto=gmAuto&&gmAuto.id===g.id;
+ return `<section class="gmend ${won?'win':draw?'draw':'lose'}"><h3>${title}</h3><p>${sub}</p><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+ <p class="gmend-btns">${btn('🔁 再來一局',`gmAutoStop();await gmRematch('${opp}')`,'cta')}<button onclick="gmAutoStop();gmBT='f';gmWall=null;gmEnter('wall')">🏆 看排行榜</button></p>
+ ${nx?`<p class="center"><button class="link" onclick="gmAutoStop();gmOpen('${nx.id}')">下一局輪到你：你 vs ${esc(gmName(nx.black===user.id?nx.white:nx.black))} →</button></p>`:''}
+ ${auto?`<p id="gmauto" class="gmauto"><span><b id="gmauto-n">${gmAuto.n}</b> 秒後${nx?`跳到下一局（你 vs ${esc(gmName(nx.black===user.id?nx.white:nx.black))}）`:'回到對局列表'}</span><button class="link" onclick="gmAutoStop()">留在這裡</button></p>`:''}</section>`}
+async function gmRematch(opp){const r=await db.rpc('gm_new',{p:park.id,opp});if(r.error){if(/TOO_MANY/.test(r.error.message)){status.textContent='同時進行中的對局最多 10 局，先下完幾局吧。';return}throw r.error}gmList=null;gmEnd=null;gmGame={id:r.data,moves:[],black:user.id,white:opp,status:'play',updated_at:new Date().toISOString()};await gmRefresh();gmRender();scrollTo(0,0)}
+async function gmClick(ev){gmAutoStop();const c=gmCell(ev);if(c<0)return;
  if(gmTab==='npc'){if(gmNpc.over||gmNpc.mv.length%2!==gmPT())return;const b=gmBoard(gmNpc.mv);if(b[c])return;if(gmPick!==c){gmPick=c;gmRender();return}gmPick=null;gmNpc.mv.push(c);
   if(gmLine(gmBoard(gmNpc.mv),c)){gmNpc.over='lose';gmSay=rnd(GM_SAY.lose);gmSaveNpc();gmRender();gmFireworks();gmNpcWon();return}if(gmNpc.mv.length>=225){gmNpc.over='draw';gmSay=rnd(GM_SAY.draw);gmSaveNpc();gmRender();return}
   gmSaveNpc();gmRender();setTimeout(()=>{if(!gmIn||fac!=='rest'||gmTab!=='npc')return;const bb=gmBoard(gmNpc.mv),pc=gmPT()?2:1;const threat=(()=>{for(let k=0;k<225;k++){if(bb[k])continue;bb[k]=pc;const w=gmLine(bb,k);bb[k]=0;if(w)return true}return false})();const a=gmAI(gmNpc.mv,gmNpc.lvl);gmNpc.mv.push(a);
    if(gmLine(gmBoard(gmNpc.mv),a)){gmNpc.over='win';gmSay=rnd(GM_SAY.win)}else if(gmNpc.mv.length>=225){gmNpc.over='draw';gmSay=rnd(GM_SAY.draw)}else gmSay=threat?rnd(GM_SAY.block):(Math.random()<.35?rnd(GM_SAY.think):gmSay);gmSaveNpc();gmRender()},550);return}
  const g=gmGame;if(!g||g.status!=='play'||gmTurnOf(g)!==user.id)return;if((g.moves||[]).includes(c))return;if(gmPick!==c){gmPick=c;gmRender();return}gmPick=null;
- run(async()=>{const r=await db.rpc('gm_move',{g:g.id,cell:c});if(r.error){if(/NOT_YOUR_TURN|GAME_OVER/.test(r.error.message)){await gmRefresh();return}throw r.error}gmGame=Array.isArray(r.data)?r.data[0]:r.data;gmRender();gmCelebrate(gmGame)})}
-async function gmRefresh(){if(!gmGame)return;const r=await safe(db.from('gomoku_games').select('*').eq('id',gmGame.id).single());if(r&&gmGame&&r.id===gmGame.id){const changed=(r.moves||[]).length!==(gmGame.moves||[]).length||r.status!==gmGame.status;gmGame=r;if(changed){clearInterval(gmPoll);gmPoll=null;gmRender()}gmCelebrate(r)}}
-async function gmOpen(id){gmGame=(gmList||[]).find(g=>g.id===id)||null;gmPick=null;await gmRefresh();gmRender();scrollTo(0,0)}
+ run(async()=>{const r=await db.rpc('gm_move',{g:g.id,cell:c});if(r.error){if(/NOT_YOUR_TURN|GAME_OVER/.test(r.error.message)){await gmRefresh();return}throw r.error}gmGame=Array.isArray(r.data)?r.data[0]:r.data;gmRender();gmCelebrate(gmGame);if(gmGame.status!=='play')gmEndLoad(gmGame,true)})}
+async function gmRefresh(){if(!gmGame)return;const r=await safe(db.from('gomoku_games').select('*').eq('id',gmGame.id).single());if(r&&gmGame&&r.id===gmGame.id){const changed=(r.moves||[]).length!==(gmGame.moves||[]).length||r.status!==gmGame.status,ended=r.status!=='play'&&gmGame.status==='play';gmGame=r;if(changed){clearInterval(gmPoll);gmPoll=null;gmRender()}gmCelebrate(r);if(ended)gmEndLoad(r,true)}}
+async function gmOpen(id){gmAutoStop();gmEnd=null;gmGame=(gmList||[]).find(g=>g.id===id)||null;gmPick=null;await gmRefresh();gmRender();scrollTo(0,0);if(gmGame&&gmGame.status!=='play')gmEndLoad(gmGame,false)}
 async function gmNew(){const opp=$('gmopp')?.value;if(!opp)return;const r=await db.rpc('gm_new',{p:park.id,opp});if(r.error){if(/TOO_MANY/.test(r.error.message)){status.textContent='同時進行中的對局最多 10 局，先下完幾局吧。';return}throw r.error}gmList=null;gmGame={id:r.data,moves:[],black:user.id,white:opp,status:'play',updated_at:new Date().toISOString()};await gmRefresh();gmRender()}
-async function gmResign(){check(await db.rpc('gm_resign',{g:gmGame.id}));await gmRefresh();gmRender()}
+async function gmResign(){check(await db.rpc('gm_resign',{g:gmGame.id}));const was=gmGame;await gmRefresh();gmRender();if(gmGame&&gmGame.status!=='play'&&was.status==='play'&&gmEnd?.id!==gmGame.id)gmEndLoad(gmGame,true)}
 
 // ===== 宇宙最後一家宵夜店 =====
 FAC.night={name:'宇宙最後一家宵夜店',kind:null,desc:'世界睡著了，但這裡還亮著燈。本店不詢問你為什麼還沒睡，也不負責催促任何生物入睡。'};
