@@ -261,9 +261,11 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 .map.night~.mlabs .mlab-g::before{background:linear-gradient(140deg,rgba(150,130,190,.24),rgba(40,30,70,.16))}
 .map.night~.mlabs .mlab-g::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 80' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='g' x='-10%25' y='-30%25' width='120%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='2'/%3E%3C/filter%3E%3ClinearGradient id='l' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6e2b8' stop-opacity='.95'/%3E%3Cstop offset='.5' stop-color='%23f6e2b8' stop-opacity='.35'/%3E%3Cstop offset='1' stop-color='%23f6e2b8' stop-opacity='.8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M28 7C66 2 94 15 132 10C164 6 195 12 195 40C195 68 164 75 132 70C94 65 66 78 28 73C10 70 5 56 5 40C5 24 10 10 28 7Z' fill='none' stroke='%23ffd99a' stroke-opacity='.5' stroke-width='3' filter='url%28%23g%29'/%3E%3Cpath d='M28 7C66 2 94 15 132 10C164 6 195 12 195 40C195 68 164 75 132 70C94 65 66 78 28 73C10 70 5 56 5 40C5 24 10 10 28 7Z' fill='none' stroke='url%28%23l%29' stroke-width='1' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M38 13C68 9 92 20 126 16' fill='none' stroke='%23fff' stroke-opacity='.55' stroke-width='2.2' stroke-linecap='round' filter='url%28%23g%29'/%3E%3Cpath d='M14 46l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z' fill='%23ffe7b0' opacity='.9'/%3E%3Ccircle cx='184' cy='27' r='1.5' fill='%23ffe7b0' opacity='.85'/%3E%3Ccircle cx='179' cy='61' r='1' fill='%23ffe7b0' opacity='.7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .map .ftrip{transform-box:fill-box;transform-origin:center;animation:ftrip 9s ease-in-out infinite}@keyframes ftrip{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.08);opacity:1}}@media(prefers-reduced-motion:reduce){.map .ftrip{animation:none}}
-.gmlv{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 2px}.gmlv button{border-radius:999px;padding:6px 16px;min-height:0;min-width:0;width:auto;line-height:1.4}.gmlv button.on{background:#40382e;color:#fffaf0}.gmstamp{display:inline-block;margin-left:4px;padding:0 5px;border:2px solid #c0392b;color:#c0392b;border-radius:6px;font-size:12px;font-weight:900;transform:rotate(-8deg);background:#fffaf0}
+.gmlv{display:flex;flex-direction:row;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0 2px}.gmlv button{border-radius:999px;padding:6px 16px;min-height:0;min-width:0;width:auto;line-height:1.4}.gmlv button.on{background:#40382e;color:#fffaf0}.gmstamp{display:inline-block;margin-left:4px;padding:0 5px;border:2px solid #c0392b;color:#c0392b;border-radius:6px;font-size:12px;font-weight:900;transform:rotate(-8deg);background:#fffaf0}
 .gmking{display:flex;gap:12px;align-items:center;background:#fff6dc;border:2px solid #40382e;border-radius:16px;padding:10px 14px;margin:6px 0}.gmcrown{font-size:34px}.gmlist{margin:6px 0;padding-left:22px}.gmlist li{margin:4px 0}.gmbook{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gmpage{background:#fffaf0;border:2px solid #40382e;border-radius:12px;padding:8px 10px;min-height:110px}.gmpage h4{margin:2px 0 6px;text-align:center}@media(max-width:560px){.gmbook{grid-template-columns:1fr}}.gmlost{background:#ffe9e4;border:2px solid #40382e;border-radius:12px;padding:8px 12px}.gmhide{font-size:14px;color:#75644f}
 .map .ftbob{animation:ftbob 4.2s ease-in-out infinite}@keyframes ftbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.map .ftflow{animation:ftflow .7s linear infinite}@keyframes ftflow{to{stroke-dashoffset:-16}}.map .ftcol{transform-box:fill-box;transform-origin:50% 100%;animation:ftcol 1.1s ease-in-out infinite}@keyframes ftcol{50%{transform:scaleX(.86)}}@media(prefers-reduced-motion:reduce){.map .ftbob,.map .ftflow,.map .ftcol{animation:none}}
+.gmpods{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin:44px 0 4px}.gmpod{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.gmpod b{font-size:17px;line-height:1.2;word-break:break-all}.gmpod small{font-weight:800;color:#40382e}.gmpod i{display:block;width:100%;border:2px solid #40382e;border-radius:12px 12px 4px 4px;margin-top:4px}.gmpod.p1 i{height:86px;background:#f2c94c}.gmpod.p2 i{height:62px;background:#d6dae2}.gmpod.p3 i{height:46px;background:#e3ad7c}.gmpod.p1 b{font-size:20px}.gmpm{font-size:34px;line-height:1}.gmpod.p1 .gmpm{font-size:44px}.gmpk{position:absolute;top:-30px;font-size:26px}.gmpod.me b{color:#b03a2e}
+.gmrank{list-style:none;padding:0;margin:10px 0;border:2px solid #40382e;border-radius:14px;overflow:hidden;background:#fffaf0}.gmrank li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid rgba(64,56,46,.15)}.gmrank li:first-child{border-top:0}.gmrank li.me{background:#fff1c9}.gmrk{width:34px;text-align:center;font-weight:900;font-size:20px}.gmrank b{flex:1}.gmrv{text-align:right;font-weight:800;display:flex;flex-direction:column}.gmrv small{font-weight:500;color:#75644f;font-size:12px}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -2222,7 +2224,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-13a';
+const APP_BUILD='2026-12-14a';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2450,6 +2452,42 @@ function gmWallCalc(W){let king=null,since=null;const reigns=[],h2h={};
   if(!king){king=g.winner;since=g.at;return}if(loser===king){reigns.push({u:king,from:since,to:g.at});king=g.winner;since=g.at}});
  if(king)reigns.push({u:king,from:since,to:null,now:1});return {king,since,reigns,h2h,hid:new Set(W.hidden||[])}}
 const gmDur=(a,b)=>{const ms=(b?new Date(b):new Date())-new Date(a),d=Math.floor(ms/864e5);return d>=1?`${d} 天`:ms>=36e5?`${Math.floor(ms/36e5)} 小時`:'不到 1 小時'};
+let gmBT='f';
+function gmRanks(W){const hid=new Set(W.hidden||[]),F={},N={};
+ (W.games||[]).forEach(g=>{[g.black,g.white].forEach(u=>{const r=F[u]=F[u]||{u,w:0,l:0,d:0};if(g.status==='draw'||!g.winner)r.d++;else if(g.winner===u)r.w++;else r.l++})});
+ const f=Object.values(F).filter(r=>!hid.has(r.u)||r.u===user.id).map(r=>({...r,g:r.w+r.l+r.d,rate:r.w+r.l?r.w/(r.w+r.l):0})).sort((a,b)=>b.w-a.w||b.rate-a.rate||a.l-b.l||a.u.localeCompare(b.u));
+ (W.npc||[]).forEach(w=>{const r=N[w.user_id];if(!r||w.level>r.level||(w.level===r.level&&w.n<r.n))N[w.user_id]={u:w.user_id,level:w.level,n:w.n,at:w.won_at,cnt:(r?.cnt||0)+1};else r.cnt++});
+ const n=Object.values(N).filter(r=>!hid.has(r.u)||r.u===user.id).sort((a,b)=>b.level-a.level||a.n-b.n||(a.at<b.at?-1:1));
+ let r=0,prev=null;f.forEach((x,i)=>{const k=`${x.w}|${x.rate}|${x.l}`;if(k!==prev){r=i+1;prev=k}x.rank=r});r=0;prev=null;n.forEach((x,i)=>{const k=`${x.level}|${x.n}`;if(k!==prev){r=i+1;prev=k}x.rank=r});return {f,n}}
+const gmMedal=r=>r===1?'🥇':r===2?'🥈':r===3?'🥉':'';
+const gmVal=(x,t)=>t==='f'?`${x.w} 勝`:`${GM_LV[x.level].name}・${x.n} 手`;
+const gmSub=(x,t)=>t==='f'?`${x.w} 勝 ${x.l} 敗${x.d?` ${x.d} 和`:''}・勝率 ${Math.round(x.rate*100)}%`:`贏過 ${x.cnt} 段`;
+function gmBoardHTML(C,K){const t=gmBT,L=t==='f'?K.f:K.n,nm=u=>gmName(u),me=user.id;
+ const tabs=`<nav class="gmlv"><button class="${t==='f'?'on':''}" onclick="gmBT='f';gmRender()">👥 朋友對戰榜</button><button class="${t==='n'?'on':''}" onclick="gmBT='n';gmRender()">🪨 石先生挑戰榜</button></nav>`;
+ const rule=t==='f'?'跟朋友下的對局，比勝場數。勝場一樣，比勝率。':'比打贏石先生的最高難度（不讓棋 > 認真 > 讓先），同一段比誰用的手數少。';
+ if(!L.length)return `${tabs}<p class="hint center">${rule}</p><p class="hint center">${t==='f'?'還沒有人跟朋友下完一局。':'還沒有人打贏石先生。'}</p>`;
+ const pod=[L.find(x=>x.rank===2&&x!==L[0])||L[1],L[0],L[2]].map((x,i)=>x?`<div class="gmpod p${[2,1,3][i]}${x.u===me?' me':''}"><span class="gmpm">${gmMedal(x.rank)||x.rank}</span>${C.king===x.u&&t==='f'?'<span class="gmpk">👑</span>':''}<b>${nm(x.u)}</b><small>${gmVal(x,t)}</small><i></i></div>`:'<div class="gmpod empty"></div>').join('');
+ const rows=L.map(x=>`<li class="${x.u===me?'me':''}"><span class="gmrk">${gmMedal(x.rank)||x.rank}</span><b>${nm(x.u)}${C.king===x.u&&t==='f'?' 👑':''}</b><span class="gmrv">${gmVal(x,t)}<small>${gmSub(x,t)}</small></span></li>`).join('');
+ return `${tabs}<p class="hint center">${rule}</p><div class="gmpods">${pod}</div><ol class="gmrank">${rows}</ol><p class="center">${btn('📸 存成圖片（限時動態用）','await gmShare()','cta')}</p>`}
+async function gmShare(){const W=gmWall||{},C=gmWallCalc(W),K=gmRanks(W),t=gmBT,L=(t==='f'?K.f:K.n).slice(0,8);if(!L.length){status.textContent='榜上還沒有人。';return}
+ try{await document.fonts?.ready}catch(e){}
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d'),F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',nm=u=>gmName(u)==='你'?(gmPeople?.[u]?.name||'我'):gmName(u);
+ const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#1f2b48');g.addColorStop(.55,'#2e3f63');g.addColorStop(1,'#3d5a52');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+ x.fillStyle='#fff3c4';for(let i=0;i<46;i++){const sx=(Math.sin(i*91.7)*.5+.5)*1080,sy=(Math.sin(i*37.3)*.5+.5)*620,r=i%4?2.2:4;x.globalAlpha=.35+(i%5)*.12;x.beginPath();x.arc(sx,sy,r,0,7);x.fill()}x.globalAlpha=1;
+ x.fillStyle='#ffe7a0';x.beginPath();x.arc(900,170,62,0,7);x.fill();x.fillStyle='#1f2b48';x.beginPath();x.arc(930,150,56,0,7);x.fill();
+ const T=(s,X,Y,sz,c,w=800,al='center')=>{x.font=`${w} ${sz}px ${F}`;x.fillStyle=c;x.textAlign=al;x.fillText(s,X,Y)};
+ T(`荒謬樂園・${park?.name||''}`,540,250,40,'#d9d0ef',700);T('石先生的五子棋角落',540,330,52,'#fff6e6',800);T(t==='f'?'👥 朋友對戰榜':'🪨 石先生挑戰榜',540,440,92,'#ffe7a0',900);
+ // 頒獎台
+ const PC={1:'#f2c94c',2:'#c9ced8',3:'#d9a06b'};
+ [[L[1],190,2,240],[L[0],540,1,320],[L[2],890,3,190]].forEach(([p,cx,r,h])=>{if(!p)return;const top=1200-h;x.fillStyle=PC[p.rank]||PC[r];x.strokeStyle='#2a2320';x.lineWidth=6;x.beginPath();x.roundRect(cx-150,top,300,h+40,24);x.fill();x.stroke();
+  T(gmMedal(p.rank)||String(p.rank),cx,top-150,110,'#fff',400);if(t==='f'&&C.king===p.u)T('👑',cx,top-262,70,'#fff',400);
+  T(nm(p.u),cx,top-40,p.rank===1?60:50,'#fff6e6',900);T(t==='f'?`${p.w} 勝`:GM_LV[p.level].name,cx,top+90,56,'#2a2320',900);T(t==='f'?`勝率 ${Math.round(p.rate*100)}%`:`${p.n} 手`,cx,top+150,36,'#3d3533',700)});
+ const LR=L.slice(0,6),bh=LR.length*80+50;x.fillStyle='rgba(255,250,240,.94)';x.strokeStyle='#2a2320';x.lineWidth=6;x.beginPath();x.roundRect(80,1300,920,bh,36);x.fill();x.stroke();
+ LR.forEach((p,i)=>{const y=1370+i*80;T(gmMedal(p.rank)||String(p.rank),150,y,44,'#3d3533',800);T(nm(p.u),220,y,44,'#2a2320',800,'left');T(t==='f'?`${p.w} 勝 ${p.l} 敗`:`${GM_LV[p.level].name}・${p.n} 手`,940,y,40,'#5a4d44',700,'right');if(i<LR.length-1){x.strokeStyle='rgba(42,35,32,.15)';x.lineWidth=2;x.beginPath();x.moveTo(130,y+28);x.lineTo(950,y+28);x.stroke()}});
+ const d=new Date();T(`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}・jou1041.github.io/Absurd-Paradise`,540,1840,30,'#d9d0ef',600);
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const file=new File([blob],`荒謬樂園五子棋排行榜-${d.getMonth()+1}${d.getDate()}.png`,{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'荒謬樂園五子棋排行榜'});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);status.textContent='排行榜圖片已經存好了。'}
 function gmWallHTML(){const W=gmWall||{games:[],npc:[],hidden:[]},C=gmWallCalc(W),nm=u=>C.hid.has(u)&&u!==user.id?'一位不上牆的居民':gmName(u),me=user.id,meHid=C.hid.has(me);
  const wasKing=lsJ('ap-gm-king-',0);if(C.king===me)lsS('ap-gm-king-',1);else if(wasKing){lsS('ap-gm-king-',0);if(C.king)gmLost=C.king}const lost=gmLost&&gmLost===C.king?`<p class="gmlost">👑 你的皇冠被 ${nm(C.king)} 拿走了。要不要去討回來？</p>`:'';
  const crown=C.king?`<div class="gmking"><span class="gmcrown">👑</span><div><b>${nm(C.king)}</b><br><small>樂園棋王・已經在位 ${gmDur(C.since)}</small></div></div>`:`<p class="hint">還沒有棋王。第一個在朋友對局中獲勝的人，會戴上皇冠。</p>`;
@@ -2458,7 +2496,7 @@ function gmWallHTML(){const W=gmWall||{games:[],npc:[],hidden:[]},C=gmWallCalc(W
  const book=[1,2,3].map(l=>{const L=(W.npc||[]).filter(w=>w.level===l&&(!C.hid.has(w.user_id)||w.user_id===me));return `<div class="gmpage"><h4>${GM_LV[l].name}</h4>${L.length?`<ol class="gmlist">${L.map(w=>{const d=new Date(w.won_at);return `<li><b>${nm(w.user_id)}</b><br><small>${d.getMonth()+1}/${d.getDate()}・用了 ${w.n} 手</small></li>`}).join('')}</ol>`:'<p class="hint">這一頁還是空的。石先生很得意。</p>'}</div>`}).join('');
  const H=Object.entries(C.h2h);
  const mine=H.length?`<ul class="gmlist">${H.map(([o,r])=>`<li>你 vs <b>${nm(o)}</b>　${r.w} 勝 ${r.l} 敗${r.d?` ${r.d} 和`:''}</li>`).join('')}</ul>`:'<p class="hint">你還沒跟朋友下完一局。</p>';
- return `${lost}<section><h3>👑 樂園擂台</h3>${crown}<p class="hint">在朋友對局打贏現任棋王，皇冠就換人。不會過期，也不會因為沒來而被拿走。</p>${reign}</section>
+ return `${lost}<section><h3>🏆 排行榜</h3>${gmBoardHTML(C,gmRanks(W))}</section><section><h3>👑 樂園擂台</h3>${crown}<p class="hint">在朋友對局打贏現任棋王，皇冠就換人。不會過期，也不會因為沒來而被拿走。</p>${reign}</section>
  <section><h3>🪨 石先生的手下敗將簿</h3><p class="hint">打贏石先生，名字就會寫進對應的那一頁。只寫第一次，沒有名次。</p><div class="gmbook">${book}</div></section>
  <section><h3>⚔️ 我的對戰紀錄</h3><p class="hint">只有你自己看得到。</p>${mine}</section>
  <p class="center"><label class="gmhide"><input type="checkbox" ${meHid?'checked':''} onchange="run(()=>gmHide(this.checked))"> 不在棋盤牆上顯示我的名字</label></p>`}
