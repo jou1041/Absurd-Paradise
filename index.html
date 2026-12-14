@@ -369,6 +369,9 @@ body.aff-on{overflow:hidden}
 .gkept{background:#efe9dd;border-radius:10px;padding:6px 10px;font-size:14px}
 .gempty{text-align:center;padding:22px}
 .frag.flash{animation:gflash 1.4s ease-out}@keyframes gflash{0%{box-shadow:0 0 0 6px #f0c94a}100%{box-shadow:0 0 0 0 rgba(240,201,74,0)}}
+.vm-slot.empty{opacity:.35}.vm-slot.empty:before{content:'';display:block;width:70%;aspect-ratio:1;margin:auto;border:2px dashed rgba(64,56,46,.35);border-radius:6px}
+.ddsold{text-align:center;background:#fbf3d6;border:2px solid #40382e;border-radius:18px}.ddsold-k{font-size:40px;margin:4px 0}.ddsold h3{margin:4px 0 8px;line-height:1.5}
+.ddre{cursor:pointer}.ddre:hover{transform:translateY(-2px)}.ddre:focus-visible{outline:3px solid #e6c579}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -581,9 +584,21 @@ const DD_BOX=[['海上暴發戶','我成為億萬富翁，開著遊艇在地中�
 const ddSer=i=>DD_SERIES[Math.floor(i/8)];
 const ddNo=i=>String(i+1).padStart(2,'0');
 let ddBox=null,ddDrawn=null,ddCol=[],ddMM=[],ddFriendN=0;
-function ddSeenBoxes(){try{return JSON.parse(localStorage.getItem('dds-'+user.id)||'[]')}catch(e){return []}}
-function ddMarkBox(i){const s=ddSeenBoxes();if(!s.includes(i)){s.push(i);try{localStorage.setItem('dds-'+user.id,JSON.stringify(s))}catch(e){}}}
-function ddPickBox(){const seen=ddSeenBoxes(),all=DD_BOX.map((_,i)=>i);let pool=all.filter(i=>!seen.includes(i)&&i!==ddBox);if(!pool.length)pool=all.filter(i=>i!==ddBox);
+let ddBS=null,ddLeft={total:null,remaining:0},ddSeenF=[];
+function ddLocalSeen(){try{return JSON.parse(localStorage.getItem('dds-'+user.id)||'[]')}catch(e){return []}}
+function ddSeenBoxes(){return ddBS||ddLocalSeen()}
+async function ddLoadSeen(){const r=await db.from('dd_box_seen').select('box');if(r.error){ddBS=null;return}const db_=r.data.map(x=>x.box),loc=ddLocalSeen().filter(i=>Number.isInteger(i)&&i>=0&&i<DD_BOX.length&&!db_.includes(i));
+ if(loc.length){const w=await db.from('dd_box_seen').insert(loc.map(box=>({box})));if(!w.error)db_.push(...loc)}ddBS=db_}
+function ddMarkBox(i){const s=ddSeenBoxes();if(!s.includes(i)){s.push(i);if(ddBS)db.from('dd_box_seen').insert({box:i}).then(()=>{},()=>{});try{localStorage.setItem('dds-'+user.id,JSON.stringify(s))}catch(e){}}}
+const ddStockLeft=()=>DD_BOX.length-new Set(ddSeenBoxes().filter(i=>i>=0&&i<DD_BOX.length)).size;
+function ddGlass(){const off=park?.opt_dd_stock===false,f=Math.min(Math.max(ddLeft.remaining,0),3),st=off?0:Math.min(ddStockLeft(),9-f);
+ return Array.from({length:9},(_,i)=>`<div class="vm-slot${i>=f+st?' empty':''}">${i<f+st?giftHTML(GIFT_C[i],GIFT_R[i],i<f):''}</div>`).join('')}
+function ddCountTxt(){const off=park?.opt_dd_stock===false,{total:t,remaining:r}=ddLeft,sl=ddStockLeft();
+ return {f:t===null?'':!t?'還沒有人存':r?`剩 ${r} / ${t} 顆`:'售完・等補貨',s:off?'已關閉':sl?`剩 ${sl} / ${DD_BOX.length} 顆`:'全部抽完了',line:`朋友存的 ${t?`剩 ${r} 顆`:'還沒有'}${off?'・原廠庫存已關閉':`・樂園庫存剩 ${sl} 顆`}。每個人都有自己的一份，抽一個少一個。`}}
+function ddPaintCounts(){const c=ddCountTxt(),g=document.querySelector('.vm-glass');if(g)g.innerHTML=ddGlass()+'<i class="vm-shine"></i>';const a=$('ddf-n'),b=$('dds-n'),l=$('dd-line');if(a)a.textContent=c.f;if(b)b.textContent=c.s;if(l)l.textContent=c.line;ddRenderLists()}
+async function ddRestock(){if(ddBS)check(await db.from('dd_box_seen').delete().eq('user_id',user.id));ddBS=ddBS?[]:null;try{localStorage.removeItem('dds-'+user.id)}catch(e){}$('dd').innerHTML='';ddPaintCounts();const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['j',`重新上架完成。${DD_BOX.length} 個白日夢又排好隊了，這次它們假裝不認識你。`]])}
+function ddSoldOut(){$('tray').innerHTML='<small>取物口</small>';$('dd').innerHTML=`<section class="ddsold"><p class="ddsold-k">🎉</p><h3>樂園庫存的 ${DD_BOX.length} 個白日夢，你全部抽過了。</h3><p class="hint">朋友存了新的夢，還是可以抽「✉️ 抽朋友存的」。想再從頭抽一輪的話，可以讓庫存重新上架。</p><p><button onclick="run(ddRestock)">📦 重新上架一輪</button></p></section>`;const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['j','售完了。本店開業以來，第一次有人把庫存全部看完。我去拿個獎狀，但我們沒有獎狀。']])}
+function ddPickBox(){const seen=ddSeenBoxes(),all=DD_BOX.map((_,i)=>i);let pool=all.filter(i=>!seen.includes(i));if(!pool.length)return null;
  const ser=[...new Set(pool.map(i=>Math.floor(i/8)))];let r=Math.random()*ser.reduce((a,k)=>a+DD_SERIES[k][4],0),s=ser[0];for(const k of ser){r-=DD_SERIES[k][4];if(r<0){s=k;break}}
  return rnd(pool.filter(i=>Math.floor(i/8)===s))}
 function ddBoxCard(i){const s=ddSer(i);
@@ -619,7 +634,7 @@ const boxes=n=>{const f=Math.min(n,3);return Array.from({length:9},(_,i)=>`<div 
 const DDSIGN='<section class="ddsign"><small>ABSURD PARADISE</small><h2>白日夢販賣機</h2><p>出售各種人生，不負責實現。</p></section>';
 function ddMeetLine(m){const b=`「${esc(cut(m.body,30))}」`;return m.status==='accepted'?`<p>🤝 ${b} 的作者是 ${avatarSVG(m.author_avatar,22)} <b>${esc(m.author_name)}</b>。去找他聊聊這個夢吧。</p>`:m.status==='declined'?`<p class="hint">🤝 ${b} 的作者想再保持神秘一下。夢還是可以算你一份。</p>`:`<p class="hint">🤝 ${b}：已經告訴作者你想認識他，等他決定。</p>`}
 let ddKeepD=[],ddPlans=[],ddInv=[],ddInvMine=[],ddFD=[],ddMine=[],ddPeople={},ddInbox=[];
-async function ddFetch(){const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
+async function ddFetch(){const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};sv(db.rpc('dd_seen_list',{p:park.id})).then(d=>{if(d){ddSeenF=d;ddRenderLists()}});
  const [mineR,colR,inR,mmR,shR,plR,ivR,imR]=await Promise.all([sv(db.from('daydreams').select('id,body,created_at,daydream_shares(user_id,role,profiles(name))').eq('park_id',park.id).eq('author',user.id).order('created_at',{ascending:false})),sv(db.from('dd_collect').select('box,created_at').order('created_at',{ascending:false})),sv(db.rpc('dd_meet_inbox',{p:park.id})),sv(db.rpc('dd_meet_mine',{p:park.id})),sv(db.from('daydream_shares').select('daydream_id,role').eq('user_id',user.id)),sv(db.from('dd_plans').select('*').eq('park_id',park.id).order('created_at',{ascending:false})),sv(db.rpc('dd_inv_inbox',{p:park.id})),sv(db.rpc('dd_inv_mine',{p:park.id}))]);
  ddMine=mineR||[];const col=colR||[];ddCol=col.filter(x=>/^n\d/.test(x.box)).map(x=>+x.box.slice(1));ddKeepD=col.filter(x=>x.box.startsWith('d:')).map(x=>x.box.slice(2));ddMM=mmR||[];ddMeetInCache=inR||[];ddInbox=ivR||[];ddPlans=plR||[];ddInvMine=imR||[];
  const shares=(shR||[]).filter(s=>!ddMine.some(d=>d.id===s.daydream_id)),ids=[...new Set([...shares.map(s=>s.daydream_id),...ddKeepD])];
@@ -679,24 +694,28 @@ async function ddPlanSet(id,st,note){const up={status:st,updated_at:new Date().t
 function ddInboxHTML(){if(!ddInbox.length)return '';const pend=ddInbox.filter(v=>v.status==='pending'),yes=ddInbox.filter(v=>v.status==='yes');
  return `<section class="invite"><h3>💌 有人想跟你一起實現白日夢</h3>${pend.map(v=>`<div class="ddinvbox"><p>你的白日夢「${esc(cut(v.body,40))}」</p><p>一位居民想一起實現它。${v.step?`他的第一小步是「${esc(v.step)}」，`:''}時間是「${DD_WHEN[v.when_]||''}」。</p><input id="ivr-${v.plan_id}" maxlength="200" placeholder="想回他一句話嗎？（選填）"><p class="row">${btn('🤝 好，一起來！',`check(await db.rpc('dd_inv_answer',{pid:'${v.plan_id}',ok:true,msg:val('ivr-${v.plan_id}').trim()||null}));await ddReload('一個夢讓兩個人約好了。接下來的部分本店不參與，請兩位自行聊天。')`)}${btn('🌱 我想自己先做做看',`check(await db.rpc('dd_inv_answer',{pid:'${v.plan_id}',ok:false}));await ddReload('好。對方只會知道你想用自己的方式靠近這個夢，不會知道你是誰。')`)}</p></div>`).join('')}
  ${pend.length?'<p class="hint">選哪一個都可以。除非你說好，對方不會知道你是誰。</p>':''}${yes.map(v=>`<p>🤝 你和 ${avatarSVG(v.avatar,22)} <b>${esc(v.name||'')}</b> 說好一起實現「${esc(cut(v.body,30))}」。</p>`).join('')}</section>`}
+function ddDrawnHTML(){const st=ddSeenBoxes().filter(i=>i>=0&&i<DD_BOX.length),n=st.length+ddSeenF.length;
+ return `<details class="bin" id="dddrawnbin"><summary>🗂️ 我抽過的盲盒（${n}）</summary><p class="hint">抽到的都留在這裡，沒打開的也是。點一下就能再打開。</p>${n?`<div class="ddcol">${ddSeenF.map(d=>`<div style="--c:#c9a0a0" class="ddre" role="button" tabindex="0" onclick="run(()=>ddReopen('${d.id}'))"><small>✉️ 朋友存的</small><p>${esc(cut(d.body,40))}</p></div>`).join('')}${st.slice().reverse().map(i=>{const s=ddSer(i);return `<div style="--c:${s[5]}" class="ddre" role="button" tabindex="0" onclick="ddFromCol('n${i}');$('dd').scrollIntoView({behavior:'smooth',block:'start'})"><small>${s[6]} 樂園庫存・No.${ddNo(i)}</small><b>${DD_BOX[i][0]}</b></div>`}).join('')}</div>`:'<p class="hint">還沒抽過。</p>'}</details>`}
+async function ddReopen(id){const d=check(await db.rpc('dd_get',{target:id}))?.[0];if(!d)return;ddDrawn=d;ddBox=null;$('dd').innerHTML=ddCard(d);$('dd').scrollIntoView({behavior:'smooth',block:'start'})}
 function ddListsHTML(){const colN=ddCol.length+ddFD.length,doing=ddPlans.filter(p=>p.status==='doing'),done=ddPlans.filter(p=>p.status==='done'),drop=ddPlans.filter(p=>p.status==='dropped'),pendMeet=ddMM.length;
  const legacy=ddFD.filter(d=>d.my_role&&!ddKeepD.includes(d.id)),kept=ddFD.filter(d=>ddKeepD.includes(d.id));
  return `${ddInboxHTML()}${ddMeetInboxHTML()}
  <details class="bin" id="ddplanbin" ${doing.length?'open':''}><summary>🙋 我的夢想實踐計畫（${doing.length}）</summary><p class="hint">按過「算我一份」的夢會在這裡。不會有人催你，也沒有截止日。</p>${doing.length?doing.map(ddPlanCard).join(''):'<p class="hint">還沒有。抽到真的想去做的夢，按「🙋 算我一份」。</p>'}
  ${done.length?`<h4>✅ 做到了（${done.length}）</h4>${done.map(ddPlanCard).join('')}`:''}${drop.length?`<h4>🍃 先放下的（${drop.length}）</h4><p class="hint">放下也算數。</p>${drop.map(ddPlanCard).join('')}`:''}</details>
  <details class="bin" id="ddcolbin"><summary>🔖 我的夢想收藏（${ddCol.length+kept.length+legacy.length}）</summary>${ddCol.length+kept.length+legacy.length?`<div class="ddcol">${ddCol.map(i=>{const s=ddSer(i);return `<div style="--c:${s[5]}"><small>${s[6]} 樂園提供・No.${ddNo(i)}</small><b>${DD_BOX[i][0]}</b><p>${DD_BOX[i][1]}</p><p class="row"><button class="colsave" onclick="ddShareImg(${i},this)">📸 存成限動圖片</button>${ddPlanOf('n'+i)?'':`<button class="colsave" onclick="ddFromCol('n${i}')">🙋 算我一份</button>`}</p></div>`}).join('')}${kept.map(d=>`<div style="--c:#efe9dd"><small>✉️ 匿名玩家投稿</small><p>${esc(d.body)}</p>${ddPlanOf('d:'+d.id)?'':`<p class="row"><button class="colsave" onclick="ddFromCol('d:${d.id}')">🙋 算我一份</button></p>`}</div>`).join('')}${legacy.map(d=>`<div style="--c:#efe9dd"><small>✉️ 匿名玩家投稿・你說過算你一份</small><b>你是：${esc(d.my_role||'')}</b><p>${esc(d.body)}</p></div>`).join('')}</div>`:'<p class="hint">還沒有。抽到喜歡的夢，按「🔖 收藏這個夢」就會收進來。</p>'}</details>
+ ${ddDrawnHTML()}
  <details class="bin"><summary>✉️ 我存進去的白日夢（${ddMine.length}）</summary><p class="hint">🔒 只有你看得到這一區。</p>${ddMine.length?ddMine.map(d=>`<article><p>${esc(d.body)}</p>${shares_(d)}<button class="soft" onclick="ddPreview('${d.id}')">👀 用朋友的視角看</button>${btn('收回',`if(confirm('收回這顆白日夢？')){check(await db.from('daydreams').delete().eq('id','${d.id}'));await openFac('daydream')}`)}</article>`).join(''):'<p class="hint">還沒有。</p>'}</details>`}
 function ddMeetInboxHTML(){return ddMM.length?`<section><h3>🤝 我想認識的夢想主人</h3>${ddMM.map(ddMeetLine).join('')}</section>`:''}
-function ddRenderLists(){const el=$('ddlists');if(!el)return;const open=[...el.querySelectorAll('details[open]')].map(d=>d.id).filter(Boolean);el.innerHTML=ddListsHTML();open.forEach(id=>$(id)?.setAttribute('open',''));const c=document.querySelector('.vm-count');if(c)c.textContent=`朋友的盲盒 ${ddFriendN}・樂園提供 ${DD_BOX.length}・收藏 ${ddCol.length+ddKeepD.length}・計畫 ${ddPlans.filter(p=>p.status==='doing').length}`}
+function ddRenderLists(){const el=$('ddlists');if(!el)return;const open=[...el.querySelectorAll('details[open]')].map(d=>d.id).filter(Boolean);el.innerHTML=ddListsHTML();open.forEach(id=>$(id)?.setAttribute('open',''));const c=document.querySelector('.vm-count');if(c)c.textContent=`朋友的盲盒剩 ${ddLeft.remaining}・樂園庫存剩 ${ddStockLeft()}・收藏 ${ddCol.length+ddKeepD.length}・計畫 ${ddPlans.filter(p=>p.status==='doing').length}`}
 function ddFromCol(k){const box=k.startsWith('n')?+k.slice(1):null;if(box!==null){ddBox=box;ddDrawn=null;$('dd').innerHTML=ddBoxCard(box);setTimeout(()=>ddPrepImg(box),200)}else{const d=ddFD.find(x=>x.id===k.slice(2));if(d){ddDrawn=d;ddBox=null;$('dd').innerHTML=ddCard(d)}}ddPlanForm(k)}
 async function ddReload(line){await ddFetch();ddRenderLists();const t=document.querySelector('.talk');if(t&&line)t.outerHTML=talkHTML([['j',line]])}
 async function daydreamView(top){top=top.replace(/<section class="fachead">[\s\S]*?<\/section>/,DDSIGN);
  const cnt=await db.rpc('dd_count',{p:park.id});if(cnt.error){if(missing(cnt.error)){app.innerHTML=top+NEED_SQL3;return}throw cnt.error}
- const n=cnt.data||0;ddFriendN=n;await ddFetch();const inbox=ddMeetIn(),pend=inbox.filter(m=>m.status==='pending');
+ const n=cnt.data||0;ddFriendN=n;const lf=await db.rpc('dd_left',{p:park.id});ddLeft=lf.error?{total:null,remaining:n}:{total:lf.data?.[0]?.total||0,remaining:lf.data?.[0]?.remaining||0};await Promise.all([ddFetch(),ddLoadSeen()]);const cT=ddCountTxt();const inbox=ddMeetIn(),pend=inbox.filter(m=>m.status==='pending');
  app.innerHTML=`${top}<section class="vend"><div class="vm-stage"><i class="spk s1">+</i><i class="spk s2">+</i><i class="spk s3">+</i><div class="vm" id="vm"><div class="vm-sign"><b>DAYDREAMS</b><small>人生可能性販售中</small></div>
- <div class="vm-glass">${boxes(n)}<i class="vm-shine"></i></div>
+ <div class="vm-glass">${ddGlass()}<i class="vm-shine"></i></div>
  <button class="vm-go" onclick="run(ddDraw)" aria-label="投入好奇心，抽一個白日夢"><span><b>INSERT CURIOSITY</b><small>投入好奇心，抽一個白日夢</small></span><i class="vm-btn"></i></button>
- <div class="vm-tray" id="tray"><small>取物口</small></div></div><div class="vm-floor"></div><p class="vm-pick"><button onclick="run(()=>ddDraw('f'))">✉️ 抽朋友存的<small>${n} 顆</small></button><button onclick="run(()=>ddDraw('s'))" ${park?.opt_dd_stock===false?'disabled':''}>📦 抽樂園庫存<small>${park?.opt_dd_stock===false?'已關閉':DD_BOX.length+' 顆'}</small></button></p><p class="vm-try"><button class="link" onclick="ddTryMine()">👀 試抽我自己存的盲盒</button></p><p class="vm-stock">朋友投稿 ${n} 顆${park?.opt_dd_stock===false?'・原廠庫存已關閉':`・原廠庫存 ${DD_BOX.length} 顆`}</p></div>
+ <div class="vm-tray" id="tray"><small>取物口</small></div></div><div class="vm-floor"></div><p class="vm-pick"><button onclick="run(()=>ddDraw('f'))">✉️ 抽朋友存的<small id="ddf-n">${cT.f||n+' 顆'}</small></button><button onclick="run(()=>ddDraw('s'))" ${park?.opt_dd_stock===false?'disabled':''}>📦 抽樂園庫存<small id="dds-n">${cT.s}</small></button></p><p class="vm-try"><button class="link" onclick="ddTryMine()">👀 試抽我自己存的盲盒</button></p><p class="vm-stock" id="dd-line">${cT.line}</p></div>
  <div class="vm-info"><p class="vm-q">今天想體驗一下<br>別種人生嗎？</p><p class="vm-motto">本店販賣的不是你應該擁有的人生，<br>而是你可能從未想過的人生。</p><ul class="vm-notes"><li><span>🔒</span>朋友存的盲盒都是匿名的，連老賈也不知道是誰。</li><li><span>🏷️</span>標著「樂園提供」的是原廠庫存，不是真人投稿。</li><li><span>⚖️</span>沒有稀有度：一片完美的披薩和一艘遊艇，在本機一樣珍貴。</li></ul><div id="dd"></div></div></section>
  ${pend.length?`<section class="invite">${pend.map(m=>`<p>${avatarSVG(m.avatar,26)} <b>${esc(m.name)}</b> 抽到了你的白日夢「${esc(cut(m.body,30))}」，想認識做這個夢的人。</p><p>${btn('🤝 好，讓他知道是我',`check(await db.rpc('dd_meet_answer',{target:'${m.daydream_id}',who:'${m.requester}',ok:true}));await openFac('daydream')`)}${btn('先不要',`check(await db.rpc('dd_meet_answer',{target:'${m.daydream_id}',who:'${m.requester}',ok:false}));await openFac('daydream')`)}</p>`).join('')}</section>`:''}
  <div id="ddlists"></div>
@@ -706,15 +725,15 @@ async function daydreamView(top){top=top.replace(/<section class="fachead">[\s\S
  if(ddDrawn){const r=await db.rpc('dd_get',{target:ddDrawn.id});if(!r.error&&r.data?.[0]&&$('dd')){ddDrawn=r.data[0];$('dd').innerHTML=ddCard(ddDrawn)}}}
 let ddMeetInCache=[];function ddMeetIn(){return ddMeetInCache}
 const shares_=d=>`<p class="hint">${d.daydream_shares?.length?'🙋 算我一份：'+d.daydream_shares.map(s=>`${esc(s.profiles?.name)}（${esc(s.role)}）`).join('、'):'還沒有人說「算我一份」。'}</p>`;
-async function ddDraw(src){let x=null,again=false;const vm=$('vm');if(vm){vm.classList.remove('shake');void vm.offsetWidth;vm.classList.add('shake');const gb=[...vm.querySelectorAll('.vm-glass .dgift')],g=gb[Math.floor(Math.random()*gb.length)];if(g){g.classList.add('pick');setTimeout(()=>g.classList.remove('pick'),1400)}}const t=document.querySelector('.talk');$('dd').innerHTML='';
- const noStock=park?.opt_dd_stock===false;
- if(src==='s'){if(noStock){$('tray').innerHTML='<small>取物口</small>';if(t)t.outerHTML=talkHTML([['j','原廠庫存被樂園主人關掉了。要不要抽抽看朋友存的？']]);return}}
- else{const r=await db.rpc('dd_draw_new',{p:park.id});if(!r.error)x=r.data?.[0]||null;else if(!missing(r.error))throw r.error;
-  if(!x&&ddFriendN&&(src==='f'||noStock||Math.random()<(r.error?.5:.2))){x=check(await db.rpc('dd_draw',{p:park.id,skip:ddDrawn?.id||null}))[0]||null;again=!!x}
-  if(!x&&src==='f'){$('tray').innerHTML='<small>取物口</small>';if(t)t.outerHTML=talkHTML([['j',ddFriendN?'朋友的盲盒現在只有你剛剛那一顆。再抽一次就是同一顆了。':'朋友們還沒投稿。要不要你先放一個？']]);return}}
- if(!x&&noStock){$('tray').innerHTML='<small>取物口</small>';if(t)t.outerHTML=talkHTML([['j','原廠庫存被樂園主人關掉了，朋友們也還沒投稿。要不要你先放一個？']]);return}
- if(x){ddBox=null;ddDrawn=x;db.from('dd_seen').insert({daydream_id:x.id}).then(()=>{},()=>{});$('tray').innerHTML=`<button class="bxbig drop" onclick="ddOpen()">${giftHTML('#c9a0a0',-3,true)}<small>✉️ 朋友投稿・點我打開</small></button>`;if(t)t.outerHTML=talkHTML([['j',again?'朋友存的你都抽過一輪了，這顆是再抽一次。作者是誰，本店一樣不提供。':'這顆是真人投稿。作者是誰，本店不提供，我自己也不知道。']]);return}
- const i=ddPickBox(),s=ddSer(i);ddBox=i;ddDrawn=null;$('tray').innerHTML=`<button class="bxbig drop" onclick="ddOpen()">${giftHTML(s[5],3,false)}<small>${s[6]} ${s[1]}・點我打開</small></button>`;
+async function ddDraw(src){const vm=$('vm');if(vm){vm.classList.remove('shake');void vm.offsetWidth;vm.classList.add('shake');const gb=[...vm.querySelectorAll('.vm-glass .dgift')],g=gb[Math.floor(Math.random()*gb.length)];if(g){g.classList.add('pick');setTimeout(()=>g.classList.remove('pick'),1400)}}const t=document.querySelector('.talk');$('dd').innerHTML='';
+ const noStock=park?.opt_dd_stock===false,say=l=>{$('tray').innerHTML='<small>取物口</small>';const t2=document.querySelector('.talk');if(t2)t2.outerHTML=talkHTML([['j',l]])};let x=null;
+ if(src!=='s'){if(ddLeft.total===null||ddLeft.remaining>0){const r=await db.rpc('dd_draw_new',{p:park.id});if(r.error&&!missing(r.error))throw r.error;x=r.data?.[0]||null;if(!x&&ddLeft.total!==null)ddLeft.remaining=0}
+  if(!x&&src==='f'){ddPaintCounts();return say(ddLeft.total?'朋友存的你都抽完了，售完。等有人存新的夢，這裡就會補貨。要不要你先存一個？':'朋友們還沒投稿。要不要你先放一個？')}}
+ if(x){ddBox=null;ddDrawn=x;await db.from('dd_seen').insert({daydream_id:x.id}).then(()=>{},()=>{});ddLeft.remaining=Math.max(0,ddLeft.remaining-1);ddSeenF.unshift({id:x.id,body:x.body,created_at:x.created_at});ddPaintCounts();
+  $('tray').innerHTML=`<button class="bxbig drop" onclick="ddOpen()">${giftHTML('#c9a0a0',-3,true)}<small>✉️ 朋友投稿・點我打開</small></button>`;if(t)t.outerHTML=talkHTML([['j','這顆是真人投稿。作者是誰，本店不提供，我自己也不知道。']]);return}
+ if(noStock)return say(src==='s'?'原廠庫存被樂園主人關掉了。要不要抽抽看朋友存的？':'朋友存的你都抽完了，原廠庫存也被樂園主人關掉了。要不要你先存一個？');
+ const i=ddPickBox();if(i===null||i===undefined)return ddSoldOut();
+ ddMarkBox(i);const s=ddSer(i);ddBox=i;ddDrawn=null;ddPaintCounts();$('tray').innerHTML=`<button class="bxbig drop" onclick="ddOpen()">${giftHTML(s[5],3,false)}<small>${s[6]} ${s[1]}・點我打開</small></button>`;
  if(t)t.outerHTML=talkHTML([['j',`原廠庫存出貨。這顆來自「${s[1]}」，${s[2]}。`]])}
 function ddOpen(){questDone('dd');$('tray').innerHTML='<small>取物口</small>';const t=document.querySelector('.talk');
  if(ddBox!==null){ddMarkBox(ddBox);$('dd').innerHTML=ddBoxCard(ddBox);setTimeout(()=>ddPrepImg(ddBox),200);if(t)t.outerHTML=talkHTML([['j',rnd(['我以前的工作，是在這種夢上面蓋「不切實際」的章。現在我只負責把它包好。','這個夢沒有經過可行性評估。這是它最可貴的地方。','如果你看完覺得「這也太荒謬了吧，但我有點想要」，那就對了。'])]]);return}
@@ -2375,7 +2394,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-15f';
+const APP_BUILD='2026-12-15g';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
