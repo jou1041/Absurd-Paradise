@@ -320,6 +320,31 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 @keyframes affglow{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.aff *,.aff .aff-t span{animation:none!important}}
 body.aff-on{overflow:hidden}
+.aff-in{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;padding-top:clamp(70px,16vw,130px)}
+.aff-hills{z-index:1}.aff-hills.back{height:30vh}.aff-hills.front{z-index:3;height:22vh}
+.aff-town{position:absolute;left:0;right:0;margin:0 auto;bottom:12.5vh;z-index:2;width:min(84vw,600px);display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+.aff-b{width:min(15vw,12vh,104px);height:min(17vw,13.5vh,116px);overflow:visible}.aff-b.b1,.aff-b.b3{margin-bottom:2vh}.aff-b.b2{width:min(13vw,11vh,92px)}
+.aff .aff-town{animation:affrise 1.2s ease-out .15s both}
+.aff-gate{position:absolute;z-index:2;left:50%;transform:translateX(-50%);top:max(10px,env(safe-area-inset-top));bottom:9vh;width:min(96vw,640px);display:flex;flex-direction:column;pointer-events:none}
+.aff-arch{display:block;width:100%;height:auto;overflow:visible}
+.aff-posts{flex:1;position:relative;margin-top:-2px}
+.aff-posts:before,.aff-posts:after{content:'';position:absolute;top:0;bottom:0;width:20px;border:3px solid #40382e;border-radius:0 0 6px 6px;background:repeating-linear-gradient(160deg,#e07a6a 0 14px,#fffaf0 14px 28px)}
+.aff-posts:before{left:calc(3.2% - 10px)}.aff-posts:after{right:calc(3.2% - 10px)}
+.aff-arch .bulb{fill:#f6d36b;stroke:#40382e;stroke-width:2}
+.aff.night .aff-arch .bulb{animation:affbulb 1.8s ease-in-out infinite;filter:drop-shadow(0 0 6px #ffd76a)}
+@keyframes affbulb{50%{fill:#fff3c0}}
+.aff-pal{position:absolute;z-index:4;bottom:2.5vh;display:flex;flex-direction:column;align-items:center}
+.aff-pal.a{left:max(14px,6%)}.aff-pal.b{right:max(14px,6%)}
+.aff-pal svg{width:clamp(60px,17vw,96px);height:auto;animation:affbob 2.6s ease-in-out infinite}
+.aff-pal.b svg{animation-delay:-1.3s}
+@keyframes affbob{50%{transform:translateY(-6px)}}
+.aff-hi{position:relative;background:#fffaf0;color:#3d3145;border:2.5px solid #40382e;border-radius:14px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap;margin-bottom:6px;font-family:system-ui,sans-serif;animation:affrise .8s ease-out 3s both}
+.aff-hi:after{content:'';position:absolute;bottom:-8px;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#40382e}
+.aff-pal.b .aff-hi{transform-origin:bottom right}
+.aff{padding-bottom:22vh}
+.aff-t span{font-size:clamp(52px,min(15vw,12.5vh),118px)!important}.aff-t span.l3{font-size:clamp(26px,min(7.4vw,6vh),56px)!important}
+@media(min-width:700px){.aff-in{padding-top:min(120px,13vh)}}
+@media(prefers-reduced-motion:reduce){.aff-pal svg,.aff .aff-town,.aff-hi,.aff-arch .bulb{animation:none!important}}
 .gacha-tabs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}.gacha-tabs button{margin:0;font-size:15px;padding:10px 4px;white-space:nowrap}
 .gwhere{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
 .gw{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;margin:0;padding:14px 14px 12px;background:#fffaf0;border:2px solid #cbbd9e;border-radius:14px;position:relative}
@@ -2321,14 +2346,24 @@ function introSeenN(){try{return +localStorage.getItem('ap-introN-'+user.id)||0}
 function introBump(){try{localStorage.setItem('ap-introN-'+user.id,introSeenN()+1)}catch(e){}}
 let affirmNext=null;
 function affirmGo(){document.body.classList.remove('aff-on');const nl=affirmNext;affirmNext=null;if(nl)letterView(nl);else run(async()=>{await show();scrollTo(0,0)})}
-function affirmView(gate){fac=null;const k=skyNow();
+const AFF_HI=['你來了！！','歡迎回來！！','今天辛苦了！！','你好棒！！'];
+function affirmView(gate){fac=null;const k=skyNow(),n=k==='night',T=flPal(k);
  const cl=[[12,18,150,-8],[30,62,110,-34],[22,40,90,-50]].map(([t,l,w,d])=>`<i class="cl" style="top:${t}%;left:${l-60}%;width:${w}px;animation-delay:${d}s"></i>`).join('');
  const st=[[8,12],[14,78],[6,52],[22,90],[18,30],[30,8],[10,66],[26,46],[4,24],[20,60]].map(([t,l],i)=>`<i class="st" style="top:${t}%;left:${l}%;animation-delay:${i*.37}s"></i>`).join('');
- const hills=k==='night'?['#2f3756','#3a4466','#46507a']:['#c8dcb6','#aecb9b','#94b884'];
- app.innerHTML=`<section class="aff ${k}" role="dialog" aria-label="給來到樂園的你"><div class="aff-sky">${cl}${st}</div><div class="aff-glow"></div>
- <svg class="aff-hills" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C180 60 360 70 520 110 S860 150 1000 90 1160 70 1200 80 V260 H0Z" fill="${hills[0]}"/><path d="M0 170 C200 120 380 150 600 160 S940 120 1200 150 V260 H0Z" fill="${hills[1]}"/><path d="M0 215 C260 190 520 205 760 200 S1060 190 1200 205 V260 H0Z" fill="${hills[2]}"/></svg>
- <p class="aff-k">給來到樂園的你</p><p class="aff-t"><span>你值得</span><span>你超棒</span><span class="l3"><i>你會得到</i><i>你想要的一切</i></span></p>
- ${gate?`<button class="aff-go" onclick="affirmGo()">走進樂園</button>`:`<button class="aff-go" onclick="affirmClose()">回到信箱</button>`}</section>`;
+ const hills=n?['#2f3756','#3a4466','#46507a']:['#c8dcb6','#aecb9b','#94b884'];
+ const bld=['factory','gacha','daydream','cafe','observe'].map((b,i)=>{const f=FLB[b];if(!f)return '';const [x,y,w,h]=f.box;return `<svg class="aff-b b${i}" viewBox="${x-6} ${y-6} ${w+12} ${h+12}" aria-hidden="true">${f.svg(T)}</svg>`}).join('');
+ const bulbs=Array.from({length:13},(_,i)=>{const t=(i+1)/14,x=(1-t)*(1-t)*20+2*(1-t)*t*310+t*t*600,y=(1-t)*(1-t)*150+2*(1-t)*t*-8+t*t*150;return Math.abs(x-310)<140?'':`<circle class="bulb" cx="${x.toFixed(1)}" cy="${(y+1).toFixed(1)}" r="6" style="animation-delay:${(i*.23).toFixed(2)}s"/>`}).join('');
+ const arch=`<svg class="aff-arch" viewBox="0 0 620 160" aria-hidden="true"><path d="M20 156 Q310 -8 600 156" fill="none" stroke="#40382e" stroke-width="30" stroke-linecap="round"/><path d="M20 156 Q310 -8 600 156" fill="none" stroke="#e07a6a" stroke-width="22" stroke-linecap="round"/><path d="M20 156 Q310 -8 600 156" fill="none" stroke="#fffaf0" stroke-width="22" stroke-dasharray="16 16"/>${bulbs}
+  <path d="M244 40l-12-26M376 40l12-26" stroke="#40382e" stroke-width="4"/><rect x="180" y="34" width="260" height="70" rx="14" fill="#fffaf0" stroke="#40382e" stroke-width="5"/><rect x="190" y="44" width="240" height="50" rx="9" fill="none" stroke="#e6c579" stroke-width="2.5" stroke-dasharray="5 5"/><text x="310" y="83" text-anchor="middle" font-size="36" font-weight="700" fill="#3d3145" letter-spacing="6" font-family="'LXGW WenKai TC','Noto Serif TC',serif">荒謬樂園</text>
+  <path d="M20 150v-36l26 9-26 9" fill="#f0c94a" stroke="#40382e" stroke-width="3" stroke-linejoin="round"/><path d="M600 150v-36l-26 9 26 9" fill="#9cc3c8" stroke="#40382e" stroke-width="3" stroke-linejoin="round"/></svg>`;
+ app.innerHTML=`<section class="aff ${k}" role="dialog" aria-label="荒謬樂園入口"><div class="aff-sky">${cl}${st}</div><div class="aff-glow"></div>
+ <svg class="aff-hills back" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 C180 60 360 70 520 110 S860 150 1000 90 1160 70 1200 80 V260 H0Z" fill="${hills[0]}"/></svg>
+ <div class="aff-town">${bld}</div>
+ <svg class="aff-hills front" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170 C200 120 380 150 600 160 S940 120 1200 150 V260 H0Z" fill="${hills[1]}"/><path d="M0 215 C260 190 520 205 760 200 S1060 190 1200 205 V260 H0Z" fill="${hills[2]}"/></svg>
+ <div class="aff-gate" aria-hidden="true">${arch}<div class="aff-posts"></div></div>
+ <div class="aff-pal a">${npcSVG('a',84)}</div><div class="aff-pal b"><span class="aff-hi">${rnd(AFF_HI)}</span>${npcSVG('b',84)}</div>
+ <div class="aff-in"><p class="aff-t"><span>你值得</span><span>你超棒</span><span class="l3"><i>你會得到</i><i>你想要的一切</i></span></p>
+ ${gate?`<button class="aff-go" onclick="affirmGo()">走進樂園</button>`:`<button class="aff-go" onclick="affirmClose()">回到信箱</button>`}</div></section>`;
  document.body.classList.add('aff-on');scrollTo(0,0);setTimeout(()=>{const b=app.querySelector('.aff-go');if(b)b.focus({preventScroll:true})},2600)}
 function affirmClose(){document.body.classList.remove('aff-on');mailView()}
 function introView(again){fac=null;app.innerHTML=`<section class="letter"><small class="lt-k">ABSURD PARADISE・樂園的由來</small><h2>給來到樂園的你</h2>${LETTER.map(t=>`<p>${t}</p>`).join('')}
@@ -2340,7 +2375,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-15e';
+const APP_BUILD='2026-12-15f';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
