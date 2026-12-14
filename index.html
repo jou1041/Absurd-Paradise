@@ -2267,7 +2267,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-14k';
+const APP_BUILD='2026-12-14l';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2351,7 +2351,7 @@ const twDay=t=>new Date(t).toLocaleDateString('sv',{timeZone:'Asia/Taipei'});
 function mailGroup(L){const d=twDay(L.created_at||L.day),t=twDay(Date.now()),y=twDay(Date.now()-864e5),w=twDay(Date.now()-6*864e5);return d===t?'今天':d===y?'昨天':d>=w?'這週':'更早'}
 function mailView(tab){fac=null;const seen=lsJ('ap-fbseen-',{}),nw=new Set(fbNew().map(f=>f.id));
  const L=LT||[],P=pcGot(),ltU=L.filter(l=>!ltRead(l.id)).length,pcU=P.filter(p=>!pcRead(p.id)).length,fbU=nw.size;
- if(tab)mailTab=tab;if(!mailTab)mailTab=ltU?'lt':pcU?'pc':fbU?'fb':'lt';
+ if(tab)mailTab=tab;else if(!document.querySelector('.mtab'))mailTab='lt';if(!mailTab)mailTab='lt';
  const T=(k,ic,t,n,u)=>`<button class="mtab ${mailTab===k?'on':''}" onclick="mailView('${k}')">${ic} ${t}${n?`<small>${n}</small>`:''}${u?'<i class="mdot"></i>':''}</button>`;
  let body='';
  if(mailTab==='lt'){
