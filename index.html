@@ -405,6 +405,7 @@ body.aff-on{overflow:hidden}
 .bcm small{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:#75644f;font-size:12px}
 .bcb-empty{text-align:center;color:#75644f;margin:10px 0 2px}
 .rules.why{text-align:left}.rules.why h2{margin:0 0 14px;text-align:center}.rules.why p{line-height:1.9;margin:0 0 12px;text-align:left}.rules.why .sign{text-align:right}.cftabs{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}.cftabs button{margin:0;padding:10px 4px;font-size:15px}@media(max-width:560px){.cftabs{grid-template-columns:1fr 1fr}}.rules.why .sign{margin-top:18px}
+.ddwhy{margin:14px 0 24px;text-align:center}.ddwhy summary{cursor:pointer;color:#75644f;text-decoration:underline;list-style:none;padding:8px}.ddwhy summary::-webkit-details-marker{display:none}.ddwhy[open] summary{margin-bottom:8px}.ddwhy .rules.why{text-align:left;padding:18px 20px;margin:0}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -753,7 +754,8 @@ async function daydreamView(top){top=top.replace(/<section class="fachead">[\s\S
  ${pend.length?`<section class="invite">${pend.map(m=>`<p>${avatarSVG(m.avatar,26)} <b>${esc(m.name)}</b> 抽到了你的白日夢「${esc(cut(m.body,30))}」，想認識做這個夢的人。</p><p>${btn('🤝 好，讓他知道是我',`check(await db.rpc('dd_meet_answer',{target:'${m.daydream_id}',who:'${m.requester}',ok:true}));await openFac('daydream')`)}${btn('先不要',`check(await db.rpc('dd_meet_answer',{target:'${m.daydream_id}',who:'${m.requester}',ok:false}));await openFac('daydream')`)}</p>`).join('')}</section>`:''}
  <div id="ddlists"></div>
  <section><h3>把白日夢存進販賣機</h3><p class="hint">不用合理，不用偉大，也不用實現，更不會有人知道是你。自由輸入，不必選分類。</p><textarea id="ddb" maxlength="300" placeholder="例：在海邊開一間只賣布丁的店，每天只營業兩小時"></textarea><button class="soft ins" onclick="inspire('ddb',DD_STARTERS)">🎲 給我一個開頭</button><p>${cta('🎁 包成盲盒放進去','await ddPut()')}</p></section>
- <section class="rules"><small>營業規則</small><ol><li>本店不審查夢想的可行性。</li><li>本店不規定夢想的大小。</li><li>本店不要求夢想必須實現。</li><li>本店不接受任何形式的人生投資報酬率分析。</li></ol><p class="sign">前夢想審核員　老賈　敬上</p></section>`;
+ <section class="rules"><small>營業規則</small><ol><li>本店不審查夢想的可行性。</li><li>本店不規定夢想的大小。</li><li>本店不要求夢想必須實現。</li><li>本店不接受任何形式的人生投資報酬率分析。</li></ol><p class="sign">前夢想審核員　老賈　敬上</p></section>
+ <details class="ddwhy"><summary>為什麼做這台販賣機</summary><div class="rules why"><p>嗨嗨，樂園的居民們！</p><p>每個人心裡大概都藏著幾個夢，有大有小，有的連自己都快忘了。</p><p>這台販賣機想幫你把它們好好收著。哪天願意的話，也可以讓朋友抽到一兩個。</p><p>希望在你迷茫的時候，打開它，能看見一盞微微的燈，替你照一下路。</p><p class="sign">園長　小昀</p></div></details>`;
  ddRenderLists();
  if(ddDrawn){const r=await db.rpc('dd_get',{target:ddDrawn.id});if(!r.error&&r.data?.[0]&&$('dd')){ddDrawn=r.data[0];$('dd').innerHTML=ddCard(ddDrawn)}}}
 let ddMeetInCache=[];function ddMeetIn(){return ddMeetInCache}
@@ -2516,7 +2518,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-15t';
+const APP_BUILD='2026-12-15u';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
