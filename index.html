@@ -414,6 +414,29 @@ body.aff-on{overflow:hidden}
 .map .gc-drop{opacity:0;transform-box:fill-box;transform-origin:center;animation:gcdrop 7s ease-out infinite}
 @keyframes gcdrop{0%,80%{opacity:0;transform:translate(-8px,-14px) scale(.4)}84%{opacity:1;transform:translate(0,0) scale(1)}88%{transform:translate(4px,-6px)}92%{transform:translate(8px,0)}97%{opacity:1;transform:translate(10px,0)}100%{opacity:0;transform:translate(10px,0)}}
 @media(prefers-reduced-motion:reduce){.map .gc-caps circle,.map .gc-knob,.map .gc-drop{animation:none}}
+.bd{padding:12px 10px 14px}
+.bd-seats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bds{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;border-radius:14px;border:2px solid transparent;transition:border-color .2s,background .2s}
+.bds.now{border-color:#e6c579;background:#fbf3d6}.bds.win{border-color:#2f8a4a;background:#e6f3e0}
+.bds b{font-size:14px}.bds small{color:#75644f;font-size:12px}
+.bdb{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;line-height:1.3;text-align:center;background:#fffaf0;border:2px solid #40382e;border-radius:12px;padding:1px 8px;font-size:12px;animation:bdpop .25s ease-out}
+.bdb.pass{color:#75644f;border-color:#b9ad97}
+@keyframes bdpop{from{transform:translate(-50%,6px);opacity:0}}
+.bd-table{margin:12px 0 6px;min-height:120px;border-radius:18px;background:#3f7a55;border:3px solid #2f5c40;box-shadow:inset 0 0 0 4px #4d8d63;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+.bd-who{margin:0 0 6px;color:#e9f3e3;font-size:13px;min-height:18px}
+.bd-pile{display:flex;justify-content:center;min-height:70px}.bd-pile .bdc{margin:0 -6px;animation:bdin .25s ease-out}@keyframes bdin{from{transform:translateY(-10px)}}
+.bd-msg{text-align:center;margin:6px 0;min-height:22px;font-size:14px}.bd-msg.err{color:#c23b22;font-weight:700}
+.bd-me{margin-top:6px;padding:10px 6px 4px;border-radius:16px;border:2px solid transparent}.bd-me.now{border-color:#e6c579;background:#fbf3d6}
+.bd-hand{display:flex;justify-content:center;flex-wrap:nowrap;padding-top:14px}
+.bd-hand .bdc{margin:0 -11px;transition:transform .12s}.bd-hand .bdc.sel{transform:translateY(-14px);border-color:#c48a1c;box-shadow:0 0 0 2px #e6c579}
+.bdc{width:44px;height:64px;flex:0 0 auto;padding:3px 0 0 4px;margin:0;display:flex;flex-direction:column;align-items:flex-start;box-sizing:border-box;justify-content:flex-start;gap:0;background:#fffefa;border:1.5px solid #40382e;border-radius:7px;box-shadow:0 2px 0 rgba(64,56,46,.25);color:#2b2620;font-family:system-ui,sans-serif;line-height:1.1;min-height:0}
+.bdc b{font-size:16px;font-weight:800;letter-spacing:-1px}.bdc.pile{align-items:center;padding-left:0}.bdc i{font-style:normal;font-size:18px}.bdc.red{color:#c23b22}
+.bdc:disabled{opacity:1;cursor:default}
+.bd-btns{display:flex;justify-content:center;gap:10px;margin-top:12px}.bd-btns button{min-width:110px;margin:0}
+.bd-end{text-align:center;padding:8px;margin:6px 0;border-radius:14px;background:#fffaf0;border:2px solid #40382e}
+.bd-rules{margin-top:12px;font-size:14px}.bd-rules summary{cursor:pointer;color:#75644f}
+@media(min-width:620px){.bdc{width:54px;height:78px}.bdc b{font-size:19px}.bdc i{font-size:22px}.bd-hand .bdc{margin:0 -6px}}
+@media(prefers-reduced-motion:reduce){.bdb,.bd-pile .bdc{animation:none}.bd-hand .bdc{transition:none}}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -929,7 +952,7 @@ async function restView(top){restTopHTML=top;
  if(prev.error){if(missing(prev.error)){app.innerHTML=top+NEED_SQL;return}throw prev.error}
  const now=new Date().toISOString();check(await db.from('rest_presence').upsert({park_id:park.id,user_id:user.id,since:now,last_seen:now},{onConflict:'park_id,user_id'}));
  restT0=Date.now();restSince=now;restHere=0;restSaid={};
- app.innerHTML=`${top}<section class="rest"><h3 id="hereN">無所事事中……</h3><div id="bench" class="bench"></div><div id="menu"></div><p id="idle" class="hint"></p><p class="center"><button onclick="gmEnter(gmFriendTurn?'friends':'npc')">🪨 跟石先生下一盤五子棋<span id="gmbadge"></span></button></p></section><section id="actsec" hidden><h3>今天在這裡發生的事</h3><div id="acts" class="hint"></div></section><section id="trace"></section><details class="bin"><summary>🗑️ 腦袋裡掉出來的東西</summary><p class="hint">突然想到什麼可以丟進來，也可以什麼都不留下。只有你看得到，不會提醒、不會計數。</p><textarea id="binb" maxlength="1000"></textarea>${btn('丟進去',"const t=val('binb').trim();if(t){check(await db.from('private_notes').insert({author:user.id,body:t}));$('binb').value='';$('binok').textContent='丟進去了。'}")}<span id="binok" class="hint"></span></details><div id="invbox"></div>`;
+ app.innerHTML=`${top}<section class="rest"><h3 id="hereN">無所事事中……</h3><div id="bench" class="bench"></div><div id="menu"></div><p id="idle" class="hint"></p><p class="center"><button onclick="gmEnter(gmFriendTurn?'friends':'npc')">🪨 跟石先生下一盤五子棋<span id="gmbadge"></span></button> <button onclick="bdEnter()">🃏 跟 NPC 玩大老二</button></p></section><section id="actsec" hidden><h3>今天在這裡發生的事</h3><div id="acts" class="hint"></div></section><section id="trace"></section><details class="bin"><summary>🗑️ 腦袋裡掉出來的東西</summary><p class="hint">突然想到什麼可以丟進來，也可以什麼都不留下。只有你看得到，不會提醒、不會計數。</p><textarea id="binb" maxlength="1000"></textarea>${btn('丟進去',"const t=val('binb').trim();if(t){check(await db.from('private_notes').insert({author:user.id,body:t}));$('binb').value='';$('binok').textContent='丟進去了。'}")}<span id="binok" class="hint"></span></details><div id="invbox"></div>`;
  const h=new Date().getHours(),pl=prev.data?.last_seen;
  const lt=lawTalk('rest');if(lt&&Math.random()<.6){const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML(lt)}else if(h<5)stoneSay('late');else if(pl&&pl>=todayStart()&&Date.now()-new Date(pl)>120000&&Math.random()<.5)stoneSay('back');
  await restRefresh();inviteHTML().then(h=>{if($('invbox'))$('invbox').innerHTML=h}).catch(()=>{});
@@ -2526,7 +2549,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-15w';
+const APP_BUILD='2026-12-15x';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2762,6 +2785,104 @@ function gmRecHTML(){if(!gmRec){gmRecLoad();return '<p class="hint center">翻�
  <h4>👥 對朋友</h4>${F.length?`<div class="gmbig"><div><b>${F.length}</b><small>局</small></div><div><b>${fw}</b><small>勝</small></div><div><b>${fl}</b><small>敗</small></div><div><b>${gmPct(fw,F.length)}</b><small>勝率</small></div></div>
  <table class="gmtbl"><thead><tr><th>對手</th><th>局</th><th>勝</th><th>敗</th><th>和</th><th>勝率</th></tr></thead><tbody>${Object.entries(opp).sort((a,b)=>b[1].n-a[1].n).map(([u,o])=>`<tr><th>${gmName(u)}</th><td>${o.n}</td><td>${o.w}</td><td>${o.l}</td><td>${o.d}</td><td><b>${gmPct(o.w,o.n)}</b></td></tr>`).join('')}</tbody></table>`:'<p class="hint">還沒跟朋友下完過一局。</p>'}</section>`}
 function gmEnter(t){if(typeof gmAutoStop==='function')gmAutoStop();gmEnd=null;gmTab=t;gmGame=null;gmPick=null;gmIn=true;if(typeof stopRest==='function')stopRest();run(()=>gomokuView(restTopHTML));scrollTo(0,0)}
+// ===== 無所事事休息區：大老二（跟 NPC 玩，全部在本機跑）=====
+// 牌：0..51，點數 r=floor(id/4)（0=3 … 11=A，12=2），花色 s=id%4（0♣ 1♦ 2♥ 3♠）；id 越大越大
+const BD_R=['3','4','5','6','7','8','9','10','J','Q','K','A','2'],BD_S=['♣','♦','♥','♠'];
+const BD_P=[{id:'me',name:'你'},{id:'a',name:'阿刺'},{id:'b',name:'波波'},{id:'s',name:'石先生'}];
+const BD_T={1:'單張',2:'對子',st:'順子',fh:'葫蘆',fk:'鐵支',sf:'同花順'};
+const BD_SAY={
+ a:{play:['嗯。','這張可以。','我只是剛好有。'],pass:['過。','我喝水。','不跟。'],win:['我贏了。白開水請你喝。'],big:['……這是我最好的了。']},
+ b:{play:['看我的！！','嘿嘿嘿！！','這張超大的吧！！'],pass:['蛤……過啦！！','等一下！！我還沒想好！！過！！'],win:['我贏了！！我贏了！！我可以再玩一次嗎！！'],big:['衝啊！！！']},
+ s:{play:['……','（動了一下）','嗯。'],pass:['……','（沒有動）','石頭不急。'],win:['……贏了。我三千年來第一次動得這麼快。'],big:['（石先生難得地出了一手大牌）']}};
+let bd=null;
+const bdR=id=>id>>2,bdSu=id=>id&3;
+function bdCardHTML(id,cls='',on=''){const red=bdSu(id)===1||bdSu(id)===2,tag=on?'button':'span';return `<${tag} class="bdc ${red?'red':''} ${cls}" ${on} aria-label="${BD_S[bdSu(id)]}${BD_R[bdR(id)]}"><b>${BD_R[bdR(id)]}</b><i>${BD_S[bdSu(id)]}</i></${tag}>`}
+// 牌型判斷：回傳 {t,n,cat,key} 或 null
+function bdCombo(c){c=[...c].sort((x,y)=>x-y);const n=c.length;
+ if(n===1)return {t:1,n,cat:0,key:c[0],c};
+ if(n===2)return bdR(c[0])===bdR(c[1])?{t:2,n,cat:0,key:c[1],c}:null;
+ if(n!==5)return null;
+ const rs=c.map(bdR),cnt={};rs.forEach(r=>cnt[r]=(cnt[r]||0)+1);const cv=Object.values(cnt).sort((a,b)=>b-a);
+ const flush=c.every(x=>bdSu(x)===bdSu(c[0]));
+ const set=new Set(rs),has=a=>a.every(r=>set.has(r));let st=null;
+ if(set.size===5){
+  if(has([12,0,1,2,3]))st=13*4+bdSu(c.find(x=>bdR(x)===12));          // 2 3 4 5 6（最大）
+  else if(has([11,12,0,1,2]))st=12*4+bdSu(c.find(x=>bdR(x)===12));    // A 2 3 4 5
+  else{const m=Math.max(...rs);if(m<=11&&m-Math.min(...rs)===4)st=m*4+bdSu(c.find(x=>bdR(x)===m))}}
+ if(st!=null&&flush)return {t:'sf',n,cat:4,key:st,c};
+ if(cv[0]===4)return {t:'fk',n,cat:3,key:+Object.keys(cnt).find(r=>cnt[r]===4),c};
+ if(cv[0]===3&&cv[1]===2)return {t:'fh',n,cat:2,key:+Object.keys(cnt).find(r=>cnt[r]===3),c};
+ if(st!=null)return {t:'st',n,cat:1,key:st,c};
+ return null}
+const bdBeats=(a,b)=>!b||(a.n===b.n&&(a.cat!==b.cat?a.cat>b.cat:a.key>b.key));
+// 列出手上所有可出的牌型（給 NPC 與提示用）
+function bdAll(h){h=[...h].sort((x,y)=>x-y);const out=h.map(x=>bdCombo([x]));const by={};h.forEach(x=>(by[bdR(x)]=by[bdR(x)]||[]).push(x));
+ Object.values(by).forEach(g=>{for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++)out.push(bdCombo([g[i],g[j]]))});
+ const seqs=[];for(let m=4;m<=11;m++)seqs.push([m-4,m-3,m-2,m-1,m]);seqs.push([11,12,0,1,2],[12,0,1,2,3]);
+ seqs.forEach(sq=>{if(!sq.every(r=>by[r]))return;out.push(bdCombo(sq.map(r=>by[r][0])));for(let s=0;s<4;s++){const p=sq.map(r=>by[r].find(x=>bdSu(x)===s));if(p.every(x=>x!=null))out.push(bdCombo(p))}});
+ const tri=Object.values(by).filter(g=>g.length>=3),pr=Object.values(by).filter(g=>g.length>=2);
+ tri.forEach(t=>{const p=pr.find(g=>bdR(g[0])!==bdR(t[0]));if(p)out.push(bdCombo([...t.slice(0,3),p[0],p[1]]))});
+ Object.values(by).filter(g=>g.length===4).forEach(q=>{const k=h.find(x=>bdR(x)!==bdR(q[0]));if(k!=null)out.push(bdCombo([...q,k]))});
+ return out.filter(Boolean)}
+const bdCmp=(a,b)=>a.n!==b.n?0:(a.cat-b.cat)||(a.key-b.key);
+function bdNew(){const d=[...Array(52).keys()];for(let i=51;i>0;i--){const j=Math.floor(Math.random()*(i+1));[d[i],d[j]]=[d[j],d[i]]}
+ const hands=[0,1,2,3].map(p=>d.slice(p*13,p*13+13).sort((x,y)=>x-y));const first=hands.findIndex(h=>h.includes(0));
+ if(bd?.timer)clearTimeout(bd.timer);
+ bd={hands,turn:first,last:null,first:true,sel:new Set(),said:{},msg:first===0?'你拿到梅花 3，由你先出。出的牌要包含梅花 3。':`${BD_P[first].name}拿到梅花 3，先出。`,over:null,timer:0,log:[]};
+ bdRender();bdKick()}
+function bdEnter(){if(typeof stopRest==='function')stopRest();if(typeof gmAutoStop==='function')gmAutoStop();gmIn=false;
+ app.innerHTML=`${restTopHTML}<p><button onclick="bdLeave()">← 回到休息區</button></p><div id="bdwrap"></div>`;scrollTo(0,0);bdNew()}
+function bdLeave(){if(bd?.timer)clearTimeout(bd.timer);bd=null;go('rest')}
+function bdKick(){if(!bd||bd.over)return;if(bd.turn!==0){clearTimeout(bd.timer);bd.timer=setTimeout(bdNpc,850+Math.random()*500)}}
+function bdAct(p,combo){const g=bd;if(g.over)return;
+ if(combo){g.hands[p]=g.hands[p].filter(x=>!combo.c.includes(x));g.last={...combo,p};g.first=false;
+  const big=combo.cat>=3||(combo.n<5&&bdR(combo.key)===12);g.said[p]=p?{txt:rnd(BD_SAY[BD_P[p].id][big?'big':'play'])}:null;
+  g.msg=`${BD_P[p].name}出了${BD_T[combo.t]}。`;
+  if(!g.hands[p].length){g.over={w:p};g.msg=p?`${BD_P[p].name}先出完了。`:'你先出完了！';if(p)g.said[p]={txt:rnd(BD_SAY[BD_P[p].id].win)};
+   if(!p){try{localStorage.setItem('ap-bd-w',(+(localStorage.getItem('ap-bd-w')||0)+1)+'')}catch(e){}}
+   try{localStorage.setItem('ap-bd-n',(+(localStorage.getItem('ap-bd-n')||0)+1)+'')}catch(e){}
+   bdRender();return}}
+ else{g.said[p]=p?{txt:rnd(BD_SAY[BD_P[p].id].pass),pass:1}:{pass:1};g.msg=`${BD_P[p].name}過。`}
+ g.turn=(p+1)%4;if(g.last&&g.last.p===g.turn){g.last=null;g.msg+=` 大家都過了，換${g.turn?BD_P[g.turn].name:'你'}自由出牌。`;Object.keys(g.said).forEach(k=>{if(g.said[k]?.pass)delete g.said[k]})}
+ if(g.turn===0)g.sel.clear();bdRender();bdKick()}
+function bdNpc(){const g=bd;if(!g||g.over||g.turn===0||!$('bdwrap'))return;const p=g.turn,h=g.hands[p],me=BD_P[p].id;
+ let c=bdAll(h);if(g.first)c=c.filter(x=>x.c.includes(0));
+ const danger=[0,1,2,3].some(q=>q!==p&&g.hands[q].length<=2);
+ if(!g.last){// 自由出：先丟 5 張組合，再丟最小的對子或單張
+  const f=c.filter(x=>x.n===5).sort(bdCmp),low=Math.min(...h),pr=c.filter(x=>x.n===2&&x.c.includes(low));
+  let pick=f.length&&(f[0].cat<=2)?f[0]:pr[0]||c.filter(x=>x.n===1).sort(bdCmp)[0];
+  if(danger&&pick.n===1){const pairs=c.filter(x=>x.n===2).sort(bdCmp);pick=pairs[0]||c.filter(x=>x.n===1).sort(bdCmp).pop()}
+  if(g.first&&!pick.c.includes(0))pick=c.sort(bdCmp)[0];
+  return bdAct(p,pick)}
+ let ok=c.filter(x=>bdBeats(x,g.last)).sort(bdCmp);
+ if(!ok.length)return bdAct(p,null);
+ const lazy=me==='s'?.3:me==='a'?.12:.03;
+ if(!danger&&Math.random()<lazy)return bdAct(p,null);
+ let pick=ok[0];
+ if(danger&&g.last.n===1)pick=ok[ok.length-1];
+ const costly=x=>x.n<5&&bdR(x.key)===12;
+ if(!danger&&costly(pick)&&h.length>5&&me!=='b'&&Math.random()<.6)return bdAct(p,null);
+ bdAct(p,pick)}
+function bdTap(id){if(!bd||bd.over)return;bd.sel.has(id)?bd.sel.delete(id):bd.sel.add(id);bd.msgErr='';bdRender()}
+function bdPlay(){const g=bd;if(!g||g.over||g.turn!==0)return;const c=bdCombo([...g.sel]);
+ if(!g.sel.size){g.msgErr='先點選要出的牌。';return bdRender()}
+ if(!c){g.msgErr='這不是能出的牌型。可以出：單張、對子，或 5 張的順子、葫蘆、鐵支、同花順。';return bdRender()}
+ if(g.first&&!c.c.includes(0)){g.msgErr='第一手要包含梅花 3。';return bdRender()}
+ if(g.last&&!bdBeats(c,g.last)){g.msgErr=g.last.n!==c.n?`現在要出 ${g.last.n} 張的牌。`:'要比桌上的牌大才能出。';return bdRender()}
+ g.sel.clear();g.msgErr='';bdAct(0,c)}
+function bdPass(){const g=bd;if(!g||g.over||g.turn!==0)return;if(!g.last){g.msgErr='現在由你自由出牌，不能過。';return bdRender()}g.sel.clear();g.msgErr='';bdAct(0,null)}
+function bdRender(){const el=$('bdwrap'),g=bd;if(!el||!g)return;const my=g.turn===0&&!g.over;
+ const seat=p=>{const P=BD_P[p],s=g.said[p],n=g.hands[p].length;return `<div class="bds ${g.turn===p&&!g.over?'now':''} ${g.over?.w===p?'win':''}">${npcSVG(P.id,52)}<b>${P.name}</b><small>${g.over?`剩 ${n} 張`:`🂠 × ${n}`}</small>${s?.txt?`<span class="bdb ${s.pass?'pass':''}">${esc(s.txt)}</span>`:''}</div>`};
+ const L=g.last,ws=+(localStorage.getItem('ap-bd-w')||0),ns=+(localStorage.getItem('ap-bd-n')||0);
+ el.innerHTML=`<section class="bd"><div class="bd-seats">${[1,2,3].map(seat).join('')}</div>
+ <div class="bd-table">${L?`<p class="bd-who">${L.p?BD_P[L.p].name:'你'}・${BD_T[L.t]}</p><div class="bd-pile">${L.c.map(x=>bdCardHTML(x,'pile')).join('')}</div>`:`<p class="bd-who">${g.over?'':'桌上沒有牌'}</p><div class="bd-pile empty"></div>`}</div>
+ <p class="bd-msg ${g.msgErr?'err':''}" role="status">${esc(g.msgErr||g.msg)}</p>
+ ${g.over?`<div class="bd-end"><p><b>${g.over.w?`${BD_P[g.over.w].name}贏了這一局。`:'🎉 你贏了這一局！'}</b></p><p class="hint">剩下的牌：${[1,2,3].map(p=>`${BD_P[p].name} ${g.hands[p].length} 張`).join('・')}${g.over.w?`・你 ${g.hands[0].length} 張`:''}</p><button class="big" onclick="bdNew()">🃏 再來一局</button><p class="hint">你在這台裝置上贏了 ${ws} / ${ns} 局。</p></div>`:''}
+ <div class="bd-me ${my?'now':''}"><div class="bd-hand">${g.hands[0].map(x=>bdCardHTML(x,g.sel.has(x)?'sel':'',`onclick="bdTap(${x})" ${g.over?'disabled':''}`)).join('')}</div>
+ ${g.over?'':`<div class="bd-btns"><button class="cta" onclick="bdPlay()" ${my?'':'disabled'}>出牌</button><button onclick="bdPass()" ${my?'':'disabled'}>過</button></div>`}
+ <p class="hint center">${my?'輪到你了。點牌選起來，再按「出牌」。':g.over?'':`等${BD_P[g.turn].name}出牌……`}</p></div>
+ <details class="bd-rules"><summary>規則</summary><ul><li>點數：3 最小，2 最大。花色：♠ 黑桃 > ♥ 紅心 > ♦ 方塊 > ♣ 梅花。</li><li>拿到梅花 3 的人先出，第一手要包含梅花 3。</li><li>可以出單張、對子，或 5 張：順子 < 葫蘆 < 鐵支 < 同花順。</li><li>跟牌要出一樣張數、而且比較大；不想出或出不了就按「過」。</li><li>其他三家都過，最後出牌的人可以自由出。先出完的人贏。</li><li>順子：2 3 4 5 6 最大，其次 A 2 3 4 5，再來 10 J Q K A，3 4 5 6 7 最小。</li></ul></details></section>`}
+
 function gmBack(){gmIn=false;gmGame=null;gmPick=null;go('rest')}
 async function gomokuView(top){gmTop=top;clearInterval(gmPoll);gmPoll=null;gmPeople=gmPeople||await parkPeople();gmLoadNpc();if(gmNpc.over==='lose'&&!gmNpc.sent&&gmNpc.mv.length>=9){gmNpc.sent=1;gmSaveNpc();gmNpcWon()}if(gmNpc.over&&!gmNpc.rec&&gmNpc.mv.length>=5)gmNpcRec(gmNpc.over==='lose'?'win':gmNpc.over==='win'?'lose':'draw');
  if(!gmWall)gmWall=(await safe(db.rpc('gm_wall',{p:park.id})))||{games:[],npc:[],hidden:[]};
