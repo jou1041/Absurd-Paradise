@@ -1625,7 +1625,7 @@ function cfBreakfast(){const day=dayKey(Date.now()),i=bfIndex(day),b=BREAKFAST[i
  const fresh=bfFresh;bfFresh=false;const dl=day.replace(/-/g,'.');pane.innerHTML=`${talkHTML([['eg',b.n]])}<section class="bfplate bfstory ${fresh?'fresh':''}" id="bfstory"><div class="st-head"><small>ABSURD PARADISE · BREAKFAST CLUB</small><b>荒謬早餐店</b></div><div class="dish">${dishSVG(dk,320)}${fresh?`<div class="burst">${[...Array(12)].map((_,k)=>`<i style="--a:${k*30}deg"></i>`).join('')}</div>`:''}</div><small class="menu">今日特餐 No.${String(i+1).padStart(2,'0')}・${b.t}</small><h3 class="dishname">「${dn}」</h3><h2>${b.h}</h2>${b.b.split('\n').map(x=>`<p>${x}</p>`).join('')}<div class="st-foot">${dl}・荒謬樂園的今日特餐</div></section>
  <div class="bf-actbar"><button class="big st-save" id="stsave" onclick="bfShareImg(${i})">📸 存成圖片，分享到限動</button><p class="hint">會存成直式圖片（1080 × 1920），剛好是 IG 限動的尺寸。</p>
  <div class="bf-acts">${bfNap==='missing'?'':saved?'<button class="saved" disabled>🧻 已收進餐巾紙</button>':btn('🧻 收藏這張餐巾紙',`await bfSaveNap(${i})`)}<button class="bagbtn ${bfBring?'on':''}" onclick="bfBring=!bfBring;cfBreakfast()">🛍️ 幫朋友帶一份早餐</button></div>${bfBring?bfBringHTML(i):''}</div>
- <section class="bf-react"><small>今天這份早餐，吃起來怎麼樣？</small><div>${Object.entries(BF_REACT).map(([k,v])=>`<button class="chip ${r[day]===k?'on':''}" onclick="bfReact('${day}','${k}')">${v[0]} ${v[1]}</button>`).join('')}</div>${r[day]?talkHTML([['eg',BF_REACT[r[day]][2]]]):'<p class="hint">只存在你自己的裝置上，不會被其他居民看到。</p>'}</section><section id="bcbox" class="bcb"></section>${bfShelves}<section id="chboard" class="chb"></section>`;bcRender(i);chRender();bfPast();bfNapList();setTimeout(()=>bfPrepImg(i),fresh?3200:300)}
+ <section id="bcbox" class="bcb"></section>${bfShelves}<section id="chboard" class="chb"></section>`;bcRender(i);chRender();bfPast();bfNapList();setTimeout(()=>bfPrepImg(i),fresh?3200:300)}
 let bfImg={i:null,blob:null,url:null};
 // ===== 早餐桌邊（匿名留言，標記是哪一份早餐）=====
 let bcData=null,bcMore=false,bcCur=0;
@@ -2507,7 +2507,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-15p';
+const APP_BUILD='2026-12-15q';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
