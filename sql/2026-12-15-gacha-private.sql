@@ -1,7 +1,7 @@
 -- 人生轉蛋機：私人／分享
 -- 每顆扭蛋可以「只放進我的收藏」（私人）或「分享到轉蛋機」（朋友轉得到）。之後隨時可以切換。
 -- 拿掉「今日一題」：過去的今日一題答案改成私人扭蛋，只留在作者自己的收藏裡（作者之後可以自己分享）。
--- 地圖成長：分享的扭蛋長樹，私人扭蛋開花（不會透露內容）。
+-- 地圖成長：只有分享的扭蛋會長樹；私人扭蛋完全不出現在共用地圖上。
 -- 可重複執行。
 
 alter table public.fragments add column if not exists shared boolean not null default true;
@@ -74,12 +74,12 @@ language sql stable security definer set search_path = public as $$
 $$;
 grant execute on function public.fr_mine(uuid) to authenticated;
 
--- 地圖成長：分享的長樹、私人的開花
+-- 地圖成長：只算分享的扭蛋（私人扭蛋不出現在共用地圖）
 create or replace function public.park_growth(p uuid)
 returns table (kind text, user_id uuid, name text, at timestamptz, first boolean)
 language sql stable security definer set search_path = public as $$
   with src as (
-    select case when f.shared then 'tree' else 'flower' end as kind, f.author as uid, f.created_at as at from fragments f where f.park_id = p
+    select 'tree' as kind, f.author as uid, f.created_at as at from fragments f where f.park_id = p and f.shared
     union all select 'cloud', d.author, d.created_at from daydreams d where d.park_id = p
     union all select 'lamp', t.from_user, t.created_at from takeouts t where t.park_id = p
     union all select 'lantern', g.from_user, g.created_at from night_gifts g where g.park_id = p

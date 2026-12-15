@@ -1073,7 +1073,7 @@ function gPreview(){gSave();if(!gForm.title.trim()||!gForm.reason.trim()){status
  const x={id:'preview',category:gForm.cat,title:gForm.title.trim(),extra:gForm.extra.trim(),reason:gForm.reason.trim(),tags:gForm.tags,link:gForm.link.trim(),revealable:gForm.revealable};
  const c=FCAT[x.category];$('gprev').innerHTML=`<article class="frag open preview"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民放進來的</small></div><h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<div class="fc-body"><b>為什麼是它</b><p>${esc(x.reason)}</p>${x.tags.length?`<p>${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${okLink(x.link)?'<p>🔗 去體驗看看</p>':''}</div><p class="hint">${gWhere==='share'?(x.revealable?'🎁 分享到轉蛋機・允許揭曉邀請':'🎁 分享到轉蛋機・永久匿名'):'🔒 只有你看得到'}</p></article><p>${cta(gWhere==='share'?'🎁 放進轉蛋機':'🔒 收進我的收藏','await gSubmit()')}</p>`}
 async function gSubmit(){gSave();const cat=gForm.cat,tg=gForm.tags.slice();check(await db.from('fragments').insert({park_id:park.id,category:cat,title:gForm.title.trim(),extra:gForm.extra.trim()||null,reason:gForm.reason.trim(),tags:gForm.tags,link:gForm.link.trim()||null,revealable:gWhere==='share'&&gForm.revealable,shared:gWhere==='share'}));const sh=gWhere==='share';
- gForm={cat,tags:[],revealable:gForm.revealable,title:'',extra:'',reason:'',link:'',pi:0};gMineC=null;gMakePane();$('gprev').innerHTML=`<div class="okmsg"><p><b>${sh?'🎁 放進轉蛋機了。':'🔒 收進你的收藏了。'}</b>${sh?'今天多了一次轉蛋機會。':'只有你看得到，想分享時再按「分享到轉蛋機」。'}</p><p><button onclick="gTab='box';gBox='own';gBoxPick=1;go('gacha')">📦 去我的收藏看看</button></p></div>`;$('gprev').scrollIntoView({behavior:'smooth',block:'center'});cassSay(sh?(gSoftT(tg)?CASS.putSoft:(CASS.put[cat]||CASS.putDefault)):'收好了。本機會替你保密，本機的嘴巴是焊死的。');growFirst(sh?'tree':'flower')}
+ gForm={cat,tags:[],revealable:gForm.revealable,title:'',extra:'',reason:'',link:'',pi:0};gMineC=null;gMakePane();$('gprev').innerHTML=`<div class="okmsg"><p><b>${sh?'🎁 放進轉蛋機了。':'🔒 收進你的收藏了。'}</b>${sh?'今天多了一次轉蛋機會。':'只有你看得到，想分享時再按「分享到轉蛋機」。'}</p><p><button onclick="gTab='box';gBox='own';gBoxPick=1;go('gacha')">📦 去我的收藏看看</button></p></div>`;$('gprev').scrollIntoView({behavior:'smooth',block:'center'});cassSay(sh?(gSoftT(tg)?CASS.putSoft:(CASS.put[cat]||CASS.putDefault)):'收好了。本機會替你保密，本機的嘴巴是焊死的。');if(sh)growFirst('tree')}
 // --- 我的收藏：我放的蛋（私人／分享）＋我轉到的蛋 ---
 let gFilter='all',gBoxPick=0,gInbox=[],gOwnF='all';
 async function gBoxPane(inbox){if(inbox)gInbox=inbox;const [mine,got]=await Promise.all([db.rpc('fr_mine',{p:park.id}).then(check),db.rpc('fr_draws',{p:park.id}).then(check)]);gMineC=mine;
@@ -2394,7 +2394,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-15g';
+const APP_BUILD='2026-12-15i';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2843,7 +2843,7 @@ const GSTAGE=[[0,'荒地','🏜️',''],[1,'小村落','🌱','許願池管理�
 let GROW=[];
 async function growLoad(){GROW=(await safe(db.rpc('park_growth',{p:park.id})))||[];return GROW}
 function growStage(n=GROW.length){let i=0;GSTAGE.forEach((s,k)=>{if(n>=s[0])i=k});return i}
-const GACT={tree:['分享一顆扭蛋','+1 棵樹'],flower:['收一顆私人扭蛋','+1 叢花'],cloud:['存一個白日夢','+1 朵雲'],lamp:['幫朋友帶早餐','+1 盞路燈'],lantern:['替朋友留宵夜','+1 盞燈籠'],balloon:['實現一個白日夢','+1 顆熱氣球']};
+const GACT={tree:['分享一顆扭蛋','+1 棵樹'],cloud:['存一個白日夢','+1 朵雲'],lamp:['幫朋友帶早餐','+1 盞路燈'],lantern:['替朋友留宵夜','+1 盞燈籠'],balloon:['實現一個白日夢','+1 顆熱氣球']};
 let growOpen=false;
 function growLine(){const n=GROW.length,i=growStage(n),nx=GSTAGE[i+1],seg=k=>{const a=GSTAGE[k][0],b=GSTAGE[k+1][0];return Math.max(0,Math.min(1,(n-a)/(b-a)))};
  return `<div class="growcard"><div class="gc-top"><span class="gc-k" title="由都市計畫委員會認證，該委員會目前無人上班">樂園繁華度 <i class="gc-cert">委員會認證*</i></span><b class="gc-stage">${GSTAGE[i][2]} ${GSTAGE[i][1]}</b><span class="gc-n">${n} 次分享</span></div>
