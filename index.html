@@ -1435,7 +1435,7 @@ function artSVG(a){return {heart:'<path d="M60 46c-10-6-13-12-7-14 3-1 6 1 7 3 1
 function cupSVG(cup,art,s){return `<svg viewBox="0 0 130 110" width="${s}" height="${s}" aria-hidden="true"><g ${G4}><path d="M48 22q-4-8 0-14M62 20q-4-8 0-14M76 22q-4-8 0-14" fill="none" stroke-width="3" opacity=".5"/><ellipse cx="60" cy="98" rx="52" ry="8" fill="#fffaf0"/><path d="M96 52q20 0 18 16t-22 14" fill="none" stroke-width="6"/><path d="M20 40h80l-8 50Q90 98 60 98Q30 98 28 90Z" fill="${CUPS[cup]||CUPS.cream}"/><ellipse cx="60" cy="40" rx="40" ry="11" fill="#c9a06a"/>${artSVG(art)}</g></svg>`}
 // --- 畫面 ---
 let cfTab='breakfast',cfDraft=null,cfSpice=null,cfPrompt='',cfCup='cream',cfFor=null,cfOpen=null;
-async function cafeView(top){const r=await db.from('lattes').select('id').limit(1);if(r.error){if(missing(r.error)){app.innerHTML=top+NEED_SQL6;return}throw r.error}
+async function cafeView(top){await bfLoadMem();const r=await db.from('lattes').select('id').limit(1);if(r.error){if(missing(r.error)){app.innerHTML=top+NEED_SQL6;return}throw r.error}
  const P=await parkPeople();cfP=P;
  const unread=((await safe(db.from('takeouts').select('id').eq('park_id',park.id).eq('to_user',user.id).eq('received',false)))||[]).length;
  const tabs=`<nav class="gtabs">${[['breakfast','🍳 今日特餐'],['make','☕ 未來拿鐵'],['takeout',`🥡 外帶早餐${unread?`<span class="badge">${unread}</span>`:''}`],['book','📖 收藏冊'],['friends','🥄 朋友的拿鐵'],['rules','📜 守則']].map(([k,t])=>`<button class="${cfTab===k?'on':''}" onclick="cfTab='${k}';go('cafe')">${t}</button>`).join('')}</nav>`;
@@ -1555,12 +1555,16 @@ const BF_DONE=['好了。今天這道，連我自己都有點意外。','出餐�
 const BF_OPEN=['早啊。今天煎蛋的時候，突然想到一件事，覺得應該跟你說說。','早。今天的蛋煎得不太圓，但我想到一個還不錯的想法。','你來啦。今天的特餐不是吃的，是一個看世界的方法。吃的也有，等等。','早安。我今天一邊打蛋一邊想事情，結果打了十二顆。分你一個想法。'];
 function bfHash(k){let h=2166136261;for(const ch of k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h}
 function bfShuf(a,seed){a=a.slice();let x=bfHash(seed)||1;for(let i=a.length-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-// 2026-12-16 起改成洗牌：每人一副牌，一輪內不重複；第一輪先上新菜
-const BF_START='2026-12-16',BF_OLD=40,bfOrd={};
+// 2026-12-16 起改成洗牌：整個樂園共用一副牌，每位居民從不同位置開始翻
+// → 同一天大家拿到的特餐都不一樣；每個人一輪內也不會重複
+const BF_START='2026-12-16',BF_OLD=40,bfOrd={};let bfMem=null;
+async function bfLoadMem(){if(bfMem&&bfMem.p===park?.id)return;try{const r=await db.from('members').select('user_id').eq('park_id',park.id);if(!r.error)bfMem={p:park.id,ids:r.data.map(x=>x.user_id).sort()}}catch(e){}}
+const bfGcd=(a,b)=>b?bfGcd(b,a%b):a;
 function bfIndex(day){if(day<BF_START){return bfHash(user.id+day)%BF_OLD}
- const N=BREAKFAST.length,d=Math.round((Date.parse(day)-Date.parse(BF_START))/864e5),k=Math.floor(d/N),key=user.id+'|'+k+'|'+N;
- if(!bfOrd[key]){const all=[...Array(N).keys()];bfOrd[key]=k?bfShuf(all,key):bfShuf(all.slice(BF_OLD),key+'n').concat(bfShuf(all.slice(0,BF_OLD),key+'o'))}
- return bfOrd[key][d%N]}
+ const N=BREAKFAST.length,d=Math.round((Date.parse(day)-Date.parse(BF_START))/864e5),pid=park?.id||'p',ids=bfMem&&bfMem.p===pid?bfMem.ids:[user.id];
+ let k=11;while(bfGcd(k,N)!==1)k++;const rank=Math.max(0,ids.indexOf(user.id)),pos=d+rank*k,cyc=Math.floor(d/N),key=pid+'|'+cyc+'|'+N;
+ if(!bfOrd[key]){const all=[...Array(N).keys()];bfOrd[key]=cyc?bfShuf(all,key):bfShuf(all.slice(BF_OLD),key+'n').concat(bfShuf(all.slice(0,BF_OLD),key+'o'))}
+ return bfOrd[key][((pos%N)+N)%N]}
 function bfReacts(){try{return JSON.parse(localStorage.getItem('bfr-'+user.id)||'{}')}catch(e){return {}}}
 function bfReact(day,k){const r=bfReacts();r[day]=k;try{localStorage.setItem('bfr-'+user.id,JSON.stringify(r))}catch(e){};cfBreakfast(true)}
 const BFCLUB='<section class="bfclub"><small>ABSURD PARADISE · BREAKFAST CLUB</small><h2>荒謬早餐店</h2><p>人類營業中，人生不一定。</p></section>';
