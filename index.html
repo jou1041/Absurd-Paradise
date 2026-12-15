@@ -755,7 +755,7 @@ async function daydreamView(top){top=top.replace(/<section class="fachead">[\s\S
  <div id="ddlists"></div>
  <section><h3>把白日夢存進販賣機</h3><p class="hint">不用合理，不用偉大，也不用實現，更不會有人知道是你。自由輸入，不必選分類。</p><textarea id="ddb" maxlength="300" placeholder="例：在海邊開一間只賣布丁的店，每天只營業兩小時"></textarea><button class="soft ins" onclick="inspire('ddb',DD_STARTERS)">🎲 給我一個開頭</button><p>${cta('🎁 包成盲盒放進去','await ddPut()')}</p></section>
  <section class="rules"><small>營業規則</small><ol><li>本店不審查夢想的可行性。</li><li>本店不規定夢想的大小。</li><li>本店不要求夢想必須實現。</li><li>本店不接受任何形式的人生投資報酬率分析。</li></ol><p class="sign">前夢想審核員　老賈　敬上</p></section>
- <details class="ddwhy"><summary>為什麼做這台販賣機</summary><div class="rules why"><p>嗨嗨，樂園的居民們！</p><p>每個人心裡大概都藏著幾個夢，有大有小，有的連自己都快忘了。</p><p>這台販賣機想幫你把它們好好收著。哪天願意的話，也可以讓朋友抽到一兩個。</p><p>希望在你迷茫的時候，打開它，能看見一盞微微的燈，替你照一下路。</p><p class="sign">園長　小昀</p></div></details>`;
+ <details class="ddwhy"><summary>為什麼做這台販賣機</summary><div class="rules why"><p>嗨嗨，樂園的居民們！</p><p>每個人心裡大概都藏著幾個夢，有大有小，有的連自己都快忘了。</p><p>這台販賣機想幫你把它們好好收著。哪天願意的話，也可以讓朋友抽到一兩個。</p><p>希望在你迷茫的時候，打開它，能看見一盞微微的燈，陪你走過那段看不清的路。</p><p class="sign">園長　小昀</p></div></details>`;
  ddRenderLists();
  if(ddDrawn){const r=await db.rpc('dd_get',{target:ddDrawn.id});if(!r.error&&r.data?.[0]&&$('dd')){ddDrawn=r.data[0];$('dd').innerHTML=ddCard(ddDrawn)}}}
 let ddMeetInCache=[];function ddMeetIn(){return ddMeetInCache}
@@ -2518,7 +2518,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-15u';
+const APP_BUILD='2026-12-15v';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
