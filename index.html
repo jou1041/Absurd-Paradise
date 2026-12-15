@@ -404,6 +404,7 @@ body.aff-on{overflow:hidden}
 .bcm-b{margin:0;font-size:15px;line-height:1.55;word-break:break-word}
 .bcm small{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:#75644f;font-size:12px}
 .bcb-empty{text-align:center;color:#75644f;margin:10px 0 2px}
+.rules.why{text-align:left}.rules.why h2{margin:0 0 14px;text-align:center}.rules.why p{line-height:1.9;margin:0 0 12px;text-align:left}.rules.why .sign{text-align:right}.cftabs{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px}.cftabs button{margin:0;padding:10px 4px;font-size:15px}@media(max-width:560px){.cftabs{grid-template-columns:1fr 1fr}}.rules.why .sign{margin-top:18px}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -1461,7 +1462,7 @@ let cfTab='breakfast',cfDraft=null,cfSpice=null,cfPrompt='',cfCup='cream',cfFor=
 async function cafeView(top){if(cfTab==='make'||cfTab==='friends')cfTab='breakfast';await bfLoadMem();chData=null;chMore=false;bcData=null;bcMore=false;const r=await db.from('lattes').select('id').limit(1);if(r.error){if(missing(r.error)){app.innerHTML=top+NEED_SQL6;return}throw r.error}
  const P=await parkPeople();cfP=P;
  const unread=((await safe(db.from('takeouts').select('id').eq('park_id',park.id).eq('to_user',user.id).eq('received',false)))||[]).length;
- const tabs=`<nav class="gtabs">${[['breakfast','🍳 今日特餐'],['takeout',`🥡 外帶早餐${unread?`<span class="badge">${unread}</span>`:''}`],['book','📖 收藏冊'],['rules','📜 守則']].map(([k,t])=>`<button class="${cfTab===k?'on':''}" onclick="cfTab='${k}';go('cafe')">${t}</button>`).join('')}</nav>`;
+ const tabs=`<nav class="gtabs cftabs">${[['breakfast','🍳 今日特餐'],['takeout',`🥡 外帶早餐${unread?`<span class="badge">${unread}</span>`:''}`],['book','📖 收藏冊'],['rules','📜 為什麼開這間店']].map(([k,t])=>`<button class="${cfTab===k?'on':''}" onclick="cfTab='${k}';go('cafe')">${t}</button>`).join('')}</nav>`;
  bfNap=null;top=top.replace(/<section class="fachead">[\s\S]*?<\/section>/,BFCLUB);if(cfTab==='breakfast')top=top.replace(/<div class="talk">[\s\S]*$/,'');
  app.innerHTML=`${top}${tabs}<div id="cfpane"></div>`;
  if(cfTab==='breakfast')cfBreakfast();else if(cfTab==='takeout')await cfTakeout();else if(cfTab==='make')cfMake();else if(cfTab==='book')await cfBook();else if(cfTab==='friends')await cfFriends();else cfRules()}
@@ -1497,7 +1498,12 @@ async function cfToDream(id){const l=check(await db.from('lattes').select('imagi
 async function cfFriends(){const all=await latteRows(db.from('lattes'));const pub=all.filter(l=>l.public&&l.owner!==user.id),sent=all.filter(l=>l.maker===user.id&&l.owner!==user.id);
  $('cfpane').innerHTML=`<section><h3>🥄 朋友公開的拿鐵</h3><p class="hint">你可以替朋友的想像加入一個美好的細節，或留下你的小角色表示「我也想在那裡」。朋友可以替你的人生加糖，但不能擅自更改你的食譜。</p></section>${pub.length?pub.map(l=>{const joined=(l.latte_joins||[]).some(j=>j.user_id===user.id);return cfCard(l,`<p class="hint">${avatarSVG(l.owner_p?.avatar,24)} ${esc(l.owner_p?.name)} 的拿鐵</p>${sugarsHTML(l,false)}<p><input id="sg-${l.id}" maxlength="120" placeholder="例：希望你住的地方樓下有一家超好吃的麵包店。"><button onclick="run(()=>cfSugar('${l.id}'))">🥄 加一匙糖</button></p><p>${joined?btn('🙋 我也想在那裡（已加入，點擊取消）',`check(await db.from('latte_joins').delete().eq('latte_id','${l.id}').eq('user_id',user.id));go('cafe')`):btn('🙋 我也想在那裡',`check(await db.from('latte_joins').insert({latte_id:'${l.id}'}));go('cafe')`)}</p>`)}).join(''):'<section><p class="hint">朋友還沒有公開任何拿鐵。</p></section>'}${sent.length?`<section><h3>🎁 你送出的拿鐵</h3>${sent.map(l=>`<p>${esc(l.name)} → <b>${esc(l.owner_p?.name)}</b>　<small class="hint">${new Date(l.created_at).toLocaleDateString()}</small></p>`).join('')}</section>`:''}`}
 async function cfSugar(id){const t=val('sg-'+id).trim();if(!t)throw new Error('先寫下你想加的那一匙糖。');check(await db.from('latte_sugars').insert({latte_id:id,text:t}));await openFac('cafe');const el=document.querySelector('.talk');if(el)el.outerHTML=talkHTML([['eg','加好了。這杯拿鐵現在保留了兩個人一起想像的美好細節。']])}
-function cfRules(){$('cfpane').innerHTML=`<section class="rules"><small>EST. 某個美好的早晨</small><h2>早餐店營業守則</h2><ol><li>所有人每天都能免費領取一份早餐：一個看自己與世界的新角度。</li><li>本店不保證說得對。不合胃口的早餐，歡迎退回。</li><li>本店不審查任何夢想的可行性。</li><li>一片美味的披薩與一艘私人遊艇，享有同等的想像權。</li><li>不必實現夢想，才能繼續擁有夢想。</li><li>朋友可以替你的人生加糖，但不能擅自更改你的食譜。</li><li>本店不販售成功，只供應可能性。</li></ol><p class="sign">店長　半熟先生　敬上</p><p class="hint">我們不一定要每天對人生有所追求，但可以每天對人生有一點期待。</p></section>`}
+function cfRules(){$('cfpane').innerHTML=`<section class="rules why"><h2>為什麼我要蓋這間早餐店</h2>
+ <p>我寫過未來日記，每天早上花三分鐘，想像今天會發生的事情。</p>
+ <p>未來日記要用過去式寫，像是那些好事今天已經發生了一樣。例如：「今天我在路上遇到一隻很可愛的貓。」</p>
+ <p>因為每天早上都要寫，所以做成早餐，送給大家，希望大家可以因為這個想像，有美好的一天。</p>
+ <p>本來是想要做「三分鐘未來日記」，結果歪樓，變成現在的樣子。但覺得這些句子也蠻療癒的，所以就留下來了。</p>
+ <p class="sign">園長　小昀</p></section>`}
 // ===== 早餐店：今日特餐（重新認識自己的早餐） =====
 const BF=(t,h,b,n)=>({t,h,b,n});
 const BREAKFAST=[
@@ -2507,7 +2513,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-15q';
+const APP_BUILD='2026-12-15r';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
