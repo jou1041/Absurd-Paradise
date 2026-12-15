@@ -1503,7 +1503,9 @@ function cfRules(){$('cfpane').innerHTML=`<section class="rules why"><h2>為什�
  <p>我寫過未來日記，每天早上花三分鐘，想像今天會發生的事情。</p>
  <p>未來日記要用過去式寫，像是那些好事今天已經發生了一樣。例如：「今天我在路上遇到一隻很可愛的貓。」</p>
  <p>因為每天早上都要寫，所以做成早餐，送給大家，希望大家可以因為這個想像，有美好的一天。</p>
- <p>本來是想要做「三分鐘未來日記」，結果歪樓，變成現在的樣子。但覺得這些句子也蠻療癒的，所以就留下來了。</p>
+ <p>本來是想要做「三分鐘未來日記」，結果歪樓，變成現在的樣子。</p>
+ <p>未來日記是自己寫下想像中今天會發生的好事；現在的早餐比較像是早上收到一句話，讓你換個角度看看自己。</p>
+ <p>但覺得這些句子也蠻療癒的，所以就留下來了。</p>
  <p class="sign">園長　小昀</p></section>`}
 // ===== 早餐店：今日特餐（重新認識自己的早餐） =====
 const BF=(t,h,b,n)=>({t,h,b,n});
@@ -2514,7 +2516,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-15s';
+const APP_BUILD='2026-12-15t';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
