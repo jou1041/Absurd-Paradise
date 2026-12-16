@@ -1533,9 +1533,15 @@ async function cfFriends(){const all=await latteRows(db.from('lattes'));const pu
 async function cfSugar(id){const t=val('sg-'+id).trim();if(!t)throw new Error('先寫下你想加的那一匙糖。');check(await db.from('latte_sugars').insert({latte_id:id,text:t}));await openFac('cafe');const el=document.querySelector('.talk');if(el)el.outerHTML=talkHTML([['eg','加好了。這杯拿鐵現在保留了兩個人一起想像的美好細節。']])}
 function cfRules(){$('cfpane').innerHTML=`<section class="rules why"><h2>為什麼我要蓋這間早餐店</h2>
  <p>嗨嚕，樂園的居民們！</p>
+ <p>聽了朋友的朋友的體驗心得，說我的遊戲很像把各個學科混雜在一起，但多專業的內容。</p>
+ <p>我自己的理解是，他可能不太懂每個建築的用意，所以我想跟大家說一下這個早餐店的用意和由來。</p>
  <p>我寫過未來日記，每天早上花三分鐘，想像今天會發生的事情。</p>
+ <p>說白一點，就是一種顯化吧，我自己認為。</p>
+ <p>只是呢，對我來說更大的意義是心情上的轉換。</p>
+ <p>要是一天的開始就無精打采的怎麼辦？我好擔心我今天累累的，什麼也不想做。</p>
+ <p>所以我透過試著寫未來日記，希望讓美好的一天有一個好的開始。</p>
  <p>未來日記要用過去式寫，像是那些好事今天已經發生了一樣。例如：「今天我在路上遇到一隻很可愛的貓。」</p>
- <p>因為每天早上都要寫，所以做成早餐，送給大家，希望大家可以因為這個想像，有美好的一天。</p>
+ <p>因為每天早上都要寫，可是我不一定每天早上都有時間好好坐下來寫這個日記，所以以遊戲的形式，把想像做成早餐，送給大家，希望可以降低練習想像的門檻，也希望大家可以因為這個想像練習，有美好的一天。</p>
  <p>本來是想要做「三分鐘未來日記」，結果歪樓，變成現在的樣子。</p>
  <p>未來日記是自己寫下想像中今天會發生的好事；現在的早餐比較像是早上收到一句話，讓你換個角度看看自己。</p>
  <p>但覺得這些句子也蠻療癒的，所以就留下來了。</p>
@@ -2549,7 +2555,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-15y';
+const APP_BUILD='2026-12-17a';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
