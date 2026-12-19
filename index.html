@@ -438,6 +438,25 @@ body.aff-on{overflow:hidden}
 .bd-rules{margin-top:12px;font-size:14px}.bd-rules summary{cursor:pointer;color:#75644f}
 @media(min-width:620px){.bdc{width:54px;height:78px}.bdc b{font-size:19px}.bdc i{font-size:22px}.bd-hand .bdc{margin:0 -6px}}
 @media(prefers-reduced-motion:reduce){.bdb,.bd-pile .bdc{animation:none}.bd-hand .bdc{transition:none}}
+.ntt{margin:14px 0 8px;padding:16px 16px 12px;border-radius:16px;background:#fffaf0;color:#2b2b3a;border:2px solid #40382e;text-align:left}
+.ntt-k{margin:0 0 8px;font-size:13px;font-weight:700;color:#6b5c8a}
+.ntt-lb{margin:10px 0 2px;font-size:12px;color:#8a7b63;letter-spacing:.05em}
+.ntt-p{margin:0;line-height:1.75;font-size:15px}
+.ntt-q{margin:0;font-size:19px;font-weight:700;line-height:1.5}
+.ntt-cr{margin:8px 0 0;font-size:12px;color:#8a7b63;text-align:right}
+.ntt-form{margin-top:12px}.ntt-form textarea{width:100%;box-sizing:border-box;resize:none;font:inherit;padding:8px 10px;margin:0}
+.ntt-err{margin:4px 0;min-height:18px;font-size:13px;color:#c23b22}
+.ntt-act{display:flex;justify-content:space-between;align-items:center;gap:8px}.ntt-act button{margin:0;white-space:nowrap}
+.ntt-lock{font-size:13px;color:#75644f}.ntt-lock.day{margin:12px 0 2px;padding:10px 12px;border-radius:10px;background:#f1ead9}
+.ntt-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ntt-a{margin:0;padding:10px 12px;border-radius:12px;background:#eeeaf6;line-height:1.6;font-size:15px;position:relative;word-break:break-word}
+.ntt-a.me{background:#fbf3d6;padding-right:36px}#ntday{border:0;padding:0;margin:0;background:none;box-shadow:none}.ntt-a small{position:absolute;top:6px;right:10px;font-size:11px;color:#8a7b63}
+.ntt-foot{display:flex;gap:12px;align-items:center;margin:10px 0 0;font-size:13px;color:#75644f}.ntt-foot span{flex:1}.ntt-foot .link{margin:0;font-size:13px}
+.ntt-past{margin:6px 0 10px}.ntt-past summary,.ntt-own summary{cursor:pointer;color:#c9c0e6;padding:6px 0}
+.ntt-pi{display:flex;justify-content:space-between;gap:8px;width:100%;margin:4px 0;text-align:left;font-size:14px}.ntt-pi small{opacity:.7;white-space:nowrap}
+.ntt-own{margin:6px 0 14px;padding:0 2px}.ntt-own label{display:block;margin:8px 0;font-size:13px;color:#e8e2f6}.ntt-own textarea,.ntt-own input,.ntt-own select{display:block;width:100%;box-sizing:border-box;margin:4px 0 0;font:inherit;resize:vertical}
+.ntt-day{margin:16px 0 8px}.ntt-day>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#2f3456;color:#f3efe2}
+.ntt-day>summary::-webkit-details-marker{display:none}.ntt-day>summary>span:first-child{font-size:22px}.ntt-day>summary small{display:block;font-size:12px;color:#c9c0e6}.ntt-day>summary b{display:block;font-size:15px;line-height:1.4}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -1667,14 +1686,14 @@ function cfBreakfast(){const day=dayKey(Date.now()),i=bfIndex(day),b=BREAKFAST[i
  if(bfNap===null){bfNap=[];bfLoadNaps().then(()=>{if(bfStage==='open'&&!bfFresh&&cfTab==='breakfast'&&fac==='cafe'&&$('cfpane'))cfBreakfast()})}
  if(!bfStage)bfStage=bfOpened(day)?'served':'counter';
  const no=`ORDER No.${String(i+1).padStart(2,'0')}・${day.slice(5)}`;
- if(bfStage==='counter'){pane.innerHTML=`${talkHTML([['eg',rnd(BF_HELLO)]])}<section class="kitchen"><div class="ticket"><small>${no}</small><b>今日特餐 ？？？</b></div><div>${PAN}</div><p class="hint">今天會端出什麼，店長自己也還不知道。</p><button class="big bell" onclick="bfCook()">🔔 按鈴點餐</button></section>${bfShelves}<section id="chboard" class="chb"></section>`;chRender();bfPast();bfNapList();return}
+ if(bfStage==='counter'){pane.innerHTML=`${talkHTML([['eg',rnd(BF_HELLO)]])}<section class="kitchen"><div class="ticket"><small>${no}</small><b>今日特餐 ？？？</b></div><div>${PAN}</div><p class="hint">今天會端出什麼，店長自己也還不知道。</p><button class="big bell" onclick="bfCook()">🔔 按鈴點餐</button></section>${bfShelves}<section id="chboard" class="chb"></section><section id="ntday"></section>`;chRender();ntT.list?ntTPaint():ntTInit();bfPast();bfNapList();return}
  if(bfStage==='cooking'){pane.innerHTML=`${talkHTML([['eg','好，開火。']])}<section class="kitchen cooking"><div class="ticket"><small>${no}</small><b>製作中</b></div><div>${PAN}</div><p class="cookline" id="cookline">……</p></section>`;return}
- if(bfStage==='served'){const fresh=bfSlide;bfSlide=false;pane.innerHTML=`${talkHTML([['eg',fresh?rnd(BF_DONE):'你今天的早餐，我先蓋著保溫了。想再吃一次就掀開。']])}<section class="covered ${fresh?'slide':''}"><div class="ticket done"><small>${no}</small><b>已出餐</b></div><div class="cloche" onclick="bfLift()" role="button" tabindex="0" aria-label="掀開餐蓋" onkeydown="if(event.key==='Enter')bfLift()">${dishSVG(dk,320,true)}</div><p class="hint">${fresh?'蓋子底下是什麼，掀開才知道。':'今天已經吃過了，餐點不會變，但你可以再看一次。'}</p><button class="big" onclick="bfLift()">🍽️ 掀開餐蓋</button></section>${bfShelves}<section id="chboard" class="chb"></section>`;chRender();bfPast();bfNapList();return}
+ if(bfStage==='served'){const fresh=bfSlide;bfSlide=false;pane.innerHTML=`${talkHTML([['eg',fresh?rnd(BF_DONE):'你今天的早餐，我先蓋著保溫了。想再吃一次就掀開。']])}<section class="covered ${fresh?'slide':''}"><div class="ticket done"><small>${no}</small><b>已出餐</b></div><div class="cloche" onclick="bfLift()" role="button" tabindex="0" aria-label="掀開餐蓋" onkeydown="if(event.key==='Enter')bfLift()">${dishSVG(dk,320,true)}</div><p class="hint">${fresh?'蓋子底下是什麼，掀開才知道。':'今天已經吃過了，餐點不會變，但你可以再看一次。'}</p><button class="big" onclick="bfLift()">🍽️ 掀開餐蓋</button></section>${bfShelves}<section id="chboard" class="chb"></section><section id="ntday"></section>`;chRender();ntT.list?ntTPaint():ntTInit();bfPast();bfNapList();return}
  const saved=Array.isArray(bfNap)&&bfNap.some(n=>n.idx===i);
  const fresh=bfFresh;bfFresh=false;const dl=day.replace(/-/g,'.');pane.innerHTML=`${talkHTML([['eg',b.n]])}<section class="bfplate bfstory ${fresh?'fresh':''}" id="bfstory"><div class="st-head"><small>ABSURD PARADISE · BREAKFAST CLUB</small><b>荒謬早餐店</b></div><div class="dish">${dishSVG(dk,320)}${fresh?`<div class="burst">${[...Array(12)].map((_,k)=>`<i style="--a:${k*30}deg"></i>`).join('')}</div>`:''}</div><small class="menu">今日特餐 No.${String(i+1).padStart(2,'0')}・${b.t}</small><h3 class="dishname">「${dn}」</h3><h2>${b.h}</h2>${b.b.split('\n').map(x=>`<p>${x}</p>`).join('')}<div class="st-foot">${dl}・荒謬樂園的今日特餐</div></section>
  <div class="bf-actbar"><button class="big st-save" id="stsave" onclick="bfShareImg(${i})">📸 存成圖片，分享到限動</button><p class="hint">會存成直式圖片（1080 × 1920），剛好是 IG 限動的尺寸。</p>
  <div class="bf-acts">${bfNap==='missing'?'':saved?'<button class="saved" disabled>🧻 已收進餐巾紙</button>':btn('🧻 收藏這張餐巾紙',`await bfSaveNap(${i})`)}<button class="bagbtn ${bfBring?'on':''}" onclick="bfBring=!bfBring;cfBreakfast()">🛍️ 幫朋友帶一份早餐</button></div>${bfBring?bfBringHTML(i):''}</div>
- <section id="bcbox" class="bcb"></section>${bfShelves}<section id="chboard" class="chb"></section>`;bcRender(i);chRender();bfPast();bfNapList();setTimeout(()=>bfPrepImg(i),fresh?3200:300)}
+ <section id="bcbox" class="bcb"></section>${bfShelves}<section id="chboard" class="chb"></section><section id="ntday"></section>`;bcRender(i);chRender();ntT.list?ntTPaint():ntTInit();bfPast();bfNapList();setTimeout(()=>bfPrepImg(i),fresh?3200:300)}
 let bfImg={i:null,blob:null,url:null};
 // ===== 早餐桌邊（匿名留言，標記是哪一份早餐）=====
 let bcData=null,bcMore=false,bcCur=0;
@@ -2558,7 +2577,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-17c';
+const APP_BUILD='2026-12-19a';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -3084,10 +3103,58 @@ async function nightView(top){top=top.replace(/<div class="talk">[\s\S]*$/,'');
  <p class="nt-row"><button id="ntsnd" class="soft" onclick="ntSound(!ntAudio)">${ntAudio?(ntAudio.ep?'🔇 關掉音樂':'⏳ 音樂準備中…'):'🎵 打開宵夜店的音樂'}</button><span class="hint">${ntState.awake.length?`🕯️ ${ntState.awake.map(a=>esc(a.profiles?.name||'某位居民')).join('、')} 也在店裡。不用說話，坐在旁邊就好。`:'今晚的店裡很安靜。'}</span></p>
  <div id="ntsay">${talkHTML([['nb',greet]])}</div>
  ${unopened.length?`<div class="nt-gift" id="ntgift"><p class="nt-gk">宵夜店・私人預留</p><h3>有人替你留了一份宵夜。</h3><button class="cta" onclick="run(()=>ntOpenGift('${unopened[0].id}'))">打開它</button></div>`:''}
- <div class="nt-menu">${[['snack','🥛','來點宵夜','有人替你準備，不用排隊'],['topic','💬','深夜話題','一個奇怪的問題'],['fact','✨','今晚的一件小事','夜班先生最近的發現'],['story','📖','聽一個故事','微型的成人睡前故事'],['give','🎁','替朋友留一份宵夜','他睡不著的時候會收到'],['bye','🌙','今晚就先到這裡','溫柔地離開']].map(([k,e,t,d])=>`<button class="nt-card" onclick="ntOpen('${k}')"><span>${e}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+ <div id="nttalk"></div><div class="nt-menu">${[['snack','🥛','來點宵夜','有人替你準備，不用排隊'],['fact','✨','今晚的一件小事','夜班先生最近的發現'],['story','📖','聽一個故事','微型的成人睡前故事'],['give','🎁','替朋友留一份宵夜','他睡不著的時候會收到'],['bye','🌙','今晚就先到這裡','溫柔地離開']].map(([k,e,t,d])=>`<button class="nt-card" onclick="ntOpen('${k}')"><span>${e}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
  <div id="ntpane"></div>
  ${ntState.gifts.filter(x=>x.opened).length?`<details class="bin nt-old"><summary>🫙 朋友替你留過的宵夜（${ntState.gifts.filter(x=>x.opened).length}）</summary>${ntState.gifts.filter(x=>x.opened).map(ntGiftCard).join('')}</details>`:''}
- <p class="hint center">本店不保證改善失眠，也不希望你為了來這裡而熬夜。累了就去睡，燈會一直亮著。</p></section>`}
+ <p class="hint center">本店不保證改善失眠，也不希望你為了來這裡而熬夜。累了就去睡，燈會一直亮著。</p></section>`;ntTInit()}
+// ===== 宵夜店「今晚話題」：園長每週出一題，居民匿名寫想法，寫完才看得到別人的 =====
+let ntT={list:null,sel:null,ans:{},edit:false,err:''};
+async function ntTLoad(){const r=await db.rpc('nt_topics_list',{p:park.id});ntT.list=r.error?(missing(r.error)?'missing':[]):(r.data||[])}
+const ntIsOwner=()=>park?.owner===user?.id;
+const ntCanWrite=()=>skyNow()==='night';
+function ntCur(){const L=Array.isArray(ntT.list)?ntT.list:[];return L.find(t=>t.id===ntT.sel)||L[0]||null}
+async function ntTAns(t){const r=await db.rpc('nt_answers_list',{t:t.id});ntT.ans[t.id]=r.error?[]:(r.data||[])}
+function ntTopicHTML(t,where){const mine=t.mine,list=ntT.ans[t.id],w=ntCanWrite(),old=Array.isArray(ntT.list)&&ntT.list[0]&&t.id!==ntT.list[0].id;
+ const form=`<div class="ntt-form"><textarea id="ntt-in-${where}" rows="3" maxlength="150" placeholder="想到什麼寫什麼" aria-label="寫下你的想法" oninput="ntT.err=''">${mine&&ntT.edit?esc(mine):''}</textarea>
+  <p class="ntt-err">${esc(ntT.err)}</p><div class="ntt-act"><span class="ntt-lock">${mine?'':`🔒 ${t.n} 人寫了，寫完才看得到`}</span><button class="cta" onclick="run(()=>ntTSend('${t.id}','${where}'))">${mine?'更新':'放上吧台'}</button></div></div>`;
+ return `<article class="ntt">
+ <p class="ntt-k">🌙 ${old?'以前的話題':'今晚話題'}</p>
+ ${t.story?`<p class="ntt-lb">發生了什麼</p><p class="ntt-p">${esc(t.story).replace(/\n/g,'<br>')}</p>`:''}
+ ${t.stuck?`<p class="ntt-lb">我卡住的地方</p><p class="ntt-p">${esc(t.stuck).replace(/\n/g,'<br>')}</p>`:''}
+ <p class="ntt-lb">你呢？</p><p class="ntt-q">${esc(t.question)}</p>
+ ${t.credit?`<p class="ntt-cr">${esc(t.credit)}</p>`:''}
+ ${mine&&!ntT.edit?`<div class="ntt-list">${(list||[]).map(a=>`<p class="ntt-a${a.mine?' me':''}">${esc(a.body)}${a.mine?'<small>你</small>':''}</p>`).join('')||'<p class="hint">讀取中……</p>'}</div>
+  <p class="ntt-foot"><span>${t.n} 人寫了・匿名</span>${w?`<button class="link" onclick="ntT.edit=true;ntTPaint()">改我的</button>`:''}<button class="link" onclick="if(confirm('收回你的想法？'))run(()=>ntTDel('${t.id}'))">收回</button></p>`
+  :w?form:`<p class="ntt-lock day">🔒 ${t.n} 人寫了。晚上 7 點宵夜店開門後，寫完就看得到。</p>`}
+ </article>`}
+function ntOwnerHTML(){if(!ntIsOwner())return '';return `<details class="ntt-own"><summary>＋ 出一個話題</summary>
+ <label>發生了什麼<textarea id="nto-story" rows="3" maxlength="600" placeholder="最近遇到的一件事或一段對話"></textarea></label>
+ <label>我卡住的地方<textarea id="nto-stuck" rows="3" maxlength="600" placeholder="想不通的是什麼，不用有結論"></textarea></label>
+ <label>你呢？<input id="nto-q" maxlength="120" placeholder="一句很短的問題"></label>
+ <label>署名（可空白）<input id="nto-cr" maxlength="40" value="這題來自園長的朋友"></label>
+ <label>什麼時候開始<select id="nto-when"><option value="mon">下週一晚上 7 點</option><option value="now">現在</option></select></label>
+ <p class="ntt-err" id="nto-err"></p><button class="cta" onclick="run(ntTNew)">出題</button></details>`}
+function ntPastHTML(){const L=Array.isArray(ntT.list)?ntT.list:[];if(L.length<2)return '';return `<details class="ntt-past"><summary>以前的話題（${L.length-1}）</summary>${L.slice(1).map(t=>`<button class="ntt-pi" onclick="run(()=>ntTPick('${t.id}'))">${esc(t.question)}<small>${t.n} 人</small></button>`).join('')}</details>`}
+async function ntTPaint(){for(const [id,where] of [['nttalk','n'],['ntday','d']]){const el=$(id);if(!el)continue;const t=ntCur();
+ if(ntT.list==='missing'){el.innerHTML='';continue}
+ if(!t){el.innerHTML=where==='n'?ntOwnerHTML():'';continue}
+ if(t.mine&&!ntT.ans[t.id]){await ntTAns(t)}
+ if(where==='d'){el.innerHTML=`<details class="ntt-day"${ntT.dayOpen?' open':''} ontoggle="ntT.dayOpen=this.open"><summary><span>🌙</span><span><small>${ntCanWrite()?'今晚話題':'深夜話題'}・${t.n} 人寫了</small><b>${esc(t.question)}</b></span></summary>${ntTopicHTML(t,'d')}</details>`;continue}
+ el.innerHTML=ntTopicHTML(t,'n')+ntPastHTML()+ntOwnerHTML()}}
+async function ntTInit(){ntT.sel=null;ntT.edit=false;ntT.err='';ntT.ans={};await ntTLoad();ntTPaint()}
+async function ntTSend(id,where){const i=$('ntt-in-'+where),v=(i?.value||'').trim();if(!v){ntT.err='先寫一點點再放上吧台。';return ntTPaint()}
+ if(!ntCanWrite()){ntT.err='晚上 7 點宵夜店開門才能寫。';return ntTPaint()}
+ const r=await db.rpc('nt_answer',{t:id,txt:v});if(r.error){ntT.err='沒放上去，再試一次。';return ntTPaint()}
+ ntT.err='';ntT.edit=false;delete ntT.ans[id];const keep=ntT.sel;await ntTLoad();ntT.sel=keep;ntTPaint()}
+async function ntTDel(id){check(await db.rpc('nt_unanswer',{t:id}));delete ntT.ans[id];ntT.edit=false;const keep=ntT.sel;await ntTLoad();ntT.sel=keep;ntTPaint()}
+async function ntTPick(id){ntT.sel=id;ntT.edit=false;ntTPaint();$('nttalk')?.scrollIntoView({behavior:'smooth',block:'start'})}
+function ntNextMon(){const d=new Date();d.setSeconds(0,0);for(let k=0;k<8;k++){const c=new Date(d);c.setDate(d.getDate()+k);c.setHours(19,0,0,0);if(c.getDay()===1&&c>d)return c}return d}
+async function ntTNew(){const g=x=>($(x)?.value||'').trim(),q=g('nto-q'),e=$('nto-err');if(!q){e.textContent='「你呢？」要寫一句問題。';return}
+ const when=g('nto-when')==='now'?new Date():ntNextMon();
+ const r=await db.from('nt_topics').insert({park_id:park.id,story:g('nto-story'),stuck:g('nto-stuck'),question:q,credit:g('nto-cr'),starts_at:when.toISOString()});
+ if(r.error){e.textContent='沒出成功，再試一次。';return}
+ e.textContent=g('nto-when')==='now'?'':`排好了，${when.getMonth()+1}/${when.getDate()} 晚上 7 點上架。`;if(g('nto-when')==='now'){await ntTInit()}else{['nto-story','nto-stuck','nto-q'].forEach(x=>{const el=$(x);if(el)el.value=''})}}
+
 function ntScene(k){ntState.scene=k;if(ntAudio)ntAmb(k);const w=document.querySelector('.nw');if(w)w.outerHTML=ntWindow();document.querySelectorAll('.nt-scenes .chip').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').includes(`'${k}'`)));if(ntAudio){ntSound(false);setTimeout(()=>ntSound(true),300)}
  ntSay({rain:'雨聲是我最喜歡的背景音。它會幫你把安靜填滿，又不會吵。',sea:'今天的海很平靜。月亮在上面值班，我在這裡值班。',snow:'下雪的時候，全世界的聲音都變小了。',saturn:'土星的環是冰和石頭做的。從這裡看過去，很像一張沒有放完的唱片。',town:'整個小鎮都睡著了，只剩那一扇窗還亮著。不知道裡面的人在做什麼。',alien:'我也不知道這是哪裡。但是窗外的風景，不一定要知道名字才能看。'}[k])}
 function ntOpen(k){const p=$('ntpane');ntState.pane=k;document.querySelectorAll('.nt-card').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').includes(`'${k}'`)));
