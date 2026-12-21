@@ -2583,7 +2583,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-20a';
+const APP_BUILD='2026-12-22a';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2623,7 +2623,7 @@ function ltNextUnread(){const n=(LT||[])[0];return n&&!ltRead(n.id)?n:null}
 const ltOldUnread=()=>(LT||[]).slice(1).filter(l=>!ltRead(l.id)).length;
 function ltParas(t){return esc(t).split(/\n\s*\n/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('')}
 function letterView(L,again){fac=null;ltMark(L.id);const my=lsJ('ap-lreact-',{})[L.id];
- app.innerHTML=`<section class="letter"><small class="lt-k">小昀的信・${ltDate(L)}</small><h2>${esc(L.title)}</h2>${ltParas(L.body)}<p class="lt-sign"><b>小昀 Jessica</b></p>
+ app.innerHTML=`<section class="letter"><small class="lt-k">小昀的信・${ltDate(L)}</small><h2>${esc(L.title)}</h2>${ltParas(L.body)}${/小昀\s*$/.test(String(L.body||''))?'':'<p class="lt-sign"><b>小昀 Jessica</b></p>'}
  ${L.try_fac&&FAC[L.try_fac]?`<p class="center"><button class="lt-try" onclick="ltTry('${esc(L.try_fac)}')">🚶 ${esc(L.try_label||'去'+FAC[L.try_fac].name+'試試看')}</button></p>`:''}
  <div class="lt-ask" id="ltask">${ltAskHTML(L,my)}</div></section>
  <p class="center"><button class="soft" onclick="run(()=>ltSave(${L.id},this))">💾 儲存這封信</button></p>
@@ -2644,7 +2644,7 @@ async function ltMakeImgs(L){const W=1080,H=1920,M=110,TW=W-M*2,serif="'Noto Ser
   x.fillStyle='#40382e';x.textAlign='left';let y0=top;
   if(pi===0){x.font=`500 30px ${sans}`;x.fillStyle='#8a7a62';x.fillText(`小昀的信・${ltDate(L)}`,M,190);x.fillStyle='#40382e';x.font=`700 58px ${serif}`;const tl=bfWrap(x,L.title||'',TW);tl.slice(0,2).forEach((t,i)=>x.fillText(t,M,280+i*74));y0=top0+(tl.length>1?74:0)}
   x.font=`400 ${Lo.fs}px ${serif}`;x.fillStyle='#40382e';pages[pi].forEach((r,i)=>x.fillText(r,M,y0+i*Lo.lh+Lo.fs));
-  if(pi===pages.length-1){x.font=`700 40px ${serif}`;x.textAlign='right';x.fillText('小昀 Jessica',W-M,Math.min(bot+40,y0+pages[pi].length*Lo.lh+110))}
+  if(pi===pages.length-1&&!/小昀\s*$/.test(String(L.body||''))){x.font=`700 40px ${serif}`;x.textAlign='right';x.fillText('小昀 Jessica',W-M,Math.min(bot+40,y0+pages[pi].length*Lo.lh+110))}
   x.textAlign='center';x.font=`500 28px ${sans}`;x.fillStyle='#8a7a62';x.fillText(`荒謬樂園 ABSURD PARADISE 🌙${pages.length>1?`　${pi+1} / ${pages.length}`:''}`,W/2,H-110);
   out.push(await new Promise(r=>c.toBlob(r,'image/png')))}
  return out}
