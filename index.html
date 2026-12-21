@@ -2583,7 +2583,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-22a';
+const APP_BUILD='2026-12-22b';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -3113,14 +3113,14 @@ async function nightView(top){top=top.replace(/<div class="talk">[\s\S]*$/,'');
  ${ntState.gifts.filter(x=>x.opened).length?`<details class="bin nt-old"><summary>🫙 朋友替你留過的宵夜（${ntState.gifts.filter(x=>x.opened).length}）</summary>${ntState.gifts.filter(x=>x.opened).map(ntGiftCard).join('')}</details>`:''}
  <p class="hint center">本店不保證改善失眠，也不希望你為了來這裡而熬夜。累了就去睡，燈會一直亮著。</p></section>`;ntTInit()}
 // ===== 宵夜店「今晚話題」：園長每週出一題，居民匿名寫想法，寫完才看得到別人的 =====
-let ntT={list:null,sel:null,ans:{},edit:false,err:''};
+let ntT={list:null,sel:null,ans:{},edit:false,err:'',draft:{}};
 async function ntTLoad(){const r=await db.rpc('nt_topics_list',{p:park.id});ntT.list=r.error?(missing(r.error)?'missing':[]):(r.data||[])}
 const ntIsOwner=()=>park?.owner===user?.id;
 const ntCanWrite=()=>true;
 function ntCur(){const L=Array.isArray(ntT.list)?ntT.list:[];return L.find(t=>t.id===ntT.sel)||L[0]||null}
 async function ntTAns(t){const r=await db.rpc('nt_answers_list',{t:t.id});ntT.ans[t.id]=r.error?[]:(r.data||[])}
 function ntTopicHTML(t,where){const mine=t.mine,list=ntT.ans[t.id],w=ntCanWrite(),old=Array.isArray(ntT.list)&&ntT.list[0]&&t.id!==ntT.list[0].id;
- const form=`<div class="ntt-form"><textarea id="ntt-in-${where}" rows="3" maxlength="150" placeholder="想到什麼寫什麼" aria-label="寫下你的想法" oninput="ntT.err=''">${mine&&ntT.edit?esc(mine):''}</textarea>
+ const form=`<div class="ntt-form"><textarea id="ntt-in-${where}" rows="5" maxlength="1000" placeholder="想到什麼寫什麼" aria-label="寫下你的想法" oninput="ntT.err='';ntT.draft['${t.id}']=this.value">${esc(ntT.draft[t.id]??(mine&&ntT.edit?mine:''))}</textarea>
   <p class="ntt-err">${esc(ntT.err)}</p><div class="ntt-act"><span class="ntt-lock">${mine?'':`🔒 ${t.n} 人寫了，寫完才看得到`}</span><button class="cta" onclick="run(()=>ntTSend('${t.id}','${where}'))">${mine?'更新':'放上吧台'}</button></div></div>`;
  return `<article class="ntt">
  <p class="ntt-k">🌙 ${old?'以前的話題':'今晚話題'}</p>
@@ -3150,7 +3150,7 @@ async function ntTInit(){ntT.sel=null;ntT.edit=false;ntT.err='';ntT.ans={};await
 async function ntTSend(id,where){const i=$('ntt-in-'+where),v=(i?.value||'').trim();if(!v){ntT.err='先寫一點點再放上吧台。';return ntTPaint()}
  if(!ntCanWrite()){ntT.err='晚上 7 點宵夜店開門才能寫。';return ntTPaint()}
  const r=await db.rpc('nt_answer',{t:id,txt:v});if(r.error){ntT.err='沒放上去，再試一次。';return ntTPaint()}
- ntT.err='';ntT.edit=false;delete ntT.ans[id];const keep=ntT.sel;await ntTLoad();ntT.sel=keep;ntTPaint()}
+ ntT.err='';ntT.edit=false;delete ntT.draft[id];delete ntT.ans[id];const keep=ntT.sel;await ntTLoad();ntT.sel=keep;ntTPaint()}
 async function ntTDel(id){check(await db.rpc('nt_unanswer',{t:id}));delete ntT.ans[id];ntT.edit=false;const keep=ntT.sel;await ntTLoad();ntT.sel=keep;ntTPaint()}
 async function ntTPick(id){ntT.sel=id;ntT.edit=false;ntTPaint();$('nttalk')?.scrollIntoView({behavior:'smooth',block:'start'})}
 function ntNextMon(){const d=new Date();d.setSeconds(0,0);for(let k=0;k<8;k++){const c=new Date(d);c.setDate(d.getDate()+k);c.setHours(19,0,0,0);if(c.getDay()===1&&c>d)return c}return d}
