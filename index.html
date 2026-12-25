@@ -16,7 +16,6 @@ body.inpark>h1,body.inpark>small{display:none}
 button,select,.chip{min-height:44px}
 .pc-tools .icon{min-width:44px;min-height:44px}
 .lobby-more button{min-height:44px}
-.hint1 .walk{min-height:44px;padding:8px 16px}
 .racewrap .link,.rresult .link{min-height:44px;padding:10px 14px}
 .residents small{font-size:13px}
 .vm-top small{font-size:13px}
@@ -30,14 +29,8 @@ button,select,.chip{min-height:44px}
 .feeditem{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin:4px 0;background:#fffaf0;padding:6px 10px}
 .feeditem span{display:flex;flex-direction:column;line-height:1.3}
 .feeditem small{color:#75644f;font-size:13px}
-@media(max-width:899px){.mapside .feed{display:none}}
-@media(min-width:900px){.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.mapgrid .mapbox{grid-column:1;grid-row:1;margin:0}.mapgrid .mapside{grid-column:2;grid-row:1;position:sticky;top:76px}.mapside .talk{margin-top:0}.mapside .talk .line p{max-width:100%}}
+@media(min-width:900px){.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.mapgrid .mapbox{grid-column:1;grid-row:1;margin:0}.mapgrid .mapside{grid-column:2;grid-row:1;position:sticky;top:76px}}
 @media(min-width:1000px){
- #cfpane:has(>.bfstory){display:grid;grid-template-columns:400px minmax(0,1fr);gap:0 28px;align-items:start}
- #cfpane:has(>.bfstory)>*{grid-column:2}
- #cfpane:has(>.bfstory)>.talk{grid-column:1/-1}
- #cfpane>.bfstory{grid-column:1;grid-row:2/span 8;margin:0}
- #cfpane:has(>.bfstory)>.bf-actbar{margin:0 0 14px;max-width:none}
  #dd:has(>.ddstory){display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;align-items:center}
  #dd>.ddstory{margin:10px}
  #dd>.dd-actbar{max-width:none;margin:0}
@@ -203,22 +196,15 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 @media(max-width:480px){.pcard-post{background-image:none}.pc-body{max-width:none}}
 @media(prefers-reduced-motion:reduce){.cer-seed,.cer-grow,.map .gcloud{animation:none}.cer-grow{transform:none}}
 .map .grow .dec{cursor:pointer}.map .grow .dec .gs{transition:transform .15s}.map .grow .dec:hover .gs{transform:translateY(-2px)}.map .grow.sky .balloon{animation:drift 7s ease-in-out infinite}@keyframes drift{50%{transform:translate(8px,-3px)}}
-.mapside>*{margin:0 0 14px!important}.mapside .growcard{max-width:none;margin:0 0 14px;box-shadow:none;border-width:2px;padding:12px 14px}.mapside .growcard .gc-grid{grid-template-columns:repeat(2,1fr)}.mapside .gc-stage{font-size:18px}
 .gate{padding:14px 16px 12px}.gate h2{margin:4px 0 8px}
 @media(prefers-reduced-motion:reduce){.map .grow.sky .cloud,.map .grow.sky .balloon{animation:none}}
-.wcard{background:#fffaf0;border:2px solid #40382e;border-radius:18px;padding:14px 16px}.wcard small{font-size:11px;letter-spacing:2px;color:#9a8a70}.wcard h2{font-family:'Noto Serif TC','Songti TC',serif;font-size:21px;margin:4px 0 4px}.wcard p{margin:0 0 10px;color:#5d5444;font-size:14px;line-height:1.6}
-.wc-people{display:flex;align-items:center;gap:2px;flex-wrap:wrap;background:none;border:0;padding:4px 0;min-height:0;width:auto;cursor:pointer;text-align:left;font:inherit;color:inherit}.wc-people:hover small{text-decoration:underline}.wc-people small{margin-left:6px;letter-spacing:0;font-size:12px}
-.mapside .feed.fp{display:block;background:#fffaf0;border:2px solid #40382e;border-radius:18px}.fp .feeditem{border:none;border-bottom:1px dashed #d9c9a8;border-radius:0;background:transparent;padding:8px 2px;margin:0;font-size:14px;line-height:1.5}.fp .feeditem:last-child{border-bottom:none}.fp .feeditem small{display:block;color:#9a8a70;font-size:12px}.fp h3{margin:0 0 4px;font-size:16px}
+.fp .feeditem{border:none;border-bottom:1px dashed #d9c9a8;border-radius:0;background:transparent;padding:8px 2px;margin:0;font-size:14px;line-height:1.5}.fp .feeditem:last-child{border-bottom:none}.fp .feeditem small{display:block;color:#9a8a70;font-size:12px}.fp h3{margin:0 0 4px;font-size:16px}
 .mapbox{padding:0}.mapbox svg.map{display:block;width:100%;height:auto;border-radius:28px;border:3px solid #40382e;box-sizing:border-box}
 @media(min-width:900px){.mapgrid{grid-template-columns:minmax(0,1fr) 340px!important}}
 .pb-brand{flex:1;text-align:center;font-size:13px;letter-spacing:5px;color:#75644f}@media(max-width:700px){.pb-brand{display:none}}
-.mapside>section{background:#fffaf0;border:2px solid #40382e;border-radius:18px;padding:14px 16px}.mapside h3{font-size:16px;margin:0 0 10px}
-.wc-top{display:flex;gap:12px;align-items:center;flex-direction:row-reverse;justify-content:space-between}.wc-ghost{flex:none;animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes bob{50%{transform:translateY(-4px)}}
 .lands-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:thin}.land{flex:none;width:132px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;background:#fffdf7;border:2px solid #40382e;border-radius:14px;text-align:center;min-height:auto}.land svg{border-radius:10px;border:2px solid #40382e;box-sizing:border-box}.land b{font-size:13px}.land small{font-size:11px;color:#75644f;line-height:1.4}.land.locked svg{filter:grayscale(1);opacity:.55}.land.locked b{color:#9a8a70}
 .quest h3{margin:0 0 6px}.quest .qitem{display:flex;align-items:center;gap:10px;background:transparent;border:none;box-shadow:none;padding:8px 2px;margin:0;font-weight:500;text-decoration:none;color:#40382e;min-height:40px}.qbox{flex:none;width:20px;height:20px;border:2px solid #40382e;border-radius:5px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;background:#fffdf7;color:#4f8a3c}.quest .qitem.done{text-decoration:none;color:#9a8a70}.quest .qitem.done .qbox{background:#e3efd9}.qe{margin-left:auto;font-size:18px}
-.mapside .growcard .gc-next small{display:block;color:#75644f;font-size:12px;margin-top:2px}.mapside .growcard .gc-next{font-weight:700}
-@media(prefers-reduced-motion:reduce){.wc-ghost{animation:none}}
-@media(max-width:899px){.mapgrid{display:flex!important;flex-direction:column;gap:14px}.mapgrid>.mapside{display:contents}.mapside>*{order:3;margin:0!important}.mapside>.wcard{order:0}.mapside>.hint1{order:1}.mapgrid>.mapbox{order:2}}
 .gc-cert{font-style:normal;font-size:10px;border:1px solid #a99a7c;border-radius:8px;padding:0 5px;margin-left:4px;color:#75644f;vertical-align:middle}.cer-deadpan{font-weight:700;color:#5d5444}.asign{cursor:help}.gmwrap{max-width:620px;margin:0 auto}.gmb{display:block;width:100%;max-width:600px;margin:8px auto;touch-action:manipulation;border:3px solid #40382e;border-radius:16px}.gmb.on{cursor:pointer}.gmsay{background:#fffaf0;border:2px solid #40382e;border-radius:14px;padding:10px 14px;margin:8px 0}.gmsay b{display:block;font-size:13px;color:#7a6f5d}.gmturn{color:#c0392b}#gmopp{min-width:160px}.glcard{background:#fffaf0;border:2px solid #40382e;border-radius:15px;padding:10px 14px;margin:0 0 12px}.glcard h3{margin:2px 0 6px}.glcard p{margin:4px 0}.glcard small{color:#7a6f5d}.landed{font-size:14px;color:#5d5444;margin:6px 0}.landed .lnew{background:#fff3c4;border-radius:6px;padding:0 4px}.frag.xy{position:relative;background:#fffaf0;box-shadow:0 0 0 3px #f3d98b,0 0 0 6px #40382e}.frag.xy .fc-head small{font-weight:700;color:#7a5a10}.xy-seal{position:absolute;top:40px;right:14px;width:46px;height:46px;border-radius:50%;background:#b8453a;color:#fbe9d0;font:900 22px/46px 'Noto Serif TC',serif;text-align:center;font-style:normal;transform:rotate(-12deg);box-shadow:0 0 0 3px #e0a090 inset,0 2px 0 #8c2f27}.frag.xy .fc-title{padding-right:56px}.frag.xy .fc-body>b{color:#b07f12}.xy-sign{text-align:right;font-family:'Noto Serif TC',serif;font-weight:700;color:#7a5a10;margin-top:-4px}.egg.xy span{position:relative;border-color:#f3d98b;box-shadow:0 0 0 3px #d4a72c,0 0 18px 4px rgba(240,201,74,.7);background:linear-gradient(#f3d98b 50%,#fffaf0 50%)}.xy-wax{position:absolute;right:-8px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:#b8453a;color:#fbe9d0;font:900 13px/24px serif;font-style:normal;text-align:center}.egg.xy small{color:#f3d98b;font-weight:700}.bld .lbl rect{transition:fill .15s}.bld:hover .lbl rect,.bld:focus .lbl rect{fill:#fffaf0}.maintbox{text-align:center;background:#fbf3d6;border:3px solid #40382e;padding:0 0 4px;overflow:hidden}.maintbox h2{margin:4px 0}.maintbox p{margin:8px 16px}.maint-ico{font-size:52px;margin:10px 0 0!important}.maint-tape{height:18px;background:repeating-linear-gradient(-45deg,#f0c94a 0 16px,#40382e 16px 32px)}.gedit{border-top:2px dashed #a99a7c;margin-top:8px;padding-top:4px}.gedit label{display:block;font-weight:700;margin-top:10px}.gedit label input,.gedit label textarea{display:block;width:95%;font-weight:400}.gedit .lbl{font-weight:700;margin:12px 0 4px}.pushcard{background:#fffaf0;border:2px solid #40382e;border-radius:15px;padding:10px 14px;margin:0 0 12px}.pushcard h3{margin:2px 0 6px;font-size:16px}.pushcard ol{margin:4px 0 6px;padding-left:22px}.pushcard li{margin:3px 0}.pushcard .row{gap:8px;margin:6px 0 2px}
 .map.art .bld.art:hover>g,.map.art .bld.art:focus>g{filter:none}.map.art .hov{opacity:0;transition:opacity .2s}.map.art .bld.art:hover .hov,.map.art .bld.art:focus .hov{opacity:.2}.map.art .bld.art:focus-visible .hov{opacity:.3}
 .map.art .fx-ring{animation:fxring 2.4s ease-in-out infinite}@keyframes fxring{50%{opacity:.15}}
@@ -268,9 +254,6 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 .gmrank{list-style:none;padding:0;margin:10px 0;border:2px solid #40382e;border-radius:14px;overflow:hidden;background:#fffaf0}.gmrank li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid rgba(64,56,46,.15)}.gmrank li:first-child{border-top:0}.gmrank li.me{background:#fff1c9}.gmrk{width:34px;text-align:center;font-weight:900;font-size:20px}.gmrank b{flex:1}.gmrv{text-align:right;font-weight:800;display:flex;flex-direction:column}.gmrv small{font-weight:500;color:#75644f;font-size:12px}
 .map .ftarc{animation:ftflow .75s linear infinite}.map .ftspl{transform-box:fill-box;transform-origin:center;animation:ftspl 1.6s ease-out infinite}@keyframes ftspl{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.6);opacity:0}}.map .ftjet{transform-box:fill-box;transform-origin:50% 100%;animation:ftjet 4.2s ease-in-out infinite}@keyframes ftjet{50%{transform:scaleY(1.16)}}@media(prefers-reduced-motion:reduce){.map .ftarc,.map .ftspl,.map .ftjet{animation:none}.map .ftspl{opacity:0}}
 .vm-pick{display:flex;gap:8px;justify-content:center;margin:10px 0 2px}.vm-pick button{display:flex;flex-direction:column;align-items:center;min-height:0;padding:8px 14px;border-radius:14px;line-height:1.3;font-weight:800}.vm-pick button small{font-weight:500;font-size:12px;opacity:.8}.vm-pick button:disabled{opacity:.45}
-.pplbox{position:fixed;inset:0;z-index:9000;background:rgba(30,25,20,.45);display:flex;align-items:flex-end;justify-content:center}@media(min-width:640px){.pplbox{align-items:center}}
-.pplsheet{background:#fffaf0;border:3px solid #40382e;border-radius:22px 22px 0 0;width:min(720px,100%);max-height:86vh;overflow:auto;padding:14px 16px 22px;box-sizing:border-box}@media(min-width:640px){.pplsheet{border-radius:22px}}
-.pplhead{display:flex;align-items:center;justify-content:space-between}.pplhead h3{margin:4px 0}.pplhead button{font-size:22px;min-height:0;padding:4px 10px}
 .pplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:8px}.pplc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:#fff;border:2px solid #40382e;border-radius:16px;padding:10px 6px}.pplc.me{background:#fff4d6}.pplc b{font-size:15px;line-height:1.25;word-break:break-all}.pplc small{font-size:12px}.ppltag{display:inline-block;background:#40382e;color:#fffaf0;border-radius:999px;padding:0 8px;margin:0 2px;font-size:11px}.ppltag.me{background:#e8645a}
 .lt-feat{position:relative;background:#fff6dc!important;border:3px solid #40382e!important;border-radius:18px!important;box-shadow:0 5px 0 #40382e!important;padding:18px 20px 16px!important;margin:4px 0 22px!important;gap:6px!important}
 .lt-feat.new{background:#ffe7a3!important}
@@ -462,7 +445,62 @@ body.aff-on{overflow:hidden}
 .ddsub{margin:10px 0 16px}.ddsub h4{margin:6px 0}.ddsub+.ddsub{border-top:1px dashed #c9bda5;padding-top:8px}
 .gmlb .gmrank,.gmlb>.hint.center,.gmlb p.center:has(.cta){display:none}
 .case.tap{cursor:pointer}.case-go{display:inline-block;font-weight:700;color:#40382e;border:2px solid #40382e;border-radius:12px;padding:4px 12px;background:#ffe9a8}.case.tap:focus-visible{outline:3px solid #6b8fd6}
-@media(max-width:639px){.mapgrid>.mapbox{order:0!important}.mapside>.hint1{order:1!important}.mapside>.quest,.mapside>.glcard{order:2!important}.mapside>.wcard{order:4!important}.mapside>.mapmore{order:5!important}}
+/* ===== 共用樣式（u2）：字級只有 24／18／16／14，按鈕只有黃色主按鈕、白底框線、底線文字 =====
+   改版過的頁面用 <div class="u2"> 包起來，就會套用同一套字級和按鈕。 */
+.u2,.u2 :not(svg,svg *){font-size:16px!important}
+.u2 h2,.u2 h2 *{font-size:24px!important}
+.u2 :is(h3,.t18,.cta,.ticket b,.cookline,.ntt-q,.tk-lead,.tk-note,.gc-stage,.bagtop,.wait b,label[for=bcin],.bagcard h2){font-size:18px!important}
+.u2 :is(small,small *,.hint,.hint *,.line p b,.mgrp,.ntt-k,.ntt-lb,.ntt-cr,.ntt-lock,.ntt-err,.ntt-foot *,.chb-hint,.bcm-tag *,.bcm-h,.gc-k,.gc-cert,.gc-n,.gc-foot,.ppltag){font-size:14px!important}
+.u2 h2{margin:0 0 10px;font-weight:800;line-height:1.35;letter-spacing:0}
+.u2 h3{margin:0 0 8px;font-weight:700;line-height:1.5}
+.u2 button{min-height:44px;margin:0;padding:9px 14px;background:#fffaf0;color:#40382e;border:2px solid #40382e;border-radius:14px;box-shadow:none;font-weight:700}
+.u2 button:disabled{opacity:.6;cursor:default}
+.u2 button.cta{display:flex;width:100%;max-width:none;min-height:54px;margin:0;padding:12px 20px;font-weight:800;background:#e8c66d;border:3px solid #40382e;border-radius:16px;box-shadow:0 4px 0 #40382e}
+.u2 button.cta:active{box-shadow:0 1px 0 #40382e}
+.u2 button:is(.link,.chx,.ins,.gc-toggle){width:auto;min-height:44px;margin:0;padding:8px 4px;background:none;border:0;border-radius:0;color:#5d5444;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.u2 button.more{display:block;width:100%;min-height:48px;position:relative}
+.u2 button.chip.on{background:#fbf3d6;box-shadow:inset 0 0 0 2px #40382e}
+.u2 :is(button,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid #6b8fd6;outline-offset:2px}
+.u2 :is(textarea,input:not([type=checkbox])){width:100%;box-sizing:border-box;margin:0;background:#fffdf7;border:2px solid #b9a98a;border-radius:12px}
+.u2 section{border:2px solid #40382e;border-radius:18px;padding:16px;margin:0}
+.u2 .talk{margin:0}.u2 .line p{max-width:none}.u2 .line svg{width:48px;height:48px}
+.dot{display:inline-block;width:10px;height:10px;margin-left:8px;border-radius:50%;background:#e2574c;vertical-align:middle}
+.u2 .wait{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fde8ea}.wait p{flex:1;margin:0}.wait button{flex:none}
+body.inpark #status:empty{margin:0}body.inpark{padding-top:8px}.parkbar .pb-name{font-size:18px}.parkbar :is(.pb-name small,.pb-brand,.nbadge){font-size:14px}.parkbar :is(.nb-icon,.nb-sw){font-size:18px}.parkbar .nb-back{background:#fffaf0;border:2px solid #40382e;border-radius:12px;font-size:16px}
+/* 底部選單 */
+.sheet{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,25,20,.45);animation:shfade .2s}
+.sheet-box{width:min(560px,100%);max-height:86dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:8px 16px calc(20px + env(safe-area-inset-bottom));background:#fffaf0;border:3px solid #40382e;border-bottom:0;border-radius:22px 22px 0 0;animation:shup .25s ease-out}
+.sheet-head{display:flex;align-items:center;gap:12px;min-height:52px;position:sticky;top:-8px;background:#fffaf0;z-index:2}.sheet-head h2{flex:1;margin:0;outline:none!important}
+.sheet-list{list-style:none;margin:0;padding:0}.sheet-list li+li{border-top:1px solid #d9c9a8}.u2 .sheet-list button{display:block;width:100%;min-height:54px;padding:12px 4px;border:0;border-radius:0;background:none;text-align:left;font-weight:500}
+@keyframes shup{from{transform:translateY(60px);opacity:0}}@keyframes shfade{from{opacity:0}}
+body.sheet-on{overflow:hidden}body.sheet-on #status:not(:empty){position:fixed;z-index:9100;top:12px;left:16px;right:16px;margin:0;padding:12px 16px;background:#fffaf0;border:2px solid #923d32;border-radius:14px}
+@media(min-width:640px){.sheet{align-items:center}.sheet-box{border-bottom:3px solid #40382e;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.sheet,.sheet-box,.first-ring{animation:none!important}}
+/* 樂園近況 */
+.sheet-body>*+*{margin-top:12px}.sheet-body>p{margin:0 0 12px}.sheet-body section{border:0;padding:0;background:none}.sheet-body .growcard{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}.sheet-body .gc-top{flex-wrap:wrap;gap:4px 10px}.sheet-body .gc-stage{order:-1;flex:1 0 100%}.sheet-body .new1{padding:10px 12px;background:#fbf3d6;border-radius:12px}.u2 .fp .feeditem{border:0;border-bottom:1px solid #d9c9a8;border-radius:0;background:none;padding:8px 2px;font-weight:500;opacity:1;color:#40382e}.sheet-body .gc-labels small{width:auto}
+.first-ring{transform-box:fill-box;transform-origin:center;animation:firstring 1.8s ease-in-out infinite}@keyframes firstring{50%{opacity:.35;transform:scale(1.05)}}
+/* 地圖頁 */
+.mapside{display:flex;flex-direction:column;gap:14px;margin-top:14px}.mapside>*{margin:0!important}
+.quest .qitem{width:100%;min-height:44px;padding:6px 2px;background:none;border:0;border-radius:0;font-weight:500;text-align:left}.quest .hint{margin:0 0 4px}.quest h2{margin:0}
+@media(min-width:900px){.mapside{margin-top:0}.mapgrid:not(:has(.quest)){display:block;max-width:820px;margin:0 auto}.mapgrid:not(:has(.quest)) .mapside{position:static;margin-top:14px}}
+/* 早餐店 */
+.cafe{max-width:640px;margin:0 auto}.cafe,.cafe #cfpane,.bf-after{display:flex;flex-direction:column;gap:12px}.cafe #cfpane>*,.bf-after>*{min-width:0}
+.cafe section:is(.kitchen,.covered,.bfplate){background:#fbf3e0;border:2px solid #40382e;border-radius:18px;text-align:center}
+.cafe section:is(.kitchen,.covered){padding:18px 16px;min-height:300px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cafe .ticket small{letter-spacing:0}.cafe .cookline{min-height:30px}
+.cafe section.bfstory{aspect-ratio:auto;max-width:none;margin:0;padding:10px 16px 14px;display:block;background-image:none}
+.cafe .bfstory .dish{line-height:0}.cafe .bfstory .dish svg{width:auto;height:104px;max-width:100%}
+.cafe .bfstory .dishname{font-family:'Noto Serif TC','Songti TC',serif;color:#6b4a2b;margin:0 0 6px}.cafe .bfstory h3{margin:0 auto 6px;max-width:520px}.cafe .bfstory p{margin:2px auto;line-height:1.65}
+.cafe .bfplate.fresh h3{animation:rise .7s both 1.7s}.bfstory.fresh~.bf-after{animation:rise .6s both 2.6s}
+.cafe .bcb{border:0;padding:0;background:none}.bcb label{display:block;margin:0 0 6px;font-weight:700}.bcb textarea{display:block;min-height:0;resize:none}.cafe .bcb .err{min-height:0;margin:4px 0;color:#923d32}.bcb .hint{margin:10px 0 0}
+.cafe .bf-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cafe .bf-acts button{padding:9px 2px;border:2px solid #40382e;border-radius:14px}
+.cafe section.bcb-list{display:block;border:0;padding:6px 0 0;background:none}.bcm-wrap{display:flex;flex-direction:column;gap:10px}.bcm small{min-height:0}
+.cafe .chb-form .cta{width:auto;flex:none;min-height:48px}.cafe .chb{box-shadow:none;background:#e3cda6;border:2px solid #40382e}.cafe .chb-wall{margin-top:16px}
+.cafe .rules.why{border:2px solid #40382e}
+.cafe .ntt{margin:0}.cafe .ntt-act{flex-wrap:wrap}.cafe .ntt-act .ntt-lock{flex:1 1 100%}.cafe .ntt-form textarea{min-height:120px}
+.cafe .napkins{padding:0}.cafe .tkcards button{font-weight:500}.cafe .tkcustom{border:2px solid #b9a98a}.cafe :is(.takeout,.bagcard){border:2px solid #40382e;margin:0}.cafe :is(.takeout,.bagcard)+:is(.takeout,.bagcard),.cafe .tkwrap+article{margin-top:12px}.cafe .bagcard>p:has(button){display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.cafe .tk-actbar{display:grid;gap:8px}.cafe .tk-actbar .st-save{min-height:44px;background:#fffaf0;border:2px solid #40382e;border-radius:14px}
+.cafe .lbl,.sheet .lbl{font-weight:700;margin:14px 0 6px}.bring{border:0!important;padding:0!important;margin:0!important;background:none!important;max-width:none!important}.bring .chip,.tk-make .chip{margin:0 6px 6px 0}.bring .cta,.tk-make .cta{margin-top:12px}
+@media(min-width:1000px){.cafe .bfstory .dish svg{height:150px}}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -500,6 +538,25 @@ let draft;
 function edit(){draft={name:profile?.name||'無名居民',...normAv(profile?.avatar)};drawEdit()}
 function chips(f,opts){return Object.entries(opts).map(([k,t])=>`<button class="chip ${draft[f]===k?'on':''}" onclick="draft.${f}='${k}';drawEdit()">${t}</button>`).join('')}
 function drawEdit(){const n=$('name');if(n)draft.name=n.value;app.innerHTML=`${profile?btn('← 返回上一頁','await home()'):btn('← 登出，回到登入頁','await db.auth.signOut();park=null;await home()')}<section class="maker"><h2>不明生物製造所</h2><div class="stage">${avatarSVG(draft,230)}<b id="label">${esc(draft.name||'無名居民')}</b></div><label>居民名稱<input id="name" maxlength="30" placeholder="無名居民" value="${esc(draft.name)}" oninput="$('label').textContent=this.value||'無名居民'"></label><h4>物種</h4>${chips('species',AV.species)}<h4>身體顏色</h4>${Object.entries(AV.colors).map(([k,h])=>`<button class="sw ${draft.color===k?'on':''}" style="background:${h}" aria-label="${k}" title="${k}" onclick="draft.color='${k}';drawEdit()">${draft.color===k?'✓':''}</button>`).join('')}<h4>表情</h4>${chips('expr',AV.expr)}<h4>頭飾</h4>${chips('hat',AV.hat)}<p>${btn('保存角色',"check(await db.from('profiles').upsert({id:user.id,name:val('name').trim()||'無名居民',avatar:{face:'👾',color:draft.color,species:draft.species,expr:draft.expr,hat:draft.hat}}));await home()")}</p></section>`}
+// ===== 共用介面（各建築同一套）：底部選單、「更多」、有人在等你 =====
+// sheetOpen 從畫面底部滑出；點外面、按關閉、Esc 或手機返回鍵都能收起來
+let sheetFrom=null;if(history.state?.sheet)history.replaceState(null,'');
+function sheetOpen(title,html,back){let el=$('sheet');
+ if(!el){el=document.createElement('div');el.id='sheet';el.className='sheet';sheetFrom=document.activeElement;document.body.appendChild(el);document.body.classList.add('sheet-on');history.pushState({sheet:1},'');el.onclick=e=>{if(e.target===el)sheetClose()}}
+ status.textContent='';
+ el.innerHTML=`<div class="sheet-box u2" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="sheet-head">${back?`<button class="link" onclick="${back}">← 返回</button>`:''}<h2 tabindex="-1">${esc(title)}</h2><button class="link" onclick="sheetClose()">關閉</button></div><div class="sheet-body">${html}</div></div>`;
+ el.querySelector('h2').focus({preventScroll:true})}
+function sheetClose(popped){const el=$('sheet');if(!el)return;el.remove();document.body.classList.remove('sheet-on');if(!popped&&history.state?.sheet)history.back();if(sheetFrom?.isConnected)sheetFrom.focus({preventScroll:true});sheetFrom=null}
+addEventListener('popstate',()=>sheetClose(true));
+document.addEventListener('keydown',e=>{const el=$('sheet');if(!el)return;if(e.key==='Escape')return sheetClose();
+ if(e.key!=='Tab')return;const f=[...el.querySelectorAll('button:not(:disabled),input,textarea,select')],a=document.activeElement;if(!f.length)return;
+ if(e.shiftKey&&(a===f[0]||!f.includes(a))){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus()}});
+// items：[名稱, 點了做什麼, 有新東西嗎]
+function sheetMenu(title,items){sheetOpen(title,`<ul class="sheet-list">${items.map(([t,code,dot])=>`<li><button onclick="${code}">${t}${dot?'<i class="dot" aria-label="有新的"></i>':''}</button></li>`).join('')}</ul>`)}
+// 每棟建築「更多」裡的項目
+const MORE={cafe:[['今晚話題',"cfGo('topic')"],['外帶早餐',"cfGo('takeout')"],['我的早餐紀錄',"cfGo('log')"],['充電布告欄',"cfGo('board')"],['為什麼開這間店',"cfGo('rules')"]]};
+const moreHTML=k=>`<button class="more" onclick="sheetMenu('更多',MORE['${k}'])" aria-haspopup="dialog">更多</button>`;
+const waitHTML=(html,label,code)=>`<section class="wait"><p>${html}</p><button onclick="${code}">${label}</button></section>`;
 // ===== 樂園設施 =====
 const FAC={
  lab:{name:'胡思亂想研究所',kind:'thought',desc:'交換腦袋裡那些奇怪的念頭、疑問和理論。',ph:'例：鴿子走路為什麼要點頭？'},
@@ -566,21 +623,21 @@ const BLD={
  museum:[870,440,`<path d="M-86-90L0-140L86-90Z" fill="#efe9dd"/><rect x="-80" y="-90" width="160" height="12" fill="#d9cfb4"/>${[-60,-20,20,60].map(x=>`<rect x="${x-9}" y="-78" width="18" height="70" fill="#fffaf0"/>`).join('')}<rect x="-90" y="-8" width="180" height="14" rx="4" fill="#d9cfb4"/><circle cx="0" cy="-114" r="8" fill="#f0c94a"/>`],
  rest:[250,670,`<g fill="none"><path d="M-90-110V0M90-110V0" stroke-width="7"/><path d="M-90-118q-30-6-44 10M-90-118q30-10 44 4M-90-118q-8-26-30-28M90-118q30-6 44 10M90-118q-30-10-44 4M90-118q8-26 30-28" stroke="#6f9a6a" stroke-width="9"/><path d="M-90-70Q0-10 90-70" stroke="#e07a6a" stroke-width="10"/></g><text x="0" y="-60" text-anchor="middle" font-size="26" fill="#40382e" stroke="none">z z z</text>`],
  news:[750,670,`<rect x="-70" y="-100" width="140" height="106" rx="6" fill="#fffaf0"/><path d="M-84-100h168l-14-34h-140z" fill="#c9604f"/><rect x="-54" y="-80" width="108" height="66" fill="#efe9dd"/><path d="M-42-64h84M-42-48h56M-42-32h70" stroke-width="3"/><text x="0" y="-108" text-anchor="middle" font-size="18" font-weight="900" fill="#fffaf0" stroke="none">NEWS</text>`]};
-function go(k){gmIn=false;if(k!=='race'&&typeof raceStop==='function')raceStop();if(k!=='cafe')bfStage=null;if(k==='office'&&fac!=='office')cTab='cases';if(fac==='rest'&&k!=='rest'){stopRest();restLeft=k==='map';db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}run(async()=>{k==='map'?await show():await openFac(k)})}
+function go(k){sheetClose();gmIn=false;if(k!=='race'&&typeof raceStop==='function')raceStop();if(k!=='cafe'){bfStage=null;cfTab='breakfast'}if(k==='office'&&fac!=='office')cTab='cases';if(fac==='rest'&&k!=='rest'){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}run(async()=>{k==='map'?await show():await openFac(k)})}
 
-function leavePark(){bfStage=null;if(fac==='rest'&&park){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}fac=null}
+function leavePark(){bfStage=null;cfTab='breakfast';if(fac==='rest'&&park){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}fac=null}
 function toLobby(){leavePark();run(async()=>{park=null;await lobbyHome();scrollTo(0,0)})}
 function switchPark(id){if(!id||id===park?.id)return;leavePark();run(async()=>{await enter(id);scrollTo(0,0)})}
-function parkBar(where){const others=(lobbyCards||[]).filter(c=>c.id!==park?.id);document.body.classList.add('inpark');document.body.classList.toggle('onmap',!where);
- return `<nav class="parkbar" aria-label="樂園導覽">${where?`<button class="nb-back" onclick="go('map')" aria-label="回到樂園地圖">← 地圖</button>`:`<button class="nb-back" onclick="toLobby()" aria-label="回到大廳">← 大廳</button>`}<span class="pb-name"><small>荒謬樂園・${esc(park?.name||'')}</small>${where?esc(where):'樂園地圖'}</span>${where?'':`<span class="pb-brand">ABSURD PARADISE ${skyNow()==='night'?'🌙':'☀️'}</span>`}${others.length?`<label class="nb-sw" title="切換到其他樂園"><span aria-hidden="true">🔀</span><select aria-label="切換到其他樂園" onchange="switchPark(this.value)"><option value="">切換樂園</option>${others.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label>`:''}${where?`<button class="nb-icon" onclick="fbView(fac)" aria-label="意見回饋：告訴小昀這裡哪裡怪怪的" title="這裡怪怪的？告訴小昀">📮</button>`:`<button class="nb-icon bgm-btn ${bgmPref()?'on':''}" onclick="bgmToggle()" aria-pressed="${bgmPref()}" aria-label="背景音樂" title="${bgmPref()?'關掉音樂':'播放音樂'}">🎵</button><button class="nb-icon mail-btn ${mailUnread()?'wig':''}" onclick="mailTipOff();mailView()" aria-label="信箱${mailUnread()?'，有 '+mailUnread()+' 封新的':''}" title="信箱">✉️${mailUnread()?`<b class="nbadge">${mailUnread()}</b>`:''}</button><button class="nb-icon pack-btn" onclick="togglePack()" aria-label="我的背包" title="我的背包">🎒</button>`}</nav>`}
+function parkBar(where,back){const others=(lobbyCards||[]).filter(c=>c.id!==park?.id);document.body.classList.add('inpark');document.body.classList.toggle('onmap',!where);
+ return `<nav class="parkbar" aria-label="樂園導覽">${where?back?`<button class="nb-back" onclick="${back[1]}">← ${back[0]}</button>`:`<button class="nb-back" onclick="go('map')" aria-label="回到樂園地圖">← 地圖</button>`:`<button class="nb-back" onclick="toLobby()" aria-label="回到大廳">← 大廳</button>`}<span class="pb-name"><small>荒謬樂園・${esc(park?.name||'')}</small>${where?esc(where):'樂園地圖'}</span>${where?'':`<span class="pb-brand">ABSURD PARADISE ${skyNow()==='night'?'🌙':'☀️'}</span>`}${others.length?`<label class="nb-sw" title="切換到其他樂園"><span aria-hidden="true">🔀</span><select aria-label="切換到其他樂園" onchange="switchPark(this.value)"><option value="">切換樂園</option>${others.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label>`:''}${where?`<button class="nb-icon" onclick="fbView(fac)" aria-label="意見回饋：告訴小昀這裡哪裡怪怪的" title="這裡怪怪的？告訴小昀">📮</button>`:`<button class="nb-icon bgm-btn ${bgmPref()?'on':''}" onclick="bgmToggle()" aria-pressed="${bgmPref()}" aria-label="背景音樂" title="${bgmPref()?'關掉音樂':'播放音樂'}">🎵</button><button class="nb-icon mail-btn ${mailUnread()?'wig':''}" onclick="mailView()" aria-label="信箱${mailUnread()?'，有 '+mailUnread()+' 封新的':''}" title="信箱">✉️${mailUnread()?`<b class="nbadge">${mailUnread()}</b>`:''}</button><button class="nb-icon pack-btn" onclick="togglePack()" aria-label="我的背包" title="我的背包">🎒</button>`}</nav>`}
 async function enter(id){parkLaws=null;try{localStorage.setItem('lastPark-'+user.id,id)}catch(e){};park=check(await db.from('parks').select('*').eq('id',id).single());if(!lobbyCards?.length)await lobbyLoad().catch(()=>{});await mailLoad();affirmNext=(introSeenN()||LTR.size)?ltNextUnread():null;introBump();affirmView(true)}
 
 // 賽車場維修中：只有管理員（小昀）可以進去測試。改成 false 就重新開放。
 const RACE_MAINT=true;
 const MAINT_SVG=`<g class="maint" transform="translate(0 6)"><title>維修中</title><path d="M-70 -14v30M70 -14v30" stroke-width="4"/><rect x="-80" y="-34" width="160" height="26" rx="4" fill="#f0c94a"/><path d="M-62 -34l-14 26M-34 -34l-14 26M-6 -34l-14 26M22 -34l-14 26M50 -34l-14 26M78 -34l-14 26" stroke="#40382e" stroke-width="9" opacity=".85"/><rect x="-46" y="-30" width="92" height="18" rx="3" fill="#fffaf0" stroke-width="2.5"/><text y="-16" text-anchor="middle" font-size="14" font-weight="800" fill="#c9604f" stroke="none">🚧 維修中</text><path d="M86 18l10 -34l10 34z" fill="#e8834a" stroke-width="3"/><path d="M90 4h12" stroke="#fffaf0" stroke-width="4"/></g>`;
 function raceMaint(top){app.innerHTML=`${top}<section class="maintbox"><div class="maint-tape"></div><p class="maint-ico">🚧</p><h2>賽車場維修中</h2><p>工程師說今天會修好。<br>他上週也是這樣說的。</p><p class="hint">修好之後會在信箱通知大家。在那之前，賽道暫時由一隻鴨子負責看管。</p><div class="maint-tape"></div></section><p class="row center">${cta('回樂園地圖',"go('map')")}</p>`}
-async function openFac(k,ev,text){if(k!=='race'&&typeof raceStop==='function')raceStop();fac=k;noteVisit(k);const f=FAC[k];const top=`${parkBar(f.name)}<section class="fachead"><h2>${f.name}</h2><p>${f.desc}</p></section>${talkHTML(talkFor(k,ev,text),!ev)}`;
- if(k==='rest')return restView(top);if(k==='gacha')return gachaView(top);if(k==='observe')return observeView(top);if(k==='daydream')return daydreamView(top);if(k==='cafe')return cafeView(top);if(k==='office')return courtView(top);if(k==='race'){if(RACE_MAINT&&!amAdmin){const a=await safe(db.rpc('ap_is_admin'));amAdmin=a===true}if(RACE_MAINT&&!amAdmin)return raceMaint(top);return raceView(top)}if(k==='night')return nightView(top);if(k==='news')return newsView(top);
+async function openFac(k,ev,text){if(k!=='race'&&typeof raceStop==='function')raceStop();fac=k;noteVisit(k);mapAck(k);const f=FAC[k];if(k==='cafe')return cafeView();const top=`${parkBar(f.name)}<section class="fachead"><h2>${f.name}</h2><p>${f.desc}</p></section>${talkHTML(talkFor(k,ev,text),!ev)}`;
+ if(k==='rest')return restView(top);if(k==='gacha')return gachaView(top);if(k==='observe')return observeView(top);if(k==='daydream')return daydreamView(top);if(k==='office')return courtView(top);if(k==='race'){if(RACE_MAINT&&!amAdmin){const a=await safe(db.rpc('ap_is_admin'));amAdmin=a===true}if(RACE_MAINT&&!amAdmin)return raceMaint(top);return raceView(top)}if(k==='night')return nightView(top);if(k==='news')return newsView(top);
  kind=f.kind;const rows=check(await db.from('entries').select('*,profiles(name,avatar)').eq('park_id',park.id).eq('kind',kind).order('created_at'));
  app.innerHTML=`${top}<section>${kind==='secret'?'<p><b>今日秘密問題：</b>如果能發明一個毫無用處的節日，你會發明什麼？</p>':''}<textarea id="body" maxlength="4000" placeholder="${esc(f.ph)}"></textarea>${kind==='capsule'?'<label>解凍時間 <input type="datetime-local" id="date"></label>':''}<br>${btn('分享至樂園',"await post()")}${btn('重新整理',`await openFac('${k}')`)}${kind==='exchange'?btn('🎰 轉一顆朋友的蛋','await draw()'):''}<div id="draw"></div></section>${rows.filter(x=>!x.parent).reverse().map(x=>`<article><b>${avatarSVG(x.profiles?.avatar,30)} ${esc(x.profiles?.name)}</b><p>${esc(x.body)}</p>${x.kind==='capsule'?'<small>解凍時間：'+esc(new Date(x.opens_at).toLocaleString())+'</small>':''}${rows.filter(y=>y.parent===x.id).map(y=>`<p>↳ ${esc(y.profiles?.name)}：${esc(y.body)}</p>`).join('')}${!['secret','capsule'].includes(kind)?`<input id="r${x.id}" placeholder="補充、回應或一起惡搞">${btn('回應',`const m=val('r${x.id}').trim();if(!m)throw new Error('回應不能是空的喔');check(await db.rpc('reply_entry',{target:'${x.id}',message:m}));await openFac('${k}','replied',m)`)}`:''}${x.author===user.id?btn('刪除',`if(confirm('刪除此內容及其回覆？')){check(await db.from('entries').delete().eq('id','${x.id}'));await openFac('${k}')}`):''}</article>`).join('')}`}
 async function post(){const body=val('body').trim();if(!body)throw new Error('先寫點東西再分享吧。阿刺說空白不算荒謬，只算空白。');let e={park_id:park.id,author:user.id,kind,body};if(kind==='capsule'){if(!val('date'))throw new Error('請先選擇解凍時間');e.opens_at=new Date(val('date')).toISOString()}check(await db.from('entries').insert(e));await openFac(fac,'posted',body)}
@@ -968,7 +1025,7 @@ async function obsKeep(gid,ci){const {g,ans}=obsRes,c=DECKS[g.deck].cards[ci],ge
 // ===== 無所事事休息區 =====
 const ACTS={water:['🥤','遞了一杯水給',''],blanket:['🧣','替',' 蓋上毯子'],umbrella:['☂️','幫',' 撐傘'],sky:['☁️','陪',' 一起看天空'],seat:['🪑','坐到了',' 旁邊']};
 const TRACES=['留下了一個還溫溫的咖啡杯 ☕','椅子上還有一點凹痕 🪑','留下了一串腳印 👣','吊床還在輕輕晃 🌀'];
-let restPoll=null,restClock=null,restT0=0,restHere=0,restSince='',restLeft=false,restSaid={};
+let restPoll=null,restClock=null,restT0=0,restHere=0,restSince='',restSaid={};
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'剛剛':m<60?`${m} 分鐘前`:`${Math.floor(m/60)} 小時前`};
 const todayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.toISOString()};
 function stopRest(){if(restPoll)clearInterval(restPoll);if(restClock)clearInterval(restClock);restPoll=restClock=null}
@@ -1222,8 +1279,6 @@ let GL=[],GLat=0;
 async function glLoad(force){if(!force&&Date.now()-GLat<60000)return GL;GL=(await safe(db.rpc('fr_landed',{p:park.id})))||[];GLat=Date.now();return GL}
 const glSeen=()=>lsJ('ap-frland-','1970-01-01T00:00:00Z'),glNew=()=>GL.filter(d=>d.name&&d.drawn_at>glSeen());
 function glAck(){lsS('ap-frland-',new Date().toISOString())}
-function glCard(){const n=glNew();if(!n.length)return '';
- return `<section class="glcard"><h3>🪂 你的蛋落地了</h3>${n.slice(0,3).map(d=>`<p><b>${esc(d.name)}</b> 抽到了你的蛋${d.title?`「${esc(cut(d.title,18))}」`:''}<small>・${relT(d.drawn_at)}</small></p>`).join('')}${n.length>3?`<p class="hint">還有 ${n.length-3} 次。</p>`:''}<p class="hint">他們不知道這顆蛋是你放的。</p><p class="row"><button class="soft" onclick="glAck();gTab='mine';go('gacha')">去看看</button><button class="link" onclick="glAck();this.closest('.glcard').remove()">知道了</button></p></section>`}
 // ===== 荒謬人生法庭：案件庫 =====
 const CK=(id,no,tag,depth,title,def,p,d,objP,objD,inv,ev,evP,evD,clerk,laws)=>({id,no,tag,depth,title,def,p,d,objP,objD,inv,ev,evP,evD,clerk,laws});
 const COURT_CASES=[
@@ -1518,13 +1573,19 @@ function artSVG(a){return {heart:'<path d="M60 46c-10-6-13-12-7-14 3-1 6 1 7 3 1
 function cupSVG(cup,art,s){return `<svg viewBox="0 0 130 110" width="${s}" height="${s}" aria-hidden="true"><g ${G4}><path d="M48 22q-4-8 0-14M62 20q-4-8 0-14M76 22q-4-8 0-14" fill="none" stroke-width="3" opacity=".5"/><ellipse cx="60" cy="98" rx="52" ry="8" fill="#fffaf0"/><path d="M96 52q20 0 18 16t-22 14" fill="none" stroke-width="6"/><path d="M20 40h80l-8 50Q90 98 60 98Q30 98 28 90Z" fill="${CUPS[cup]||CUPS.cream}"/><ellipse cx="60" cy="40" rx="40" ry="11" fill="#c9a06a"/>${artSVG(art)}</g></svg>`}
 // --- 畫面 ---
 let cfTab='breakfast',cfDraft=null,cfSpice=null,cfPrompt='',cfCup='cream',cfFor=null,cfOpen=null;
-async function cafeView(top){if(cfTab==='make'||cfTab==='friends')cfTab='breakfast';await bfLoadMem();chData=null;chMore=false;bcData=null;bcMore=false;const r=await db.from('lattes').select('id').limit(1);if(r.error){if(missing(r.error)){app.innerHTML=top+NEED_SQL6;return}throw r.error}
- const P=await parkPeople();cfP=P;
- const unread=((await safe(db.from('takeouts').select('id').eq('park_id',park.id).eq('to_user',user.id).eq('received',false)))||[]).length;
- const tabs=`<nav class="gtabs cftabs">${[['breakfast','🍳 今日特餐'],['takeout',`🥡 外帶早餐${unread?`<span class="badge">${unread}</span>`:''}`],['book','📖 收藏冊'],['rules','📜 為什麼開這間店']].map(([k,t])=>`<button class="${cfTab===k?'on':''}" onclick="cfTab='${k}';go('cafe')">${t}</button>`).join('')}</nav>`;
- bfNap=null;top=top.replace(/<section class="fachead">[\s\S]*?<\/section>/,BFCLUB);if(cfTab==='breakfast')top=top.replace(/<div class="talk">[\s\S]*$/,'');
- app.innerHTML=`${top}${tabs}<div id="cfpane"></div>`;
- if(cfTab==='breakfast')cfBreakfast();else if(cfTab==='takeout')await cfTakeout();else if(cfTab==='make')cfMake();else if(cfTab==='book')await cfBook();else if(cfTab==='friends')await cfFriends();else cfRules()}
+const CF_PAGES={breakfast:'早餐店',topic:'今晚話題',takeout:'外帶早餐',log:'我的早餐紀錄',board:'充電布告欄',rules:'為什麼開這間店'};
+function cfGo(t){sheetClose();cfTab=t;run(async()=>{await openFac('cafe');scrollTo(0,0)})}
+async function cafeView(){try{localStorage.setItem(CAFE1(),'1')}catch(e){}
+ if(!CF_PAGES[cfTab])cfTab='breakfast';const main=cfTab==='breakfast';chData=null;chMore=false;bcData=null;bcMore=false;bfNap=null;
+ const [,P,wait]=await Promise.all([bfLoadMem(),parkPeople(),main?safe(db.from('takeouts').select('id,from_user').eq('park_id',park.id).eq('to_user',user.id).eq('received',false)):null]);cfP=P;
+ const names=[...new Set((wait||[]).map(x=>P[x.from_user]?.name||'某位居民'))];
+ app.innerHTML=`${parkBar(CF_PAGES[cfTab],main?null:['早餐店',"cfGo('breakfast')"])}<div class="u2 cafe">${names.length?waitHTML(`<b>${esc(names[0])}</b>${names.length>1?` 等 ${names.length} 人`:''}送你一份早餐`,'打開看看',"cfGo('takeout')"):''}<div id="cfpane"></div></div>`;
+ if(main)cfBreakfast();
+ else if(cfTab==='takeout')await cfTakeout();
+ else if(cfTab==='topic'){$('cfpane').innerHTML='<div id="ntday"></div>';await ntTInit()}
+ else if(cfTab==='log'){$('cfpane').innerHTML='<section><h2>收藏的餐巾紙 <span id="napn"></span></h2><div id="bfnaps"></div></section><section><h2>這週吃過的早餐</h2><div id="bfpast"></div></section>';bfPast();await bfLoadNaps();bfNapList()}
+ else if(cfTab==='board'){$('cfpane').innerHTML='<section id="chboard" class="chb"></section>';await chRender()}
+ else cfRules()}
 let cfP={};
 function cfMake(){const fr=Object.keys(cfP).filter(u=>u!==user.id);
  $('cfpane').innerHTML=`<section class="bar"><h3>未來拿鐵製作台</h3><p class="hint">倒入一段你對生活的想像。可以是一片披薩、一片草地，也可以是一艘遊艇。它們在本店享有同等的想像權。</p>
@@ -1646,7 +1707,7 @@ BF('關於回憶','有沒有一個味道，會讓你突然想起某個時候的�
 BF('關於被看見','你做的很多事，也許沒有人說出來，但不代表沒有人看見。','有人注意到你今天比較安靜，有人記得你喜歡的口味。\n被看見，常常是很安靜的。','我知道阿刺的白開水要放涼三分鐘。他從來沒說過，但他每次都是等三分鐘才喝。'),
 BF('關於明天','明天會怎麼樣，今天的你不需要全部想好。','你只要知道：明天早上，這裡還會有早餐。\n其他的，明天的你會處理。','我從來不知道明天會有幾位客人。但我每天晚上都會先把鍋子洗好。')];
 const BF_REACT={aha:['💡','原來還可以這樣想','那就好。今天多了一種看世界的方法，早餐沒白做。'],some:['🤔','好像真的有一點道理','一點點就夠了。道理跟鹽一樣，放太多反而吃不下。'],no:['🙅','今天這份不太合我的胃口','沒關係。本店不掌握人生真理，只負責煎蛋。你有不同的看法也很好，明天再換一份給你。']};
-const BF_HELLO=['早。今天的特餐還沒做，按個鈴我就開火。','你來啦。鍋子已經熱好了，就差你按鈴。','早安。今天要做什麼，我打算看到你再決定。','早。先說好，今天端出來的東西我自己也還不知道是什麼。'];
+const BF_HELLO=['早。今天的特餐還沒做。','你來啦。鍋子已經熱好了。','早安。今天要做什麼，我打算看到你再決定。','早。先說好，今天端出來的東西我自己也還不知道是什麼。'];
 const BF_COOK=['打蛋中……','店長在跟吐司說話……','翻面——','偷偷加了一點荒謬……','油跳起來了，店長也跳起來了……','試吃一口……嗯。'];
 const BF_DONE=['好了。今天這道，連我自己都有點意外。','出餐！趁熱掀開。','做好了。它是今天才有的，明天就沒了。'];
 const BF_OPEN=['早啊。今天煎蛋的時候，突然想到一件事，覺得應該跟你說說。','早。今天的蛋煎得不太圓，但我想到一個還不錯的想法。','你來啦。今天的特餐不是吃的，是一個看世界的方法。吃的也有，等等。','早安。我今天一邊打蛋一邊想事情，結果打了十二顆。分你一個想法。'];
@@ -1664,7 +1725,6 @@ function bfIndex(day){if(day<BF_START){return bfHash(user.id+day)%BF_OLD}
  return bfOrd[key][((pos%N)+N)%N]}
 function bfReacts(){try{return JSON.parse(localStorage.getItem('bfr-'+user.id)||'{}')}catch(e){return {}}}
 function bfReact(day,k){const r=bfReacts();r[day]=k;try{localStorage.setItem('bfr-'+user.id,JSON.stringify(r))}catch(e){};cfBreakfast(true)}
-const BFCLUB='<section class="bfclub"><small>ABSURD PARADISE · BREAKFAST CLUB</small><h2>荒謬早餐店</h2><p>人類營業中，人生不一定。</p></section>';
 const BF_DISH=[['toast','值得保留的原味吐司'],['egg','雙重標準荷包蛋'],['pancake','忘記自己長高的鬆餅塔'],['soy','不用一直很有用的豆漿'],['porridge','以後會懷念的白粥'],['toast','三秒鐘開心吐司'],['egg','今天想全熟的半熟蛋'],['croissant','五年前想不到的可頌'],['waffle','什麼都沒結的格子鬆餅'],['sandwich','先別審查三明治'],['egg','一邊害怕一邊煎的荷包蛋'],['danbing','還沒捲好的蛋餅'],['pancake','只看見精華的鬆餅'],['soy','加錯糖的豆漿'],['onigiri','還沒想好內餡的飯糰'],['toast','店休日的吐司'],['porridge','下雨天的熱粥'],['sandwich','可以只點一半的三明治'],['croissant','慢慢發酵的可頌'],['danbing','等這份做完再說蛋餅'],['soy','剛好順路的豆漿'],['egg','有人嫌生的半熟蛋'],['onigiri','用舊地圖做的飯糰'],['porridge','每天都在回答的早餐粥'],['waffle','沒有用的格子鬆餅'],['toast','默默加班的身體吐司'],['danbing','選了就好好煎的蛋餅'],['sandwich','讓別人幫忙切的三明治'],['pancake','不太圓的鬆餅'],['soy','兩個人喝比較好喝的豆漿'],['croissant','今天才抬頭的可頌'],['danbing','本來是三明治的蛋餅'],['porridge','普通但熱騰騰的粥'],['egg','全熟派與半熟派'],['toast','謝謝你來的吐司'],['onigiri','撐過冬天的飯糰'],['croissant','為什麼是黃色的可頌'],['danbing','加了番茄醬的蛋餅'],['waffle','以為不會做的鬆餅'],['egg','一顆一顆煎的蛋'],['porridge','雨聲配白粥'],['egg','沒有加班費的荷包蛋'],['danbing','還沒說出口的蛋餅'],['onigiri','不用找零的飯糰'],['toast','沒有特別的吐司'],['soy','冒很多煙的熱豆漿'],['sandwich','說不也沒關係的三明治'],['toast','一直想道歉的吐司'],['croissant','少了幾層的可頌'],['porridge','躺好再吃的粥'],['egg','滑手機滑到全熟的蛋'],['pancake','早睡早起的鬆餅'],['egg','多加一顆蛋'],['toast','每天都是第一片吐司'],['croissant','還在發酵的可頌'],['danbing','加了洋蔥的蛋餅'],['sandwich','走錯路才找到的三明治'],['egg','收下讚美的荷包蛋'],['toast','待辦清單吐司'],['onigiri','繞遠路的飯糰'],['soy','老樣子豆漿'],['pancake','第一次做的扁鬆餅'],['egg','被畫了一筆的荷包蛋'],['toast','蛋黃都沒破的吐司'],['waffle','還沒寫上菜單的鬆餅'],['danbing','想拿給你吃的蛋餅'],['sandwich','留給自己的三明治'],['croissant','奶油融化的可頌'],['soy','放涼三分鐘的豆漿'],['waffle','明天也會有的格子鬆餅']];
 const bfDish=i=>BF_DISH[i]||['toast','一份早餐'];
 const DISH={toast:'<path d="M64 124V74Q46 66 54 50Q64 34 110 34Q156 34 166 50Q174 66 156 74V124Z" fill="#d9a35a"/><path d="M74 118V76Q60 68 66 56Q76 44 110 44Q144 44 154 56Q160 68 146 76V118Z" fill="#fbe3a8" stroke="none"/><path d="M92 72l26-5 5 20-26 5z" fill="#fff1a6" stroke-width="3"/><path d="M97 75l17-3" stroke="#fffaf0" stroke-width="3"/>',
@@ -1682,38 +1742,37 @@ function dishSVG(k,w,lid){return `<svg viewBox="0 0 220 150" width="${w}" aria-h
 const BAG='<svg viewBox="0 0 120 120" width="96" aria-hidden="true"><g stroke="#6b4a2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M50 18q-4-6 0-12M64 18q-4-6 0-12" fill="none" stroke-width="3" opacity=".45"/><path d="M28 40l6-14h52l6 14" fill="#c99a5e"/><path d="M28 40h64l6 70H22z" fill="#d9b07a"/><path d="M46 40q0-14 14-14q14 0 14 14" fill="none"/><path d="M46 70q14 10 28 0" fill="none" stroke-width="3"/><circle cx="48" cy="60" r="2.5" fill="#6b4a2b"/><circle cx="72" cy="60" r="2.5" fill="#6b4a2b"/></g></svg>';
 function bfOpened(day){try{return localStorage.getItem('bfo-'+user.id)===day}catch(e){return false}}
 function bfLift(){questDone('bf');const day=dayKey(Date.now());try{const l='ap-bfl-'+user.id;if(localStorage.getItem(l)!==String(day)){localStorage.setItem(l,day);localStorage.setItem('ap-bfcnt-'+user.id,(+localStorage.getItem('ap-bfcnt-'+user.id)||0)+1)}}catch(e){}try{localStorage.setItem('bfo-'+user.id,day)}catch(e){};const done=()=>{bfStage='open';bfFresh=true;cfBreakfast()};const c=document.querySelector('.cloche');if(c){if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(done,750)}else done()}
-let bfNap=null,bfBring=false,bfTo=null,bfStage=null,bfFresh=false,bfSlide=false;
+let bfNap=null,bfTo=null,bfStage=null,bfFresh=false,bfSlide=false;
 const PAN='<svg viewBox="0 0 220 160" width="300" aria-hidden="true"><g stroke="#6b4a2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g class="steam" fill="none" stroke-width="3"><path d="M76 58q-7-9 0-18q7-9 0-18"/><path d="M98 54q-7-9 0-18q7-9 0-18"/><path d="M120 58q-7-9 0-18q7-9 0-18"/></g><path d="M40 150h120" stroke-width="6"/><g class="flame" fill="#f0a04a" stroke="#e07a6a" stroke-width="2"><path d="M70 146q-6-10 2-20q2 10 8 12q2 6-10 8z"/><path d="M94 146q-8-12 4-26q2 14 8 16q2 8-12 10z"/><path d="M120 146q-6-10 2-20q2 10 8 12q2 6-10 8z"/></g><g class="pan"><path d="M154 104l52-8" stroke-width="10"/><path d="M34 100q0 26 62 26q62 0 62-26z" fill="#5d5444"/><ellipse cx="96" cy="100" rx="62" ry="16" fill="#3f3a33"/><g class="spit" fill="#f6d36b" stroke="none"><circle cx="70" cy="96" r="3"/><circle cx="104" cy="94" r="3"/><circle cx="124" cy="98" r="2.5"/><circle cx="88" cy="100" r="2.5"/></g></g></g></svg>';
 function bfCook(){bfStage='cooking';cfBreakfast();const lines=[...BF_COOK].sort(()=>Math.random()-.5).slice(0,3).concat('裝盤中……');let n=0;
  const step=()=>{const el=$('cookline');if(bfStage!=='cooking'||!el)return;if(n<lines.length){el.outerHTML=`<p class="cookline" id="cookline">${lines[n++]}</p>`;setTimeout(step,750)}else{bfStage='served';bfSlide=true;cfBreakfast()}};setTimeout(step,250)}
 async function bfLoadNaps(){const r=await db.from('napkins').select('idx,created_at').order('created_at',{ascending:false});bfNap=r.error?(missing(r.error)?'missing':[]):r.data}
-const bfShelves='<details class="bin"><summary>📒 我的早餐紀錄</summary><h4>🧻 收藏的餐巾紙 <span id="napn"></span></h4><div id="bfnaps"></div><h4>🍽️ 這週吃過的早餐</h4><div id="bfpast"></div></details>';
-function cfBreakfast(){const day=dayKey(Date.now()),i=bfIndex(day),b=BREAKFAST[i],[dk,dn]=bfDish(i),r=bfReacts(),pane=$('cfpane');if(!pane)return;
- if(bfNap===null){bfNap=[];bfLoadNaps().then(()=>{if(bfStage==='open'&&!bfFresh&&cfTab==='breakfast'&&fac==='cafe'&&$('cfpane'))cfBreakfast()})}
- if(!bfStage)bfStage=bfOpened(day)?'served':'counter';
+const bfTalk=t=>talkHTML([['eg',t]]);
+function cfBreakfast(){const day=dayKey(Date.now()),i=bfIndex(day),b=BREAKFAST[i],[dk,dn]=bfDish(i),pane=$('cfpane');if(!pane)return;
+ if(bfNap===null){bfNap=[];bfLoadNaps().then(bfKeepPaint)}
+ if(!bfStage)bfStage=bfOpened(day)?'open':'counter';
  const no=`ORDER No.${String(i+1).padStart(2,'0')}・${day.slice(5)}`;
- if(bfStage==='counter'){pane.innerHTML=`${talkHTML([['eg',rnd(BF_HELLO)]])}<section class="kitchen"><div class="ticket"><small>${no}</small><b>今日特餐 ？？？</b></div><div>${PAN}</div><p class="hint">今天會端出什麼，店長自己也還不知道。</p><button class="big bell" onclick="bfCook()">🔔 按鈴點餐</button></section>${bfShelves}<section id="chboard" class="chb"></section><section id="ntday"></section>`;chRender();ntT.list?ntTPaint():ntTInit();bfPast();bfNapList();return}
- if(bfStage==='cooking'){pane.innerHTML=`${talkHTML([['eg','好，開火。']])}<section class="kitchen cooking"><div class="ticket"><small>${no}</small><b>製作中</b></div><div>${PAN}</div><p class="cookline" id="cookline">……</p></section>`;return}
- if(bfStage==='served'){const fresh=bfSlide;bfSlide=false;pane.innerHTML=`${talkHTML([['eg',fresh?rnd(BF_DONE):'你今天的早餐，我先蓋著保溫了。想再吃一次就掀開。']])}<section class="covered ${fresh?'slide':''}"><div class="ticket done"><small>${no}</small><b>已出餐</b></div><div class="cloche" onclick="bfLift()" role="button" tabindex="0" aria-label="掀開餐蓋" onkeydown="if(event.key==='Enter')bfLift()">${dishSVG(dk,320,true)}</div><p class="hint">${fresh?'蓋子底下是什麼，掀開才知道。':'今天已經吃過了，餐點不會變，但你可以再看一次。'}</p><button class="big" onclick="bfLift()">🍽️ 掀開餐蓋</button></section>${bfShelves}<section id="chboard" class="chb"></section><section id="ntday"></section>`;chRender();ntT.list?ntTPaint():ntTInit();bfPast();bfNapList();return}
- const saved=Array.isArray(bfNap)&&bfNap.some(n=>n.idx===i);
- const fresh=bfFresh;bfFresh=false;const dl=day.replace(/-/g,'.');pane.innerHTML=`${talkHTML([['eg',b.n]])}<section class="bfplate bfstory ${fresh?'fresh':''}" id="bfstory"><div class="st-head"><small>ABSURD PARADISE · BREAKFAST CLUB</small><b>荒謬早餐店</b></div><div class="dish">${dishSVG(dk,320)}${fresh?`<div class="burst">${[...Array(12)].map((_,k)=>`<i style="--a:${k*30}deg"></i>`).join('')}</div>`:''}</div><small class="menu">今日特餐 No.${String(i+1).padStart(2,'0')}・${b.t}</small><h3 class="dishname">「${dn}」</h3><h2>${b.h}</h2>${b.b.split('\n').map(x=>`<p>${x}</p>`).join('')}<div class="st-foot">${dl}・荒謬樂園的今日特餐</div></section>
- <div class="bf-actbar"><button class="big st-save" id="stsave" onclick="bfShareImg(${i})">📸 存成圖片，分享到限動</button><p class="hint">會存成直式圖片（1080 × 1920），剛好是 IG 限動的尺寸。</p>
- <div class="bf-acts">${bfNap==='missing'?'':saved?'<button class="saved" disabled>🧻 已收進餐巾紙</button>':btn('🧻 收藏這張餐巾紙',`await bfSaveNap(${i})`)}<button class="bagbtn ${bfBring?'on':''}" onclick="bfBring=!bfBring;cfBreakfast()">🛍️ 幫朋友帶一份早餐</button></div>${bfBring?bfBringHTML(i):''}</div>
- <section id="bcbox" class="bcb"></section>${bfShelves}<section id="chboard" class="chb"></section><section id="ntday"></section>`;bcRender(i);chRender();ntT.list?ntTPaint():ntTInit();bfPast();bfNapList();setTimeout(()=>bfPrepImg(i),fresh?3200:300)}
+ if(bfStage==='counter'){pane.innerHTML=`${bfTalk(rnd(BF_HELLO))}<section class="kitchen"><div class="ticket"><small>${no}</small><b>今日特餐 ？？？</b></div><div>${PAN}</div></section><button class="cta" onclick="bfCook()">按鈴點餐</button>${moreHTML('cafe')}`;return}
+ if(bfStage==='cooking'){pane.innerHTML=`${bfTalk('好，開火。')}<section class="kitchen cooking"><div class="ticket"><small>${no}</small><b>製作中</b></div><div>${PAN}</div><p class="cookline" id="cookline">……</p></section>`;return}
+ if(bfStage==='served'){const fresh=bfSlide;bfSlide=false;pane.innerHTML=`${bfTalk(rnd(BF_DONE))}<section class="covered ${fresh?'slide':''}"><div class="ticket done"><small>${no}</small><b>已出餐</b></div><div class="cloche" onclick="bfLift()">${dishSVG(dk,320,true)}</div></section><button class="cta" onclick="bfLift()">掀開餐蓋</button>${moreHTML('cafe')}`;return}
+ const fresh=bfFresh;bfFresh=false;
+ pane.innerHTML=`${bfTalk(b.n)}<section class="bfplate bfstory ${fresh?'fresh':''}" id="bfstory"><div class="dish">${dishSVG(dk,320)}${fresh?`<div class="burst">${[...Array(12)].map((_,k)=>`<i style="--a:${k*30}deg"></i>`).join('')}</div>`:''}</div><small class="menu">今日特餐 No.${String(i+1).padStart(2,'0')}・${b.t}</small><h2 class="dishname">「${dn}」</h2><h3>${b.h}</h3>${b.b.split('\n').map(x=>`<p>${x}</p>`).join('')}</section>
+ <div class="bf-after"><section id="bcbox" class="bcb"></section><div class="bf-acts"><button id="stsave" onclick="bfShareImg(${i})">存成圖片</button><button id="bfkeep" onclick="run(()=>bfSaveNap(${i}))">收進紀錄</button><button onclick="bfBringOpen(${i})">帶給朋友</button></div>${moreHTML('cafe')}<section id="bclist" class="bcb-list"></section></div>`;
+ bcRender(i);bfKeepPaint();setTimeout(()=>bfPrepImg(i),fresh?3200:300)}
+function bfKeepPaint(){const b=$('bfkeep');if(!b)return;if(bfNap==='missing')return b.remove();const saved=Array.isArray(bfNap)&&bfNap.some(n=>n.idx===bfIndex(dayKey(Date.now())));b.disabled=saved;b.textContent=saved?'已收進紀錄':'收進紀錄'}
 let bfImg={i:null,blob:null,url:null};
 // ===== 早餐桌邊（匿名留言，標記是哪一份早餐）=====
-let bcData=null,bcMore=false,bcCur=0;
+let bcData=null,bcMore=false,bcCur=0,bcDraft='';
 async function bcLoad(){const r=await db.rpc('bc_list',{p:park.id});bcData=r.error?{err:missing(r.error)?'missing':'err',list:[]}:{p:park.id,list:r.data||[]}}
-async function bcRender(i){if(i!=null)bcCur=i;const el=$('bcbox');if(!el)return;if(!bcData||(bcData.p!==park.id&&!bcData.err)){el.innerHTML='';await bcLoad();if(!$('bcbox'))return}
- if(bcData.err==='missing'){$('bcbox').remove();return}
+async function bcRender(i){if(i!=null)bcCur=i;const el=$('bcbox');if(!el)return;if(!bcData||(bcData.p!==park.id&&!bcData.err)){await bcLoad();if(!$('bcbox'))return}
+ if(bcData.err==='missing'){$('bcbox').remove();$('bclist')?.remove();return}
  const L=bcData.list,show=bcMore?L:L.slice(0,20),[,myDish]=bfDish(bcCur);
- $('bcbox').innerHTML=`<h3>🍽️ 早餐桌邊</h3><p class="bcb-q">吃完這份早餐，你想到什麼？</p>
- <div class="bcb-form"><textarea id="bcin" maxlength="80" rows="2" placeholder="其實我最近也一直在等一件事" aria-label="留言" oninput="$('bcerr').textContent=''"></textarea><button onclick="run(bcPost)">留言</button></div>
- <p class="bcb-hint" id="bcerr">匿名的。留言會標上「${esc(myDish)}」，大家看得到你在聊哪一份。</p>
- ${L.length?`<div class="bcb-list">${show.map(c=>{const b=BREAKFAST[c.bf],[,dn]=bfDish(c.bf),same=c.bf===bcCur;return `<article class="bcm${same?' same':''}"><div class="bcm-tag"><b>${esc(dn)}</b>${same?'<span>跟你同一份</span>':''}</div>${b?`<p class="bcm-h">${esc(b.h)}</p>`:''}<p class="bcm-b">${esc(c.body)}</p><small>${chAgo(c.created_at)}${c.mine?`<button class="chx" onclick="run(()=>bcRemove('${c.id}'))">收回</button>`:c.can_remove?`<button class="chx" onclick="if(confirm('移除這則留言？'))run(()=>bcRemove('${c.id}'))">移除</button>`:''}</small></article>`}).join('')}</div>${L.length>show.length?`<p class="center"><button class="link" onclick="bcMore=true;bcRender()">看更早的 ${L.length-show.length} 則</button></p>`:''}`:'<p class="bcb-empty">還沒有人留言。說說你今天這一份吧。</p>'}`}
+ $('bcbox').innerHTML=`<label for="bcin">吃完這份早餐，你想到什麼？</label><textarea id="bcin" maxlength="80" rows="2" placeholder="其實我最近也一直在等一件事" oninput="bcDraft=this.value;$('bcerr').textContent=''">${esc(bcDraft)}</textarea><p class="hint err" id="bcerr"></p><button class="cta" onclick="run(bcPost)">留言</button><p class="hint">匿名的。留言會標上「${esc(myDish)}」，大家看得到你在聊哪一份。</p>`;
+ $('bclist').innerHTML=`<h2>早餐桌邊</h2>
+ ${L.length?`<div class="bcm-wrap">${show.map(c=>{const b=BREAKFAST[c.bf],[,dn]=bfDish(c.bf),same=c.bf===bcCur;return `<article class="bcm${same?' same':''}"><div class="bcm-tag"><b>${esc(dn)}</b>${same?'<span>跟你同一份</span>':''}</div>${b?`<p class="bcm-h">${esc(b.h)}</p>`:''}<p class="bcm-b">${esc(c.body)}</p><small>${chAgo(c.created_at)}${c.mine?`<button class="chx" onclick="run(()=>bcRemove('${c.id}'))">收回</button>`:c.can_remove?`<button class="chx" onclick="if(confirm('移除這則留言？'))run(()=>bcRemove('${c.id}'))">移除</button>`:''}</small></article>`}).join('')}</div>${L.length>show.length?`<p class="center"><button class="link" onclick="bcMore=true;bcRender()">看更早的 ${L.length-show.length} 則</button></p>`:''}`:'<p class="bcb-empty">還沒有人留言。說說你今天這一份吧。</p>'}`}
 async function bcPost(){const t=$('bcin'),v=(t?.value||'').trim();if(!v){$('bcerr').textContent='先寫一句再留言。';t?.focus();return}
  const r=await db.rpc('bc_post',{p:park.id,b:bcCur,txt:v});if(r.error){$('bcerr').textContent=/TOO_FAST/.test(r.error.message)?'留太快了，休息一下再留。':'沒留上去，再試一次。';return}
- await bcLoad();bcRender()}
+ bcDraft='';await bcLoad();bcRender()}
 async function bcRemove(id){check(await db.rpc('bc_remove',{nid:id}));await bcLoad();bcRender()}
 // ===== 充電布告欄（匿名）=====
 let chData=null,chMore=false;
@@ -1724,10 +1783,10 @@ async function chLoad(){const r=await db.rpc('ch_list',{p:park.id});chData=r.err
 async function chRender(){const el=$('chboard');if(!el)return;if(!chData||chData.p!==park.id&&!chData.err){el.innerHTML='<p class="hint center">布告欄載入中……</p>';await chLoad();if(!$('chboard'))return}
  if(chData.err==='missing'){el.innerHTML='';return}
  const L=chData.list,show=chMore?L:L.slice(0,24);
- $('chboard').innerHTML=`<div class="chb-head"><h3>🔌 充電布告欄</h3><p>最近做什麼，會讓你充到電？</p></div>
- <div class="chb-form"><input id="chin" maxlength="40" placeholder="在河堤騎腳踏車" aria-label="寫下讓你充到電的事" onkeydown="if(event.key==='Enter'&&!event.isComposing)run(chPost)" oninput="$('cherr').textContent=''"><button onclick="run(chPost)">貼上去</button></div>
+ $('chboard').innerHTML=`<h2>最近做什麼，會讓你充到電？</h2>
+ <div class="chb-form"><input id="chin" maxlength="40" placeholder="在河堤騎腳踏車" aria-label="寫下讓你充到電的事" onkeydown="if(event.key==='Enter'&&!event.isComposing)run(chPost)" oninput="$('cherr').textContent=''"><button class="cta" onclick="run(chPost)">貼上去</button></div>
  <p class="chb-hint" id="cherr">匿名的，大家都看不到是誰寫的。</p>
- ${(()=>{const seeds=L.length<12?CH_SEED.slice(0,Math.max(4,8-L.length)):[];return L.length||seeds.length?`<div class="chb-wall">${show.map((n,i)=>`<article class="chn" style="--c:${CH_C[i%CH_C.length]};--r:${((i*37)%7-3)*.7}deg"><p>${esc(n.body)}</p><small>${chAgo(n.created_at)}${n.mine?`<button class="chx" onclick="run(()=>chRemove('${n.id}'))">收回</button>`:n.can_remove?`<button class="chx" onclick="if(confirm('移除這張紙條？'))run(()=>chRemove('${n.id}'))">移除</button>`:''}</small></article>`).join('')}${seeds.map((t,k)=>{const i=show.length+k;return `<article class="chn seed" style="--c:${CH_C[i%CH_C.length]};--r:${((i*37)%7-3)*.7}deg"><p>${t}</p><small>🍳 店長貼的</small></article>`}).join('')}</div>${L.length>show.length?`<p class="center"><button class="link" onclick="chMore=true;chRender()">看更早的 ${L.length-show.length} 張</button></p>`:''}`:''})()}`}
+ ${(()=>{const seeds=L.length<12?CH_SEED.slice(0,Math.max(4,8-L.length)):[];return L.length||seeds.length?`<div class="chb-wall">${show.map((n,i)=>`<article class="chn" style="--c:${CH_C[i%CH_C.length]};--r:${((i*37)%7-3)*.7}deg"><p>${esc(n.body)}</p><small>${chAgo(n.created_at)}${n.mine?`<button class="chx" onclick="run(()=>chRemove('${n.id}'))">收回</button>`:n.can_remove?`<button class="chx" onclick="if(confirm('移除這張紙條？'))run(()=>chRemove('${n.id}'))">移除</button>`:''}</small></article>`).join('')}${seeds.map((t,k)=>{const i=show.length+k;return `<article class="chn seed" style="--c:${CH_C[i%CH_C.length]};--r:${((i*37)%7-3)*.7}deg"><p>${t}</p><small>店長貼的</small></article>`}).join('')}</div>${L.length>show.length?`<p class="center"><button class="link" onclick="chMore=true;chRender()">看更早的 ${L.length-show.length} 張</button></p>`:''}`:''})()}`}
 async function chPost(){const i=$('chin'),v=(i?.value||'').trim();if(!v){$('cherr').textContent='先寫一句再貼上去。';i?.focus();return}
  const r=await db.rpc('ch_post',{p:park.id,txt:v});if(r.error){$('cherr').textContent=/TOO_FAST/.test(r.error.message)?'貼太快了，休息一下再貼。':'沒貼上去，再試一次。';return}
  await chLoad();chRender()}
@@ -1750,20 +1809,21 @@ async function bfMakeImg(i){const b=BREAKFAST[i],[dk,dn]=bfDish(i),day=dayKey(Da
  x.fillStyle='#a98a66';x.font=`30px ${sans}`;x.fillText(`${day}・荒謬樂園的今日特餐`,W/2,H-130);
  return await new Promise(r=>c.toBlob(r,'image/png'))}
 async function bfPrepImg(i){if(bfImg.i===i&&bfImg.blob)return;bfImg={i,blob:null,url:null};try{const bl=await bfMakeImg(i);if(bfImg.i===i){bfImg.blob=bl;bfImg.url=URL.createObjectURL(bl)}}catch(e){console.warn(e)}}
-async function bfShareImg(i){const btnEl=$('stsave');if(!(bfImg.i===i&&bfImg.blob)){if(btnEl)btnEl.textContent='📸 準備圖片中……';await bfPrepImg(i)}
- if(btnEl)btnEl.textContent='📸 存成圖片，分享到限動';if(!bfImg.blob){status.textContent='圖片做不出來，請改用截圖。';return}
+async function bfShareImg(i){const btnEl=$('stsave');if(!(bfImg.i===i&&bfImg.blob)){if(btnEl)btnEl.textContent='準備中……';await bfPrepImg(i)}
+ if(btnEl)btnEl.textContent='存成圖片';if(!bfImg.blob){status.textContent='圖片做不出來，請改用截圖。';return}
  const name=`荒謬早餐店-${dayKey(Date.now())}.png`,f=new File([bfImg.blob],name,{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'荒謬早餐店的今日特餐'});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=bfImg.url;a.download=name;document.body.appendChild(a);a.click();a.remove();
  const t=document.querySelector('#cfpane .talk');if(t)t.outerHTML=talkHTML([['eg','圖片存好了。貼到限動的時候，記得幫我跟大家說早安。']])}
+function bfBringOpen(i){bfTo=null;sheetOpen('帶給朋友',bfBringHTML(i))}
 function bfBringHTML(i){const fr=Object.keys(cfP).filter(u=>u!==user.id);if(!fr.length)return '<div class="bring"><p class="hint">樂園裡還沒有其他居民可以帶早餐給他。先邀請朋友進來吧。</p></div>';
- return `<div class="bring"><p class="lbl">要帶給誰？</p><div>${fr.map(u=>`<button class="chip ${bfTo===u?'on':''}" onclick="bfTo='${u}';document.querySelectorAll('.bring .chip').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${avatarSVG(cfP[u]?.avatar,22)} ${esc(cfP[u]?.name)}</button>`).join('')}</div><p class="lbl">附贈留言（選填）</p><textarea id="bfnote" maxlength="200" placeholder="例：看到這句就想到你上次說的那件事。"></textarea><button class="soft ins" onclick="inspire('bfnote',BF_STARTERS)">🎲 給我一個開頭</button><p class="hint">他會收到一個紙袋：「${esc(cfP[user.id]?.name||'你')} 覺得今天的這份早餐很適合你。」不需要回覆，也不會被計算。</p><p>${cta('🛍️ 裝進紙袋送出',`await bfSend(${i})`)}</p></div>`}
+ return `<div class="bring"><p class="lbl">要帶給誰？</p><div>${fr.map(u=>`<button class="chip ${bfTo===u?'on':''}" onclick="bfTo='${u}';document.querySelectorAll('.bring .chip').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${avatarSVG(cfP[u]?.avatar,22)} ${esc(cfP[u]?.name)}</button>`).join('')}</div><p class="lbl">附贈留言（選填）</p><textarea id="bfnote" maxlength="200" placeholder="例：看到這句就想到你上次說的那件事。"></textarea><button class="soft ins" onclick="inspire('bfnote',BF_STARTERS)">🎲 給我一個開頭</button><p class="hint">他會收到一個紙袋：「${esc(cfP[user.id]?.name||'你')} 覺得今天的這份早餐很適合你。」不需要回覆，也不會被計算。</p>${cta('送出早餐',`await bfSend(${i})`)}</div>`}
 async function bfSend(i){if(!bfTo)throw new Error('先選一位要帶早餐給他的朋友。');const to=cfP[bfTo]?.name;
- check(await db.from('takeouts').insert({park_id:park.id,to_user:bfTo,card:'bf',bf:i,custom:null,story:val('bfnote').trim()||null}));bfBring=false;bfTo=null;cfBreakfast();
+ check(await db.from('takeouts').insert({park_id:park.id,to_user:bfTo,card:'bf',bf:i,custom:null,story:val('bfnote').trim()||null}));bfTo=null;sheetClose();cfBreakfast();scrollTo(0,0);
  const t=document.querySelector('#cfpane .talk');if(t)t.outerHTML=talkHTML([['eg',`紙袋放到 ${to} 的外帶窗口了。早餐是我做的，但想到他的人是你。`]])}
 async function bfSaveNap(i,fromBag){const r=await db.from('napkins').insert({idx:i});if(r.error&&r.error.code!=='23505')throw r.error;await bfLoadNaps();
- if(fromBag){status.textContent='';const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['eg','餐巾紙收好了。回到「今日特餐」最下面就找得到。']]);return}
- cfBreakfast();const t=document.querySelector('#cfpane .talk');if(t)t.outerHTML=talkHTML([['eg','收好了。餐巾紙不會過期，哪天想起來再拿出來看。']])}
+ if(fromBag){status.textContent='';const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['eg','餐巾紙收好了。在「我的早餐紀錄」裡找得到。']]);return}
+ bfKeepPaint();const t=document.querySelector('#cfpane .talk');if(t)t.outerHTML=talkHTML([['eg','收好了。餐巾紙不會過期，哪天想起來再拿出來看。']])}
 function bfNapList(){const el=$('bfnaps');if(!el)return;if(bfNap==='missing'){el.innerHTML='<p class="hint">餐巾紙架還在裝修（需要執行 sql/2026-12-03-breakfast-club.sql）。</p>';return}
  const n=Array.isArray(bfNap)?bfNap:[];if($('napn'))$('napn').textContent=n.length?`（${n.length}）`:'';
  el.innerHTML=n.length?`<div class="napkins">${n.map(x=>{const b=BREAKFAST[x.idx];if(!b)return '';const [dk,dn]=bfDish(x.idx);return `<div class="napkin">${dishSVG(dk,70)}<small>${new Date(x.created_at).toLocaleDateString()}・${b.t}</small><b>「${dn}」</b><p>${b.h}</p><button class="link" onclick="run(async()=>{check(await db.from('napkins').delete().eq('user_id',user.id).eq('idx',${x.idx}));await bfLoadNaps();bfNapList()})">丟掉這張</button></div>`}).join('')}</div>`:'<p class="hint">還沒有收藏任何餐巾紙。哪天某句話剛好說中你，就把它收起來。</p>'}
@@ -1776,7 +1836,7 @@ const tkText=x=>x.card==='bf'?`一份早餐「${bfDish(x.bf)[1]}」`:'你可能�
 function tkBag(x,P){const from=`${avatarSVG(P[x.from_user]?.avatar,24)} <b>${esc(P[x.from_user]?.name||'某位居民')}</b>`;
  if(!x.received&&!tkOpen.has(x.id))return `<article class="takeout bag new closed">${BAG}<p>${from} 幫你帶了一份早餐。</p><p class="hint">紙袋還溫溫的。想吃的時候再打開。</p><button onclick="tkOpen.add('${x.id}');cfTakeout()">打開紙袋</button></article>`;
  const b=BREAKFAST[x.bf]||BREAKFAST[0],[dk,dn]=bfDish(x.bf);
- return `<article class="bagcard ${x.received?'':'new'}"><div class="bagtop">有人幫你帶了早餐。</div><p class="bagfrom">${from} 覺得今天的這份早餐很適合你。</p><div class="bagdish">${dishSVG(dk,150)}<div><small>${b.t}</small><h3>「${dn}」</h3></div></div><h2>${b.h}</h2>${b.b.split('\n').map(t=>`<p>${t}</p>`).join('')}${x.story?`<div class="note"><small>附贈留言</small><p>${esc(x.story)}</p></div>`:''}<p>${x.received?'<span class="hint">✓ 你已經收下了</span>':btn('🤲 收下這份早餐',`check(await db.from('takeouts').update({received:true}).eq('id','${x.id}'));await openFac('cafe');const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['eg','不用回禮。有人吃早餐的時候想到你，這件事本身就是早餐的一部分。']])`)}${btn('🧻 收藏這張餐巾紙',`await bfSaveNap(${x.bf},true)`)}</p><small class="hint">${new Date(x.created_at).toLocaleDateString()}</small></article>`}
+ return `<article class="bagcard ${x.received?'':'new'}"><div class="bagtop">有人幫你帶了早餐。</div><p class="bagfrom">${from} 覺得今天的這份早餐很適合你。</p><div class="bagdish">${dishSVG(dk,150)}<div><small>${b.t}</small><h3>「${dn}」</h3></div></div><h2>${b.h}</h2>${b.b.split('\n').map(t=>`<p>${t}</p>`).join('')}${x.story?`<div class="note"><small>附贈留言</small><p>${esc(x.story)}</p></div>`:''}<p>${x.received?'<span class="hint">✓ 你已經收下了</span>':btn('收下早餐',`check(await db.from('takeouts').update({received:true}).eq('id','${x.id}'));await openFac('cafe');const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['eg','不用回禮。有人吃早餐的時候想到你，這件事本身就是早餐的一部分。']])`)}${btn('收進紀錄',`await bfSaveNap(${x.bf},true)`)}</p><small class="hint">${new Date(x.created_at).toLocaleDateString()}</small></article>`}
 let tkTo=null,tkCard=null,tkOpen=new Set(),tkCache={},tkRows={};
 async function tkMakeImg(x,from){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
  const serif="'Noto Serif TC','Songti TC','PMingLiU','Source Han Serif TC',serif",sans="'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif";
@@ -1798,7 +1858,7 @@ async function tkMakeImg(x,from){const W=1080,H=1920,c=document.createElement('c
  g.fillStyle='#40382e';g.font=`800 50px ${sans}`;g.fillText(`來自 ${from.name}`,W/2,fy+20);
  g.fillStyle='#a98a66';g.font=`30px ${sans}`;g.fillText(`${new Date(x.created_at).toLocaleDateString()}・荒謬樂園`,W/2,H-110);
  return await new Promise(r=>c.toBlob(r,'image/png'))}
-async function tkShareImg(id,el){const x=tkRows[id];if(!x)return;if(!tkCache[id]){if(el)el.textContent='📸 準備圖片中……';try{tkCache[id]=await tkMakeImg(x,{name:cfP[x.from_user]?.name||'某位居民',avatar:cfP[x.from_user]?.avatar})}catch(e){console.warn(e)}if(el)el.textContent='📸 存成圖片，分享到限動'}
+async function tkShareImg(id,el){const x=tkRows[id];if(!x)return;if(!tkCache[id]){if(el)el.textContent='準備中……';try{tkCache[id]=await tkMakeImg(x,{name:cfP[x.from_user]?.name||'某位居民',avatar:cfP[x.from_user]?.avatar})}catch(e){console.warn(e)}if(el)el.textContent='存成圖片'}
  const bl=tkCache[id];if(!bl){status.textContent='圖片做不出來，請改用截圖。';return}const name=`外帶早餐-${(cfP[x.from_user]?.name||'朋友')}.png`,f=new File([bl],name,{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'有人幫你帶了早餐'});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove()}
@@ -1806,20 +1866,18 @@ async function cfTakeout(){const r=await db.from('takeouts').select('*').eq('par
  if(r.error){$('cfpane').innerHTML=missing(r.error)?NEED_SQL7:'';if(!missing(r.error))throw r.error;return}
  r.data.forEach(x=>{tkRows[x.id]=x});setTimeout(()=>r.data.filter(x=>x.to_user===user.id&&x.card!=='bf'&&(x.received||tkOpen.has(x.id))&&!tkCache[x.id]).forEach(x=>tkMakeImg(x,{name:cfP[x.from_user]?.name||'某位居民',avatar:cfP[x.from_user]?.avatar}).then(b=>{tkCache[x.id]=b}).catch(()=>{})),400);
  const P=cfP,inbox=r.data.filter(x=>x.to_user===user.id),sent=r.data.filter(x=>x.from_user===user.id),fr=Object.keys(P).filter(u=>u!==user.id);
- $('cfpane').innerHTML=`${talkHTML([['eg','我只是個煎蛋的。我不認識你們完整的人生，只能給一點看世界的角度。但朋友不一樣，他們真的看見過你。'],['eg','最近有沒有在誰身上，看見一個他自己可能沒發現的地方？']])}
- ${inbox.length?`<section><h3>🥡 有人留給你的外帶早餐</h3>${inbox.map(x=>x.card==='bf'?tkBag(x,P):!x.received&&!tkOpen.has(x.id)?`<article class="takeout new closed"><div class="tkbox">🥡</div><p>${avatarSVG(P[x.from_user]?.avatar,22)} <b>${esc(P[x.from_user]?.name||'某位居民')}</b> 留了一份外帶早餐給你。</p><p class="hint">裡面寫著他在你身上看見的東西。想看的時候再打開。</p><button onclick="tkOpen.add('${x.id}');cfTakeout()">打開外帶盒</button></article>`:`<div class="tkwrap"><article class="tkstory ${x.received?'':'new'}"><small class="tk-k">荒謬早餐店・外帶</small><div class="tk-lead">有人幫你帶了早餐</div><div class="tk-bag"><div class="tk-note">${esc(tkText(x))}${x.story?`<small>「${esc(x.story)}」</small>`:''}</div></div><div class="tk-from">${avatarSVG(P[x.from_user]?.avatar,40)}<span>來自 <b>${esc(P[x.from_user]?.name||'某位居民')}</b></span></div><small class="tk-date">${new Date(x.created_at).toLocaleDateString()}・荒謬樂園</small></article>
- <div class="tk-actbar"><button class="big st-save" onclick="tkShareImg('${x.id}',this)">📸 存成圖片，分享到限動</button><p>${x.received?'<span class="hint">✓ 你已經收下了</span>':btn('🥡 收下了',`check(await db.from('takeouts').update({received:true}).eq('id','${x.id}'));await openFac('cafe');const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['eg','你看，這是別人眼中的你。我只能給觀點，但他是真的看見過。']])`)}</p></div></div>`).join('')}</section>`:''}
- <section class="tk-make"><h3>替朋友準備一份外帶早餐</h3><p class="hint">挑一個你曾經在他身上觀察到、但他可能沒察覺的特質。只有你們兩個看得到，而且他會知道是你送的。</p>
+ $('cfpane').innerHTML=`${talkHTML([['eg','最近有沒有在誰身上，看見一個他自己可能沒發現的地方？']])}
+ ${inbox.length?`<section><h2>有人留給你的</h2>${inbox.map(x=>x.card==='bf'?tkBag(x,P):!x.received&&!tkOpen.has(x.id)?`<article class="takeout new closed"><div class="tkbox">🥡</div><p>${avatarSVG(P[x.from_user]?.avatar,22)} <b>${esc(P[x.from_user]?.name||'某位居民')}</b> 留了一份外帶早餐給你。</p><p class="hint">裡面寫著他在你身上看見的東西。想看的時候再打開。</p><button onclick="tkOpen.add('${x.id}');cfTakeout()">打開外帶盒</button></article>`:`<div class="tkwrap"><article class="tkstory ${x.received?'':'new'}"><small class="tk-k">荒謬早餐店・外帶</small><div class="tk-lead">有人幫你帶了早餐</div><div class="tk-bag"><div class="tk-note">${esc(tkText(x))}${x.story?`<small>「${esc(x.story)}」</small>`:''}</div></div><div class="tk-from">${avatarSVG(P[x.from_user]?.avatar,40)}<span>來自 <b>${esc(P[x.from_user]?.name||'某位居民')}</b></span></div><small class="tk-date">${new Date(x.created_at).toLocaleDateString()}・荒謬樂園</small></article>
+ <div class="tk-actbar"><button class="st-save" onclick="tkShareImg('${x.id}',this)">存成圖片</button><p>${x.received?'<span class="hint">✓ 你已經收下了</span>':btn('收下早餐',`check(await db.from('takeouts').update({received:true}).eq('id','${x.id}'));await openFac('cafe');const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['eg','你看，這是別人眼中的你。我只能給觀點，但他是真的看見過。']])`)}</p></div></div>`).join('')}</section>`:''}
+ <section class="tk-make"><h2>替朋友準備一份</h2><p class="hint">挑一個你曾經在他身上觀察到、但他可能沒察覺的特質。只有你們兩個看得到，而且他會知道是你送的。</p>
  ${fr.length?`<p class="lbl">送給誰？</p><div>${fr.map(u=>`<button class="chip ${tkTo===u?'on':''}" onclick="tkTo='${u}';cfTakeout()">${avatarSVG(P[u]?.avatar,22)} ${esc(P[u]?.name)}</button>`).join('')}</div>
  <p class="lbl">你可能沒發現……</p><div class="tkcards">${Object.entries(TK).map(([k,t])=>`<button class="${tkCard===k?'on':''}" onclick="tkCard='${k}';document.querySelectorAll('.tkcards button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${t}</button>`).join('')}<div class="tkcustom ${tkCard==='custom'?'on':''}">✍️ 我自己寫：<input id="tkc" maxlength="80" placeholder="你其實……" oninput="tkCard=this.value.trim()?'custom':null;document.querySelectorAll('.tkcards button').forEach(b=>b.classList.remove('on'));this.parentNode.classList.toggle('on',!!this.value.trim())"></div></div>
  <p class="lbl">補充一個真實的生活片段（選填）</p><textarea id="tks" maxlength="200" placeholder="例：上次大家吵起來的時候，是你先問了一句「你們是不是都累了」，氣氛就變了。"></textarea><button class="soft ins" onclick="inspire('tks',TK_STARTERS)">🎲 給我一個開頭</button>
- <p>${cta('🥡 打包送出','await tkSend()')}</p>`:'<p class="hint">樂園裡還沒有其他居民。</p>'}</section>
- ${sent.length?`<section><h3>你送出的外帶早餐</h3>${sent.map(x=>`<p>→ <b>${esc(P[x.to_user]?.name||'某位居民')}</b>：${esc(cut(tkText(x),40))}　<small class="hint">${x.received?'✓ 對方收下了':'對方還沒打開'}</small></p>`).join('')}</section>`:''}`}
+ <p>${cta('打包送出','await tkSend()')}</p>`:'<p class="hint">樂園裡還沒有其他居民。</p>'}</section>
+ ${sent.length?`<section><h2>你送出的</h2>${sent.map(x=>`<p>→ <b>${esc(P[x.to_user]?.name||'某位居民')}</b>：${esc(cut(tkText(x),40))}　<small class="hint">${x.received?'✓ 對方收下了':'對方還沒打開'}</small></p>`).join('')}</section>`:''}`}
 async function tkSend(){if(!tkTo)throw new Error('先選一位朋友。');if(!tkCard)throw new Error('先選一張卡，或自己寫一句。');const row={park_id:park.id,to_user:tkTo,card:tkCard,custom:null,story:val('tks').trim()||null};
  if(tkCard==='custom'){row.custom=val('tkc').trim().replace(/^你可能沒發現[，,]?/,'');if(!row.custom)throw new Error('寫下你想讓他知道的那一句。')}
  check(await db.from('takeouts').insert(row));growFirst('lamp');const to=cfP[tkTo]?.name;tkTo=null;tkCard=null;await openFac('cafe');const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['eg',`打包好了，已經送到 ${to} 那裡。這份早餐不是我做的，是你做的。`],['b','這是全樂園最好吃的外帶！！']])}
-async function takeoutBanner(){const n=(await safe(db.from('takeouts').select('id').eq('park_id',park.id).eq('to_user',user.id).eq('received',false)))||[];if(!n.length)return '';
- return `<section class="invite">🥡 有人留了 ${n.length} 份外帶早餐給你。<br><button onclick="cfTab='takeout';go('cafe')">去早餐店看看</button></section>`}
 run(async () => {
     const projectUrl = new window.URL(SUPABASE_PROJECT_URL.trim()).origin;
     db = window.supabase.createClient(projectUrl, KEY);
@@ -1887,24 +1945,24 @@ function landScene(L){const t=(x,y,c='g')=>treeSVG(x,y,c,.6);
 function landsHTML(){const c={};GKIND.forEach(k=>c[k]=0);GROW.forEach(g=>c[g.kind]!==undefined&&c[g.kind]++);
  return `<section class="sidecard lands"><h3>🍃 樂園的樣子</h3><div class="glv">${GKIND.map(k=>{const n=c[k],t=gTier(n),nx=GTIER[t+1];return `<div class="glv-i ${n?'':'zero'}"><span class="glv-e">${GK[k][0]}</span><span><b>${n?GTNAME[k][t]:GK[k][1]}</b> <small>${n}</small><br><small class="hint">${nx?`再 ${nx-n} ${GTWHAT[k]} → ${GTNAME[k][t+1]}`:'已經是最美的樣子了'}</small></span></div>`}).join('')}</div></section>`}
 function landTip(id){const L=LANDS.find(x=>x.id===id),it=GROW.filter(g=>L.k.includes(g.kind));const P=[...new Set(it.map(g=>g.name||'某位居民'))];status.textContent=it.length>=L.need?`${L.n}：由 ${P.join('、')} 一起打造，目前有 ${it.length} 樣東西。`:`${L.n}還在長大，再 ${L.need-it.length} 次分享就會完成。`}
-function welcomeCard(people,sky){const today=GROW.filter(g=>Date.now()-new Date(g.at).getTime()<864e5).length;
- return `<section class="wcard"><div class="wc-top"><div class="wc-ghost">${ghostSVG(64)}</div><div><h2>歡迎回到 ${esc(park.name)} ${sky==='night'?'🌙':sky==='dusk'?'🌇':sky==='dawn'?'🌅':'☀️'}</h2><p>${today?`今天樂園又多了 ${today} 樣沒什麼用、但很好看的東西。`:'今天的樂園很安靜。許願池管理員（已故）表示這樣也很好。'}</p></div></div><button class="wc-people" onclick="run(peopleOpen)" aria-label="看樂園居民名冊">${people.slice(0,8).map(p=>`<span title="${esc(p.profiles?.name)}">${avatarSVG(p.profiles?.avatar,30)}</span>`).join('')}<small>${people.length} 位居民・看名冊 ›</small></button></section>`}
-let peopleCache=null;
+// ===== 樂園近況：名冊、成長、足跡、通知，都收在地圖下面的一個入口 =====
+let mapNews={people:[],friends:[]};
+function newsOpen(){const nw=growNews().length;sheetMenu('樂園近況',[['居民名冊','run(peopleOpen)'],['樂園成長','growSheet()',nw],['朋友的足跡','footSheet()'],['通知設定','pushSheet()'],...(RACE_MAINT&&amAdmin?[['賽車場（維修中）',"sheetClose();go('race')"]]:[])])}
+const newsPanel=(t,html)=>sheetOpen(t,html,'newsOpen()');
+function growSheet(){const nw=growNews();newsPanel('樂園成長',`${nw.map(g=>`<p class="new1">${esc(g.name||'有位居民')} 種下了${GK[g.kind][4]} ${GK[g.kind][3]}</p>`).join('')}${growLine()}${landsHTML()}`);growAck();document.querySelector('.mapside .dot')?.remove()}
+function footSheet(){newsPanel('朋友的足跡',footprints(mapNews.friends,mapNews.people)||'<p class="hint">這幾天還沒有人留下足跡。</p>')}
+function pushSheet(){newsPanel('通知設定','<div id="pushcard"></div>');run(()=>pushCard())}
 async function peopleOpen(){const [m,o]=await Promise.all([db.from('members').select('user_id,profiles(name,avatar)').eq('park_id',park.id).then(check),db.from('parks').select('owner').eq('id',park.id).maybeSingle()]);const owner=o.data?.owner;
  const cnt={};GROW.forEach(g=>{cnt[g.user_id]=(cnt[g.user_id]||0)+1});
  const L=m.slice().sort((a,b)=>(b.user_id===owner)-(a.user_id===owner)||(b.user_id===user.id)-(a.user_id===user.id)||(a.profiles?.name||'').localeCompare(b.profiles?.name||'','zh-Hant'));
  const desc=a=>{const v=normAv(a);return `${AV.species[v.species]||''}${v.color?'・'+v.color:''}`};
- const el=document.createElement('div');el.id='pplbox';el.className='pplbox';el.setAttribute('role','dialog');el.setAttribute('aria-label','樂園居民名冊');
- el.innerHTML=`<div class="pplsheet"><div class="pplhead"><h3>📖 ${esc(park.name)}的居民名冊</h3><button class="link" onclick="peopleClose()" aria-label="關閉">✕</button></div><p class="hint">${L.length} 位居民</p><div class="pplgrid">${L.map(x=>{const n=cnt[x.user_id]||0;return `<div class="pplc${x.user_id===user.id?' me':''}">${avatarSVG(x.profiles?.avatar,72)}<b>${esc(x.profiles?.name||'無名居民')}</b><small>${x.user_id===owner?'<span class="ppltag">園長</span>':''}${x.user_id===user.id?'<span class="ppltag me">你</span>':''}</small><small>${esc(desc(x.profiles?.avatar))}</small><small class="hint">${n?`在樂園種下 ${n} 樣東西`:'還在慢慢逛'}</small></div>`}).join('')}</div></div>`;
- el.onclick=e=>{if(e.target===el)peopleClose()};document.body.appendChild(el);document.addEventListener('keydown',peopleEsc)}
-function peopleEsc(e){if(e.key==='Escape')peopleClose()}
-function peopleClose(){$('pplbox')?.remove();document.removeEventListener('keydown',peopleEsc)}
+ newsPanel('居民名冊',`<p class="hint">${L.length} 位居民</p><div class="pplgrid">${L.map(x=>{const n=cnt[x.user_id]||0;return `<div class="pplc${x.user_id===user.id?' me':''}">${avatarSVG(x.profiles?.avatar,72)}<b>${esc(x.profiles?.name||'無名居民')}</b>${x.user_id===owner||x.user_id===user.id?`<small>${x.user_id===owner?'<span class="ppltag">園長</span>':''}${x.user_id===user.id?'<span class="ppltag me">你</span>':''}</small>`:''}<small>${esc(desc(x.profiles?.avatar))}</small><small class="hint">${n?`在樂園種下 ${n} 樣東西`:'還在慢慢逛'}</small></div>`}).join('')}</div>`)}
 function footprints(friends,people){const P={};(people||[]).forEach(p=>P[p.user_id]=p.profiles);
  const verb={tree:'分享了一顆扭蛋，種下一棵樹',flower:'收了一顆私人扭蛋，開了一叢花',cloud:'存了一個白日夢，天上多一朵雲',lamp:'幫朋友帶了早餐，點亮一盞路燈',lantern:'替朋友留了宵夜，掛上一盞燈籠',balloon:'實現了一個白日夢，放了一顆熱氣球'};
  const ev0=GROW.filter(g=>g.user_id!==user.id);const ev=ev0.slice(-5).reverse().map(g=>({at:g.at,av:P[g.user_id]?.avatar,name:g.name||'某位居民',t:g.first?`種下了${GK[g.kind][4]} ${GK[g.kind][3]}`:verb[g.kind],k:'map'}));
  const vi=(friends||[]).slice(0,4).map(f=>({at:f.at,av:f.avatar,name:f.name,t:`去了${FAC[f.fac]?.name||'樂園'}`,k:f.fac}));
  const all=[...ev,...vi].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,6);if(!all.length)return '';
- return `<section class="feed fp"><h3>👣 朋友的足跡</h3>${all.map(e=>`<button class="feeditem" onclick="${e.k==='map'?'':`go('${e.k}')`}">${avatarSVG(e.av,30)}<span><b>${esc(e.name)}</b> ${esc(e.t)}<small>${relT(e.at)}</small></span></button>`).join('')}</section>`}
+ return `<section class="feed fp">${all.map(e=>`<button class="feeditem" ${e.k==='map'?'disabled':`onclick="sheetClose();go('${e.k}')"`}>${avatarSVG(e.av,30)}<span><b>${esc(e.name)}</b> ${esc(e.t)}<small>${relT(e.at)}</small></span></button>`).join('')}</section>`}
 function bldScale(y){return innerWidth<640?1:Math.round((0.84+Math.max(0,Math.min(1,(y-190)/620))*0.24)*100)/100}
 function fgLeaves(W,H,sky){const c=sky==='night'?['#2c4637','#365443']:['#5d8a54','#6f9e64'],clump=(x,y,f)=>`<g transform="translate(${x} ${y}) scale(${f} 1)" stroke="#40382e" stroke-width="3" stroke-linejoin="round"><path d="M0 40C-10 0 10 -40 60 -60C50 -20 40 10 0 40z" fill="${c[0]}"/><path d="M-10 40C-40 0 -30 -50 10 -80C20 -40 20 0 -10 40z" fill="${c[1]}"/><path d="M20 40C30 0 70 -10 110 -10C90 20 60 40 20 40z" fill="${c[1]}"/><path d="M12 30Q30 -20 54 -52M-4 30Q-14 -20 6 -70" fill="none" stroke-width="2" opacity=".35"/></g>`;return `<g pointer-events="none">${clump(-10,H-24,1.1)}${clump(W+10,H-24,-1.1)}</g>`}
 // ===== 手繪向量地圖（照小昀的參考圖，2026-12-10） =====
@@ -1937,18 +1995,18 @@ const FLD={W:1069,H:1090,P:0,PZ:[532,680],field:[44,148],skyH:112,
  roads:'',segs:[[230,400],[800,400],[255,645],[815,645],[290,880],[775,860],[532,820]].map(e=>[[532,680],e]),
  trees:FL_TREES,bush:FL_BUSH,flow:FL_FLOW,pond:[245,722],benches:[[400,738,0],[668,738,1]],rip:[612,742],lamps:[[352,560],[712,550],[333,676],[727,676]],cliff:[715,1000],palm:[312,885],
  clouds:[[118,44,1.05],[168,80,.9],[256,80,.9],[736,88,.85],[822,90,.85],[918,90,.85]],bulbs:[350,720,110],moon:[958,34],
- stars:[[50,70],[88,30],[200,24],[268,48],[420,34],[560,30],[660,60],[760,26],[850,70],[1010,40],[900,30],[330,20],[700,30]],place:{},fs:22,vfs:15,
+ stars:[[50,70],[88,30],[200,24],[268,48],[420,34],[560,30],[660,60],[760,26],[850,70],[1010,40],[900,30],[330,20],[700,30]],place:{},fs:22,bfs:19,first:{x:668,y:498,tx:786,ty:510},
  grow:{sky:'scale(1.069 1)',ground:'translate(44 148) scale(.98 1.01)'}};
-const FLM={W:600,H:1780,P:1,PZ:[300,960],field:[22,140],skyH:112,
- roads:'',segs:[[[300,220],[300,1660]],[[300,300],[150,300]],[[300,300],[450,300]],[[300,565],[150,565]],[[300,565],[450,565]],[[300,1215],[150,1215]],[[300,1215],[450,1215]],[[300,1500],[160,1500]],[[300,1500],[445,1500]]],
- trees:[[52,232,'g',.9],[548,226,'p',.9],[44,432,'g',.85],[556,440,'g',.85],[40,700,'p',.95],[560,700,'g',.9],[44,790,'g',.8],[556,800,'p',.85],[48,1060,'g',.85],[556,1066,'g',.9],[40,1330,'p',.9],[562,1340,'g',.85],[52,1700,'g',.8],[548,1700,'p',.8],[40,1600,'g',.8],[562,1610,'p',.8],[214,694,'g',.7],[388,690,'g',.7]],
- bush:[[70,330,.7],[530,345,.7],[560,600,.7],[60,615,.7],[60,880,.7],[545,1110,.7],[300,1700,.7],[150,1690,.7],[460,1695,.7]],
- flow:[[200,430],[400,430],[120,440],[480,445],[240,660],[360,660],[110,1050],[480,1290],[230,1300],[380,1290],[110,1680],[500,1690],[420,1360],[540,960],[60,960]],
- pond:[110,1370],benches:[[168,1016,0],[432,1016,1]],rip:[376,1070],lamps:[[118,905],[482,905],[100,1050],[500,1050]],cliff:[300,1720],palm:[266,1225],
+const FLM={W:600,H:1650,P:1,PZ:[300,822],field:[22,140],skyH:112,
+ roads:'',segs:[[[300,220],[300,1530]],[[300,300],[150,300]],[[300,300],[450,300]],[[300,565],[150,565]],[[300,565],[450,565]],[[300,1085],[150,1085]],[[300,1085],[450,1085]],[[300,1380],[160,1380]],[[300,1380],[445,1380]]],
+ trees:[[52,232,'g',.9],[548,226,'p',.9],[44,440,'g',.85],[556,448,'g',.85],[40,752,'p',.9],[560,752,'g',.9],[46,960,'g',.85],[556,966,'g',.85],[40,1245,'p',.85],[562,1250,'g',.85],[52,1590,'g',.8],[548,1590,'p',.8]],
+ bush:[[70,330,.7],[530,345,.7],[560,600,.7],[60,615,.7],[60,840,.7],[545,850,.7],[300,1575,.7],[150,1570,.7],[460,1575,.7]],
+ flow:[[200,450],[400,450],[230,715],[375,715],[110,930],[495,930],[225,1250],[375,1250],[110,1570],[500,1575],[540,810],[60,790]],
+ pond:[112,1245],benches:[[168,878,0],[432,878,1]],rip:[376,935],lamps:[[118,767],[482,767],[100,905],[500,905]],cliff:[300,1622],palm:[262,1095],
  clouds:[[70,44,.8],[150,82,.7],[230,40,.7],[420,86,.7],[500,40,.75]],bulbs:[150,450,108],moon:[520,30],
- stars:[[30,70],[110,26],[190,60],[290,24],[360,58],[440,30],[560,80],[250,90]],fs:24,vfs:15,
- place:{factory:[155,300,.95],daydream:[445,290,1],gacha:[150,560,.88],observe:[452,560,.95],race:[300,770,.95],rest:[150,1210,.9],cafe:[450,1210,.9],night:[158,1500,.88],office:[445,1500,.88]},
- grow:{sky:'scale(1 .75)',ground:'translate(24 140) scale(.92 .9)'}};
+ stars:[[30,70],[110,26],[190,60],[290,24],[360,58],[440,30],[560,80],[250,90]],fs:25,bfs:22,first:{x:430,y:940,tx:470,ty:978},
+ place:{factory:[155,300,.95],daydream:[445,290,1],gacha:[150,560,.88],observe:[452,560,.95],rest:[150,1080,.9],cafe:[450,1080,.9],night:[158,1375,.88],office:[445,1375,.88]},
+ grow:{sky:'scale(1 .75)',ground:'translate(24 140) scale(.92 .83)'}};
 function flRoads(L,n){const C=ftPal(n),[px,py]=L.PZ,sc=L.P?.82:1,inP=(x,y)=>((x-px)/(206*sc))**2+((y-py)/(130*sc))**2<1,w=L.P?40:50,step=L.P?40:46;let base='',joints='';
  L.segs.forEach(([[x1,y1],[x2,y2]],si)=>{base+=`M${x1} ${y1}L${x2} ${y2}`;const len=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/len,uy=(y2-y1)/len,nx=-uy*w/2,ny=ux*w/2;
   for(let d=step*.6;d<len-step*.3;d+=step){const cx=x1+ux*d,cy=y1+uy*d;if(inP(cx,cy))continue;if(L.P&&si>0&&Math.abs(cx-300)<w*.8)continue;joints+=`M${f1(cx+nx*.92)} ${f1(cy+ny*.92)}L${f1(cx-nx*.92)} ${f1(cy-ny*.92)}`}
@@ -2000,7 +2058,16 @@ function flPlaza(PZ,T,s){const [x,y]=PZ,n=skyNow()==='night',C=ftPal(n),E=(rx,ry
  const stream=`${splash}${arcsB}${base}${jet}${mist}${arcsF}${drops}`;
  const ghost=`<g class="asign"><title>許願池管理員（已故）。KPI 為零，心情很好。</title><ellipse cx="${x}" cy="${st+6}" rx="20" ry="4" fill="${C.shadow}" opacity=".15"/><g class="ftbob">${ftGhost(x,st-14,1.22)}</g></g>`;
  return `<g class="ftn" transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})">${plaza}${bed}${flowersBack}<ellipse cx="${x+4}" cy="${y+H+8}" rx="${R[0]+8}" ry="${R[1]-14}" fill="${C.shadow}" opacity="${n?.28:.14}"/>${side}${top}${water}${ripples}${stream}${ghost}${flowersFront}</g>`}
-function mapFlatSVG(resting=[],st={},friends=[]){const L=innerWidth<640?FLM:FLD,sky=skyNow(),n=sky==='night',T=flPal(sky),{W,H,PZ}=L,[fx0,fy0]=L.field;
+// 每棟建築名字下面的一行白話
+const BLURB={cafe:'領今天的一句話',daydream:'抽一個白日夢',gacha:'抽朋友的喜好',observe:'猜猜朋友怎麼想',rest:'下棋、玩牌、發呆',night:'聊聊今晚話題',office:'審一件荒謬案件',factory:'丟一個怪點子'};
+// 賽車場維修時不放在地圖上（管理員從「樂園近況」進去）
+const onMap=k=>!!FAC[k]&&!(k==='race'&&RACE_MAINT);
+// 第一次進來：還沒去過早餐店之前，地圖上只有早餐店亮著
+const CAFE1=()=>'ap-cafe1-'+user.id;
+function mapFirst(){try{return !localStorage.getItem(CAFE1())&&!questGet().bf&&!localStorage.getItem('ap-bfcnt-'+user.id)&&lastVisit('cafe')==='1970-01-01'}catch(e){return false}}
+function firstSVG(L){const {x,y,tx,ty}=L.first,b=FLB.cafe.box,pl=L.place.cafe,k=pl?pl[2]:1,cx=pl?pl[0]:b[0]+b[2]/2,cy=(pl?pl[1]:b[1]+b[3]/2)+26;
+ return `<mask id="fstm" maskUnits="userSpaceOnUse" x="0" y="0" width="${L.W}" height="${L.H}"><rect width="${L.W}" height="${L.H}" fill="#fff"/><ellipse cx="${cx}" cy="${cy}" rx="${135*k}" ry="${142*k}" fill="#000"/></mask><g class="first" pointer-events="none"><rect width="${L.W}" height="${L.H}" rx="34" fill="#2b2a26" opacity=".5" mask="url(#fstm)"/><ellipse class="first-ring" cx="${cx}" cy="${cy}" rx="${135*k}" ry="${142*k}" fill="none" stroke="#ffd96b" stroke-width="7"/><path d="M${tx-26} ${y+18}L${tx} ${ty}L${tx+(L.P?10:-26)} ${y-(L.P?-18:12)}z" fill="#fffaf0" stroke="#3a3530" stroke-width="3" stroke-linejoin="round"/><rect x="${x-112}" y="${y-30}" width="224" height="60" rx="18" fill="#fffaf0" stroke="#3a3530" stroke-width="3"/><path d="M${tx-22} ${y+16}L${tx-2} ${ty-5}L${tx+(L.P?7:-26)} ${y-(L.P?-16:9)}z" fill="#fffaf0"/><text x="${x}" y="${y+9}" text-anchor="middle" font-size="26" font-weight="800" fill="#3a3530">先去領早餐吧！</text><g transform="translate(${x-196} ${y-48})">${npcSVG('b',92)}</g></g>`}
+function mapFlatSVG(resting=[],st={},friends=[]){const first=mapFirst(),L=innerWidth<640?FLM:FLD,sky=skyNow(),n=sky==='night',T=flPal(sky),{W,H,PZ}=L,[fx0,fy0]=L.field;
  const byFac={};friends.forEach(f=>{if(FLB[f.fac])(byFac[f.fac]=byFac[f.fac]||[]).push(f)});
  const SK=flSky(L,T,n),ps=L.P?.86:1;
  const BC=n?['#c98f4c','#a9733a']:['#e3a85a','#c68c40'],bench=([x,y,f])=>`<g transform="translate(${x} ${y}) rotate(${f?-12:12}) scale(${ps})"><ellipse cx="2" cy="20" rx="40" ry="6" fill="#0d1322" opacity="${n?.3:.12}"/><g ${FL_OL} stroke-width="2.4"><path d="M-28 4v15M28 4v15M-24 -2v14M24 -2v14" stroke-width="3"/><rect x="-36" y="-30" width="72" height="10" rx="3" fill="${BC[0]}"/><rect x="-36" y="-17" width="72" height="9" rx="3" fill="${BC[0]}"/><path d="M-30 -8v-22M30 -8v-22" stroke-width="3"/><path d="M-38 -6h76l-3 10h-70z" fill="${BC[1]}"/></g><path d="M-30 -26h60" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/></g>`;
@@ -2011,18 +2078,18 @@ function mapFlatSVG(resting=[],st={},friends=[]){const L=innerWidth<640?FLM:FLD,
  const lamps=L.lamps.map(([x,y])=>flLamp(x,y,n,ps)).join('');
  const deco=L.bush.map(([x,y,s])=>flBush(x,y,s,T)).join('')+L.flow.map(([x,y],i)=>flFlowers(x,y,T,i)).join('');
  const items=[...L.trees.map(([x,y,c,s])=>[y,flTree(x,y,s||1,c==='p'?T.pink:T.tree,T)]),[L.palm[1],flPalm(L.palm[0],L.palm[1],T)]];
- const labs=[],blds=Object.entries(FLB).filter(([k])=>FAC[k]).map(([k,b])=>{const [bx,by,bw,bh]=b.box,f=st[k],v=byFac[k]||[],bcx=bx+bw/2,bcy=by+bh/2,pl=L.place[k],s=pl?pl[2]:1,tx=pl?pl[0]-bcx*s:0,ty=pl?pl[1]-bcy*s:0,tr=pl?` transform="translate(${f1(tx)} ${f1(ty)}) scale(${s})"`:'';
+ const labs=[],blds=Object.entries(FLB).filter(([k])=>onMap(k)).map(([k,b])=>{const [bx,by,bw,bh]=b.box,f=first?null:st[k],v=byFac[k]||[],bcx=bx+bw/2,bcy=by+bh/2,pl=L.place[k],s=pl?pl[2]:1,tx=pl?pl[0]-bcx*s:0,ty=pl?pl[1]-bcy*s:0,tr=pl?` transform="translate(${f1(tx)} ${f1(ty)}) scale(${s})"`:'';
   const lx=f1(tx+b.lab[0]*s),ly=f1(ty+b.lab[1]*s);
   const bub=f?.emoji?`<g transform="translate(${b.ico[0]} ${b.ico[1]})"><g class="fx-pop"><circle r="24" fill="#fffaf0" stroke="#3a3530" stroke-width="3"/><path d="M-12 18l-8 14 18-10" fill="#fffaf0" stroke="#3a3530" stroke-width="3"/><circle r="22" fill="#fffaf0"/><text text-anchor="middle" dy="9" font-size="24">${f.emoji}</text></g></g>`:'';
   const av=(k==='rest'?resting.slice(0,3).map((a,i)=>`<g transform="translate(${150+i*44} 770)">${avatarSVG(a,44)}</g>`).join(''):'')+v.slice(0,2).map((x,i)=>`<g transform="translate(${b.vis[0]+i*30-22} ${b.vis[1]-40})"><g class="visitor" style="animation-delay:${i*.5}s"><title>${esc(x.name)}・${relT(x.at)}來過</title>${avatarSVG(x.avatar,40)}</g></g>`).join('');
   const mt=k==='race'&&RACE_MAINT?`<g ${FL_OL}><rect x="488" y="494" width="96" height="26" rx="4" fill="#f6d36b" transform="rotate(-4 536 507)"/><text x="536" y="513" text-anchor="middle" font-size="16" font-weight="800" fill="#3a3530" stroke="none" transform="rotate(-4 536 507)">維修中</text></g>`:'';
-  const t=FAC[k].name,fs=L.fs,lw=t.length*fs+fs*1.5,lh=fs*1.8;
-  labs.push(`<g class="mlabel" pointer-events="none"><rect x="${f1(lx-lw/2)}" y="${f1(ly-lh/2)}" width="${f1(lw)}" height="${f1(lh)}" rx="${f1(lh/2)}" fill="#fbf3e2" stroke="#3a3530" stroke-width="3"/><text x="${lx}" y="${f1(ly+fs*.36)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#3a3530">${t}</text>${v.length?`<text x="${lx}" y="${f1(ly+lh/2+L.vfs*1.35)}" text-anchor="middle" font-size="${L.vfs}" font-weight="600" fill="${n?'#f3ead2':'#3a3530'}" stroke="${n?'#253353':'#fbf3e2'}" stroke-width="4" paint-order="stroke">${esc(v[0].name)}${v.length>1?` 等 ${v.length} 人`:''}・${relT(v[0].at)}來過</text>`:''}</g>`);
-  return [pl?pl[1]+bh*s/2:by+bh,`<g class="bld flat" tabindex="0" role="button" aria-label="${t}" onclick="go('${k}')" onkeydown="if(event.key==='Enter')go('${k}')"><g${tr}><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="transparent"/><g>${b.svg(T)}${mt}</g>${bub}${av}</g></g>`]});
+  const t=FAC[k].name,fs=L.fs,bl=BLURB[k],lw=Math.max(t.length*fs,(bl||'').length*L.bfs)+fs*1.4,lh=bl?fs*1.55+L.bfs*1.3:fs*1.8,ny=bl?ly-lh/2+fs*1.18:ly+fs*.36;
+  labs.push(`<g class="mlabel" pointer-events="none"><rect x="${f1(lx-lw/2)}" y="${f1(ly-lh/2)}" width="${f1(lw)}" height="${f1(lh)}" rx="20" fill="#fbf3e2" stroke="#3a3530" stroke-width="3"/><text x="${lx}" y="${f1(ny)}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#3a3530">${t}</text>${bl?`<text x="${lx}" y="${f1(ny+L.bfs*1.3)}" text-anchor="middle" font-size="${L.bfs}" font-weight="500" fill="#5d5444">${bl}</text>`:''}</g>`);
+  return [pl?pl[1]+bh*s/2:by+bh,`<g class="bld flat" tabindex="0" role="button" aria-label="${t}${bl?'：'+bl:''}" onclick="go('${k}')" onkeydown="if(event.key==='Enter')go('${k}')"><g${tr}><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" fill="transparent"/><g>${b.svg(T)}${mt}</g>${bub}${av}</g></g>`]});
  const gl=growLayer(!!L.P,L.P?600:1000,L.P?1760:900,k=>(L.P?POS_P[k]:DPOS[k])||[0,0]);
  const all=[...items,...blds].sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
  const fw=W-fx0*2,fh=H-fy0-24;
- return `<svg class="map flat ${sky}" viewBox="0 0 ${W} ${H}" role="group" aria-label="樂園地圖"><defs><radialGradient id="flv" cx=".5" cy=".55" r=".7"><stop offset=".55" stop-color="${n?'#0b1020':'#3a3226'}" stop-opacity="0"/><stop offset="1" stop-color="${n?'#0b1020':'#3a3226'}" stop-opacity="${n?.35:.12}"/></radialGradient><radialGradient id="flc" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="${T.field2}"/><stop offset="1" stop-color="${T.field}"/></radialGradient></defs><rect width="${W}" height="${H}" rx="34" fill="${T.frame}"/>${SK.back}<g transform="${L.grow.sky}">${gl.sky}</g>${SK.lights}<rect x="${fx0}" y="${fy0}" width="${fw}" height="${fh}" rx="${L.P?46:64}" fill="url(#flc)"/>${flRoads(L,n)}${deco}${pond}${flPlaza(PZ,T,L.P?.82:1)}${L.benches.map(bench).join('')}${rip}${lamps}<mask id="flgm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><ellipse cx="${PZ[0]}" cy="${PZ[1]}" rx="${L.P?172:210}" ry="${L.P?108:132}" fill="#000"/>${Object.entries(FLB).map(([k,b])=>{const [bx,by,bw,bh]=b.box,pl=L.place[k],sc=pl?pl[2]:1,ox=pl?pl[0]-(bx+bw/2)*sc:0,oy=pl?pl[1]-(by+bh/2)*sc:0;return `<rect x="${f1(ox+bx*sc)}" y="${f1(oy+by*sc)}" width="${f1(bw*sc)}" height="${f1(bh*sc)}" rx="12" fill="#000"/>`}).join('')}</mask><g mask="url(#flgm)"><g transform="${L.grow.ground}">${gl.ground}</g></g>${all}${cliff}${labs.join('')}<rect x="${fx0}" y="${fy0}" width="${fw}" height="${fh}" rx="${L.P?46:64}" fill="url(#flv)" pointer-events="none"/>${leaves}</svg>`}
+ return `<svg class="map flat ${sky}" viewBox="0 0 ${W} ${H}" role="group" aria-label="樂園地圖"><defs><radialGradient id="flv" cx=".5" cy=".55" r=".7"><stop offset=".55" stop-color="${n?'#0b1020':'#3a3226'}" stop-opacity="0"/><stop offset="1" stop-color="${n?'#0b1020':'#3a3226'}" stop-opacity="${n?.35:.12}"/></radialGradient><radialGradient id="flc" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="${T.field2}"/><stop offset="1" stop-color="${T.field}"/></radialGradient></defs><rect width="${W}" height="${H}" rx="34" fill="${T.frame}"/>${SK.back}<g transform="${L.grow.sky}">${gl.sky}</g>${SK.lights}<rect x="${fx0}" y="${fy0}" width="${fw}" height="${fh}" rx="${L.P?46:64}" fill="url(#flc)"/>${flRoads(L,n)}${deco}${pond}${flPlaza(PZ,T,L.P?.82:1)}${L.benches.map(bench).join('')}${rip}${lamps}<mask id="flgm" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><ellipse cx="${PZ[0]}" cy="${PZ[1]}" rx="${L.P?172:210}" ry="${L.P?108:132}" fill="#000"/>${Object.entries(FLB).filter(([k])=>onMap(k)).map(([k,b])=>{const [bx,by,bw,bh]=b.box,pl=L.place[k],sc=pl?pl[2]:1,ox=pl?pl[0]-(bx+bw/2)*sc:0,oy=pl?pl[1]-(by+bh/2)*sc:0;return `<rect x="${f1(ox+bx*sc)}" y="${f1(oy+by*sc)}" width="${f1(bw*sc)}" height="${f1(bh*sc)}" rx="12" fill="#000"/>`}).join('')}</mask><g mask="url(#flgm)"><g transform="${L.grow.ground}">${gl.ground}</g></g>${all}${cliff}${labs.join('')}<rect x="${fx0}" y="${fy0}" width="${fw}" height="${fh}" rx="${L.P?46:64}" fill="url(#flv)" pointer-events="none"/>${leaves}${first?firstSVG(L):''}</svg>`}
 
 function mapSVG(resting=[],st={},friends=[]){return mapFlatSVG(resting,st,friends);const P=innerWidth<640,sky=skyNow(),[bg,road,tree]=SKY[sky],W=P?600:1000,H=P?1760:900,pos=k=>P?(POS_P[k]||[BLD[k][0]*.6,BLD[k][1]*1.8]):(DPOS[k]||[BLD[k][0],BLD[k][1]]);
  const roads=P?'M40 330H560M40 660H560M40 990H560M40 1320H560M300 330V1440':Object.keys(DPOS).filter(k=>BLD[k]).map(k=>{const [x,y]=DPOS[k];return `M${PLAZA[0]} ${PLAZA[1]}Q${(x+PLAZA[0])/2+(x<PLAZA[0]?-40:x>PLAZA[0]?40:0)} ${(y+PLAZA[1])/2} ${x} ${y+8}`}).join('');
@@ -2182,36 +2249,34 @@ function mapArtSVG(resting=[],st={},friends=[]){const key=mKey(),M=MART[key],sky
 function noteVisit(k){if(!park||!FAC[k])return;try{const key='lv-'+user.id+'-'+park.id,m=JSON.parse(localStorage.getItem(key)||'{}');m[k]=new Date().toISOString();localStorage.setItem(key,JSON.stringify(m))}catch(e){}
  db.from('visits').upsert({park_id:park.id,user_id:user.id,fac:k,at:new Date().toISOString()},{onConflict:'park_id,user_id'}).then(()=>{},()=>{})}
 function lastVisit(k){try{return JSON.parse(localStorage.getItem('lv-'+user.id+'-'+park.id)||'{}')[k]||'1970-01-01'}catch(e){return '1970-01-01'}}
-const HINT_ALT={bf:['你的早餐還蓋著喔！半熟先生說再不掀就要涼了！','早餐店的煙囪在冒煙！今天的早餐在等你掀開！','今天的特餐還沒有人掀蓋。是你的那一份喔！'],dd:['販賣機的燈在閃。好像有人偷偷放了新的夢進去。','白日夢販賣機裡多了一顆你沒看過的夢。老賈說他不知道是誰放的。'],gacha:['轉蛋機裡有你還沒轉過的蛋！','轉蛋機在發出咕嚕咕嚕的聲音，裡面有新的東西。'],fac:['工廠有人丟了新點子進去。我看了，非常不可能。','不可能發明工廠的煙囪剛剛冒了一下。有新的發明。'],court:['法庭今天還沒開庭。法官在打瞌睡。','莫名其妙先生說今天的案件還缺一位陪審員。']};
-async function mapState(){const me=user.id,S={},H=[];const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
+let mapSeen={};
+async function mapState(){const me=user.id,S={};mapSeen={};const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
  const day=dayKey(Date.now());const [tk,inv,meet,ddn,obs,fr,cv,fe,vis]=await Promise.all([sv(db.from('takeouts').select('id').eq('park_id',park.id).eq('to_user',me).eq('received',false)),sv(db.from('rest_invites').select('id,from_user').eq('park_id',park.id).eq('to_user',me).eq('seen',false)),sv(db.rpc('dd_meet_inbox',{p:park.id})),sv(db.rpc('dd_draw_new',{p:park.id})),sv(db.rpc('obs_my_games',{p:park.id})),sv(db.rpc('fr_status',{p:park.id})),sv(db.from('court_verdicts').select('updated_at').eq('park_id',park.id).eq('user_id',me)),sv(db.from('entries').select('created_at').eq('park_id',park.id).eq('kind','build').neq('author',me).order('created_at',{ascending:false}).limit(1)),sv(db.from('visits').select('user_id,fac,at,profiles(name,avatar)').eq('park_id',park.id).neq('user_id',me).gt('at',new Date(Date.now()-864e5).toISOString()).order('at',{ascending:false}))]);
- const P=await parkPeople();
- if(tk?.length){S.cafe={bag:1,emoji:'🛍️'};H.push({u:1,w:'b',t:`有人幫你帶了早餐！紙袋就放在早餐店門口！`,k:'cafe'})}
- if(inv?.length){const n=[...new Set(inv.map(i=>P[i.from_user]?.name||'某位居民'))].join('、');S.rest={emoji:'📨'};H.push({u:1,w:'s',t:`${n} 邀請你一起來休息區浪費五分鐘。`,k:'rest',act:'inviteSeen(true)'})}
- const pm=(meet||[]).filter(m=>m.status==='pending');if(pm.length){S.daydream={blink:1,emoji:'🤝'};H.push({u:1,w:'j',t:`${pm[0].name} 抽到了你的白日夢，想認識做這個夢的人。`,k:'daydream'})}
- const myTurn=(obs||[]).filter(g=>(g.a===me&&!g.a_done)||(g.b===me&&!g.b_done));if(myTurn.length){S.observe={emoji:'👀'};H.push({u:1,w:'k',t:'有人在人類觀察事務所等你作答。他已經猜好你了。',k:'observe'})}
- const gmT=(await (async()=>{try{const r=await db.from('gomoku_games').select('id,black,white,moves,status').eq('park_id',park.id).eq('status','play');return r.data||[]}catch(e){return []}})()).filter(g=>((g.moves||[]).length%2?g.white:g.black)===me);if(gmT.length){S.rest=S.rest||{emoji:'⚫'};H.push({u:1,w:'s',t:`有人在休息區的五子棋角落下好了一手，輪到你了。`,k:'rest',act:"(gmWant='friends',go('rest'))"})}
- if(!bfOpened(day)){S.cafe=Object.assign(S.cafe||{},{smoke:1});S.cafe.emoji=S.cafe.emoji||'🍳';H.push({w:'b',t:rnd(HINT_ALT.bf),k:'cafe'})}
- if(ddn?.length){S.daydream=Object.assign(S.daydream||{},{blink:1});S.daydream.emoji=S.daydream.emoji||'✨';H.push({w:'a',t:rnd(HINT_ALT.dd),k:'daydream'})}
- const g=fr?.[0];if(g&&g.draws_left>0&&g.unseen>0){S.gacha={emoji:'🎁'};H.push({w:'b',t:rnd(HINT_ALT.gacha),k:'gacha'})}
- if(fe?.[0]&&fe[0].created_at>lastVisit('factory')){S.factory={emoji:'💡'};H.push({w:'a',t:rnd(HINT_ALT.fac),k:'factory'})}
- if(cv&&!cv.some(v=>dayKey(new Date(v.updated_at).getTime())===day)&&cv.length<COURT_CASES.length){S.office={emoji:'🔔'};H.push({w:'a',t:rnd(HINT_ALT.court),k:'office'})}
- try{const rr=await sv(db.from('race_runs').select('track,ms,created_at,profiles(name)').eq('park_id',park.id).neq('user_id',me).gt('created_at',lastVisit('race')).order('created_at',{ascending:false}).limit(1));if(rr?.[0]&&RT[rr[0].track]){S.race={emoji:'🏁'};H.push({w:'a',t:`${rr[0].profiles?.name||'有人'} 在${RT[rr[0].track].name}跑出 ${fmtMs(rr[0].ms)}，留下了一個幽靈。你要不要去挑戰他？`,k:'race'})}}catch(e){}
- try{const [cl,cc]=await Promise.all([sv(db.rpc('court_user_list',{pk:park.id})),sv(db.rpc('court_counts',{p:park.id}))]);const seen=JSON.parse(localStorage.getItem('ap-cseen-'+me)||'{}');for(const c of (cl||[]).filter(c=>c.is_mine)){const n=(cc||[]).find(x=>x.case_id===c.id)?.jurors||0;if(n>(seen[c.id]||0)){S.office=Object.assign(S.office||{},{emoji:'⚖️'});H.push({u:1,w:'jd',t:`你提的「${c.title}」有 ${n} 位陪審員判決了。`,k:'office',act:`cSeenGo('${c.id}',${n})`});break}}}catch(e){}
- try{const ng=await sv(db.from('night_gifts').select('id').eq('park_id',park.id).eq('to_user',me).eq('opened',false));if(ng?.length){S.night={emoji:'🎁'};H.push({u:1,w:'nb',t:'有人替你在宵夜店留了一份宵夜。不急，睡不著的時候再來拿。',k:'night'})}}catch(e){}
- if(fbNew().length)H.unshift({u:1,w:'b',t:`小昀回信給你了！就在你背包裡的 ✉️ 信箱。`,k:'mail',act:'mailView()'});
- const friends=(vis||[]).map(v=>({...v,name:v.profiles?.name||'某位居民',avatar:v.profiles?.avatar}));
- try{await growLoad();const nw=growNews();if(nw.length){const g=nw[0];H.push({u:1,w:'b',t:`${g.name||'有位居民'} 在樂園種下了${GK[g.kind][4]} ${GK[g.kind][3]}！${nw.length>1?`還有 ${nw.length-1} 個新的第一次。`:''}`,k:'map',act:'growAck()'})}}catch(e){}
- friends.slice(0,2).forEach(f=>{if(FAC[f.fac])H.push({w:'b',t:`${f.name} ${relT(f.at)}在${FAC[f.fac].name}！要不要也去看看？`,k:f.fac})});
- const urgent=H.filter(h=>h.u),rest=H.filter(h=>!h.u);return {S,friends,hint:urgent[0]||(rest.length?rnd(rest):null)}}
-function hintHTML(h){return `<div class="talk hint1"><div class="line ${h.w}">${npcSVG(h.w,56)}<p><b>${NPCNAME[h.w]}</b>${esc(h.t)}${h.k?`<button class="walk" onclick="${h.act?`run(()=>${h.act})`:`go('${h.k}')`}">🚶 走過去</button>`:''}</p></div></div>`}
+ if(tk?.length){S.cafe={bag:1,emoji:'🛍️'}}
+ if(inv?.length){mapSeen.invite=true;S.rest={emoji:'📨'}}
+ const pm=(meet||[]).filter(m=>m.status==='pending');if(pm.length){S.daydream={blink:1,emoji:'🤝'}}
+ const myTurn=(obs||[]).filter(g=>(g.a===me&&!g.a_done)||(g.b===me&&!g.b_done));if(myTurn.length){S.observe={emoji:'👀'}}
+ const gmT=(await (async()=>{try{const r=await db.from('gomoku_games').select('id,black,white,moves,status').eq('park_id',park.id).eq('status','play');return r.data||[]}catch(e){return []}})()).filter(g=>((g.moves||[]).length%2?g.white:g.black)===me);if(gmT.length){S.rest=S.rest||{emoji:'⚫'}}
+ if(!bfOpened(day)){S.cafe=Object.assign(S.cafe||{},{smoke:1});S.cafe.emoji=S.cafe.emoji||'🍳'}
+ if(ddn?.length){S.daydream=Object.assign(S.daydream||{},{blink:1});S.daydream.emoji=S.daydream.emoji||'✨'}
+ const g=fr?.[0];if(g&&g.draws_left>0&&g.unseen>0){S.gacha={emoji:'🎁'}}
+ await glLoad().catch(()=>{});if(glNew().length)S.gacha={emoji:'💬'};
+ if(fe?.[0]&&fe[0].created_at>lastVisit('factory')){S.factory={emoji:'💡'}}
+ if(cv&&!cv.some(v=>dayKey(new Date(v.updated_at).getTime())===day)&&cv.length<COURT_CASES.length){S.office={emoji:'🔔'}}
+ try{const [cl,cc]=await Promise.all([sv(db.rpc('court_user_list',{pk:park.id})),sv(db.rpc('court_counts',{p:park.id}))]);const seen=JSON.parse(localStorage.getItem('ap-cseen-'+me)||'{}');for(const c of (cl||[]).filter(c=>c.is_mine)){const n=(cc||[]).find(x=>x.case_id===c.id)?.jurors||0;if(n>(seen[c.id]||0)){S.office=Object.assign(S.office||{},{emoji:'⚖️'});(mapSeen.court=mapSeen.court||{})[c.id]=n}}}catch(e){}
+ try{const ng=await sv(db.from('night_gifts').select('id').eq('park_id',park.id).eq('to_user',me).eq('opened',false));if(ng?.length){S.night={emoji:'🎁'}}}catch(e){}
+ const friends=(vis||[]).filter(v=>onMap(v.fac)).map(v=>({...v,name:v.profiles?.name||'某位居民',avatar:v.profiles?.avatar}));
+ await growLoad();return {S,friends}}
+// 進到那棟建築就算看過了
+function mapAck(k){if(k==='rest'&&mapSeen.invite){mapSeen.invite=false;safe(db.from('rest_invites').update({seen:true}).eq('park_id',park.id).eq('to_user',user.id))}
+ if(k==='office'&&mapSeen.court){lsS('ap-cseen-',{...lsJ('ap-cseen-',{}),...mapSeen.court});mapSeen.court=null}}
 function togglePack(){const p=$('pack');if(p)p.hidden=!p.hidden}
 async function show(){fac=null;const people=check(await db.from('members').select('user_id,profiles(name,avatar)').eq('park_id',park.id));
- const [,resting,ms]=await Promise.all([glLoad().catch(()=>[]),safe(db.from('rest_presence').select('last_seen,profiles(avatar)').eq('park_id',park.id).gt('last_seen',new Date(Date.now()-120000).toISOString())),mapState().catch(e=>({S:{},friends:[],hint:null})),loadLaws()]);
- const hint=restLeft?{w:'s',t:STONE.leave}:ms.hint;const talk=hint?hintHTML(hint):talkHTML(talkFor('park'),true);restLeft=false;const sky=skyNow();
+ const [resting,ms]=await Promise.all([safe(db.from('rest_presence').select('last_seen,profiles(avatar)').eq('park_id',park.id).gt('last_seen',new Date(Date.now()-120000).toISOString())),mapState().catch(e=>({S:{},friends:[]})),loadLaws()]);
+ const sky=skyNow();mapNews={people,friends:ms.friends};
  app.innerHTML=`${parkBar()}
  <section id="pack" class="pack" hidden><h3>🎒 我的背包</h3><p><b>邀請朋友</b>　<span class="hint">只有這座樂園的居民看得到</span></p>${park.code?`<div class="bigcode">${fmtCode(park.code)}</div><div class="row center"><button onclick="copyTxt('${park.code}',this)">📋 複製邀請碼</button><button onclick="copyTxt('${joinLink(park.code)}',this)">🔗 複製邀請連結</button>${navigator.share?`<button onclick="shareInv('${park.code}',park.name)">📤 分享</button>`:''}</div>`:`<p><input readonly value="${esc(park.invite)}" onclick="this.select()"></p>`}<p><b>私人隨手記</b>　<span class="hint">不分享給其他居民</span></p><textarea id="note" placeholder="寫給自己的話"></textarea>${btn('私人保存',"check(await db.from('private_notes').insert({author:user.id,body:val('note')}));await notes()")}${btn('查看私人紀錄','await notes()')}<div id="notes"></div><p class="row">${btn('🗺️ 切換樂園','await home()')}<button onclick="edit()">🎨 修改我的角色</button></p><p class="row"><button class="mailbtn" onclick="mailView()">✉️ 信箱${mailUnread()?`<b class="badge">${mailUnread()}</b>`:''}</button><button onclick="fbView(null)">📮 意見回饋箱</button>${amAdmin?'<button onclick="adminView()">📥 回饋箱管理</button>':''}</p></section>
- <div class="mapgrid"><aside class="mapside">${welcomeCard(people,sky)}${glCard()}<div id="pushcard"></div>${talk}${questHTML()}<details class="mapmore" id="growbin"><summary>🍃 樂園的樣子・怎麼長大</summary>${landsHTML()}${growLine()}</details>${(f=>f?`<details class="mapmore"><summary>👣 朋友的足跡</summary>${f}</details>`:'')(footprints(ms.friends,people))}</aside><section class="mapbox ${sky}">${mapSVG((resting||[]).map(r=>r.profiles?.avatar),ms.S,ms.friends)}<nav class="sr" aria-label="建築列表">${Object.entries(FAC).map(([k,f])=>`<button onclick="go('${k}')">${f.name}</button>`).join('')}</nav></section></div>`;if(pushGoPending())return;pushCard();setTimeout(mailTip,400)}
+ <div class="mapgrid"><section class="mapbox ${sky}">${mapSVG((resting||[]).map(r=>r.profiles?.avatar),ms.S,ms.friends)}<nav class="sr" aria-label="建築列表">${Object.entries(FAC).filter(([k])=>onMap(k)).map(([k,f])=>`<button onclick="go('${k}')">${f.name}</button>`).join('')}</nav></section><aside class="mapside u2">${questHTML()}<button class="more" onclick="newsOpen()" aria-haspopup="dialog">樂園近況${growNews().length?'<i class="dot" aria-label="有新的"></i>':''}</button></aside></div>`;pushGoPending()}
 if(!window._mapMQ){window._mapMQ=matchMedia('(max-width:639px)');window._mapMQ.addEventListener?.('change',()=>{if(park&&fac===null&&document.querySelector('.map'))run(show)})}
 // ===== 樂園大廳 =====
 const PARK_NAMES=['週一受害者聯盟','拖延症互助會','宵夜研究社','早睡失敗俱樂部','無所事事協會','人生半熟社','發呆共和國','明天再說公社','廢話研究所','躺平自治區','偶爾努力同好會','迷路觀光團','午睡保護協會','奇怪大人聯盟'];
@@ -2583,7 +2648,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-22b';
+const APP_BUILD='2026-12-25a';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -2602,8 +2667,8 @@ function questSet(q){try{localStorage.setItem('ap-quest-'+user.id,JSON.stringify
 function questDone(k){const q=questGet();if(!q[k]){q[k]=1;questSet(q)}}
 function questClose(){const q=questGet();q.closed=1;questSet(q);const el=document.querySelector('.quest');if(el)el.remove()}
 function questHTML(){const q=questGet();if(q.closed)return '';const n=QUESTS.filter(x=>q[x[0]]).length;
- return `<section class="quest"><h3>${n===3?'🎉 三件都做了（其實不用的）':'📎 今天可以不做的事'}</h3><p class="hint">${n===3?'你已經是正式居民了。居民證正在印，印表機壞了三年。':'但做了也沒關係。'}</p>${QUESTS.map(([k,e,t,f])=>`<button class="qitem ${q[k]?'done':''}" onclick="go('${f}')"><i class="qbox">${q[k]?'✓':''}</i>${t}<span class="qe">${e}</span></button>`).join('')}<button class="link" onclick="questClose()">${n===3?'收起來':'我知道了，先收起來'}</button></section>`}
-function cSeenGo(id,n){try{const sn=JSON.parse(localStorage.getItem('ap-cseen-'+user.id)||'{}');sn[id]=n;localStorage.setItem('ap-cseen-'+user.id,JSON.stringify(sn))}catch(e){}go('office')}
+ return `<section class="quest"><h2>${n===3?'三件都做了（其實不用的）':'今天可以不做的事'}</h2><p class="hint">${n===3?'你已經是正式居民了。居民證正在印，印表機壞了三年。':'但做了也沒關係。'}</p>${QUESTS.map(([k,e,t,f])=>`<button class="qitem ${q[k]?'done':''}" onclick="go('${f}')"><i class="qbox">${q[k]?'✓':''}</i>${t}<span class="qe">${e}</span></button>`).join('')}<button class="link" onclick="questClose()">${n===3?'收起來':'我知道了，先收起來'}</button></section>`}
+
 
 // ===== 小昀的信箱：每日的信、意見回饋箱 =====
 let LT=null,LTR=new Set(),fbMine=[],amAdmin=false,fbFrom=null;const FB_DAYS=3;
@@ -2691,7 +2756,7 @@ function fbView(from){fbFrom=from||null;fbK=null;if(typeof raceStop==='function'
  <p>哪裡卡住、看不懂、不好玩，或你有新點子，都可以直接告訴我。</p>
  <ul class="fbpromise"><li>🙈 我不會去查是誰寫的。</li><li>💬 我一定會親自回覆你，最晚 ${FB_DAYS} 天內，回覆會寄到你背包裡的 ✉️ 信箱。</li></ul>
  <p class="lbl">① 這是哪一種？</p><div class="ropp">${FB_KIND.map(([k,e,t])=>`<button class="chip" data-k="${k}" onclick="fbK='${k}';this.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===this))">${e} ${t}</button>`).join('')}</div>
- <p class="lbl">② 在哪裡？</p><select id="fbfac"><option value="">整個樂園／不確定</option><option value="map" ${fbFrom==='map'?'selected':''}>樂園地圖</option>${Object.entries(FAC).map(([k,f])=>`<option value="${k}" ${fbFrom===k?'selected':''}>${f.name}</option>`).join('')}</select>
+ <p class="lbl">② 在哪裡？</p><select id="fbfac"><option value="">整個樂園／不確定</option><option value="map" ${fbFrom==='map'?'selected':''}>樂園地圖</option>${Object.entries(FAC).filter(([k])=>onMap(k)||amAdmin).map(([k,f])=>`<option value="${k}" ${fbFrom===k?'selected':''}>${f.name}</option>`).join('')}</select>
  <p class="lbl">③ 想多說一點嗎？（選填）</p><textarea id="fbbody" maxlength="1000" placeholder="例：賽車的時候，手機一直不小心滑動畫面。"></textarea>
  <p class="hint">會一起附上你用的裝置（手機或電腦）和版本號，方便我找到問題。</p>
  <p>${cta('📮 寄給小昀','await fbSend()')}<button class="link" onclick="fbBack()">取消</button></p></section>`;scrollTo(0,0)}
@@ -2726,16 +2791,6 @@ function adNewHTML(){return `<div class="propose"><p class="hint">寫好就會�
 async function adPost(){const title=val('nl_t').trim(),body=val('nl_b').trim();if(!title||!body)throw new Error('標題和內容都要寫喔。');const opts=val('nl_o').split(/[、,，]/).map(x=>x.trim()).filter(Boolean).slice(0,5);
  check(await db.from('letters').insert({title,body,try_fac:$('nl_f').value||null,question:val('nl_q').trim()||null,opts:opts.length?opts:undefined}));await mailLoad();adTab='lt';await adminView()}
 
-// ===== 第一次走進地圖：介紹信箱 =====
-function mailTipSeen(){try{return localStorage.getItem('ap-mailtip-'+user.id)==='1'}catch(e){return true}}
-function mailTipOff(){try{localStorage.setItem('ap-mailtip-'+user.id,'1')}catch(e){}document.getElementById('mailtip')?.remove();removeEventListener('resize',mailTipPos)}
-function mailTipPos(){const b=document.querySelector('.mail-btn'),t=document.getElementById('mailtip');if(!b||!t)return;const r=b.getBoundingClientRect(),w=Math.min(320,innerWidth-24);t.style.width=w+'px';t.style.top=(r.bottom+14)+'px';const left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w+40));t.style.left=left+'px';t.querySelector('.mt-arr').style.left=(r.left+r.width/2-left-10)+'px'}
-function mailTip(){if(mailTipSeen()||!document.querySelector('.map')||!document.querySelector('.mail-btn')||document.getElementById('mailtip'))return;
- const d=document.createElement('div');d.id='mailtip';d.setAttribute('role','dialog');d.setAttribute('aria-label','信箱介紹');
- d.innerHTML=`<i class="mt-arr"></i><p class="mt-h">✉️ 這是小昀的信箱</p><p>每次樂園有什麼改變、為什麼這樣改，小昀都會寫成信寄到這裡。</p><p>有新信的時候，這裡會出現<b class="mt-badge">1</b>紅色數字，信封也會輕輕晃一下。</p><p class="row"><button onclick="mailTipOff();mailView()">打開信箱看看</button><button class="link" onclick="mailTipOff()">知道了</button></p>`;
- app.appendChild(d);mailTipPos();addEventListener('resize',mailTipPos);document.querySelector('.mail-btn').classList.add('spot')}
-
-
 // ===== 推播通知（第一版：有人留宵夜給你） =====
 let VAPID_PUBLIC=null;
 let pushReg=null,pendingGo=new URLSearchParams(location.search).get('go');
@@ -2755,11 +2810,12 @@ async function pushOn(){if(isIOS()&&!isStandalone()){pushCard(true);return}
  const j=sub.toJSON();check(await db.from('push_subs').upsert({endpoint:j.endpoint,user_id:user.id,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,200)},{onConflict:'endpoint'}));
  status.textContent='通知開好了。之後有人替你留宵夜，手機會跳出來。';pushCard()}
 function pushNotify(kind,id){try{db.functions.invoke('notify',{body:{kind,id}}).catch(()=>{})}catch(e){}}
-async function pushCard(ios){const el=$('pushcard');if(!el)return;
- if(lsJ('ap-pushno-',0)||(!pushOK()&&!isIOS())){el.innerHTML='';return}
- if(pushOK()){if(Notification.permission==='denied'){el.innerHTML='';return}const sub=await pushSub().catch(()=>null);if(sub){el.innerHTML='';return}}
- const steps=ios?`<p>iPhone 要先把樂園放到主畫面，才收得到通知：</p><ol><li>用 Safari 打開樂園，按下方的分享按鈕</li><li>選「加入主畫面」</li><li>從桌面的荒謬樂園圖示打開，再按一次「開啟通知」</li></ol>`:'<p class="hint">只有朋友留宵夜給你的時候才會響。</p>';
- el.innerHTML=`<section class="pushcard"><h3>🔔 有人替你留宵夜時，通知我</h3>${steps}<p class="row"><button class="soft" onclick="run(pushOn)">開啟通知</button><button class="link" onclick="lsS('ap-pushno-',1);$('pushcard').innerHTML=''">不用了</button></p></section>`}
+async function pushCard(ios){const el=$('pushcard');if(!el)return;const t='<p>朋友留宵夜給你的時候，手機會通知你。</p>';
+ if(!pushOK()&&!isIOS()){el.innerHTML=`${t}<p class="hint">這個瀏覽器收不到通知，換成 Chrome 或 Safari 試試看。</p>`;return}
+ if(pushOK()){if(Notification.permission==='denied'){el.innerHTML=`${t}<p class="hint">通知被擋住了。想開的話，到手機或瀏覽器的設定裡允許荒謬樂園傳送通知。</p>`;return}
+  if(await pushSub().catch(()=>null)){if($('pushcard'))$('pushcard').innerHTML=`${t}<p>現在是開啟的。</p><button onclick="run(pushOff)">關閉通知</button>`;return}}
+ if(!$('pushcard'))return;$('pushcard').innerHTML=ios?`<p>iPhone 要先把樂園放到主畫面，才收得到通知：</p><ol><li>用 Safari 打開樂園，按下方的分享按鈕</li><li>選「加入主畫面」</li><li>從桌面的荒謬樂園圖示打開，再到這裡開啟通知</li></ol>`:`${t}<button class="cta" onclick="run(pushOn)">開啟通知</button>`}
+async function pushOff(){const sub=await pushSub();if(sub){check(await db.from('push_subs').delete().eq('endpoint',sub.endpoint));await sub.unsubscribe()}await pushCard()}
 // ===== 石先生的五子棋館 =====
 const GM_SAY={start:['你先。我是石頭，我不急。','請。本館規則只有一條：不能把館長拿去下。','我下了四億年，但每一局都還是第一次。'],think:['嗯……','讓我想想。石頭想事情比較慢。','這一手我考慮了大約一個地質年代。','你下得很好。我是說，以人類來說。'],block:['這裡不行。','擋一下。沒有惡意，只是石頭天性。','你差點就贏了。差點。'],win:['我贏了。請不要難過，我比你多練了四億年。','五顆。抱歉，石頭不會放水，水會自己流走。'],lose:['你贏了。石頭不會難過，只會慢慢風化。','恭喜。我會把這一局刻在我身上，用大約一萬年。'],draw:['平手。這是本館最常見的結局。']};
 const GM_LV=[null,{name:'讓先',d:'石先生讓你一點。'},{name:'認真',d:'石先生用平常的力氣。'},{name:'不讓棋',d:'石先生先下，而且不客氣。'}];
@@ -3142,9 +3198,9 @@ function ntOwnerHTML(){if(!ntIsOwner())return '';return `<details class="ntt-own
 function ntPastHTML(){const L=Array.isArray(ntT.list)?ntT.list:[];if(L.length<2)return '';return `<details class="ntt-past"><summary>以前的話題（${L.length-1}）</summary>${L.slice(1).map(t=>`<button class="ntt-pi" onclick="run(()=>ntTPick('${t.id}'))">${esc(t.question)}<small>${t.n} 人</small></button>`).join('')}</details>`}
 async function ntTPaint(){for(const [id,where] of [['nttalk','n'],['ntday','d']]){const el=$(id);if(!el)continue;const t=ntCur();
  if(ntT.list==='missing'){el.innerHTML='';continue}
- if(!t){el.innerHTML=where==='n'?ntOwnerHTML():'';continue}
+ if(!t){el.innerHTML=where==='n'?ntOwnerHTML():'<p class="hint">現在沒有話題。</p>';continue}
  if(t.mine&&!ntT.ans[t.id]){await ntTAns(t)}
- if(where==='d'){el.innerHTML=`<details class="ntt-day"${ntT.dayOpen?' open':''} ontoggle="ntT.dayOpen=this.open"><summary><span>🌙</span><span><small>${ntCanWrite()?'今晚話題':'深夜話題'}・${t.n} 人寫了</small><b>${esc(t.question)}</b></span></summary>${ntTopicHTML(t,'d')}</details>`;continue}
+ if(where==='d'){el.innerHTML=ntTopicHTML(t,'d');continue}
  el.innerHTML=ntTopicHTML(t,'n')+ntPastHTML()+ntOwnerHTML()}}
 async function ntTInit(){ntT.sel=null;ntT.edit=false;ntT.err='';ntT.ans={};await ntTLoad();ntTPaint()}
 async function ntTSend(id,where){const i=$('ntt-in-'+where),v=(i?.value||'').trim();if(!v){ntT.err='先寫一點點再放上吧台。';return ntTPaint()}
@@ -3214,7 +3270,6 @@ function growLine(){const n=GROW.length,i=growStage(n),nx=GSTAGE[i+1],seg=k=>{co
  <p class="gc-next">${nx?`下一個成長：${nx[3]}<br><small>再 <b>${nx[0]-n}</b> 次分享。委員會表示：不急。</small>`:'所有景觀都解鎖了。委員會表示這已經超出預算。'}</p>
  <button class="gc-toggle" aria-expanded="${growOpen}" onclick="growOpen=!growOpen;this.closest('.growcard').outerHTML=growLine()">${growOpen?'收起來 ▲':'怎麼讓樂園長大？ ▼'}</button>
  ${growOpen?`<div class="gc-grid">${Object.entries(GACT).map(([k,[a,r]])=>`<div class="gc-tile"><span>${GK[k][0]}</span><b>${a}</b><small>${r}</small></div>`).join('')}</div><p class="gc-foot">每人每天最多種 3 個・種下的東西不會枯萎（園藝部門已放棄管理）・第一次會長出特別款 ✨</p><p class="gc-foot">* 都市計畫委員會目前無人上班。</p>`:''}</div>`}
-function growHelp(){growOpen=true;$('growbin')?.setAttribute('open','');const el=document.querySelector('.growcard');if(el)el.outerHTML=growLine()}
 function growSprite(k,first,sc){const f=first?' first':'';const S={
  tree:first?`<circle cy="-22" r="18" fill="#f3b6c4"/><circle cx="-10" cy="-28" r="5" fill="#fffaf0" stroke="none"/><circle cx="8" cy="-16" r="4" fill="#fffaf0" stroke="none"/><rect x="-4" y="-6" width="8" height="14" fill="#8a5a3b"/>`:`<circle cy="-20" r="15" fill="#7fae6b"/><rect x="-3" y="-6" width="6" height="12" fill="#8a5a3b"/>`,
  flower:first?`<path d="M0 8V-12" stroke="#5d8a4c" stroke-width="4"/><circle cy="-20" r="12" fill="#f0c94a"/><circle cy="-20" r="5" fill="#8a5a3b" stroke="none"/>`:`<path d="M0 8V-6" stroke="#5d8a4c" stroke-width="3"/><circle cy="-10" r="7" fill="#f6d36b"/><circle cx="-8" cy="-4" r="5" fill="#f2a7ad"/>`,
@@ -3265,7 +3320,7 @@ function growCeremony(kind,g){const K=GK[kind],d=new Date(g.at),pc=PCARDS.find(p
 function growCerClose(goMap){const o=$('cer');if(o)o.remove();if(goMap)go('map')}
 function growSeen(){try{return JSON.parse(localStorage.getItem('ap-gseen-'+user.id)||'[]')}catch(e){return []}}
 function growNews(){const seen=growSeen();return GROW.filter(g=>g.first&&g.user_id!==user.id&&Date.now()-new Date(g.at).getTime()<4*864e5&&!seen.includes(g.user_id+g.kind))}
-function growAck(){const s=growSeen();growNews().forEach(g=>s.push(g.user_id+g.kind));try{localStorage.setItem('ap-gseen-'+user.id,JSON.stringify(s.slice(-200)))}catch(e){}const h=document.querySelector('.hint1');if(h)h.remove()}
+function growAck(){const s=growSeen();growNews().forEach(g=>s.push(g.user_id+g.kind));try{localStorage.setItem('ap-gseen-'+user.id,JSON.stringify(s.slice(-200)))}catch(e){}}
 // ----- 小昀的明信片 -----
 const PCARDS=[
  {id:'egg1',first:'tree',t:'謝謝你放進第一顆蛋',b:'謝謝你放進第一顆蛋。我知道要分享一件自己的事，比想像中還難。這座樂園從今天起，多了你的一部分。'},
