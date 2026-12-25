@@ -459,6 +459,8 @@ body.sheet-on{overflow:hidden}body.sheet-on #status:not(:empty){position:fixed;z
 @media(min-width:640px){.sheet{align-items:center}.sheet-box{border-bottom:3px solid #40382e;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){.sheet,.sheet-box,.first-ring{animation:none!important}}
 /* 有人喜歡你的夢或蛋 */
+.shot{display:flex;align-items:center;gap:12px;text-align:left}.shot span{flex:1}.shot button{flex:none;margin:0;min-height:44px;padding:8px 16px;background:#fffaf0;border:2px solid #40382e;border-radius:14px;font-weight:700}
+.toy{position:relative;width:min(100%,520px);height:calc(100dvh - 104px);min-height:380px;margin:0 auto;border:2px solid #40382e;border-radius:18px;overflow:hidden;background:#cfe3e6;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.toy canvas{display:block;width:100%;height:100%;touch-action:none}.toy-b{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;pointer-events:none}.toy-b button{pointer-events:auto;margin:0;min-height:44px;padding:6px 14px;background:#fffaf0;border:2px solid #40382e;border-radius:14px;font-weight:700}.toy-mu{margin-left:auto!important}
 .liked{margin:10px 0;padding:10px 14px;background:#fde8ea;border:2px solid #40382e;border-radius:12px;font-size:16px;line-height:1.6;text-align:center}
 /* 聖誕節 */
 .xmf{opacity:.9;animation:xmfall 20s linear infinite}@keyframes xmfall{50%{transform:translate(16px,calc(var(--h)*.5))}100%{transform:translate(-8px,calc(var(--h) + 20px))}}.xmb{animation:twinkle 2.6s ease-in-out infinite}.xmgate{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -1119,8 +1121,23 @@ async function restView(line){const bar=parkBar(FAC.rest.name);
  await restRefresh();stopRest();
  restPoll=setInterval(()=>{if(!$('bench'))return stopRest();run(async()=>{await db.from('rest_presence').update({last_seen:new Date().toISOString()}).eq('park_id',park.id).eq('user_id',user.id);await restRefresh()})},15000);
  restClock=setInterval(()=>{const el=$('idle');if(!el)return stopRest();const s=Math.floor((Date.now()-restT0)/1000);el.textContent=`你已經無所事事了 ${s>=60?Math.floor(s/60)+' 分 ':''}${s%60} 秒。`;if(s===60)stoneSay('minute')},1000)}
+// 射居民、疊居民：遊戲本身在 play.js，資料在 sql/2026-12-26-play.sql
+const lazyJs={};
+const needJs=f=>lazyJs[f]||(lazyJs[f]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=f;s.onload=ok;s.onerror=()=>{delete lazyJs[f];s.remove();no(new Error('Failed to fetch'))};document.head.appendChild(s)}));
+function playStore(p){const one=async(f,a)=>check(await db.rpc(f,{p,...a}));
+ return {field:()=>one('play_field'),shoot:(t,m)=>one('play_shoot',{t,m}),tower:async()=>(await one('play_tower_get'))[0]||{v:0,items:[]},put:(v,items,fell)=>one('play_tower_put',{ver:v,its:items,fell})}}
+function playEnter(k,first){stopRest();gmIn=false;fac='rest';shot=null;run(async()=>{
+ app.innerHTML=`${parkBar(k==='fling'?'射居民':'疊居民',['休息區',"go('rest')"])}<div class="toy" id="toy"></div>`;scrollTo(0,0);const el=$('toy');
+ const [P]=await Promise.all([parkPeople(),needJs('play.js'),k==='stack'?needJs('matter.min.js'):0]);if(!el.isConnected)return;
+ try{await Play.open(k,el,playStore(park.id),user.id,P,first,t=>{status.textContent=t}).ready}catch(e){if(!el.isConnected)return;if(missing(e)){el.className='';el.innerHTML='<section><b>這裡還在搬東西</b><p>等一下再來。</p></section>';return}throw e}})}
+// 有人把你射出去：下次打開地圖會看到一次，不推播
+let shot=null;
+async function shotLoad(){const pid=park.id;if(shot?.pid===pid)return;const r=(await safe(db.rpc('play_news',{p:pid})))?.[0];shot=null;if(!r||park?.id!==pid)return;shot={pid,...r};safe(db.rpc('play_ack',{p:pid}));
+ if(!app.querySelector('.shot'))app.querySelector('.mapgrid')?.insertAdjacentHTML('beforebegin',shotHTML())}
+const shotHTML=()=>shot?.pid===park.id?`<div class="liked shot" role="status"><span><b>${esc(shot.name||'某位居民')}</b>把你射到 ${+shot.m} m 外。</span><button onclick="shotBack()">射回去</button></div>`:'';
+function shotBack(){const u=shot?.by_user;shot=null;playEnter('fling',u)}
 let restTurn=[];
-function restPlay(){sheetMenu('玩一局',[['跟石先生下五子棋',"sheetClose();gmEnter('npc')"],['跟朋友下五子棋',"sheetClose();gmEnter('friends')"],['跟 NPC 玩大老二','sheetClose();bdEnter()']])}
+function restPlay(){sheetMenu('玩一局',[['射居民',"sheetClose();playEnter('fling')"],['疊居民',"sheetClose();playEnter('stack')"],['跟石先生下五子棋',"sheetClose();gmEnter('npc')"],['跟朋友下五子棋',"sheetClose();gmEnter('friends')"],['跟 NPC 玩大老二','sheetClose();bdEnter()']])}
 // 「更多」裡的「今天發生的事」：誰對誰做了什麼、今天誰來過
 function restToday(){const {acts,left,P}=restNews,nm=u=>u===user.id?'你':esc(P[u]?.name||'某位居民');
  const A=acts.slice(0,10).map(a=>{const x=ACTS[a.action]||['','對',' 做了點什麼'];return `<div class="obrow">${avatarSVG(P[a.from_user]?.avatar,40)}<span>${nm(a.from_user)}${x[1]}${nm(a.to_user)}${x[2]}<small>${ago(a.created_at)}</small></span></div>`}).join('');
@@ -2211,7 +2228,7 @@ async function xmGive(){if(!xmTo)throw new Error('先選一位朋友。');const 
 // 拆完之後，地圖上的泡泡和名牌跟著更新
 function xmRepaint(){if(fac===null&&document.querySelector('.mapbox'))run(show)}
 // 每棟建築名字下面的一行白話
-const BLURB={cafe:'領今天的一句話',daydream:'抽一個白日夢',gacha:'抽朋友的喜好',observe:'猜猜朋友怎麼想',rest:'下棋、玩牌、發呆',night:'聊聊今晚話題',office:'審一件荒謬案件',factory:'丟一個怪點子'};
+const BLURB={cafe:'領今天的一句話',daydream:'抽一個白日夢',gacha:'抽朋友的喜好',observe:'猜猜朋友怎麼想',rest:'射朋友、下棋、發呆',night:'聊聊今晚話題',office:'審一件荒謬案件',factory:'丟一個怪點子'};
 // 賽車場維修時不放在地圖上（管理員從「樂園近況」進去）
 const onMap=k=>!!FAC[k]&&!(k==='race'&&RACE_MAINT);
 // 第一次進來：還沒去過早餐店之前，地圖上只有早餐店亮著
@@ -2406,12 +2423,12 @@ function lastVisit(k){try{return JSON.parse(localStorage.getItem('lv-'+user.id+'
 // 資料庫只回傳有沒有，而且只算到昨天（sql/2026-12-25-liked-news.sql）；還沒更新資料庫時什麼都不顯示
 let liked={key:'',text:''};
 const LIKED={dream:'有人把你的夢帶走了，沒有要還的意思。',egg:'有人轉到你的蛋，已經抱走了。',both:'有人帶走你的夢，也有人抱走你的蛋。都沒有要還的意思。'};
-function likedLoad(){const key=[user.id,park.id,dayKey(Date.now())].join();if(liked.key!==key){liked={key,text:''};liked.p=likedAsk(liked,park.id)}return liked.p}
+function likedLoad(){shotLoad();const key=[user.id,park.id,dayKey(Date.now())].join();if(liked.key!==key){liked={key,text:''};liked.p=likedAsk(liked,park.id)}return liked.p}
 async function likedAsk(l,pid){const r=(await safe(db.rpc('liked_news',{p:pid})))?.[0];if(!r){l.key='';return}
  await glLoad().catch(()=>{});const egg=r.egg&&glNew().length>0;// 已經在「我的收藏」看過是誰轉到的，就不用再說一次
  l.text=r.dream&&egg?LIKED.both:r.dream?LIKED.dream:egg?LIKED.egg:'';
  if(r.dream||r.egg)safe(db.rpc('liked_ack',{p:pid,t:r.upto}))}
-const likedHTML=()=>liked.text&&liked.key.includes(park.id)?`<p class="liked" role="status">${liked.text}</p>`:'';
+const likedHTML=()=>(liked.text&&liked.key.includes(park.id)?`<p class="liked" role="status">${liked.text}</p>`:'')+shotHTML();
 let mapSeen={};
 async function mapState(){const me=user.id,S={};mapSeen={};const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
  const day=dayKey(Date.now());const [tk,inv,meet,ddn,obs,fr,cv,fe,vis]=await Promise.all([sv(db.from('takeouts').select('id,card').eq('park_id',park.id).eq('to_user',me).eq('received',false).not('card','like','xm%')),sv(db.from('rest_invites').select('id,from_user').eq('park_id',park.id).eq('to_user',me).eq('seen',false)),sv(db.rpc('dd_meet_inbox',{p:park.id})),sv(db.rpc('dd_draw_new',{p:park.id})),sv(db.rpc('obs_my_games',{p:park.id})),sv(db.rpc('fr_status',{p:park.id})),sv(db.from('court_verdicts').select('updated_at').eq('park_id',park.id).eq('user_id',me)),sv(db.from('entries').select('created_at').eq('park_id',park.id).eq('kind','build').neq('author',me).order('created_at',{ascending:false}).limit(1)),sv(db.from('visits').select('user_id,fac,at,profiles(name,avatar)').eq('park_id',park.id).neq('user_id',me).gt('at',new Date(Date.now()-864e5).toISOString()).order('at',{ascending:false}))]);
