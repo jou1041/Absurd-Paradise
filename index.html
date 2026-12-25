@@ -458,6 +458,8 @@ body.inpark #status:empty{margin:0}body.inpark{padding-top:8px}.parkbar .pb-name
 body.sheet-on{overflow:hidden}body.sheet-on #status:not(:empty){position:fixed;z-index:9100;top:12px;left:16px;right:16px;margin:0;padding:12px 16px;background:#fffaf0;border:2px solid #923d32;border-radius:14px}
 @media(min-width:640px){.sheet{align-items:center}.sheet-box{border-bottom:3px solid #40382e;border-radius:22px}}
 @media(prefers-reduced-motion:reduce){.sheet,.sheet-box,.first-ring{animation:none!important}}
+/* 有人喜歡你的夢或蛋 */
+.liked{margin:10px 0;padding:10px 14px;background:#fde8ea;border:2px solid #40382e;border-radius:12px;font-size:16px;line-height:1.6;text-align:center}
 /* 樂園近況 */
 .sheet-body>*+*{margin-top:12px}.sheet-body>p{margin:0 0 12px}.sheet-body section{border:0;padding:0;background:none}.sheet-body .growcard{max-width:none;margin:0;padding:0;border:0;box-shadow:none;background:none}.sheet-body .gc-top{flex-wrap:wrap;gap:4px 10px}.sheet-body .gc-stage{order:-1;flex:1 0 100%}.sheet-body .new1{padding:10px 12px;background:#fbf3d6;border-radius:12px}.u2 .fp .feeditem{border:0;border-bottom:1px solid #d9c9a8;border-radius:0;background:none;padding:8px 2px;font-weight:500;opacity:1;color:#40382e}.sheet-body .gc-labels small{width:auto}
 .first-ring{transform-box:fill-box;transform-origin:center;animation:firstring 1.8s ease-in-out infinite}@keyframes firstring{50%{opacity:.35;transform:scale(1.05)}}
@@ -919,7 +921,7 @@ async function ddKeep(k){const kept=ddKept(k);
  if(kept)check(await db.from('dd_collect').delete().eq('box',k));else{const r=await db.from('dd_collect').insert({box:k});if(r.error&&r.error.code!=='23505'){if(missing(r.error))throw new Error('夢想收藏還沒啟用。');throw r.error}}
  if(k.startsWith('n')){const i=+k.slice(1);ddCol=kept?ddCol.filter(x=>x!==i):[i,...ddCol]}else{const id=k.slice(2),d=ddFriend(id);ddKeepD=kept?ddKeepD.filter(x=>x!==id):[id,...ddKeepD];if(!kept&&d&&!ddFD.some(x=>x.id===id))ddFD.unshift(d)}
  document.querySelectorAll('[data-keep]').forEach(b=>{if(b.dataset.keep===k)b.textContent=kept?'收藏這個夢':'取消收藏'});if(SUB.daydream==='mine')ddPaint();
- ddSay(kept?'好，拿出來了。夢不會因為沒被收藏就消失。':rnd(['收進你的夢想收藏了。本店不保證實現，但保證不會弄丟。','收好了。記得有這種人生，本身就很重要。']))}
+ ddSay(kept?'好，拿出來了。夢不會因為沒被收藏就消失。':k.startsWith('d:')?'收好了。作者會知道有人帶走了它，但不會知道是你。':rnd(['收進你的夢想收藏了。本店不保證實現，但保證不會弄丟。','收好了。記得有這種人生，本身就很重要。']))}
 // --- 更多：我的夢、我抽過的 ---
 function ddItem(k){const st=k.startsWith('n'),i=st?+k.slice(1):0,s=st?ddSer(i):null,d=st?null:ddFriend(k.slice(2));
  return `<button class="ddit" style="--c:${st?s[5]:'#e9d3cd'}" onclick="ddShow('${k}')"><small>${st?`樂園提供・No.${ddNo(i)}`:'匿名玩家投稿'}</small><span>${st?DD_BOX[i][0]:esc(cut(d?.body,40))}</span></button>`}
@@ -2315,6 +2317,16 @@ function mapArtSVG(resting=[],st={},friends=[]){const key=mKey(),M=MART[key],sky
 function noteVisit(k){if(!park||!FAC[k])return;try{const key='lv-'+user.id+'-'+park.id,m=JSON.parse(localStorage.getItem(key)||'{}');m[k]=new Date().toISOString();localStorage.setItem(key,JSON.stringify(m))}catch(e){}
  db.from('visits').upsert({park_id:park.id,user_id:user.id,fac:k,at:new Date().toISOString()},{onConflict:'park_id,user_id'}).then(()=>{},()=>{})}
 function lastVisit(k){try{return JSON.parse(localStorage.getItem('lv-'+user.id+'-'+park.id)||'{}')[k]||'1970-01-01'}catch(e){return '1970-01-01'}}
+// 有人收藏你的夢、轉到你的蛋：進樂園時地圖上方一句話，不說是誰；走進任何一棟建築就收起來。
+// 資料庫只回傳有沒有，而且只算到昨天（sql/2026-12-25-liked-news.sql）；還沒更新資料庫時什麼都不顯示
+let liked={key:'',text:''};
+const LIKED={dream:'有人把你的夢帶走了，沒有要還的意思。',egg:'有人轉到你的蛋，已經抱走了。',both:'有人帶走你的夢，也有人抱走你的蛋。都沒有要還的意思。'};
+function likedLoad(){const key=[user.id,park.id,dayKey(Date.now())].join();if(liked.key!==key){liked={key,text:''};liked.p=likedAsk(liked,park.id)}return liked.p}
+async function likedAsk(l,pid){const r=(await safe(db.rpc('liked_news',{p:pid})))?.[0];if(!r){l.key='';return}
+ await glLoad().catch(()=>{});const egg=r.egg&&glNew().length>0;// 已經在「我的收藏」看過是誰轉到的，就不用再說一次
+ l.text=r.dream&&egg?LIKED.both:r.dream?LIKED.dream:egg?LIKED.egg:'';
+ if(r.dream||r.egg)safe(db.rpc('liked_ack',{p:pid,t:r.upto}))}
+const likedHTML=()=>liked.text&&liked.key.includes(park.id)?`<p class="liked" role="status">${liked.text}</p>`:'';
 let mapSeen={};
 async function mapState(){const me=user.id,S={};mapSeen={};const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
  const day=dayKey(Date.now());const [tk,inv,meet,ddn,obs,fr,cv,fe,vis]=await Promise.all([sv(db.from('takeouts').select('id').eq('park_id',park.id).eq('to_user',me).eq('received',false)),sv(db.from('rest_invites').select('id,from_user').eq('park_id',park.id).eq('to_user',me).eq('seen',false)),sv(db.rpc('dd_meet_inbox',{p:park.id})),sv(db.rpc('dd_draw_new',{p:park.id})),sv(db.rpc('obs_my_games',{p:park.id})),sv(db.rpc('fr_status',{p:park.id})),sv(db.from('court_verdicts').select('updated_at').eq('park_id',park.id).eq('user_id',me)),sv(db.from('entries').select('created_at').eq('park_id',park.id).eq('kind','build').neq('author',me).order('created_at',{ascending:false}).limit(1)),sv(db.from('visits').select('user_id,fac,at,profiles(name,avatar)').eq('park_id',park.id).neq('user_id',me).gt('at',new Date(Date.now()-864e5).toISOString()).order('at',{ascending:false}))]);
@@ -2334,15 +2346,15 @@ async function mapState(){const me=user.id,S={};mapSeen={};const sv=async q=>{tr
  const friends=(vis||[]).filter(v=>onMap(v.fac)).map(v=>({...v,name:v.profiles?.name||'某位居民',avatar:v.profiles?.avatar}));
  await growLoad();return {S,friends}}
 // 進到那棟建築就算看過了
-function mapAck(k){if(k==='rest'&&mapSeen.invite){mapSeen.invite=false;safe(db.from('rest_invites').update({seen:true}).eq('park_id',park.id).eq('to_user',user.id))}
+function mapAck(k){liked.text='';if(k==='rest'&&mapSeen.invite){mapSeen.invite=false;safe(db.from('rest_invites').update({seen:true}).eq('park_id',park.id).eq('to_user',user.id))}
  if(k==='office'&&mapSeen.court){lsS('ap-cseen-',{...lsJ('ap-cseen-',{}),...mapSeen.court});mapSeen.court=null}}
 function togglePack(){const p=$('pack');if(p)p.hidden=!p.hidden}
 async function show(){fac=null;const people=check(await db.from('members').select('user_id,profiles(name,avatar)').eq('park_id',park.id));
- const [resting,ms]=await Promise.all([safe(db.from('rest_presence').select('last_seen,profiles(avatar)').eq('park_id',park.id).gt('last_seen',new Date(Date.now()-120000).toISOString())),mapState().catch(e=>({S:{},friends:[]})),loadLaws()]);
+ const [resting,ms]=await Promise.all([safe(db.from('rest_presence').select('last_seen,profiles(avatar)').eq('park_id',park.id).gt('last_seen',new Date(Date.now()-120000).toISOString())),mapState().catch(e=>({S:{},friends:[]})),loadLaws(),likedLoad().catch(()=>{})]);
  const sky=skyNow();mapNews={people,friends:ms.friends};
  app.innerHTML=`${parkBar()}
  <section id="pack" class="pack" hidden><h3>🎒 我的背包</h3><p><b>邀請朋友</b>　<span class="hint">只有這座樂園的居民看得到</span></p>${park.code?`<div class="bigcode">${fmtCode(park.code)}</div><div class="row center"><button onclick="copyTxt('${park.code}',this)">📋 複製邀請碼</button><button onclick="copyTxt('${joinLink(park.code)}',this)">🔗 複製邀請連結</button>${navigator.share?`<button onclick="shareInv('${park.code}',park.name)">📤 分享</button>`:''}</div>`:`<p><input readonly value="${esc(park.invite)}" onclick="this.select()"></p>`}<p><b>私人隨手記</b>　<span class="hint">不分享給其他居民</span></p><textarea id="note" placeholder="寫給自己的話"></textarea>${btn('私人保存',"check(await db.from('private_notes').insert({author:user.id,body:val('note')}));await notes()")}${btn('查看私人紀錄','await notes()')}<div id="notes"></div><p class="row">${btn('🗺️ 切換樂園','await home()')}<button onclick="edit()">🎨 修改我的角色</button></p><p class="row"><button class="mailbtn" onclick="mailView()">✉️ 信箱${mailUnread()?`<b class="badge">${mailUnread()}</b>`:''}</button><button onclick="fbView(null)">📮 意見回饋箱</button>${amAdmin?'<button onclick="adminView()">📥 回饋箱管理</button>':''}</p></section>
- <div class="mapgrid"><section class="mapbox ${sky}">${mapSVG((resting||[]).map(r=>r.profiles?.avatar),ms.S,ms.friends)}<nav class="sr" aria-label="建築列表">${Object.entries(FAC).filter(([k])=>onMap(k)).map(([k,f])=>`<button onclick="go('${k}')">${f.name}</button>`).join('')}</nav></section><aside class="mapside u2">${questHTML()}<button class="more" onclick="newsOpen()" aria-haspopup="dialog">樂園近況${growNews().length?'<i class="dot" aria-label="有新的"></i>':''}</button></aside></div>`;pushGoPending()}
+ ${likedHTML()}<div class="mapgrid"><section class="mapbox ${sky}">${mapSVG((resting||[]).map(r=>r.profiles?.avatar),ms.S,ms.friends)}<nav class="sr" aria-label="建築列表">${Object.entries(FAC).filter(([k])=>onMap(k)).map(([k,f])=>`<button onclick="go('${k}')">${f.name}</button>`).join('')}</nav></section><aside class="mapside u2">${questHTML()}<button class="more" onclick="newsOpen()" aria-haspopup="dialog">樂園近況${growNews().length?'<i class="dot" aria-label="有新的"></i>':''}</button></aside></div>`;pushGoPending()}
 if(!window._mapMQ){window._mapMQ=matchMedia('(max-width:639px)');window._mapMQ.addEventListener?.('change',()=>{if(park&&fac===null&&document.querySelector('.map'))run(show)})}
 // ===== 樂園大廳 =====
 const PARK_NAMES=['週一受害者聯盟','拖延症互助會','宵夜研究社','早睡失敗俱樂部','無所事事協會','人生半熟社','發呆共和國','明天再說公社','廢話研究所','躺平自治區','偶爾努力同好會','迷路觀光團','午睡保護協會','奇怪大人聯盟'];
