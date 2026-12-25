@@ -38,8 +38,6 @@ button,select,.chip{min-height:44px}
  .tkwrap .tk-actbar{max-width:none;margin:0}
 }
 @media(max-width:600px){
- .cases{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:2px 2px 8px;scrollbar-width:thin}
- .cases>*{flex:0 0 84%;scroll-snap-align:start;margin:0}
 }
 .hint small,.tally small,.napkin small,.ddcol small,.feed small{font-size:13px;letter-spacing:0}
 .hint{font-size:max(13px,.85em)}
@@ -133,9 +131,7 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 @media(max-width:420px){.vm-stage{max-width:330px}.spk.s1{left:-22px}.spk.s2{right:-18px}.vend .vm{padding:18px 16px 22px}.vend .vm-glass{gap:12px 10px;padding:14px 12px}.vm-sign b{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.vend .vm.shake{animation:none}}
 /* ===== 宇宙最後一家宵夜店 ===== */
-.nite{background:linear-gradient(#1f2340,#2a2f4d 60%,#3b3550);color:#efe9dd;border:4px solid #40382e;border-radius:24px;padding:18px;transition:filter 1.2s,opacity 1.2s}
-.nite.off{filter:brightness(.15);opacity:.6}
-.nite .hint{color:#c6c0d8}.nite h3{color:#ffe7a0}
+.nite{transition:filter 1.2s,opacity 1.2s}.nite.off{filter:brightness(.15);opacity:.6}
 .nt-hero{position:relative;background:#2a2f4d;border:3px solid #40382e;border-radius:18px;padding:14px 14px 0;overflow:hidden;box-shadow:inset 0 -60px 80px rgba(255,190,110,.12)}
 .nw{position:relative;height:190px;border-radius:12px;overflow:hidden;background:linear-gradient(#141833,#2b3466)}
 .nw-frame{position:absolute;inset:0;border:8px solid #6b4a2b;border-radius:12px;box-shadow:inset 0 0 0 3px #40382e;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - 4px),#6b4a2b calc(50% - 4px) calc(50% + 4px),transparent calc(50% + 4px))}
@@ -153,19 +149,11 @@ button.ins:hover{background:#fff3c4;border-color:#40382e}
 .nt-counter{position:relative;height:96px;margin-top:-30px}.nt-host{position:absolute;left:50%;bottom:20px;transform:translateX(-50%)}.nt-counter:after{content:'';position:absolute;left:-14px;right:-14px;bottom:0;height:34px;background:#8a5a3b;border-top:6px solid #a8744e}
 .nt-lamp{position:absolute;left:12%;bottom:34px;width:26px;height:30px;background:#ffd77a;border-radius:12px 12px 4px 4px;box-shadow:0 0 30px 10px rgba(255,215,122,.35)}
 .nt-seats{display:flex;justify-content:center;gap:10px;padding:8px 0 10px;background:#6b4a2b;margin:0 -14px}.nt-seat{display:flex;flex-direction:column;align-items:center}.nt-seat small{font-size:12px;color:#f3e9d6}
-.nt-scenes{display:flex;gap:6px;margin:12px -4px;padding:2px 4px 6px;overflow-x:auto;scrollbar-width:none}.nt-scenes::-webkit-scrollbar{display:none}.nt-scenes .chip{flex:none}.nite .chip{background:#353b63;color:#efe9dd;border-color:#8f94bd}.nite .chip.on{background:#ffe7a0;color:#40382e;border-color:#40382e}
-.nt-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.nite button.soft{background:#353b63;color:#efe9dd;border:2px solid #8f94bd}
-.nite .talk .line p{background:#fffaf0;color:#40382e}
-.nt-menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}@media(min-width:720px){.nt-menu{grid-template-columns:repeat(3,1fr)}}
-.nt-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;background:#353b63;color:#efe9dd;border:2px solid #8f94bd;border-radius:16px;min-height:96px}.nt-card span{font-size:26px}.nt-card b{font-size:16px;color:#ffe7a0}.nt-card small{font-size:13px;color:#c6c0d8}.nt-card.on{background:#4a5182;border-color:#ffe7a0}
-.nt-pane{background:#fffaf0;color:#40382e;border:3px solid #40382e;border-radius:18px;padding:16px;margin:6px 0 14px}.nt-pane h3{color:#40382e;margin-top:0}.nt-pane .hint{color:#75644f}.nt-pane .chip{background:#fffdf7;color:#40382e;border-color:#40382e}.nt-pane .chip.on{background:#e8c66d}.nt-pane button.soft{background:#fffdf7;color:#40382e;border-color:#40382e}.nt-pane textarea{width:100%;box-sizing:border-box}
 .nt-snacks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.nt-snacks button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px;font-size:16px}.nt-snacks span{font-size:34px}
 .nt-cook{position:relative;height:110px;display:flex;align-items:center;justify-content:center}.nt-cup{font-size:64px;transition:transform .3s}.nt-cook.done .nt-cup{transform:scale(1.1)}.steam{position:absolute;top:6px;left:calc(50% - 8px);width:6px;height:26px;border-radius:6px;background:rgba(160,150,140,.45);animation:steam 2.4s ease-in-out infinite}.steam.s2{left:calc(50% + 10px);animation-delay:1.1s}@keyframes steam{0%{opacity:0;transform:translateY(10px)}50%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
 .nt-steps{padding-left:22px;line-height:1.9}.nt-steps li{color:#9a8a70}.nt-steps li.now{color:#40382e;font-weight:800}.nt-steps li.ok{color:#4f8a3c}
-.nt-gk{font-size:12px;letter-spacing:3px;color:#9a8a70;margin:0 0 6px}.nt-q{font-size:20px;line-height:1.6}.nt-fact{font-size:18px;line-height:1.8}.story p{line-height:1.9}.nt-end{text-align:right;color:#9a8a70}
-.nt-gift{background:#fffaf0;color:#40382e;border:3px dashed #e8c66d;border-radius:18px;padding:16px;text-align:center;margin:10px 0}.nt-gift h3{color:#40382e;margin:4px 0 12px}.nt-gift .cta{margin:0 auto}
-.nt-letter{background:#fffaf0;color:#40382e;border:3px solid #40382e;border-radius:18px;padding:16px 18px;margin:10px 0;line-height:1.8}.nt-big{font-size:46px;text-align:center;margin:0}.nt-note{font-family:'Noto Serif TC',serif;font-size:17px;background:#f3ead6;border-radius:10px;padding:10px 14px}.nt-sign{text-align:right;margin:0}
-.nt-old summary{color:#ffe7a0}.nite details.bin{background:transparent;border-color:#8f94bd}
+.nt-gk{color:#75644f;margin:0 0 6px}.nt-q{font-size:20px;line-height:1.6}.nt-fact{font-size:18px;line-height:1.8}.story p{line-height:1.9}.nt-end{text-align:right;color:#9a8a70}
+.nt-letter{line-height:1.8}.nt-big{font-size:46px;text-align:center;margin:0}.nt-note{font-family:'Noto Serif TC',serif;font-size:17px;background:#f3ead6;border-radius:10px;padding:10px 14px}.nt-sign{text-align:right;margin:0}
 .nt-night{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0d0f1c;color:#c6c0d8;border-radius:24px;margin:10px 0;animation:fadein 1.6s}.nt-moonbig{width:70px;height:70px;border-radius:50%;box-shadow:-14px 6px 0 0 #ffe7a0;margin-bottom:24px;transform:rotate(-20deg)}.nt-gn{font-size:30px;color:#ffe7a0;margin:0}.nt-gn2{margin:8px 0 40px}.nt-back .link{color:#8f94bd}@keyframes fadein{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.nw-rain,.nw-snow,.nw-star,.nw-sea i,.nw-saturn,.steam{animation:none}}
 .osame{display:inline-block;margin:0 0 8px;padding:4px 14px;border-radius:16px;background:#e3efd9;color:#4f8a3c;font-weight:700}.pvnote{background:#e6ecf5;color:#40382e;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.7;margin:10px 0}.vm-try{text-align:center;margin:8px 0 0}
@@ -358,7 +346,6 @@ body.aff-on{overflow:hidden}
 .rprog .rpw{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;will-change:transform;transition:transform .1s linear}
 .rprog .rpw i{position:absolute;left:0;top:-1px;transform:translateX(-50%);transition:none}
 .rcanvas{contain:layout paint}.rcanvas canvas{touch-action:none}.rhud span{contain:layout}
-.gmtabs{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible!important;padding:3px!important}.gmtabs button{margin:0;padding:10px 4px;white-space:nowrap;font-size:15px}@media(max-width:560px){.gmtabs{grid-template-columns:1fr 1fr}}
 .gmrec h4{margin:18px 0 8px}
 .gmbig{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gmbig div{background:#fffaf0;border:2px solid #40382e;border-radius:12px;text-align:center;padding:8px 2px}.gmbig b{display:block;font-size:24px;line-height:1.2}.gmbig small{color:#75644f}
 .gmdots{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:10px 0}.gmdots small{color:#75644f;font-size:11px;margin-left:6px}
@@ -418,7 +405,6 @@ body.aff-on{overflow:hidden}
 .bdc:disabled{opacity:1;cursor:default}
 .bd-btns{display:flex;justify-content:center;gap:10px;margin-top:12px}.bd-btns button{min-width:110px;margin:0}
 .bd-end{text-align:center;padding:8px;margin:6px 0;border-radius:14px;background:#fffaf0;border:2px solid #40382e}
-.bd-rules{margin-top:12px;font-size:14px}.bd-rules summary{cursor:pointer;color:#75644f}
 @media(min-width:620px){.bdc{width:54px;height:78px}.bdc b{font-size:19px}.bdc i{font-size:22px}.bd-hand .bdc{margin:0 -6px}}
 @media(prefers-reduced-motion:reduce){.bdb,.bd-pile .bdc{animation:none}.bd-hand .bdc{transition:none}}
 .ntt{margin:14px 0 8px;padding:16px 16px 12px;border-radius:16px;background:#fffaf0;color:#2b2b3a;border:2px solid #40382e;text-align:left}
@@ -435,22 +421,18 @@ body.aff-on{overflow:hidden}
 .ntt-a{margin:0;padding:10px 12px;border-radius:12px;background:#eeeaf6;line-height:1.6;font-size:15px;position:relative;word-break:break-word}
 .ntt-a.me{background:#fbf3d6;padding-right:36px}#ntday{border:0;padding:0;margin:0;background:none;box-shadow:none}.ntt-a small{position:absolute;top:6px;right:10px;font-size:11px;color:#8a7b63}
 .ntt-foot{display:flex;gap:12px;align-items:center;margin:10px 0 0;font-size:13px;color:#75644f}.ntt-foot span{flex:1}.ntt-foot .link{margin:0;font-size:13px}
-.ntt-past{margin:6px 0 10px}.ntt-past summary,.ntt-own summary{cursor:pointer;color:#c9c0e6;padding:6px 0}
-.ntt-pi{display:flex;justify-content:space-between;gap:8px;width:100%;margin:4px 0;text-align:left;font-size:14px}.ntt-pi small{opacity:.7;white-space:nowrap}
-.ntt-own{margin:6px 0 14px;padding:0 2px}.ntt-own label{display:block;margin:8px 0;font-size:13px;color:#e8e2f6}.ntt-own textarea,.ntt-own input,.ntt-own select{display:block;width:100%;box-sizing:border-box;margin:4px 0 0;font:inherit;resize:vertical}
+.ntt-own :is(textarea,select){display:block;width:100%;box-sizing:border-box;margin:6px 0 0;font-weight:400}
 .ntt-day{margin:16px 0 8px}.ntt-day>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#2f3456;color:#f3efe2}
 .ntt-day>summary::-webkit-details-marker{display:none}.ntt-day>summary>span:first-child{font-size:22px}.ntt-day>summary small{display:block;font-size:12px;color:#c9c0e6}.ntt-day>summary b{display:block;font-size:15px;line-height:1.4}
 .talk.folded>.line~.line{display:none}.talk{position:relative}.talk-more{display:inline-block;width:auto!important;justify-self:start;margin:-4px 0 4px 66px;min-height:0;padding:0 12px;font-size:18px;line-height:1.4;background:#fffaf0;border:2px solid #40382e;border-radius:12px;letter-spacing:2px}
 .mapmore{background:#fffaf0;border:2px solid #40382e;border-radius:18px;padding:12px 16px}.mapmore>summary,.rhelp>summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none}.mapmore>summary::after,.rhelp>summary::after{content:' ▾';color:#75644f}.mapmore[open]>summary::after,.rhelp[open]>summary::after{content:' ▴'}.mapmore[open]>summary{margin-bottom:10px}.mapmore>section{border:0!important;padding:0!important;background:none!important;display:block!important}.mapmore>.lands>h3,.mapmore>.fp>h3{display:none}.mapmore>.growcard{margin-top:12px!important}
 .ddsub{margin:10px 0 16px}.ddsub h4{margin:6px 0}.ddsub+.ddsub{border-top:1px dashed #c9bda5;padding-top:8px}
-.gmlb .gmrank,.gmlb>.hint.center,.gmlb p.center:has(.cta){display:none}
-.case.tap{cursor:pointer}.case-go{display:inline-block;font-weight:700;color:#40382e;border:2px solid #40382e;border-radius:12px;padding:4px 12px;background:#ffe9a8}.case.tap:focus-visible{outline:3px solid #6b8fd6}
 /* ===== 共用樣式（u2）：字級只有 24／18／16／14，按鈕只有黃色主按鈕、白底框線、底線文字 =====
    改版過的頁面用 <div class="u2"> 包起來，就會套用同一套字級和按鈕。 */
 .u2,.u2 :not(:where(svg,svg *,.ill,.ill *)){font-size:16px!important}
-.u2 h2,.u2 h2 *{font-size:24px!important}
-.u2 :is(h3,.t18,.cta,.ticket b,.cookline,.ntt-q,.tk-lead,.tk-note,.gc-stage,.bagtop,.wait b,label[for=bcin],.bagcard h2){font-size:18px!important}
-.u2 :is(small,small *,.hint,.hint *,.line p b,.mgrp,.ntt-k,.ntt-lb,.ntt-cr,.ntt-lock,.ntt-err,.ntt-foot *,.chb-hint,.bcm-tag *,.bcm-h,.gc-k,.gc-cert,.gc-n,.gc-foot,.ppltag,.tag,.gst,.softnote,.flip em,.gseg b){font-size:14px!important}
+.u2 :is(h2,h2 *,.gmbig b,.tally b){font-size:24px!important}
+.u2 :is(h3,.t18,.cta,.ticket b,.cookline,.ntt-q,.nt-fact,.bd-end b,.tk-lead,.tk-note,.gc-stage,.bagtop,.wait b,label[for=bcin],.bagcard h2){font-size:18px!important}
+.u2 :is(small,small *,.hint,.hint *,.line p b,.mgrp,.ntt-k,.ntt-lb,.ntt-cr,.ntt-lock,.ntt-err,.ntt-foot *,.chb-hint,.bcm-tag *,.bcm-h,.gc-k,.gc-cert,.gc-n,.gc-foot,.ppltag,.tag,.gst,.softnote,.flip em,.gseg b,.gmtbl *,.gmstamp,.bdb,.bd-who,.nt-gk,.gmauto *,.jv){font-size:14px!important}
 .u2 h2{margin:0 0 10px;font-weight:800;line-height:1.35;letter-spacing:0}
 .u2 h3{margin:0 0 8px;font-weight:700;line-height:1.5}
 .u2 button{min-height:44px;margin:0;padding:9px 14px;background:#fffaf0;color:#40382e;border:2px solid #40382e;border-radius:14px;box-shadow:none;font-weight:700}
@@ -497,7 +479,7 @@ body.sheet-on{overflow:hidden}body.sheet-on #status:not(:empty){position:fixed;z
 .cafe section.bcb-list{display:block;border:0;padding:6px 0 0;background:none}.bcm-wrap{display:flex;flex-direction:column;gap:10px}.bcm small{min-height:0}
 .cafe .chb-form .cta{width:auto;flex:none;min-height:48px}.cafe .chb{box-shadow:none;background:#e3cda6;border:2px solid #40382e}.cafe .chb-wall{margin-top:16px}
 .cafe .rules.why{border:2px solid #40382e}
-.cafe .ntt{margin:0}.cafe .ntt-act{flex-wrap:wrap}.cafe .ntt-act .ntt-lock{flex:1 1 100%}.cafe .ntt-form textarea{min-height:120px}
+:is(.cafe,.nite) .ntt{margin:0}:is(.cafe,.nite) .ntt-act{flex-wrap:wrap}:is(.cafe,.nite) .ntt-act .ntt-lock{flex:1 1 100%}:is(.cafe,.nite) .ntt-form textarea{min-height:120px}
 .cafe .napkins{padding:0}.cafe .tkcards button{font-weight:500}.cafe .tkcustom{border:2px solid #b9a98a}.cafe :is(.takeout,.bagcard){border:2px solid #40382e;margin:0}.cafe :is(.takeout,.bagcard)+:is(.takeout,.bagcard),.cafe .tkwrap+article{margin-top:12px}.cafe .bagcard>p:has(button){display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.cafe .tk-actbar{display:grid;gap:8px}.cafe .tk-actbar .st-save{min-height:44px;background:#fffaf0;border:2px solid #40382e;border-radius:14px}
 .cafe .lbl,.sheet .lbl{font-weight:700;margin:14px 0 6px}.bring{border:0!important;padding:0!important;margin:0!important;background:none!important;max-width:none!important}.bring .chip,.tk-make .chip{margin:0 6px 6px 0}.bring .cta,.tk-make .cta{margin-top:12px}
 @media(min-width:1000px){.cafe .bfstory .dish svg{height:150px}}
@@ -524,6 +506,19 @@ body.sheet-on{overflow:hidden}body.sheet-on #status:not(:empty){position:fixed;z
 .obwho{display:flex;align-items:center;gap:10px}.obopts{display:grid;gap:8px}.u2 .obopts button{display:flex;align-items:center;gap:12px;min-height:52px;text-align:left}.u2 .obopts button.on{background:#fbf3d6;box-shadow:inset 0 0 0 2px #40382e}.oblinks{display:flex;gap:20px}
 .obrow{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0}.obrow+.obrow{border-top:1px solid #d9c9a8}.obrow>span{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}.obrow small{color:#6b5b48;font-weight:400}.obrow svg{flex:none}.u2 button.obrow{width:100%;padding:8px 4px;border:0;border-radius:0;background:none;text-align:left}.u2 button.obrow+.obrow{border-top:1px solid #d9c9a8}
 .u2 .flips{grid-template-columns:1fr 1fr;gap:8px}.u2 .flip{border-color:#b9a98a;align-content:start;min-width:0;overflow-wrap:anywhere}.u2 .flip small{color:#6b5b48}.u2 .flip em{justify-self:start;margin-top:6px;padding:1px 10px;border-radius:10px;font-style:normal;font-weight:700;background:#fffaf0;border:1px solid #b9a98a}.u2 .flip.hit em{background:#40382e;color:#fffaf0}.u2 .osame{margin:10px 0 0}
+/* 休息區、宵夜店、法庭、發明工廠 */
+.fac3 #gmpane{display:flex;flex-direction:column;gap:12px}.fac3 #gmpane>*,.nite>*{min-width:0}.nite :is(#ntpane,#ntpast){display:flex;flex-direction:column;gap:12px}#ntwait[hidden]{display:none}.fac3 .center{text-align:center}.wait small{white-space:nowrap}
+.rest h2,.rest .hint{text-align:center}.u2 .bench{min-height:0;gap:4px 10px;padding:4px 0}.u2 .sitter{min-width:72px;max-width:110px;min-height:0;margin:0;padding:2px;border:0;border-radius:12px;background:none;opacity:1;font-weight:500;overflow-wrap:anywhere}.u2 .sitter:disabled{opacity:1}.u2 .sitter small{color:#40382e}.u2 .sitter:not(:disabled,.npc) small{text-decoration:underline;text-underline-offset:3px}#menu:empty{display:none}#menu p{margin-bottom:8px}
+.gmwrap{width:100%}.u2 .gmb{margin:0 auto;box-sizing:border-box}.u2 .gmstamp{margin:0}.gmrec>*+*,.fac3 .gmrec>*+*{margin-top:12px}.gmrec h3{padding-top:8px}.u2 .gmbig div{border-color:#b9a98a}.u2 .gmtbl :is(th,td){padding:6px 2px}.u2 .gmpods{margin:34px 0 4px}.u2 .gmend{margin:0;box-shadow:none;border-width:2px}.u2 .gmend-btns{display:grid;gap:12px;justify-content:stretch}.u2 .gmpage{border-color:#b9a98a;min-height:0}.gmhide{display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px}.u2 .gmhide input{width:20px;height:20px}.gmpod small{font-size:14px}
+.u2 .bd{padding:12px 10px}.u2 .bdc{min-height:0;padding:3px 0 0 4px;background:#fffefa;border:1.5px solid #40382e;border-radius:7px;box-shadow:0 2px 0 rgba(64,56,46,.25)}.u2 .bdc.red{color:#c23b22}.u2 .bdc.pile{padding-left:0}.u2 .bd-pile .bdc{margin:0 -6px}.u2 .bd-hand .bdc{margin:0 -11px}.u2 .bdc:disabled{opacity:1}.u2 .bd-hand .bdc.sel{border-color:#c48a1c;box-shadow:0 0 0 2px #e6c579}.u2 .bd-btns{display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:10px}.u2 .bd-btns button{min-width:0}.u2 .bd-btns button:not(.cta){min-height:54px}.u2 .bd-end{border:0;padding:4px 0}.fac3 .bd-end>*+*,.fac3 .bd-me .hint{margin-top:12px}.sheet-body ul:not(.sheet-list){margin:0;padding-left:22px;line-height:1.7}
+@media(min-width:620px){.u2 .bd-hand .bdc{margin:0 -8px}}
+.nt-hero{padding:10px 10px 0}.nt-hero .nw{height:118px}.nt-hero .nt-counter{height:78px;margin:-34px 0 0}.nt-hero .nt-host{bottom:20px}.nt-hero .nt-counter:after{height:26px;left:-10px;right:-10px}.nt-hero .nt-lamp{bottom:26px}.nt-hero .nt-seats{margin:0 -10px;padding:4px 6px 8px}.nt-seat{min-width:0;max-width:84px}.nt-hero .nt-seat small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 話題比較長的時候，「放上吧台」貼在畫面底部，不用往下找 */
+.nite .ntt-form{display:contents}.nite .ntt{padding-bottom:0}.nite .ntt:not(:has(.ntt-act)){padding-bottom:12px}.nite .ntt-form textarea,.nite textarea[id^=ntt-in]{margin-top:12px;min-height:120px;resize:none}.nite .ntt-err{min-height:0;margin:4px 0 0}.nite .ntt-act{position:sticky;bottom:0;margin:0 -16px;padding:8px 16px calc(14px + env(safe-area-inset-bottom));background:#fffaf0;border-radius:0 0 14px 14px}.nite .ntt-act:before{content:'';position:absolute;left:0;right:0;bottom:100%;height:20px;background:linear-gradient(rgba(255,250,240,0),#fffaf0);pointer-events:none}
+.u2 .nt-snacks button{gap:4px;padding:14px}.nt-cook .nt-cup{font-size:64px}.nt-steps{margin:0}.nt-steps li{color:#75644f}.story .obopts{margin-top:14px}.nt-letter p+p{margin-top:8px}.nt-letter .nt-note{line-height:1.8}
+.docket h2{margin:4px 0 8px}.fac3.court h2{margin-top:4px}.court small{color:#75644f}.court .obopts,.court .obfr{margin-top:10px}.u2 .tally div{border-color:#b9a98a}.tally .ill{font-size:26px}.u2 .verdict-doc{font-family:inherit}.obrow .jv{flex:0 1 auto;max-width:44%;text-align:right;font-weight:700}
+.u2 .law{box-sizing:border-box;font-weight:500;border-color:#b9a98a;margin:8px 0 0}.u2 .law.on{background:#fbf3d6;border-color:#40382e;box-shadow:inset 0 0 0 2px #40382e}.u2 .law.custom{border:2px dashed #b9a98a}
+.inv-form{display:flex;gap:8px;margin-top:12px}.inv-form input{flex:1;min-width:0}.inv-form button{flex:none}.inv p{overflow-wrap:anywhere;white-space:pre-wrap}.fac3 .inv .obwho{display:flex}.fac3 .inv .inv-re{padding:8px 12px;background:#fbf3d6;border-radius:12px}
 @media(prefers-reduced-motion:reduce){.u2 .knob.spin,.u2 .flip,.u2 .egg.drop,.u2 .bxbig.drop{animation:none}}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
@@ -581,9 +576,15 @@ function sheetMenu(title,items){sheetOpen(title,`<ul class="sheet-list">${items.
 const MORE={cafe:[['今晚話題',"cfGo('topic')"],['外帶早餐',"cfGo('takeout')"],['我的早餐紀錄',"cfGo('log')"],['充電布告欄',"cfGo('board')"],['為什麼開這間店',"cfGo('rules')"]],
  daydream:[['我的夢',"subGo('daydream','mine')"],['我抽過的',"subGo('daydream','seen')"],['營業規則',"subGo('daydream','rules')"],['為什麼做這台販賣機',"subGo('daydream','why')"]],
  gacha:[['放一顆蛋',"subGo('gacha','make')"],['我的收藏',"subGo('gacha','box')"]],
- observe:[['等待對方作答',"subGo('observe','wait')"],['以前的報告',"subGo('observe','done')"]]};
+ observe:[['等待對方作答',"subGo('observe','wait')"],['以前的報告',"subGo('observe','done')"]],
+ rest:[['排行榜',"sheetClose();gmWall=null;gmEnter('wall')"],['今天發生的事','restToday()']],
+ get night(){return [...Object.entries(NT_PAGES).filter(([k])=>!['main','new','bye'].includes(k)).map(([k,t])=>[t,`subGo('night','${k}')`]),[ntAudio?'關掉音樂':'打開音樂','sheetClose();ntSound(!ntAudio)'],['換窗外風景','sheetClose();ntSceneNext()'],...(ntIsOwner()?[[NT_PAGES.new,"subGo('night','new')"]]:[]),[NT_PAGES.bye,"subGo('night','bye')"]]},
+ office:[['所有案件',"subGo('office','cases')"],['樂園憲法',"subGo('office','law')"]],
+ factory:[['以前的發明',"subGo('factory','past')"]]};
+// 2026-12 先從畫面上拿掉的功能（幾乎沒有人用），程式和資料都保留。改成 true 只會恢復地圖上的提示，畫面怎麼放回來寫在各自的程式旁邊
+const SHOW={restInvite:false,courtUser:false};
 // 「更多」裡的分頁：記住每棟現在停在哪一頁，離開建築就回到主畫面
-const SUB={daydream:'main',gacha:'main',observe:'main'};
+const SUB={daydream:'main',gacha:'main',observe:'main',night:'main',office:'main',factory:'main'};
 const subReset=()=>{for(const k in SUB)SUB[k]='main'};
 function subGo(k,t){sheetClose();SUB[k]=t;run(async()=>{await openFac(k);scrollTo(0,0)})}
 const moreHTML=k=>`<button class="more" onclick="sheetMenu('更多',MORE['${k}'])" aria-haspopup="dialog">更多</button>`;
@@ -654,7 +655,7 @@ const BLD={
  museum:[870,440,`<path d="M-86-90L0-140L86-90Z" fill="#efe9dd"/><rect x="-80" y="-90" width="160" height="12" fill="#d9cfb4"/>${[-60,-20,20,60].map(x=>`<rect x="${x-9}" y="-78" width="18" height="70" fill="#fffaf0"/>`).join('')}<rect x="-90" y="-8" width="180" height="14" rx="4" fill="#d9cfb4"/><circle cx="0" cy="-114" r="8" fill="#f0c94a"/>`],
  rest:[250,670,`<g fill="none"><path d="M-90-110V0M90-110V0" stroke-width="7"/><path d="M-90-118q-30-6-44 10M-90-118q30-10 44 4M-90-118q-8-26-30-28M90-118q30-6 44 10M90-118q-30-10-44 4M90-118q8-26 30-28" stroke="#6f9a6a" stroke-width="9"/><path d="M-90-70Q0-10 90-70" stroke="#e07a6a" stroke-width="10"/></g><text x="0" y="-60" text-anchor="middle" font-size="26" fill="#40382e" stroke="none">z z z</text>`],
  news:[750,670,`<rect x="-70" y="-100" width="140" height="106" rx="6" fill="#fffaf0"/><path d="M-84-100h168l-14-34h-140z" fill="#c9604f"/><rect x="-54" y="-80" width="108" height="66" fill="#efe9dd"/><path d="M-42-64h84M-42-48h56M-42-32h70" stroke-width="3"/><text x="0" y="-108" text-anchor="middle" font-size="18" font-weight="900" fill="#fffaf0" stroke="none">NEWS</text>`]};
-function go(k){sheetClose();subReset();gmIn=false;if(k!=='race'&&typeof raceStop==='function')raceStop();if(k!=='cafe'){bfStage=null;cfTab='breakfast'}if(k==='office'&&fac!=='office')cTab='cases';if(fac==='rest'&&k!=='rest'){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}run(async()=>{k==='map'?await show():await openFac(k)})}
+function go(k){sheetClose();subReset();gmIn=false;if(k!=='race'&&typeof raceStop==='function')raceStop();if(k!=='cafe'){bfStage=null;cfTab='breakfast'}if(fac==='rest'&&k!=='rest'){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}run(async()=>{k==='map'?await show():await openFac(k)})}
 
 function leavePark(){subReset();bfStage=null;cfTab='breakfast';if(fac==='rest'&&park){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}fac=null}
 function toLobby(){leavePark();run(async()=>{park=null;await lobbyHome();scrollTo(0,0)})}
@@ -667,10 +668,21 @@ async function enter(id){parkLaws=null;try{localStorage.setItem('lastPark-'+user
 const RACE_MAINT=true;
 const MAINT_SVG=`<g class="maint" transform="translate(0 6)"><title>維修中</title><path d="M-70 -14v30M70 -14v30" stroke-width="4"/><rect x="-80" y="-34" width="160" height="26" rx="4" fill="#f0c94a"/><path d="M-62 -34l-14 26M-34 -34l-14 26M-6 -34l-14 26M22 -34l-14 26M50 -34l-14 26M78 -34l-14 26" stroke="#40382e" stroke-width="9" opacity=".85"/><rect x="-46" y="-30" width="92" height="18" rx="3" fill="#fffaf0" stroke-width="2.5"/><text y="-16" text-anchor="middle" font-size="14" font-weight="800" fill="#c9604f" stroke="none">🚧 維修中</text><path d="M86 18l10 -34l10 34z" fill="#e8834a" stroke-width="3"/><path d="M90 4h12" stroke="#fffaf0" stroke-width="4"/></g>`;
 function raceMaint(top){app.innerHTML=`${top}<section class="maintbox"><div class="maint-tape"></div><p class="maint-ico">🚧</p><h2>賽車場維修中</h2><p>工程師說今天會修好。<br>他上週也是這樣說的。</p><p class="hint">修好之後會在信箱通知大家。在那之前，賽道暫時由一隻鴨子負責看管。</p><div class="maint-tape"></div></section><p class="row center">${cta('回樂園地圖',"go('map')")}</p>`}
-async function openFac(k,ev,text){if(k!=='race'&&typeof raceStop==='function')raceStop();fac=k;noteVisit(k);mapAck(k);const f=FAC[k];if(k==='cafe')return cafeView();const v3={daydream:daydreamView,gacha:gachaView,observe:observeView}[k];if(v3)return v3(talkHTML(talkFor(k,ev,text).slice(0,1)));const top=`${parkBar(f.name)}<section class="fachead"><h2>${f.name}</h2><p>${f.desc}</p></section>${talkHTML(talkFor(k,ev,text),!ev)}`;
- if(k==='rest')return restView(top);if(k==='office')return courtView(top);if(k==='race'){if(RACE_MAINT&&!amAdmin){const a=await safe(db.rpc('ap_is_admin'));amAdmin=a===true}if(RACE_MAINT&&!amAdmin)return raceMaint(top);return raceView(top)}if(k==='night')return nightView(top);if(k==='news')return newsView(top);
- kind=f.kind;const rows=check(await db.from('entries').select('*,profiles(name,avatar)').eq('park_id',park.id).eq('kind',kind).order('created_at'));
- app.innerHTML=`${top}<section>${kind==='secret'?'<p><b>今日秘密問題：</b>如果能發明一個毫無用處的節日，你會發明什麼？</p>':''}<textarea id="body" maxlength="4000" placeholder="${esc(f.ph)}"></textarea>${kind==='capsule'?'<label>解凍時間 <input type="datetime-local" id="date"></label>':''}<br>${btn('分享至樂園',"await post()")}${btn('重新整理',`await openFac('${k}')`)}${kind==='exchange'?btn('🎰 轉一顆朋友的蛋','await draw()'):''}<div id="draw"></div></section>${rows.filter(x=>!x.parent).reverse().map(x=>`<article><b>${avatarSVG(x.profiles?.avatar,30)} ${esc(x.profiles?.name)}</b><p>${esc(x.body)}</p>${x.kind==='capsule'?'<small>解凍時間：'+esc(new Date(x.opens_at).toLocaleString())+'</small>':''}${rows.filter(y=>y.parent===x.id).map(y=>`<p>↳ ${esc(y.profiles?.name)}：${esc(y.body)}</p>`).join('')}${!['secret','capsule'].includes(kind)?`<input id="r${x.id}" placeholder="補充、回應或一起惡搞">${btn('回應',`const m=val('r${x.id}').trim();if(!m)throw new Error('回應不能是空的喔');check(await db.rpc('reply_entry',{target:'${x.id}',message:m}));await openFac('${k}','replied',m)`)}`:''}${x.author===user.id?btn('刪除',`if(confirm('刪除此內容及其回覆？')){check(await db.from('entries').delete().eq('id','${x.id}'));await openFac('${k}')}`):''}</article>`).join('')}`}
+async function openFac(k,ev,text){if(k!=='race'&&typeof raceStop==='function')raceStop();fac=k;noteVisit(k);mapAck(k);if(k==='cafe')return cafeView();
+ const say=talkFor(k,ev,text),v={daydream:daydreamView,gacha:gachaView,observe:observeView,rest:restView,night:nightView,office:courtView,factory:factoryView}[k];
+ if(v)return v(talkHTML(ev?say:say.slice(0,1)),ev);// 進門最多一句；做了事情之後的回應整段留著（裡面可能有安心專線）
+ const f=FAC[k],top=`${parkBar(f.name)}<section class="fachead"><h2>${f.name}</h2><p>${f.desc}</p></section>${talkHTML(say,!ev)}`;
+ if(k==='race'){if(RACE_MAINT&&!amAdmin){const a=await safe(db.rpc('ap_is_admin'));amAdmin=a===true}if(RACE_MAINT&&!amAdmin)return raceMaint(top);return raceView(top)}if(k==='news')return newsView(top)}
+// ===== 不可能發明工廠 =====
+const FT_PAGES={main:'不可能發明工廠',past:'以前的發明'};
+let ftDraft='';
+async function factoryView(line,ev){const pg=SUB.factory,main=pg==='main';kind='build';
+ const rows=check(await db.from('entries').select('*,profiles(name,avatar)').eq('park_id',park.id).eq('kind',kind).order('created_at')),L=rows.filter(x=>!x.parent).reverse();
+ const card=(x,h)=>`<section class="inv">${h?`<h3>${h}</h3>`:''}<p class="obwho">${avatarSVG(x.profiles?.avatar,32)}<b>${esc(x.profiles?.name||'某位居民')}</b></p><p class="t18">${esc(x.body)}</p>${rows.filter(y=>y.parent===x.id).map(y=>`<p class="inv-re"><b>${esc(y.profiles?.name||'某位居民')}</b>：${esc(y.body)}</p>`).join('')}
+ <div class="inv-form"><input id="r${x.id}" maxlength="1000" placeholder="把它改得更荒謬" aria-label="把它改得更荒謬"><button onclick="run(()=>ftReply('${x.id}'))">回應</button></div>${x.author===user.id?btn('刪除',`if(confirm('刪除這個發明和底下的回應？')){check(await db.from('entries').delete().eq('id','${x.id}'));await openFac('factory')}`,'link'):''}</section>`;
+ app.innerHTML=`${parkBar(FT_PAGES[pg],main?null:['工廠',"subGo('factory','main')"])}<div class="u2 fac3">${main||ev?line:''}${main?`<section><h2><label for="body">丟一個怪點子</label></h2><textarea id="body" maxlength="4000" rows="3" placeholder="${esc(FAC.factory.ph)}" oninput="ftDraft=this.value">${esc(ftDraft)}</textarea><p class="hint">朋友會接著把它改得更荒謬。</p></section>${cta('丟進工廠','await ftPost()')}${moreHTML('factory')}${L[0]?card(L[0],'最新的發明'):''}`:L.length>1?L.slice(1).map(x=>card(x)).join(''):'<section><p>還沒有以前的發明。</p></section>'}</div>`}
+async function ftPost(){const d=ftDraft;ftDraft='';try{await post()}catch(e){ftDraft=d;throw e}scrollTo(0,0)}
+async function ftReply(id){const m=val('r'+id).trim();if(!m)throw new Error('回應不能是空的喔');check(await db.rpc('reply_entry',{target:id,message:m}));await openFac('factory','replied',m)}
 async function post(){const body=val('body').trim();if(!body)throw new Error('先寫點東西再分享吧。阿刺說空白不算荒謬，只算空白。');let e={park_id:park.id,author:user.id,kind,body};if(kind==='capsule'){if(!val('date'))throw new Error('請先選擇解凍時間');e.opens_at=new Date(val('date')).toISOString()}check(await db.from('entries').insert(e));await openFac(fac,'posted',body)}
 async function draw(){let a=check(await db.from('entries').select('body,profiles(name)').eq('park_id',park.id).eq('kind','exchange').is('parent',null).neq('author',user.id));const t=document.querySelector('.talk');if(!a.length){$('draw').innerHTML='';t.outerHTML=talkHTML(TALK.nodraw);return}const x=rnd(a);$('draw').innerHTML=`<article class="capsule">🎁 <b>${esc(x.profiles?.name)}</b> 推薦：<p>${esc(x.body)}</p></article>`;t.outerHTML=talkHTML(TALK.drew)}
 
@@ -1069,34 +1081,40 @@ const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'剛
 const todayStart=()=>{const d=new Date();d.setHours(0,0,0,0);return d.toISOString()};
 function stopRest(){if(restPoll)clearInterval(restPoll);if(restClock)clearInterval(restClock);restPoll=restClock=null}
 function stoneSay(k,extra){const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['s',STONE[k]],...(extra||[])])}
-async function restView(top){restTopHTML=top;
+let restNews={acts:[],left:[],P:{}};
+async function restView(line){const bar=parkBar(FAC.rest.name);
  const prev=await db.from('rest_presence').select('last_seen').eq('park_id',park.id).eq('user_id',user.id).maybeSingle();
- if(prev.error){if(missing(prev.error)){app.innerHTML=top+NEED_SQL;return}throw prev.error}
+ if(prev.error){if(missing(prev.error)){app.innerHTML=bar+NEED_SQL;return}throw prev.error}
  const now=new Date().toISOString();check(await db.from('rest_presence').upsert({park_id:park.id,user_id:user.id,since:now,last_seen:now},{onConflict:'park_id,user_id'}));
  restT0=Date.now();restSince=now;restHere=0;restSaid={};
- app.innerHTML=`${top}<section class="rest"><h3 id="hereN">無所事事中……</h3><div id="bench" class="bench"></div><div id="menu"></div><p id="idle" class="hint"></p><p class="center"><button onclick="gmEnter(gmFriendTurn?'friends':'npc')">🪨 跟石先生下一盤五子棋<span id="gmbadge"></span></button> <button onclick="bdEnter()">🃏 跟 NPC 玩大老二</button></p></section><section id="gmlb" class="gmlb"></section><section id="actsec" hidden><h3>今天在這裡發生的事</h3><div id="acts" class="hint"></div></section><section id="trace"></section><details class="bin"><summary>🗑️ 腦袋裡掉出來的東西</summary><p class="hint">突然想到什麼可以丟進來，也可以什麼都不留下。只有你看得到，不會提醒、不會計數。</p><textarea id="binb" maxlength="1000"></textarea>${btn('丟進去',"const t=val('binb').trim();if(t){check(await db.from('private_notes').insert({author:user.id,body:t}));$('binb').value='';$('binok').textContent='丟進去了。'}")}<span id="binok" class="hint"></span></details><div id="invbox"></div>`;gmRestBoard();
+ const [L,P]=await Promise.all([safe(db.from('gomoku_games').select('*').eq('park_id',park.id).eq('status','play').order('updated_at',{ascending:false})),parkPeople()]);gmPeople=P;
+ const turn=(L||[]).filter(g=>gmTurnOf(g)===user.id),t0=turn[0];restTurn=turn;
+ app.innerHTML=`${bar}<div class="u2 fac3">${t0?waitHTML(`<b>${gmName(gmFoe(t0))}</b> 在等你下棋${turn.length>1?`<small>（共 ${turn.length} 局）</small>`:''}`,'換我下','gmResume()'):''}${line}<section class="rest"><h2 id="hereN">無所事事中</h2><div id="bench" class="bench"></div><div id="menu"></div><p id="idle" class="hint">你已經無所事事了 0 秒。</p></section><button class="cta" onclick="restPlay()" aria-haspopup="dialog">玩一局</button>${moreHTML('rest')}</div>`;
  const h=new Date().getHours(),pl=prev.data?.last_seen;
- const lt=lawTalk('rest');if(lt&&Math.random()<.6){const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML(lt)}else if(h<5)stoneSay('late');else if(pl&&pl>=todayStart()&&Date.now()-new Date(pl)>120000&&Math.random()<.5)stoneSay('back');
- await restRefresh();inviteHTML().then(h=>{if($('invbox'))$('invbox').innerHTML=h}).catch(()=>{});
+ const lt=lawTalk('rest');if(lt&&Math.random()<.6){const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML(lt.slice(0,1))}else if(h<5)stoneSay('late');else if(pl&&pl>=todayStart()&&Date.now()-new Date(pl)>120000&&Math.random()<.5)stoneSay('back');
+ await restRefresh();stopRest();
  restPoll=setInterval(()=>{if(!$('bench'))return stopRest();run(async()=>{await db.from('rest_presence').update({last_seen:new Date().toISOString()}).eq('park_id',park.id).eq('user_id',user.id);await restRefresh()})},15000);
- restClock=setInterval(()=>{const el=$('idle');if(!el)return stopRest();const s=Math.floor((Date.now()-restT0)/1000);el.textContent=`你已經無所事事了 ${s>=60?Math.floor(s/60)+' 分 ':''}${s%60} 秒。`;if(s===60)stoneSay('minute')},1000);
- safe(db.from('gomoku_games').select('black,white,moves').eq('park_id',park.id).eq('status','play')).then(L=>{const n=(L||[]).filter(g=>((g.moves||[]).length%2?g.white:g.black)===user.id).length;gmFriendTurn=n;if(n&&$('gmbadge'))$('gmbadge').innerHTML=` <span class="badge">朋友在等你 ${n}</span>`});
- if(gmWant){const t=gmWant;gmWant=null;gmEnter(t)}}
+ restClock=setInterval(()=>{const el=$('idle');if(!el)return stopRest();const s=Math.floor((Date.now()-restT0)/1000);el.textContent=`你已經無所事事了 ${s>=60?Math.floor(s/60)+' 分 ':''}${s%60} 秒。`;if(s===60)stoneSay('minute')},1000)}
+let restTurn=[];
+function restPlay(){sheetMenu('玩一局',[['跟石先生下五子棋',"sheetClose();gmEnter('npc')"],['跟朋友下五子棋',"sheetClose();gmEnter('friends')"],['跟 NPC 玩大老二','sheetClose();bdEnter()']])}
+// 「更多」裡的「今天發生的事」：誰對誰做了什麼、今天誰來過
+function restToday(){const {acts,left,P}=restNews,nm=u=>u===user.id?'你':esc(P[u]?.name||'某位居民');
+ const A=acts.slice(0,10).map(a=>{const x=ACTS[a.action]||['','對',' 做了點什麼'];return `<div class="obrow">${avatarSVG(P[a.from_user]?.avatar,40)}<span>${nm(a.from_user)}${x[1]}${nm(a.to_user)}${x[2]}<small>${ago(a.created_at)}</small></span></div>`}).join('');
+ const B=left.map(p=>`<div class="obrow">${avatarSVG(P[p.user_id]?.avatar,40)}<span><b>${nm(p.user_id)}</b><small>${ago(p.last_seen)}離開，${TRACES[[...p.user_id].reduce((n,c)=>n+c.charCodeAt(0),0)%TRACES.length]}</small></span></div>`).join('');
+ sheetOpen('今天發生的事',A||B?`${A}${B?`<h3>今天來過的居民</h3>${B}`:''}`:'<p>今天還沒有發生任何事。這裡一向如此。</p>')}
 async function restRefresh(){
  const [pres,acts,P]=await Promise.all([db.from('rest_presence').select('user_id,seat,since,last_seen').eq('park_id',park.id).then(check),db.from('rest_actions').select('*').eq('park_id',park.id).gte('created_at',todayStart()).order('created_at',{ascending:false}).limit(30).then(check),parkPeople()]);
  if(!$('bench'))return;const live=Date.now()-120000;
  const here=pres.filter(p=>new Date(p.last_seen)>live||p.user_id===user.id).sort((a,b)=>a.seat-b.seat||a.since.localeCompare(b.since));
  const left=pres.filter(p=>!here.includes(p)&&p.last_seen>=todayStart());
+ restNews={acts,left,P};
  $('hereN').textContent=`${here.length} 位居民正在無所事事`;
- $('bench').innerHTML=here.map(p=>`<button class="sitter ${p.user_id===user.id?'me':''}" ${p.user_id===user.id?'disabled':`onclick="restMenu('${p.user_id}')"`}>${avatarSVG(P[p.user_id]?.avatar,64)}<small>${p.user_id===user.id?'你':esc(P[p.user_id]?.name)}</small></button>`).join('')+`<span class="sitter npc">${npcSVG('s',58)}<small>石先生</small></span>`;
- $('trace').innerHTML=left.length?`<h3>今天曾經來過的居民</h3>${left.map(p=>`<p class="ghost">${avatarSVG(P[p.user_id]?.avatar,36)} <b>${esc(P[p.user_id]?.name)}</b>　${ago(p.last_seen)}離開，${TRACES[[...p.user_id].reduce((n,c)=>n+c.charCodeAt(0),0)%TRACES.length]}</p>`).join('')}`:'';
- const txt=a=>{const x=ACTS[a.action]||['✨','對',' 做了點什麼'],f=a.from_user===user.id?'你':esc(P[a.from_user]?.name||'某人'),t=a.to_user===user.id?'你':esc(P[a.to_user]?.name||'某人');return `${x[0]} ${f} ${x[1]} ${t}${x[2]}　<small>${ago(a.created_at)}</small>`};
- if(acts.length&&$('actsec'))$('actsec').hidden=false;if(acts.length)$('acts').innerHTML=acts.slice(0,10).map(a=>`<p class="${a.to_user===user.id?'tome':''}">${txt(a)}</p>`).join('');
+ $('bench').innerHTML=here.map(p=>`<button class="sitter ${p.user_id===user.id?'me':''}" ${p.user_id===user.id?'disabled':`onclick="restMenu('${p.user_id}')"`}>${avatarSVG(P[p.user_id]?.avatar,64)}<small>${p.user_id===user.id?'你':esc(P[p.user_id]?.name||'某位居民')}</small></button>`).join('')+`<span class="sitter npc">${npcSVG('s',58)}<small>石先生</small></span>`;
  const fresh=acts.find(a=>a.to_user===user.id&&a.created_at>restSince&&!restSaid[a.id]);
  if(fresh){restSaid[fresh.id]=1;stoneSay(fresh.action in STONE?fresh.action:'seat',[['b',`${P[fresh.from_user]?.name||'有人'}${ACTS[fresh.action]?.[1]||''}你${ACTS[fresh.action]?.[2]||''}！！好溫暖！！`]])}
  else if(here.length!==restHere&&restHere){if(here.length===2)stoneSay('two');else if(here.length>=3)stoneSay('three')}
  restHere=here.length}
-function restMenu(u){$('menu').innerHTML=`<div class="acts">${Object.entries(ACTS).filter(([k])=>k==='seat'||k==='water').map(([k,x])=>`<button onclick="run(()=>restAct('${u}','${k}'))">${x[0]} ${k==='seat'?'坐到旁邊':k==='water'?'遞一杯水':k==='blanket'?'蓋毯子':k==='umbrella'?'撐傘':'一起看天空'}</button>`).join('')}</div>`}
+function restMenu(u){$('menu').innerHTML=`<p>對 <b>${esc(restNews.P[u]?.name||'某位居民')}</b>：</p><div class="two"><button onclick="run(()=>restAct('${u}','seat'))">坐到旁邊</button><button onclick="run(()=>restAct('${u}','water'))">遞一杯水</button></div>`}
 async function restAct(u,k){check(await db.from('rest_actions').insert({park_id:park.id,to_user:u,action:k}));
  if(k==='seat'){const p=check(await db.from('rest_presence').select('seat').eq('park_id',park.id).eq('user_id',u).maybeSingle());check(await db.from('rest_presence').update({seat:p?.seat??0,last_seen:new Date().toISOString()}).eq('park_id',park.id).eq('user_id',user.id))}
  $('menu').innerHTML='';restSince=new Date().toISOString();await restRefresh();stoneSay(k)}
@@ -1131,6 +1149,7 @@ async function debateVote(s){check(await db.from('debate_votes').upsert({park_id
 const NEED_SQL2='<section class="notice"><b>🔧 這個設施還在施工中</b><p>需要先在 Supabase 執行資料庫更新（專案裡的 sql/2026-12-02b-radio-office-invites.sql）。</p></section>';
 
 // ===== 無所事事邀請函 =====
+// 2026-12 起先從畫面上拿掉，程式和資料都保留。放回來：休息區放 await inviteHTML()，地圖頁放 await inviteBanner()，再把 SHOW.restInvite 改成 true
 async function inviteHTML(){const P=await parkPeople(),f=Object.keys(P).filter(u=>u!==user.id);if(!f.length)return '';
  return `<details class="bin"><summary>📨 寄一張無所事事邀請函</summary><p class="hint">邀請朋友一起浪費五分鐘。沒有期限，對方不用回覆，也不會顯示拒絕。</p><div>${f.map(u=>`<button class="chip" onclick="run(()=>inviteSend('${u}'))">${avatarSVG(P[u]?.avatar,24)} ${esc(P[u]?.name)}</button>`).join('')}</div><p id="invok" class="hint"></p></details>`}
 async function inviteSend(u){const r=await db.from('rest_invites').insert({park_id:park.id,to_user:u});if(r.error){if(missing(r.error))throw new Error('邀請函功能需要先執行第二批資料庫更新。');throw r.error}$('invok').textContent='寄出了。';stoneSay('invite')}
@@ -1461,7 +1480,7 @@ const FO_LINES=['等我退休，我就會開始享受人生。目前預計八十
 const TO_LINES=['我不是沒有長期規劃，我只是尊重未來的自己自行處理。','本律師今天也準時抵達了。準確來說，是今天抵達了。'];
 TALK.office=[[['jd',JUDGE.open[0]],['pd','雙方辯論了二十分鐘，經本官整理，重點是大家都不想上班。']],[['fu',FO_LINES[0]],['to',TO_LINES[0]],['jd',JUDGE.open[1]]]];
 FAC.office={name:'沒有明天事務所',kind:null,desc:'本所不處理未來的事務。目前改設「荒謬人生法庭」，專門審理人類那些沒有標準答案，卻總是急著找標準答案的事情。'};
-let cTab='cases',ct=null,cCounts={},cUser=null,cPropose=false;
+let ct=null,cCounts={},cUser=null,cPropose=false;
 function ucCase(u,no){return {id:u.id,no:'居民 '+String(no).padStart(2,'0'),tag:'居民提案',depth:'user',title:esc(u.title),def:esc(u.def),author:u.author_name,anon:u.anon,mine:u.is_mine,
  p:u.p_arg||'本檢察官認為，被告的行為已經偏離了「正常人類」的標準。至於標準是誰定的，本官今天不打算回答。',
  d:u.d_arg||'辯方主張：被告只是做了一件很多人都偷偷做過的事。如果這樣也有罪，法庭可能需要擴建。',
@@ -1469,6 +1488,7 @@ function ucCase(u,no){return {id:u.id,no:'居民 '+String(no).padStart(2,'0'),ta
  ev:u.ev?esc(u.ev):'提案人沒有提供新證據。書記官宣讀：「本案沒有新證據。請陪審員根據自己的良心，或至少根據自己的心情判決。」',
  evP:'就算沒有新證據，檢方仍然認為，這個問題本身就值得被問一次。',evD:'沒有新證據，正好說明這件事本來就沒有標準答案。',
  clerk:'書記官句點：「本案由居民提出。法庭感謝提案人，讓大家多吵了一件事。」',laws:[]}}
+// 「居民提案」2026-12 起先從畫面上拿掉（0 次使用），程式和資料都保留。放回來：案件列表頁放 cProposeHTML() 和 cUser 的案件，再把 SHOW.courtUser 改成 true
 async function cLoadUser(){const r=await db.rpc('court_user_list',{pk:park.id});if(r.error){cUser=missing(r.error)?'missing':[];return}const n=r.data.length;cUser=r.data.map((u,i)=>ucCase(u,n-i))}
 const cAll=()=>COURT_CASES.concat(Array.isArray(cUser)?cUser:[]);
 const ckFind=id=>cAll().find(x=>x.id===id);
@@ -1502,58 +1522,60 @@ function cProposeHTML(){
 async function cuSubmit(){const t=val('cu_t').trim(),d=val('cu_d').trim(),o=x=>{const v=val(x).trim();return v||null};if(!t)throw new Error('先寫下罪名，例如「已讀不回罪」。');if(!d)throw new Error('寫一下案情吧，讓陪審員知道發生了什麼。');
  const r=await db.from('court_user_cases').insert({park_id:park.id,title:t,def:d,p:o('cu_p'),d:o('cu_dd'),ev:o('cu_e'),anon:$('cu_a').checked});if(r.error){if(missing(r.error))throw new Error('居民提案還沒啟用（需要執行 sql/2026-12-05b-race-sectors-court-cases.sql）。');throw r.error}
  cPropose=false;cuD={step:1,who:'all',s:'',stance:'q',titles:[],title:'',def:''};await openFac('office');const tk=document.querySelector('.talk');if(tk)tk.outerHTML=talkHTML([['jd','本庭收到一件新案件。肅靜……不，大家盡量吵。'],['pd','已登錄在「居民提案」。']])}
-async function courtView(top){
- const r=await db.rpc('court_counts',{p:park.id});if(r.error){if(missing(r.error)){app.innerHTML=top+NEED_SQL5;return}throw r.error}
- cCounts=Object.fromEntries((r.data||[]).map(x=>[x.case_id,x]));await cLoadUser();try{const sn=JSON.parse(localStorage.getItem('ap-cseen-'+user.id)||'{}');(Array.isArray(cUser)?cUser:[]).filter(c=>c.mine).forEach(c=>{sn[c.id]=cCounts[c.id]?.jurors||0});localStorage.setItem('ap-cseen-'+user.id,JSON.stringify(sn))}catch(e){}
- const tabs=`<nav class="gtabs">${[['cases','📁 案件檔案'],['law','📜 樂園憲法']].map(([k,t])=>`<button class="${cTab===k?'on':''}" onclick="cTab='${k}';go('office')">${t}</button>`).join('')}</nav>`;
- const head=`<section class="court-sign"><small>THE COURT OF ABSURDITY</small><h2>荒謬人生法庭</h2><p>本法庭專門審理人類那些沒有標準答案，卻總是急著尋找標準答案的事情。</p><p class="hint">你是陪審員。聽完辯論、看完新證據，再決定判決。沒有勝負，沒有正確答案，也沒有友情分數。</p></section>`;
- if(cTab==='law'){app.innerHTML=`${top}${head}${tabs}${await constitutionHTML()}`;return}
- const card=c=>{const s=cCounts[c.id];return `<article class="case ${s?.mine?'done':'tap'}" ${s?.mine?'':`role="button" tabindex="0" onclick="ctStart('${c.id}')" onkeydown="if(event.key==='Enter')ctStart('${c.id}')"`}><small>CASE ${c.no} · ${esc(c.tag)} · ${c.depth==='deep'?'深度':c.depth==='light'?'輕鬆':c.anon?'匿名居民提案':`${esc(c.author||'')} 提案`}</small><h3>${c.title}</h3><p class="hint">${cut(c.def,58)}</p><p>${s?.jurors?`<span class="hint">👥 ${s.jurors} 位陪審員已判決　</span>`:''}${s?.mine?`<button onclick="run(()=>ctResults('${c.id}'))">📄 查看判決書</button><button onclick="ctStart('${c.id}')">🔁 重新審理</button>`:'<span class="case-go">開庭 ›</span>'}${c.mine?`<button class="link" onclick="event.stopPropagation();run(async()=>{if(confirm('收回這個案件？已經做出的判決會留在陪審員自己的紀錄裡。')){check(await db.from('court_user_cases').delete().eq('id','${c.id}'));await openFac('office')}})">收回提案</button>`:''}</p></article>`};
- app.innerHTML=`${top}${head}${tabs}<h3>第一季《人類到底在忙什麼？》</h3><div class="cases">${COURT_CASES.filter(c=>c.depth==='deep').map(card).join('')}</div><h3>輕鬆案件</h3><div class="cases">${COURT_CASES.filter(c=>c.depth==='light').map(card).join('')}</div>
- <h3 id="cuhead">📮 居民提案</h3>${cUser==='missing'?'<p class="hint">居民提案還沒啟用（需要執行 sql/2026-12-05b-race-sectors-court-cases.sql）。</p>':cPropose?cProposeHTML():`<p><button class="big" onclick="cPropose=true;go('office');setTimeout(()=>$('cu_s')?.scrollIntoView({block:'center'}),50)">📮 提出我想辯論的案件</button></p>`}${Array.isArray(cUser)&&cUser.length?`<div class="cases">${cUser.map(card).join('')}</div>`:cUser!=='missing'&&!cPropose?'<p class="hint">還沒有居民提案。你心裡一定有一件想吵很久的事。</p>':''}<p class="hint">所有案件都可以自由選擇、隨時重審。沒有錯過就消失的內容。</p>`}
-// --- 庭審流程 ---
-const STEPS=['案件說明','法庭辯論','初步判決','朋友預測','證據反轉','最終判決'];
-function ctStart(id){const c=ckFind(id);if(!c)return;ct={c,step:0,card:null,cardSide:null,inv:null,initial:null,final:null,predT:null,pred:null,pub:false};run(async()=>{ct.P=await parkPeople();ctDraw()})}
-function ctBar(){return `<div class="steps">${STEPS.map((s,i)=>`<span class="${i===ct.step?'on':i<ct.step?'past':''}">${i+1}. ${s}</span>`).join('')}</div>`}
+const CT_PAGES={main:'沒有明天事務所',cases:'所有案件',law:'樂園憲法'};
+async function courtView(line){const pg=SUB.office,main=pg==='main',bar=parkBar(CT_PAGES[pg],main?null:['事務所',"subGo('office','main')"]);
+ if(pg==='law'){app.innerHTML=`${bar}<div class="u2 fac3">${await constitutionHTML()}</div>`;return}
+ const r=await db.rpc('court_counts',{p:park.id});if(r.error){if(missing(r.error)){app.innerHTML=bar+NEED_SQL5;return}throw r.error}
+ cCounts=Object.fromEntries((r.data||[]).map(x=>[x.case_id,x]));
+ const c=COURT_CASES.find(x=>!cCounts[x.id]?.mine);
+ if(main&&c){app.innerHTML=`${bar}<div class="u2 fac3">${line}${ctDocket(c)}<button class="cta" onclick="ctStart('${c.id}',1)">開庭</button>${moreHTML('office')}</div>`;return}
+ const row=c=>{const n=cCounts[c.id]||{};return `<button class="obrow" onclick="${n.mine?`run(()=>ctResults('${c.id}'))`:`ctStart('${c.id}')`}"><span><b>${c.title}</b><small>第 ${c.no} 號・${c.tag}${n.jurors?`・${n.jurors} 人判過`:''}</small></span><small>${n.mine?'看判決':'還沒審'}</small></button>`};
+ app.innerHTML=`${bar}<div class="u2 fac3">${main?`${line}<section><h2>全部審完了</h2><p>想改變主意的話，每一件都可以重新審理。</p></section>`:''}${[['第一季《人類到底在忙什麼？》','deep'],['輕鬆案件','light']].map(([t,d])=>`<section><h3>${t}</h3>${COURT_CASES.filter(c=>c.depth===d).map(row).join('')}</section>`).join('')}${main?moreHTML('office'):''}</div>`}
+const ctDocket=c=>`<section class="docket"><small>第 ${c.no} 號案件・${c.tag}</small><h2>${c.title}</h2><p>${c.def}</p></section>`;
+// --- 庭審流程：0 案件說明（從列表進來才有）、1 辯論、2 初步判決、3 猜朋友、4 新證據與最終判決、5 送出 ---
+const STEPS=['案件說明','法庭辯論','初步判決','猜猜朋友','新證據','送出判決'];
+function ctStart(id,step=0){const c=ckFind(id);if(!c)return;ct={c,step,card:null,cardSide:null,inv:null,initial:null,final:null,predT:null,pred:null,pub:false};run(async()=>{ct.P=await parkPeople();ctDraw()})}
 function ctDraw(){status.textContent='';const c=ct.c;let body='';
- if(ct.step===0)body=`<section class="docket"><small>沒有明天事務所 · 第 ${c.no} 號案件 · ${c.tag}</small><h2>${c.title}</h2><p>${c.def}</p></section>${talkHTML([['jd',rnd(JUDGE.open)]])}<p><button class="big" onclick="ct.step=1;ctDraw()">🔨 開庭</button></p>`;
- else if(ct.step===1){let card='';
-  if(!ct.card)card=`<section class="powers"><h3>法庭權力卡（選用一張）</h3><div class="pcards"><button onclick="ct.card='obj';ctDraw()"><b>OBJECTION!</b>📢 異議卡<small>挑戰一方的論述，逼他回應</small></button>${c.inv.length?`<button onclick="ct.card='inv';ctDraw()"><b>INVESTIGATION</b>🔎 調查卡<small>選一個問題，解鎖隱藏線索</small></button>`:''}</div><p class="hint">拒絕審判卡＝在判決時選「駁回案件」。</p></section>`;
-  else if(ct.card==='obj'&&!ct.cardSide)card=`<section class="powers"><h3>📢 你要對誰提出異議？</h3><button onclick="ct.cardSide='objP';ctDraw()">異議！檢察官</button><button onclick="ct.cardSide='objD';ctDraw()">異議！辯護律師</button></section>`;
-  else if(ct.card==='inv'&&ct.inv===null)card=`<section class="powers"><h3>🔎 你想調查什麼？（只能選一個）</h3>${c.inv.map((q,i)=>`<button onclick="ct.inv=${i};ct.cardSide='inv${i}';ctDraw()">${q[0]}</button>`).join('')}</section>`;
-  const res=ct.cardSide==='objP'?talkHTML([['pd','陪審員對檢察官提出異議。'],['fu',c.objP]]):ct.cardSide==='objD'?talkHTML([['pd','陪審員對辯護律師提出異議。'],['to',c.objD]]):ct.cardSide?.startsWith('inv')?`<section class="clue"><b>🔎 調查結果：${c.inv[ct.inv][0]}</b><p>${c.inv[ct.inv][1]}</p></section>`:'';
-  body=`${talkHTML([['fu',c.p],['to',c.d]])}${card}${res}<p>${ct.cardSide||!ct.card?'':''}<button class="big" onclick="ct.step=2;ctDraw()">${ct.cardSide?'進入初步判決':'不使用權力卡，進入初步判決'}</button></p>`}
- else if(ct.step===2)body=`<section class="docket mini"><b>${c.title}</b>：${cut(c.def,60)}</section><h2 class="q">你的初步判決是？</h2><div class="verdicts">${Object.entries(VERD).map(([k,v])=>`<button class="${ct.initial===k?'on':''}" onclick="ct.initial='${k}';ct.step=3;ctDraw()"><span>${v[0]}</span>${v[1]}</button>`).join('')}</div><p class="hint">這只是直覺。等一下會有新證據，你可以改變想法。</p>`;
- else if(ct.step===3){const fr=Object.keys(ct.P).filter(u=>u!==user.id);
-  body=`<h2 class="q">你以為你很了解朋友？</h2><p>選一位朋友，猜猜他會對「${c.title}」做出什麼最終判決。</p>${fr.length?`<div>${fr.map(u=>`<button class="chip ${ct.predT===u?'on':''}" onclick="ct.predT='${u}';ctDraw()">${avatarSVG(ct.P[u]?.avatar,24)} ${esc(ct.P[u]?.name)}</button>`).join('')}</div>${ct.predT?`<div class="verdicts">${Object.entries(VERD).map(([k,v])=>`<button class="${ct.pred===k?'on':''}" onclick="ct.pred='${k}';ct.step=4;ctDraw()"><span>${v[0]}</span>${v[1]}</button>`).join('')}</div><p class="hint">對方完成這個案件後，會看到你猜了什麼。只有對方選擇公開判決，你才會看到他實際的答案。</p>`:''}`:'<p class="hint">樂園裡還沒有其他居民。</p>'}<p><button class="link" onclick="ct.predT=null;ct.pred=null;ct.step=4;ctDraw()">略過預測</button></p>`}
- else if(ct.step===4)body=`${talkHTML([['pd','本官宣讀新證據。請各位陪審員保持冷靜，或至少假裝冷靜。']])}<section class="evidence"><b>📂 隱藏證據</b><p>${c.ev}</p></section>${talkHTML([['fu',c.evP],['to',c.evD]])}<h2 class="q">聽完新證據，你的最終判決是？</h2><p class="hint">你的初步判決：${vLab(ct.initial)}</p><div class="verdicts">${Object.entries(VERD).map(([k,v])=>`<button class="${ct.final===k?'on':''}" onclick="ct.final='${k}';ct.step=5;ctDraw()"><span>${v[0]}</span>${v[1]}</button>`).join('')}</div>`;
- else if(ct.step===5)body=`<section class="docket mini"><p>初步判決：${vLab(ct.initial)}<br>最終判決：<b>${vLab(ct.final)}</b>${ct.initial!==ct.final?'（你改變了想法）':''}</p></section>${talkHTML([['jd',ct.final==='dismiss'?JUDGE.dismiss:ct.initial!==ct.final?JUDGE.changed:JUDGE.kept]])}<h3>要讓其他陪審員看到你的名字嗎？</h3><div><button class="chip ${ct.pub?'on':''}" onclick="ct.pub=true;ctDraw()">🙋 公開我的判決（顯示名字）</button><button class="chip ${!ct.pub?'on':''}" onclick="ct.pub=false;ctDraw()">🎭 匿名參與</button></div><p class="hint">${ct.pub?'朋友會看到你的名字和判決；猜你答案的朋友也能知道猜對沒有。':'其他陪審員只會看到「一位匿名陪審員」。人數很少的樂園，朋友仍可能猜得出是你。'}</p><p>${btn('📨 提交判決','await ctSubmit()')}</p>`;
- app.innerHTML=`<button onclick="ct=null;go('office')">← 離開法庭（不儲存）</button>${ctBar()}<div class="court-step">${body}</div>`;scrollTo(0,0)}
+ const verd=(cur,code)=>`<div class="obopts">${Object.entries(VERD).map(([k,v])=>`<button class="${cur===k?'on':''}" onclick="${code(k)}"><span aria-hidden="true">${v[0]}</span>${v[1]}</button>`).join('')}</div>`;
+ const next=(t,n)=>`<button class="cta" onclick="ct.step=${n};ctDraw()">${t}</button>`,head=`<small>${ct.step?`第 ${ct.step} 步，共 5 步・`:''}${STEPS[ct.step]}</small>`;
+ if(ct.step===0)body=ctDocket(c)+next('開庭',1);
+ else if(ct.step===1){
+  const ask=!ct.card?`<section><h3>想打斷他們嗎？</h3><p class="hint">可以用一次，不用也沒關係。</p><div class="two"><button onclick="ct.card='obj';ctDraw()">提出異議</button>${c.inv.length?`<button onclick="ct.card='inv';ctDraw()">調查線索</button>`:''}</div></section>`
+   :ct.card==='obj'&&!ct.cardSide?`<section><h3>你要對誰提出異議？</h3><div class="two"><button onclick="ct.cardSide='objP';ctDraw()">檢察官</button><button onclick="ct.cardSide='objD';ctDraw()">辯護律師</button></div></section>`
+   :ct.card==='inv'&&ct.inv===null?`<section><h3>你想調查什麼？</h3><p class="hint">只能選一個。</p><div class="obopts">${c.inv.map((q,i)=>`<button onclick="ct.inv=${i};ct.cardSide='inv${i}';ctDraw()">${q[0]}</button>`).join('')}</div></section>`:'';
+  const res=ct.cardSide==='objP'?talkHTML([['fu',c.objP]]):ct.cardSide==='objD'?talkHTML([['to',c.objD]]):ct.cardSide?.startsWith('inv')?`<section class="clue"><small>調查結果</small><h3>${c.inv[ct.inv][0]}</h3><p>${c.inv[ct.inv][1]}</p></section>`:'';
+  body=`<div>${head}<h2>${c.title}</h2></div>${talkHTML([['fu',c.p],['to',c.d]])}${ask}${res}${next('我聽完了',2)}`}
+ else if(ct.step===2)body=`<section>${head}<h2>你的直覺是？</h2><p class="case-def">${c.title}：${c.def}</p>${verd(ct.initial,k=>`ct.initial='${k}';ct.step=3;ctDraw()`)}<p class="hint">等一下會有新證據，還可以改變想法。</p></section>`;
+ else if(ct.step===3){const fr=Object.keys(ct.P).filter(u=>u!==user.id),nm=u=>esc(ct.P[u]?.name||'某位居民');
+  body=`<section>${head}<h2>朋友會怎麼判「${c.title}」？</h2>${fr.length?`<div class="obfr">${fr.map(u=>`<button class="chip ${ct.predT===u?'on':''}" aria-pressed="${ct.predT===u}" onclick="ct.predT='${u}';ctDraw()">${avatarSVG(ct.P[u]?.avatar,56)}<span>${nm(u)}</span></button>`).join('')}</div>${ct.predT?`<h3>猜 ${nm(ct.predT)} 會判</h3>${verd(ct.pred,k=>`ct.pred='${k}';ct.step=4;ctDraw()`)}<p class="hint">對方審完這件之後，會看到你猜了什麼。對方選擇公開，你才看得到他的答案。</p>`:''}`:'<p>樂園裡還沒有其他居民。</p>'}<button class="link" onclick="ct.predT=null;ct.pred=null;ct.step=4;ctDraw()">跳過</button></section>`}
+ else if(ct.step===4)body=`<section class="evidence">${head}<h2>有新證據</h2><p>${c.ev}</p></section>${talkHTML([['fu',c.evP],['to',c.evD]])}<section><h2>你的最終判決是？</h2><p class="hint">你剛剛判的是：${vLab(ct.initial)}</p>${verd(ct.final,k=>`ct.final='${k}';ct.step=5;ctDraw()`)}</section>`;
+ else body=`${talkHTML([['jd',ct.final==='dismiss'?JUDGE.dismiss:ct.initial!==ct.final?JUDGE.changed:JUDGE.kept]])}<section>${head}<h2>${vLab(ct.final)}</h2>${ct.initial!==ct.final?`<p>你改變了想法，原本是 ${vLab(ct.initial)}。</p>`:''}<h3>要讓朋友看到你的名字嗎？</h3><div class="two"><button class="chip ${!ct.pub?'on':''}" aria-pressed="${!ct.pub}" onclick="ct.pub=false;ctDraw()">匿名</button><button class="chip ${ct.pub?'on':''}" aria-pressed="${ct.pub}" onclick="ct.pub=true;ctDraw()">顯示名字</button></div><p class="hint">${ct.pub?'朋友會看到你的名字和判決；猜你答案的朋友也能知道猜對沒有。':'其他陪審員只會看到「一位匿名陪審員」。人數很少的樂園，朋友仍可能猜得出是你。'}</p></section>${cta('提交判決','await ctSubmit()')}`;
+ app.innerHTML=`${parkBar(CT_PAGES.main,['離開',"ct=null;go('office')"])}<div class="u2 fac3 court">${body}</div>`;scrollTo(0,0)}
 async function ctSubmit(){const c=ct.c;check(await db.from('court_verdicts').upsert({park_id:park.id,user_id:user.id,case_id:c.id,card:ct.cardSide||null,initial:ct.initial,final:ct.final,public:ct.pub,updated_at:new Date().toISOString()},{onConflict:'park_id,user_id,case_id'}));
  if(ct.predT&&ct.pred)check(await db.from('court_predictions').upsert({park_id:park.id,user_id:user.id,case_id:c.id,target:ct.predT,predicted:ct.pred},{onConflict:'park_id,user_id,case_id,target'}));
  const id=c.id;ct=null;await ctResults(id)}
 // --- 揭曉與判決書 ---
 async function ctResults(id){if(cUser==null)await cLoadUser();const c=ckFind(id);
  const [jury,preds,about,cons,mine]=await Promise.all([db.rpc('court_jury',{p:park.id,c:id}).then(check),db.rpc('court_preds',{p:park.id,c:id}).then(check),db.rpc('court_about_me',{p:park.id,c:id}).then(check),db.rpc('court_constitution',{p:park.id}).then(check),db.from('court_laws').select('law,custom').eq('park_id',park.id).eq('user_id',user.id).eq('case_id',id).maybeSingle().then(check)]);
- const me=jury.find(j=>j.is_me),cnt=k=>jury.filter(j=>j.final===k).length,changed=jury.filter(j=>j.initial!==j.final).length;
+ const me=jury.find(j=>j.is_me),cnt=k=>jury.filter(j=>j.final===k).length;
  const votes=cons.filter(x=>x.case_id===id),vc=l=>votes.filter(v=>v.law===l).reduce((n,v)=>n+v.votes,0);
- app.innerHTML=`<button onclick="go('office')">← 回到案件檔案</button><section class="verdict-doc"><small>荒謬判決書 · 第 ${c.no} 號案件</small><h2>${c.title}</h2><p class="hint">${c.def}</p>
- <div class="tally">${Object.entries(VERD).map(([k,v])=>`<div><span>${v[0]}</span><b>${cnt(k)}</b><small>${v[1]}</small></div>`).join('')}</div>
- <p>共 ${jury.length} 位陪審員，其中 ${changed} 位在看完新證據後改變了判決。</p>
- <table class="jury"><tr><th>陪審員</th><th>初步</th><th>最終</th></tr>${jury.map(j=>`<tr class="${j.is_me?'me':''}"><td>${j.is_me?'你':j.name?esc(j.name):'🎭 一位匿名陪審員'}</td><td>${vLab(j.initial)}</td><td><b>${vLab(j.final)}</b>${j.initial!==j.final?' 🔄':''}</td></tr>`).join('')}</table>
- ${talkHTML([['pd',c.clerk]])}</section>
- ${preds.length||about.length?`<section><h3>🔮 你以為你很了解朋友？</h3>${preds.map(p=>`<p>你猜 <b>${esc(p.target_name)}</b> 會判 ${vLab(p.predicted)}：${p.status==='waiting'?'<span class="hint">他還沒審理這個案件。</span>':p.status==='hidden'?'<span class="hint">他選擇匿名參與，答案保密。</span>':`他最後判了 <b>${vLab(p.actual)}</b>。${p.actual===p.predicted?'猜中了。':'和你想的不一樣。'}`}</p>`).join('')}${about.map(a=>`<p><b>${esc(a.predictor_name)}</b> 猜你會判 ${vLab(a.predicted)}。你最後判的是 ${vLab(me?.final)}。</p>`).join('')}<p class="hint">不計分，也沒有默契排行。答案不同，正好是可以聊的地方。</p></section>`:''}
- <section class="lawvote"><h3>📜 為樂園憲法選一條法律</h3><p class="hint">每完成一個案件，陪審員可以共同選擇一條荒謬法律。票數最多的收進憲法，同票就一起收錄；其他的列為少數意見。可以隨時改票。</p>${c.laws.map(([k,t])=>`<button class="law ${mine?.law===k?'on':''}" onclick="run(()=>ctLaw('${id}','${k}'))"><span>${t}</span><small>${vc(k)} 票</small></button>`).join('')}${votes.filter(v=>v.law==='custom').map(v=>`<div class="law custom"><span>✍️ ${esc(v.custom)}</span><small>${v.votes} 票${mine?.custom===v.custom?'・你的提案':''}</small></div>`).join('')}<p><input id="lawc" maxlength="80" placeholder="或自己寫一條（80 字以內）" value="${mine?.law==='custom'?esc(mine.custom):''}"><button onclick="run(()=>ctLaw('${id}','custom'))">提出我的法律</button></p></section>`;
- const t=document.querySelector('.verdict-doc .talk');scrollTo(0,0)}
+ const nextC=COURT_CASES.some(x=>x.id!==id&&!cCounts[x.id]?.mine);if(cCounts[id])cCounts[id].mine=true;else cCounts[id]={case_id:id,mine:true,jurors:jury.length};
+ app.innerHTML=`${parkBar('判決書',['事務所',"subGo('office','main')"])}<div class="u2 fac3 court"><section class="verdict-doc"><small>第 ${c.no} 號案件・${jury.length} 位陪審員</small><h2>${c.title}</h2><p>${c.def}</p>
+ <div class="tally">${Object.entries(VERD).map(([k,v])=>`<div><span class="ill" aria-hidden="true">${v[0]}</span><b>${cnt(k)}</b><small>${v[1]}</small></div>`).join('')}</div>
+ ${jury.map(j=>`<div class="obrow"><span><b>${j.is_me?'你':j.name?esc(j.name):'一位匿名陪審員'}</b><small>${j.initial!==j.final?`原本判 ${vLab(j.initial)}，後來改變想法`:'沒有改變想法'}</small></span><span class="jv">${vLab(j.final)}</span></div>`).join('')}</section>
+ ${talkHTML([['pd',c.clerk]])}
+ ${preds.length||about.length?`<section><h3>猜猜朋友</h3>${preds.map(p=>`<p>你猜 <b>${esc(p.target_name)}</b> 會判 ${vLab(p.predicted)}。${p.status==='waiting'?'對方還沒審這件。':p.status==='hidden'?'對方選擇匿名，答案保密。':`對方判了 <b>${vLab(p.actual)}</b>，${p.actual===p.predicted?'猜中了。':'和你想的不一樣。'}`}</p>`).join('')}${about.map(a=>`<p><b>${esc(a.predictor_name)}</b> 猜你會判 ${vLab(a.predicted)}。你判的是 ${vLab(me?.final)}。</p>`).join('')}</section>`:''}
+ <section class="lawvote"><h3>為樂園憲法選一條法律</h3><p class="hint">票數最多的會寫進憲法，隨時可以改票。</p>${c.laws.map(([k,t])=>`<button class="law ${mine?.law===k?'on':''}" aria-pressed="${mine?.law===k}" onclick="run(()=>ctLaw('${id}','${k}'))"><span>${t}</span><small>${vc(k)} 票</small></button>`).join('')}${votes.filter(v=>v.law==='custom').map(v=>`<div class="law custom"><span>${esc(v.custom)}</span><small>${v.votes} 票${mine?.custom===v.custom?'・你寫的':''}</small></div>`).join('')}<div class="inv-form"><input id="lawc" maxlength="80" placeholder="或自己寫一條" aria-label="自己寫一條法律" value="${mine?.law==='custom'?esc(mine.custom):''}"><button onclick="run(()=>ctLaw('${id}','custom'))">提出</button></div></section>
+ ${nextC?`<button class="cta" onclick="subGo('office','main')">審下一件</button>`:''}<p class="center"><button class="link" onclick="ctStart('${id}')">重新審理這件</button></p></div>`;scrollTo(0,0)}
 async function ctLaw(id,k){const row={park_id:park.id,user_id:user.id,case_id:id,law:k,custom:null};if(k==='custom'){const t=val('lawc').trim();if(!t)throw new Error('先寫下你的法律。');row.custom=t}
- check(await db.from('court_laws').upsert(row,{onConflict:'park_id,user_id,case_id'}));parkLaws=null;await ctResults(id);status.textContent='';const s=document.querySelector('.lawvote');if(s)s.insertAdjacentHTML('afterbegin',talkHTML([['jd',JUDGE.law]]))}
+ check(await db.from('court_laws').upsert(row,{onConflict:'park_id,user_id,case_id'}));parkLaws=null;await ctResults(id);status.textContent='';const el=document.querySelector('.lawvote');if(el){el.insertAdjacentHTML('beforebegin',talkHTML([['jd',JUDGE.law]]));el.previousElementSibling.scrollIntoView({block:'center'})}}
 // --- 樂園憲法 ---
 function lawWinners(cons){const by={};cons.forEach(v=>{(by[v.case_id]=by[v.case_id]||[]).push(v)});return by}
 const lawText=(c,v)=>v.law==='custom'?v.custom:(c?.laws.find(l=>l[0]===v.law)||[,''])[1];
 async function constitutionHTML(){if(cUser==null)await cLoadUser();const cons=(await safe(db.rpc('court_constitution',{p:park.id})))||[],by=lawWinners(cons);let n=0;
  const arts=cAll().filter(c=>by[c.id]).map(c=>{const vs=by[c.id],max=Math.max(...vs.map(v=>v.votes)),win=vs.filter(v=>v.votes===max),minor=vs.filter(v=>v.votes<max);
   return win.map((v,i)=>`<div class="article"><small>第${++n}條 · 源自〈${c.title}〉${win.length>1?'（同票並列，與其他條文互相矛盾也沒關係）':''}</small><b>${esc(lawText(c,v))}</b></div>`).join('')+(minor.length?`<p class="minor">少數意見：${minor.map(v=>`「${esc(lawText(c,v))}」（${v.votes} 票）`).join('、')}</p>`:'')}).join('');
- return `<section class="constitution"><small>THE CONSTITUTION OF ABSURDITY</small><h2>${esc(park.name)}憲法</h2>${arts||'<p class="hint">憲法還是空白的。完成一個案件，就能為樂園提出第一條法律。</p>'}<footer>由居民共同制定 · 可修訂 · 無法律效力</footer></section>`}
+ return `<section class="constitution"><h2>${esc(park.name)}憲法</h2>${arts||'<p class="hint">憲法還是空白的。完成一個案件，就能為樂園提出第一條法律。</p>'}<footer>由居民共同制定 · 可修訂 · 無法律效力</footer></section>`}
 // --- 跨建築：憲法影響 NPC ---
 let parkLaws=null;
 const LAWTALK={'c001:rest':{rest:[['s','根據本園憲法，你現在躺在這裡是合法的。雖然以前也沒有人說不合法，但我們花了三天開會確認這件事。']]},
@@ -2297,7 +2319,7 @@ let mapSeen={};
 async function mapState(){const me=user.id,S={};mapSeen={};const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
  const day=dayKey(Date.now());const [tk,inv,meet,ddn,obs,fr,cv,fe,vis]=await Promise.all([sv(db.from('takeouts').select('id').eq('park_id',park.id).eq('to_user',me).eq('received',false)),sv(db.from('rest_invites').select('id,from_user').eq('park_id',park.id).eq('to_user',me).eq('seen',false)),sv(db.rpc('dd_meet_inbox',{p:park.id})),sv(db.rpc('dd_draw_new',{p:park.id})),sv(db.rpc('obs_my_games',{p:park.id})),sv(db.rpc('fr_status',{p:park.id})),sv(db.from('court_verdicts').select('updated_at').eq('park_id',park.id).eq('user_id',me)),sv(db.from('entries').select('created_at').eq('park_id',park.id).eq('kind','build').neq('author',me).order('created_at',{ascending:false}).limit(1)),sv(db.from('visits').select('user_id,fac,at,profiles(name,avatar)').eq('park_id',park.id).neq('user_id',me).gt('at',new Date(Date.now()-864e5).toISOString()).order('at',{ascending:false}))]);
  if(tk?.length){S.cafe={bag:1,emoji:'🛍️'}}
- if(inv?.length){mapSeen.invite=true;S.rest={emoji:'📨'}}
+ if(SHOW.restInvite&&inv?.length){mapSeen.invite=true;S.rest={emoji:'📨'}}
  const pm=(meet||[]).filter(m=>m.status==='pending');if(pm.length){S.daydream={blink:1,emoji:'🤝'}}
  const myTurn=(obs||[]).filter(g=>(g.a===me&&!g.a_done)||(g.b===me&&!g.b_done));if(myTurn.length){S.observe={emoji:'👀'}}
  const gmT=(await (async()=>{try{const r=await db.from('gomoku_games').select('id,black,white,moves,status').eq('park_id',park.id).eq('status','play');return r.data||[]}catch(e){return []}})()).filter(g=>((g.moves||[]).length%2?g.white:g.black)===me);if(gmT.length){S.rest=S.rest||{emoji:'⚫'}}
@@ -2307,7 +2329,7 @@ async function mapState(){const me=user.id,S={};mapSeen={};const sv=async q=>{tr
  await glLoad().catch(()=>{});if(glNew().length)S.gacha={emoji:'💬'};
  if(fe?.[0]&&fe[0].created_at>lastVisit('factory')){S.factory={emoji:'💡'}}
  if(cv&&!cv.some(v=>dayKey(new Date(v.updated_at).getTime())===day)&&cv.length<COURT_CASES.length){S.office={emoji:'🔔'}}
- try{const [cl,cc]=await Promise.all([sv(db.rpc('court_user_list',{pk:park.id})),sv(db.rpc('court_counts',{p:park.id}))]);const seen=JSON.parse(localStorage.getItem('ap-cseen-'+me)||'{}');for(const c of (cl||[]).filter(c=>c.is_mine)){const n=(cc||[]).find(x=>x.case_id===c.id)?.jurors||0;if(n>(seen[c.id]||0)){S.office=Object.assign(S.office||{},{emoji:'⚖️'});(mapSeen.court=mapSeen.court||{})[c.id]=n}}}catch(e){}
+ if(SHOW.courtUser)try{const [cl,cc]=await Promise.all([sv(db.rpc('court_user_list',{pk:park.id})),sv(db.rpc('court_counts',{p:park.id}))]);const seen=JSON.parse(localStorage.getItem('ap-cseen-'+me)||'{}');for(const c of (cl||[]).filter(c=>c.is_mine)){const n=(cc||[]).find(x=>x.case_id===c.id)?.jurors||0;if(n>(seen[c.id]||0)){S.office=Object.assign(S.office||{},{emoji:'⚖️'});(mapSeen.court=mapSeen.court||{})[c.id]=n}}}catch(e){}
  try{const ng=await sv(db.from('night_gifts').select('id').eq('park_id',park.id).eq('to_user',me).eq('opened',false));if(ng?.length){S.night={emoji:'🎁'}}}catch(e){}
  const friends=(vis||[]).filter(v=>onMap(v.fac)).map(v=>({...v,name:v.profiles?.name||'某位居民',avatar:v.profiles?.avatar}));
  await growLoad();return {S,friends}}
@@ -2863,7 +2885,7 @@ async function pushOff(){const sub=await pushSub();if(sub){check(await db.from('
 // ===== 石先生的五子棋館 =====
 const GM_SAY={start:['你先。我是石頭，我不急。','請。本館規則只有一條：不能把館長拿去下。','我下了四億年，但每一局都還是第一次。'],think:['嗯……','讓我想想。石頭想事情比較慢。','這一手我考慮了大約一個地質年代。','你下得很好。我是說，以人類來說。'],block:['這裡不行。','擋一下。沒有惡意，只是石頭天性。','你差點就贏了。差點。'],win:['我贏了。請不要難過，我比你多練了四億年。','五顆。抱歉，石頭不會放水，水會自己流走。'],lose:['你贏了。石頭不會難過，只會慢慢風化。','恭喜。我會把這一局刻在我身上，用大約一萬年。'],draw:['平手。這是本館最常見的結局。']};
 const GM_LV=[null,{name:'讓先',d:'石先生讓你一點。'},{name:'認真',d:'石先生用平常的力氣。'},{name:'不讓棋',d:'石先生先下，而且不客氣。'}];
-let gmLost=null,gmWall=null,gmFriendTurn=0,gmIn=false,gmWant=null,restTopHTML='',gmTab='npc',gmNpc=null,gmPick=null,gmSay='',gmGame=null,gmList=null,gmPeople=null,gmPoll=null;
+let gmLost=null,gmWall=null,gmIn=false,gmOpp=null,gmTab='npc',gmNpc=null,gmPick=null,gmSay='',gmGame=null,gmList=null,gmPeople=null,gmPoll=null;
 const gmBoard=mv=>{const b=new Array(225).fill(0);(mv||[]).forEach((c,i)=>b[c]=i%2?2:1);return b};
 function gmLine(b,c){const me=b[c];if(!me)return null;for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){let L=[c];for(const k of [1,-1]){let x=c%15+dx*k,y=Math.floor(c/15)+dy*k;while(x>=0&&x<15&&y>=0&&y<15&&b[y*15+x]===me){L.push(y*15+x);x+=dx*k;y+=dy*k}}if(L.length>=5)return L}return null}
 function gmEval(b,c,me){let sc=0;for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){let n=1,open=0;for(const k of [1,-1]){let x=c%15+dx*k,y=Math.floor(c/15)+dy*k;while(x>=0&&x<15&&y>=0&&y<15&&b[y*15+x]===me){n++;x+=dx*k;y+=dy*k}if(x>=0&&x<15&&y>=0&&y<15&&b[y*15+x]===0)open++}
@@ -2910,15 +2932,19 @@ function gmRecHTML(){if(!gmRec){gmRecLoad();return '<p class="hint center">翻�
  const F=gmRec.fr,fw=F.filter(g=>g.winner===user.id).length,fd=F.filter(g=>g.status==='draw'||!g.winner).length,fl=F.length-fw-fd,opp={};
  F.forEach(g=>{const o=g.black===user.id?g.white:g.black;(opp[o]=opp[o]||{w:0,l:0,d:0,n:0}).n++;if(g.winner===user.id)opp[o].w++;else if(g.status==='draw'||!g.winner)opp[o].d++;else opp[o].l++});
  const say=!N.length?'還沒有紀錄。下完一局，這裡就會開始記。':!W.length?`下了 ${N.length} 局還沒贏，很正常。石先生已經在這裡坐了很久了。`:`贏了 ${W.length} 局。石先生假裝不在意，但他有在記。`;
- return `<section class="gmrec"><p class="hint center">🔒 只有你看得到這頁。</p>
- <h4>🪨 對石先生</h4><div class="gmbig"><div><b>${N.length}</b><small>局</small></div><div><b>${W.length}</b><small>勝</small></div><div><b>${L.length}</b><small>敗</small></div><div><b>${gmPct(W.length,N.length)}</b><small>勝率</small></div></div>
- ${dots?`<p class="gmdots" aria-label="最近幾局">${dots}<small>← 舊　新 →</small></p>`:''}<p class="gmsay"><b>🪨 石先生</b>${say}</p>
+ return `<section class="gmrec"><p class="hint">只有你看得到這頁。</p>
+ <h3>對石先生</h3><div class="gmbig"><div><b>${N.length}</b><small>局</small></div><div><b>${W.length}</b><small>勝</small></div><div><b>${L.length}</b><small>敗</small></div><div><b>${gmPct(W.length,N.length)}</b><small>勝率</small></div></div>
+ ${dots?`<p class="gmdots" aria-label="最近幾局">${dots}<small>← 舊　新 →</small></p>`:''}${talkHTML([['s',say]])}
  ${N.length?`<table class="gmtbl"><thead><tr><th>難度</th><th>局</th><th>勝</th><th>敗</th><th>和</th><th>勝率</th><th>最快贏</th></tr></thead><tbody>${[1,2,3].map(l=>row(GM_LV[l].name,N.filter(r=>r.level===l))).join('')}</tbody></table>`:''}
- ${beat.length?`<p class="hint">🏅 曾經打贏過：${beat.map(l=>GM_LV[l].name).join('、')}</p>`:''}
+ ${beat.length?`<p class="hint">曾經打贏過：${beat.map(l=>GM_LV[l].name).join('、')}</p>`:''}
  <p class="hint">對石先生的局數從 12/15 開始記；中途重新開始、沒下完的局不算。</p>
- <h4>👥 對朋友</h4>${F.length?`<div class="gmbig"><div><b>${F.length}</b><small>局</small></div><div><b>${fw}</b><small>勝</small></div><div><b>${fl}</b><small>敗</small></div><div><b>${gmPct(fw,F.length)}</b><small>勝率</small></div></div>
+ <h3>對朋友</h3>${F.length?`<div class="gmbig"><div><b>${F.length}</b><small>局</small></div><div><b>${fw}</b><small>勝</small></div><div><b>${fl}</b><small>敗</small></div><div><b>${gmPct(fw,F.length)}</b><small>勝率</small></div></div>
  <table class="gmtbl"><thead><tr><th>對手</th><th>局</th><th>勝</th><th>敗</th><th>和</th><th>勝率</th></tr></thead><tbody>${Object.entries(opp).sort((a,b)=>b[1].n-a[1].n).map(([u,o])=>`<tr><th>${gmName(u)}</th><td>${o.n}</td><td>${o.w}</td><td>${o.l}</td><td>${o.d}</td><td><b>${gmPct(o.w,o.n)}</b></td></tr>`).join('')}</tbody></table>`:'<p class="hint">還沒跟朋友下完過一局。</p>'}</section>`}
-function gmEnter(t){if(typeof gmAutoStop==='function')gmAutoStop();gmEnd=null;gmTab=t;gmGame=null;gmPick=null;gmIn=true;if(typeof stopRest==='function')stopRest();run(()=>gomokuView(restTopHTML));scrollTo(0,0)}
+function gmEnter(t){if(typeof gmAutoStop==='function')gmAutoStop();gmEnd=null;gmTab=t;gmGame=null;gmPick=null;gmIn=true;if(typeof stopRest==='function')stopRest();run(gomokuView);scrollTo(0,0)}
+// 從「在等你下棋」直接進到那一局
+function gmResume(){const g=restTurn[0];if(!g)return;gmEnd=null;gmTab='friends';gmPick=null;gmIn=true;gmList=restTurn;gmGame=g;stopRest();run(async()=>{await gomokuView();await gmRefresh()});scrollTo(0,0)}
+const gmFoe=g=>g.black===user.id?g.white:g.black;
+const GM_PAGES={npc:'跟石先生下棋',friends:'跟朋友下棋',wall:'排行榜',rec:'排行榜'};
 // ===== 無所事事休息區：大老二（跟 NPC 玩，全部在本機跑）=====
 // 牌：0..51，點數 r=floor(id/4)（0=3 … 11=A，12=2），花色 s=id%4（0♣ 1♦ 2♥ 3♠）；id 越大越大
 const BD_R=['3','4','5','6','7','8','9','10','J','Q','K','A','2'],BD_S=['♣','♦','♥','♠'];
@@ -2965,7 +2991,7 @@ function bdNew(){const d=[...Array(52).keys()];for(let i=51;i>0;i--){const j=Mat
  bd={hands,turn:first,last:null,first:true,sel:new Set(),said:{},msg:first===0?'你拿到梅花 3，由你先出。出的牌要包含梅花 3。':`${BD_P[first].name}拿到梅花 3，先出。`,over:null,timer:0,log:[]};
  bdRender();bdKick()}
 function bdEnter(){if(typeof stopRest==='function')stopRest();if(typeof gmAutoStop==='function')gmAutoStop();gmIn=false;
- app.innerHTML=`${restTopHTML}<p><button onclick="bdLeave()">← 回到休息區</button></p><div id="bdwrap"></div>`;scrollTo(0,0);bdNew()}
+ app.innerHTML=`${parkBar('大老二',['休息區','bdLeave()'])}<div class="u2 fac3"><div id="bdwrap"></div></div>`;scrollTo(0,0);bdNew()}
 function bdLeave(){if(bd?.timer)clearTimeout(bd.timer);bd=null;go('rest')}
 function bdKick(){if(!bd||bd.over)return;if(bd.turn!==0){clearTimeout(bd.timer);bd.timer=setTimeout(bdNpc,850+Math.random()*500)}}
 function bdAct(p,combo){const g=bd;if(g.over)return;
@@ -3009,21 +3035,21 @@ function bdRender(){const el=$('bdwrap'),g=bd;if(!el||!g)return;const my=g.turn=
  const seat=p=>{const P=BD_P[p],s=g.said[p],n=g.hands[p].length;return `<div class="bds ${g.turn===p&&!g.over?'now':''} ${g.over?.w===p?'win':''}">${npcSVG(P.id,52)}<b>${P.name}</b><small>${g.over?`剩 ${n} 張`:`🂠 × ${n}`}</small>${s?.txt?`<span class="bdb ${s.pass?'pass':''}">${esc(s.txt)}</span>`:''}</div>`};
  const L=g.last,ws=+(localStorage.getItem('ap-bd-w')||0),ns=+(localStorage.getItem('ap-bd-n')||0);
  el.innerHTML=`<section class="bd"><div class="bd-seats">${[1,2,3].map(seat).join('')}</div>
- <div class="bd-table">${L?`<p class="bd-who">${L.p?BD_P[L.p].name:'你'}・${BD_T[L.t]}</p><div class="bd-pile">${L.c.map(x=>bdCardHTML(x,'pile')).join('')}</div>`:`<p class="bd-who">${g.over?'':'桌上沒有牌'}</p><div class="bd-pile empty"></div>`}</div>
+ <div class="bd-table">${L?`<p class="bd-who">${L.p?BD_P[L.p].name:'你'}・${BD_T[L.t]}</p><div class="bd-pile ill">${L.c.map(x=>bdCardHTML(x,'pile')).join('')}</div>`:`<p class="bd-who">${g.over?'':'桌上沒有牌'}</p><div class="bd-pile empty"></div>`}</div>
  <p class="bd-msg ${g.msgErr?'err':''}" role="status">${esc(g.msgErr||g.msg)}</p>
- ${g.over?`<div class="bd-end"><p><b>${g.over.w?`${BD_P[g.over.w].name}贏了這一局。`:'🎉 你贏了這一局！'}</b></p><p class="hint">剩下的牌：${[1,2,3].map(p=>`${BD_P[p].name} ${g.hands[p].length} 張`).join('・')}${g.over.w?`・你 ${g.hands[0].length} 張`:''}</p><button class="big" onclick="bdNew()">🃏 再來一局</button><p class="hint">你在這台裝置上贏了 ${ws} / ${ns} 局。</p></div>`:''}
- <div class="bd-me ${my?'now':''}"><div class="bd-hand">${g.hands[0].map(x=>bdCardHTML(x,g.sel.has(x)?'sel':'',`onclick="bdTap(${x})" ${g.over?'disabled':''}`)).join('')}</div>
+ ${g.over?`<div class="bd-end"><p><b>${g.over.w?`${BD_P[g.over.w].name}贏了這一局。`:'你贏了這一局！'}</b></p><p class="hint">剩下的牌：${[1,2,3].map(p=>`${BD_P[p].name} ${g.hands[p].length} 張`).join('・')}${g.over.w?`・你 ${g.hands[0].length} 張`:''}</p><button class="cta" onclick="bdNew()">再來一局</button><p class="hint">你在這台裝置上贏了 ${ws} / ${ns} 局。</p></div>`:''}
+ <div class="bd-me ${my?'now':''}"><div class="bd-hand ill">${g.hands[0].map(x=>bdCardHTML(x,g.sel.has(x)?'sel':'',`onclick="bdTap(${x})" ${g.over?'disabled':''}`)).join('')}</div>
  ${g.over?'':`<div class="bd-btns"><button class="cta" onclick="bdPlay()" ${my?'':'disabled'}>出牌</button><button onclick="bdPass()" ${my?'':'disabled'}>過</button></div>`}
  <p class="hint center">${my?'輪到你了。點牌選起來，再按「出牌」。':g.over?'':`等${BD_P[g.turn].name}出牌……`}</p></div>
- <details class="bd-rules"><summary>規則</summary><ul><li>點數：3 最小，2 最大。花色：♠ 黑桃 > ♥ 紅心 > ♦ 方塊 > ♣ 梅花。</li><li>拿到梅花 3 的人先出，第一手要包含梅花 3。</li><li>可以出單張、對子，或 5 張：順子 < 葫蘆 < 鐵支 < 同花順。</li><li>跟牌要出一樣張數、而且比較大；不想出或出不了就按「過」。</li><li>其他三家都過，最後出牌的人可以自由出。先出完的人贏。</li><li>順子：2 3 4 5 6 最大，其次 A 2 3 4 5，再來 10 J Q K A，3 4 5 6 7 最小。</li></ul></details></section>`}
+ <p class="center"><button class="link" onclick="bdRules()">看規則</button></p></section>`}
+function bdRules(){sheetOpen('大老二規則',`<ul><li>點數：3 最小，2 最大。花色：♠ 黑桃 > ♥ 紅心 > ♦ 方塊 > ♣ 梅花。</li><li>拿到梅花 3 的人先出，第一手要包含梅花 3。</li><li>可以出單張、對子，或 5 張：順子 < 葫蘆 < 鐵支 < 同花順。</li><li>跟牌要出一樣張數、而且比較大；不想出或出不了就按「過」。</li><li>其他三家都過，最後出牌的人可以自由出。先出完的人贏。</li><li>順子：2 3 4 5 6 最大，其次 A 2 3 4 5，再來 10 J Q K A，3 4 5 6 7 最小。</li></ul>`)}
 
 function gmBack(){gmIn=false;gmGame=null;gmPick=null;go('rest')}
-async function gomokuView(top){gmTop=top;clearInterval(gmPoll);gmPoll=null;gmPeople=gmPeople||await parkPeople();gmLoadNpc();if(gmNpc.over==='lose'&&!gmNpc.sent&&gmNpc.mv.length>=9){gmNpc.sent=1;gmSaveNpc();gmNpcWon()}if(gmNpc.over&&!gmNpc.rec&&gmNpc.mv.length>=5)gmNpcRec(gmNpc.over==='lose'?'win':gmNpc.over==='win'?'lose':'draw');
+async function gomokuView(){clearInterval(gmPoll);gmPoll=null;gmPeople=gmPeople||await parkPeople();gmLoadNpc();if(gmNpc.over==='lose'&&!gmNpc.sent&&gmNpc.mv.length>=9){gmNpc.sent=1;gmSaveNpc();gmNpcWon()}if(gmNpc.over&&!gmNpc.rec&&gmNpc.mv.length>=5)gmNpcRec(gmNpc.over==='lose'?'win':gmNpc.over==='win'?'lose':'draw');
  if(!gmWall)gmWall=(await safe(db.rpc('gm_wall',{p:park.id})))||{games:[],npc:[],hidden:[]};
  if(gmTab==='friends'&&!gmGame)gmList=(await safe(db.from('gomoku_games').select('*').eq('park_id',park.id).order('updated_at',{ascending:false}).limit(40)))||[];
- const myTurn=(gmList||[]).filter(g=>g.status==='play'&&gmTurnOf(g)===user.id).length;
- app.innerHTML=`${top}<p><button onclick="gmBack()">← 回到休息區</button></p><h3 class="center">🪨 石先生的五子棋角落</h3><nav class="gtabs gmtabs"><button class="${gmTab==='npc'?'on':''}" onclick="gmEnter('npc')">🪨 跟石先生下</button><button class="${gmTab==='friends'?'on':''}" onclick="gmEnter('friends')">👥 跟朋友下${myTurn?`<span class="badge">${myTurn}</span>`:''}</button><button class="${gmTab==='wall'?'on':''}" onclick="gmWall=null;gmEnter('wall')">🏆 棋盤牆</button><button class="${gmTab==='rec'?'on':''}" onclick="gmRec=null;gmEnter('rec')">📊 我的戰績</button></nav><div id="gmpane"></div>`;gmRender()}
-let gmTop='';
+ const seg=['wall','rec'].includes(gmTab)?`<div class="gseg" role="group" aria-label="看哪一份">${[['wall','樂園排行榜',"gmWall=null;gmEnter('wall')"],['rec','我的戰績',"gmRec=null;gmEnter('rec')"]].map(([k,t,c])=>`<button class="${gmTab===k?'on':''}" aria-pressed="${gmTab===k}" onclick="${c}">${t}</button>`).join('')}</div>`:'';
+ app.innerHTML=`${parkBar(GM_PAGES[gmTab],['休息區','gmBack()'])}<div class="u2 fac3">${seg}<div id="gmpane"></div></div>`;gmRender()}
 const gmTurnOf=g=>(g.moves||[]).length%2?g.white:g.black;
 const gmName=u=>u===user.id?'你':esc(gmPeople?.[u]?.name||'某位居民');
 function gmWallCalc(W){let king=null,since=null;const reigns=[],h2h={};
@@ -3044,12 +3070,12 @@ const gmMedal=r=>r===1?'🥇':r===2?'🥈':r===3?'🥉':'';
 const gmVal=(x,t)=>t==='f'?`${x.w} 勝`:`${GM_LV[x.level].name}・${x.n} 手`;
 const gmSub=(x,t)=>t==='f'?`${x.w} 勝 ${x.l} 敗${x.d?` ${x.d} 和`:''}・勝率 ${Math.round(x.rate*100)}%`:`贏過 ${x.cnt} 段`;
 function gmBoardHTML(C,K){const t=gmBT,L=t==='f'?K.f:K.n,nm=u=>gmName(u),me=user.id;
- const tabs=`<nav class="gmlv"><button class="${t==='n'?'on':''}" onclick="gmBT='n';gmRender()">🪨 石先生挑戰榜</button><button class="${t==='f'?'on':''}" onclick="gmBT='f';gmRender()">👥 朋友對戰榜</button></nav>`;
+ const tabs=`<div class="two">${[['n','石先生挑戰榜'],['f','朋友對戰榜']].map(([k,l])=>`<button class="chip ${t===k?'on':''}" aria-pressed="${t===k}" onclick="gmBT='${k}';gmRender()">${l}</button>`).join('')}</div>`;
  const rule=t==='f'?'跟朋友下的對局，比勝場數。勝場一樣，比勝率。':'比打贏石先生的最高難度（不讓棋 > 認真 > 讓先），同一段比誰用的手數少。';
- if(!L.length)return `${tabs}<p class="hint center">${rule}</p>`+(t==='n'?`<div class="gmpods"><div class="gmpod p2 empty2"><span class="gmav gmq">？</span><i><span class="gmpm">🥈</span><b>等你來</b></i></div><div class="gmpod p1"><span class="gmav">${GM_ROCK}</span><i><span class="gmpm">🪨</span><b>石先生本人</b><small>還沒有人打贏他</small></i></div><div class="gmpod p3 empty2"><span class="gmav gmq">？</span><i><span class="gmpm">🥉</span><b>等你來</b></i></div></div><p class="center hint">第一個打贏石先生的人，就會把他從頒獎台上請下來。</p><p class="center">${btn('🪨 去跟石先生下一盤',"gmEnter('npc')",'cta')}</p>`:`<p class="hint center">還沒有人跟朋友下完一局。</p>`);
+ if(!L.length)return `${tabs}<p class="hint center">${rule}</p>`+(t==='n'?`<div class="gmpods ill"><div class="gmpod p2 empty2"><span class="gmav gmq">？</span><i><span class="gmpm">🥈</span><b>等你來</b></i></div><div class="gmpod p1"><span class="gmav">${GM_ROCK}</span><i><span class="gmpm">🪨</span><b>石先生本人</b><small>還沒有人打贏他</small></i></div><div class="gmpod p3 empty2"><span class="gmav gmq">？</span><i><span class="gmpm">🥉</span><b>等你來</b></i></div></div><p class="center hint">第一個打贏石先生的人，就會把他從頒獎台上請下來。</p><p class="center">${btn('去下一盤',"gmEnter('npc')",'cta')}</p>`:`<p class="hint center">還沒有人跟朋友下完一局。</p>`);
  const pod=[L[1],L[0],L[2]].map((x,i)=>{const pp=[2,1,3][i];return x?`<div class="gmpod p${pp}${x.u===me?' me':''}">${C.king===x.u&&t==='f'?'<span class="gmpk">👑</span>':''}<span class="gmav">${avatarSVG(gmPeople?.[x.u]?.avatar,pp===1?110:86)}</span><i><span class="gmpm">${gmMedal(x.rank)||x.rank}</span><b>${nm(x.u)}</b><small>${gmVal(x,t)}</small></i></div>`:'<div class="gmpod empty"></div>'}).join('');
  const rows=L.map(x=>`<li class="${x.u===me?'me':''}"><span class="gmrk">${gmMedal(x.rank)||x.rank}</span><b>${nm(x.u)}${C.king===x.u&&t==='f'?' 👑':''}</b><span class="gmrv">${gmVal(x,t)}<small>${gmSub(x,t)}</small></span></li>`).join('');
- return `${tabs}<p class="hint center">${rule}</p><div class="gmpods">${pod}</div><ol class="gmrank">${rows}</ol><p class="center">${btn('📸 存成圖片（限時動態用）','await gmShare()','cta')}</p>`}
+ return `${tabs}<p class="hint center">${rule}</p><div class="gmpods ill">${pod}</div><ol class="gmrank">${rows}</ol><p class="center">${btn('存成圖片','await gmShare()')}</p>`}
 async function gmShare(){const W=gmWall||{},C=gmWallCalc(W),K=gmRanks(W),t=gmBT,L=(t==='f'?K.f:K.n).slice(0,8);if(!L.length){status.textContent='榜上還沒有人。';return}
  try{await document.fonts?.ready}catch(e){}
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d'),F='"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif',nm=u=>gmName(u)==='你'?(gmPeople?.[u]?.name||'我'):gmName(u);
@@ -3079,29 +3105,22 @@ function gmWallHTML(){const W=gmWall||{games:[],npc:[],hidden:[]},C=gmWallCalc(W
  const top=C.reigns.slice().sort((a,b)=>(new Date(b.to||Date.now())-new Date(b.from))-(new Date(a.to||Date.now())-new Date(a.from))).slice(0,3);
  const reign=top.length?`<h4 class="mgrp">最長在位紀錄</h4><ol class="gmlist">${top.map(r=>`<li><b>${nm(r.u)}</b> 守住 ${gmDur(r.from,r.to)}${r.now?'（還在位）':''}</li>`).join('')}</ol>`:'';
  const book=[1,2,3].map(l=>{const L=(W.npc||[]).filter(w=>w.level===l&&(!C.hid.has(w.user_id)||w.user_id===me));return `<div class="gmpage"><h4>${GM_LV[l].name}</h4>${L.length?`<ol class="gmlist">${L.map(w=>{const d=new Date(w.won_at);return `<li><b>${nm(w.user_id)}</b><br><small>${d.getMonth()+1}/${d.getDate()}・用了 ${w.n} 手</small></li>`}).join('')}</ol>`:'<p class="hint">這一頁還是空的。石先生很得意。</p>'}</div>`}).join('');
- const H=Object.entries(C.h2h);
- const mine=H.length?`<ul class="gmlist">${H.map(([o,r])=>`<li>你 vs <b>${nm(o)}</b>　${r.w} 勝 ${r.l} 敗${r.d?` ${r.d} 和`:''}</li>`).join('')}</ul>`:'<p class="hint">你還沒跟朋友下完一局。</p>';
- return `${lost}<section><h3>🏆 排行榜</h3>${gmBoardHTML(C,gmRanks(W))}</section><section><h3>👑 樂園擂台</h3>${crown}<p class="hint">在朋友對局打贏現任棋王，皇冠就換人。不會過期，也不會因為沒來而被拿走。</p>${reign}</section>
- <section><h3>🪨 石先生的手下敗將簿</h3><p class="hint">打贏石先生，名字就會寫進對應的那一頁。只寫第一次，沒有名次。</p><div class="gmbook">${book}</div></section>
- <section><h3>⚔️ 我的對戰紀錄</h3><p class="hint">只有你自己看得到。</p>${mine}</section>
- <p class="center"><label class="gmhide"><input type="checkbox" ${meHid?'checked':''} onchange="run(()=>gmHide(this.checked))"> 不在棋盤牆上顯示我的名字</label></p>`}
-// 休息區直接看得到的五子棋排行榜
-async function gmRestBoard(){const el=$('gmlb');if(!el)return;try{gmPeople=gmPeople||await parkPeople();gmWall=(await safe(db.rpc('gm_wall',{p:park.id})))||{games:[],npc:[],hidden:[]}}catch(e){return}gmRestPaint()}
-function gmRestPaint(){const el=$('gmlb');if(!el||!gmWall)return;const W=gmWall,C=gmWallCalc(W);
- el.innerHTML=`<h3>🏆 五子棋排行榜</h3>${gmBoardHTML(C,gmRanks(W)).replace(/gmRender\(\)/g,'gmRestPaint()')}<p class="center"><button class="link" onclick="gmWall=null;gmEnter('wall')">看完整排行榜 ›</button></p>`}
+ return `${lost}<section>${gmBoardHTML(C,gmRanks(W))}</section><section><h3>樂園擂台</h3>${crown}<p class="hint">在朋友對局打贏現任棋王，皇冠就換人。不會過期，也不會因為沒來而被拿走。</p>${reign}</section>
+ <section><h3>石先生的手下敗將簿</h3><p class="hint">打贏石先生，名字就會寫進對應的那一頁。只寫第一次，沒有名次。</p><div class="gmbook">${book}</div></section>
+ <p class="center"><label class="gmhide"><input type="checkbox" ${meHid?'checked':''} onchange="run(()=>gmHide(this.checked))"> 不在排行榜上顯示我的名字</label></p>`}
 async function gmHide(h){check(await db.rpc('gm_hide',{p:park.id,h}));gmWall=null;gmWall=(await safe(db.rpc('gm_wall',{p:park.id})))||gmWall;gmRender()}
 function gmRender(){const el=$('gmpane');if(!el)return;if(gmTab==='rec'){el.innerHTML=gmRecHTML();return}
  if(gmTab==='wall'){el.innerHTML=gmWallHTML();return}
  if(gmTab==='npc'){gmLoadNpc();const mv=gmNpc.mv,win=gmNpc.over==='lose'||gmNpc.over==='win'?gmLine(gmBoard(mv),mv[mv.length-1]):null,live=!gmNpc.over&&mv.length%2===gmPT(),col=gmNpc.lvl===3?'白':'黑';
-  el.innerHTML=`<nav class="gmlv" aria-label="石先生的難度">${[1,2,3].map(l=>`<button class="${gmNpc.lvl===l?'on':''}" onclick="gmNpcLv(${l})">${GM_LV[l].name}${gmBeat(l)?' <span class="gmstamp" title="你贏過這一段">勝</span>':''}</button>`).join('')}</nav><p class="hint center">${GM_LV[gmNpc.lvl].d}</p><section class="gmwrap"><p class="gmsay"><b>🪨 石先生</b>${esc(gmSay)}</p>${gmSVG(mv,live,gmPick,win)}<p class="hint center">${gmNpc.over?(gmNpc.over==='win'?'石先生贏了。':gmNpc.over==='lose'?`你贏了。${gmBeat(gmNpc.lvl)?'':'你的名字會寫進石先生的手下敗將簿。'}`:'平手。'):live?(gmPick!=null?'再點一次同一個位置就會落子。':`你下${col}子。點棋盤選位置，再點一次確定。`):'石先生在想……'}</p></section><p class="center">${btn(gmNpc.over?'🔁 再下一局':'重新開始',"gmNpcNew()",gmNpc.over?'cta':'')}${gmNpc.over?`<button onclick="gmBT='n';gmWall=null;gmEnter('wall')">🏆 看石先生挑戰榜</button>`:''}</p>${gmNpc.over&&gmNextTurn({id:null})?`<p class="center"><button class="link" onclick="gmTab='friends';gmOpen('${gmNextTurn({id:null}).id}')">朋友在等你：你 vs ${esc(gmName(gmNextTurn({id:null}).black===user.id?gmNextTurn({id:null}).white:gmNextTurn({id:null}).black))} →</button></p>`:''}`;return}
- if(gmGame){const g=gmGame,mv=g.moves||[],meB=g.black===user.id,opp=meB?g.white:g.black,turn=gmTurnOf(g),mine=g.status==='play'&&turn===user.id,win=g.status==='done'?gmLine(gmBoard(mv),mv[mv.length-1]):null;
-  const head=g.status==='play'?(mine?`輪到你了（你下${meB?'黑':'白'}子）`:`等 ${gmName(opp)} 下（你下${meB?'黑':'白'}子）`):g.status==='draw'?'平手。':g.winner===user.id?(g.status==='resign'?`${gmName(opp)} 認輸了。你贏了。`:'你贏了。'):(g.status==='resign'&&g.winner===opp?`你認輸了。`:`${gmName(opp)} 贏了。`);
-  el.innerHTML=`<section class="gmwrap"><p class="gmsay"><b>你 vs ${gmName(opp)}</b>${head}</p>${gmSVG(mv,mine,gmPick,win)}<p class="hint center">${mine?(gmPick!=null?'再點一次同一個位置就會落子。':'點棋盤選位置，再點一次確定。'):`第 ${mv.length} 手・${relT(g.updated_at)}更新`}</p></section>${g.status!=='play'?gmEndHTML(g):''}${g.status==='play'&&!mine&&gmNextTurn(g)?`<p class="center"><button class="link" onclick="gmOpen('${gmNextTurn(g).id}')">趁對方在想，先去下一局：你 vs ${esc(gmName(gmNextTurn(g).black===user.id?gmNextTurn(g).white:gmNextTurn(g).black))} →</button></p>`:''}<p class="center"><button onclick="gmAutoStop();gmEnter('friends')">← 回到對局列表</button>${g.status==='play'?`<button class="link" onclick="if(confirm('確定要認輸嗎？'))run(gmResign)">認輸</button>`:''}</p>`;
+  const nx=gmNpc.over?gmNextTurn({id:null}):null;
+  el.innerHTML=`<div class="three" role="group" aria-label="石先生的難度">${[1,2,3].map(l=>`<button class="${gmNpc.lvl===l?'on':''}" aria-pressed="${gmNpc.lvl===l}" onclick="gmNpcLv(${l})">${GM_LV[l].name}${gmBeat(l)?' <span class="gmstamp" title="你贏過這一段">勝</span>':''}</button>`).join('')}</div>${talkHTML([['s',gmSay]])}<div class="gmwrap">${gmSVG(mv,live,gmPick,win)}</div><p class="center">${gmNpc.over?(gmNpc.over==='win'?'石先生贏了。':gmNpc.over==='lose'?`你贏了。${gmBeat(gmNpc.lvl)?'':'你的名字會寫進石先生的手下敗將簿。'}`:'平手。'):live?(gmPick!=null?'再點一次同一個位置就會落子。':`你下${col}子。點棋盤選位置，再點一次確定。`):'石先生在想……'}</p>${gmNpc.over?`<button class="cta" onclick="gmNpcNew()">再下一局</button><button class="more" onclick="gmBT='n';gmWall=null;gmEnter('wall')">看排行榜</button>`:`<p class="center"><button class="link" onclick="gmNpcNew()">重新開始</button></p>`}${nx?`<p class="center"><button class="link" onclick="gmList=restTurn=[gmNextTurn({id:null})];gmResume()">${gmName(gmFoe(nx))} 在等你下棋</button></p>`:''}`;return}
+ if(gmGame){const g=gmGame,mv=g.moves||[],meB=g.black===user.id,opp=gmFoe(g),turn=gmTurnOf(g),mine=g.status==='play'&&turn===user.id,win=g.status==='done'?gmLine(gmBoard(mv),mv[mv.length-1]):null,nx=g.status==='play'&&!mine?gmNextTurn(g):null;
+  const head=mine?'輪到你了':`等 ${gmName(opp)} 下`;
+  el.innerHTML=`${g.status==='play'?`<h2 class="center">${head}</h2>`:''}<div class="gmwrap">${gmSVG(mv,mine,gmPick,win)}</div><p class="center">${mine?(gmPick!=null?'再點一次同一個位置就會落子。':`你下${meB?'黑':'白'}子。點棋盤選位置，再點一次確定。`):`你 vs ${gmName(opp)}・第 ${mv.length} 手・${relT(g.updated_at)}更新`}</p>${g.status!=='play'?gmEndHTML(g):''}${nx?`<button class="more" onclick="gmOpen('${nx.id}')">先跟 ${gmName(gmFoe(nx))} 下</button>`:''}<button class="more" onclick="gmAutoStop();gmEnter('friends')">回對局列表</button>${g.status==='play'?`<p class="center"><button class="link" onclick="if(confirm('確定要認輸嗎？'))run(gmResign)">認輸</button></p>`:''}`;
   if(!mine&&g.status==='play'&&!gmPoll)gmPoll=setInterval(()=>{if(!gmIn||fac!=='rest'||!gmGame){clearInterval(gmPoll);gmPoll=null;return}gmRefresh()},8000);return}
- const L=gmList||[],row=g=>{const meB=g.black===user.id,opp=meB?g.white:g.black,t=g.status==='play'?(gmTurnOf(g)===user.id?'<b class="gmturn">輪到你</b>':'等對方下'):g.status==='draw'?'平手':g.winner===user.id?'你贏了':'對方贏了';return `<button class="mrow ${g.status==='play'&&gmTurnOf(g)===user.id?'new':''}" onclick="gmOpen('${g.id}')"><i class="mdot2"></i><b>你 vs ${gmName(opp)}</b><small>${t}・${relT(g.updated_at)}</small></button>`};
- const opts=Object.entries(gmPeople||{}).filter(([u])=>u!==user.id);
- el.innerHTML=`<section><h3>邀請朋友下一局</h3>${opts.length?`<p class="row"><select id="gmopp">${opts.map(([u,p])=>`<option value="${u}">${esc(p.name||'居民')}</option>`).join('')}</select>${btn('開一局','await gmNew()','cta')}</p><p class="hint">你下黑子先下。不用同時在線，輪到誰，誰有空再下。</p>`:'<p class="hint">樂園裡還沒有其他居民。先邀請朋友來樂園吧。</p>'}</section>
- <section><h3>對局</h3>${L.length?L.filter(g=>g.status==='play').map(row).join('')+(L.some(g=>g.status!=='play')?`<h4 class="mgrp">已結束</h4>`+L.filter(g=>g.status!=='play').slice(0,8).map(row).join(''):''):'<p class="hint">還沒有對局。</p>'}</section>`}
+ const L=gmList||[],my=g=>g.status==='play'&&gmTurnOf(g)===user.id,row=g=>{const t=g.status==='play'?(my(g)?'輪到你':'等對方下'):g.status==='draw'?'平手':g.winner===user.id?'你贏了':'對方贏了';return `<button class="obrow" onclick="gmOpen('${g.id}')">${avatarSVG(gmPeople?.[gmFoe(g)]?.avatar,40)}<span><b>${gmName(gmFoe(g))}</b><small>${t}・${relT(g.updated_at)}</small></span>${my(g)?'<i class="dot" aria-label="輪到你"></i>':''}</button>`};
+ const fr=Object.keys(gmPeople||{}).filter(u=>u!==user.id),on=L.filter(g=>g.status==='play').sort((a,b)=>my(b)-my(a)),off=L.filter(g=>g.status!=='play').slice(0,8);if(!fr.includes(gmOpp))gmOpp=fr[0]||null;
+ el.innerHTML=`${on.length?`<section><h3>進行中</h3>${on.map(row).join('')}</section>`:''}${fr.length?`<section><h2>跟誰下一局？</h2><div class="obfr">${fr.map(u=>`<button class="chip ${gmOpp===u?'on':''}" aria-pressed="${gmOpp===u}" onclick="gmOpp='${u}';gmRender()">${avatarSVG(gmPeople[u]?.avatar,56)}<span>${gmName(u)}</span></button>`).join('')}</div><p class="hint">你先下。不用同時在線，誰有空誰下。</p></section>${btn('開一局','await gmNew()','cta')}`:`<section class="center"><h2>先找一位朋友</h2><p>這裡要兩個人才能玩。</p></section>${park.code?`<button class="cta" onclick="copyTxt('${joinLink(park.code)}',this)">複製邀請連結</button>`:''}`}${off.length?`<section><h3>已經下完的</h3>${off.map(row).join('')}</section>`:''}`}
 // ===== 賽後流程：結果卡＋下一步＋自動前往 =====
 let gmEnd=null,gmAuto=null;
 const gmNextTurn=g=>(gmList||[]).find(x=>x.id!==g.id&&x.status==='play'&&gmTurnOf(x)===user.id)||null;
@@ -3115,11 +3134,11 @@ async function gmEndLoad(g,fresh){gmEnd={id:g.id,loading:true};gmRender();
  if(fresh&&gmGame?.id===g.id){gmAutoStop();gmAuto={id:g.id,n:10,t:setInterval(()=>{if(!gmAuto)return;gmAuto.n--;const e=$('gmauto-n');if(e)e.textContent=gmAuto.n;if(gmAuto.n<=0){const nx=gmEnd?.next;gmAutoStop();if(!gmIn||fac!=='rest'||gmGame?.id!==g.id)return;if(nx)gmOpen(nx.id);else gmEnter('friends')}},1000)}}
  gmRender()}
 function gmEndHTML(g){const E=gmEnd&&gmEnd.id===g.id?gmEnd:null,opp=g.black===user.id?g.white:g.black,won=g.winner===user.id,draw=g.status==='draw'||!g.winner,on=gmName(opp);
- const title=draw?'🤝 平手':won?'🎉 你贏了！':'🌧️ 差一點點';const sub=draw?'棋盤滿了，誰也沒贏。':won?(g.status==='resign'?`${on} 認輸了。`:`你連成了五子。`):(g.status==='resign'&&g.winner===opp?'你認輸了。下次再來。':`${on} 連成了五子。`);
- const lines=E&&!E.loading?[`你 vs ${on}　${E.h.w} 勝 ${E.h.l} 敗${E.h.d?` ${E.h.d} 和`:''}`,E.king===user.id?'👑 你現在是樂園棋王':E.king?`👑 現任棋王：${gmName(E.king)}`:'',E.rk?`🏆 朋友對戰榜第 ${E.rk} 名`:''].filter(Boolean):['正在更新戰績……'];
+ const title=draw?'平手':won?'你贏了！':'差一點點';const sub=draw?'棋盤滿了，誰也沒贏。':won?(g.status==='resign'?`${on} 認輸了。`:`你連成了五子。`):(g.status==='resign'&&g.winner===opp?'你認輸了。下次再來。':`${on} 連成了五子。`);
+ const lines=E&&!E.loading?[`你 vs ${on}　${E.h.w} 勝 ${E.h.l} 敗${E.h.d?` ${E.h.d} 和`:''}`,E.king===user.id?'你現在是樂園棋王':E.king?`現任棋王：${gmName(E.king)}`:'',E.rk?`朋友對戰榜第 ${E.rk} 名`:''].filter(Boolean):['正在更新戰績……'];
  const nx=E?.next,auto=gmAuto&&gmAuto.id===g.id;
- return `<section class="gmend ${won?'win':draw?'draw':'lose'}"><h3>${title}</h3><p>${sub}</p><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
- <p class="gmend-btns">${btn('🔁 再來一局',`gmAutoStop();await gmRematch('${opp}')`,'cta')}<button onclick="gmAutoStop();gmBT='f';gmWall=null;gmEnter('wall')">🏆 看排行榜</button></p>
+ return `<section class="gmend ${won?'win':draw?'draw':'lose'}"><h2>${title}</h2><p>${sub}</p><ul>${lines.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>
+ <div class="gmend-btns">${btn('再來一局',`gmAutoStop();await gmRematch('${opp}')`,'cta')}<button class="more" onclick="gmAutoStop();gmBT='f';gmWall=null;gmEnter('wall')">看排行榜</button></div>
  ${nx?`<p class="center"><button class="link" onclick="gmAutoStop();gmOpen('${nx.id}')">下一局輪到你：你 vs ${esc(gmName(nx.black===user.id?nx.white:nx.black))} →</button></p>`:''}
  ${auto?`<p id="gmauto" class="gmauto"><span><b id="gmauto-n">${gmAuto.n}</b> 秒後${nx?`跳到下一局（你 vs ${esc(gmName(nx.black===user.id?nx.white:nx.black))}）`:'回到對局列表'}</span><button class="link" onclick="gmAutoStop()">留在這裡</button></p>`:''}</section>`}
 async function gmRematch(opp){const r=await db.rpc('gm_new',{p:park.id,opp});if(r.error){if(/TOO_MANY/.test(r.error.message)){status.textContent='同時進行中的對局最多 10 局，先下完幾局吧。';return}throw r.error}gmList=null;gmEnd=null;gmGame={id:r.data,moves:[],black:user.id,white:opp,status:'play',updated_at:new Date().toISOString()};await gmRefresh();gmRender();scrollTo(0,0)}
@@ -3132,7 +3151,7 @@ async function gmClick(ev){gmAutoStop();const c=gmCell(ev);if(c<0)return;
  run(async()=>{const r=await db.rpc('gm_move',{g:g.id,cell:c});if(r.error){if(/NOT_YOUR_TURN|GAME_OVER/.test(r.error.message)){await gmRefresh();return}throw r.error}gmGame=Array.isArray(r.data)?r.data[0]:r.data;gmRender();gmCelebrate(gmGame);if(gmGame.status!=='play')gmEndLoad(gmGame,true)})}
 async function gmRefresh(){if(!gmGame)return;const r=await safe(db.from('gomoku_games').select('*').eq('id',gmGame.id).single());if(r&&gmGame&&r.id===gmGame.id){const changed=(r.moves||[]).length!==(gmGame.moves||[]).length||r.status!==gmGame.status,ended=r.status!=='play'&&gmGame.status==='play';gmGame=r;if(changed){clearInterval(gmPoll);gmPoll=null;gmRender()}gmCelebrate(r);if(ended)gmEndLoad(r,true)}}
 async function gmOpen(id){gmAutoStop();gmEnd=null;gmGame=(gmList||[]).find(g=>g.id===id)||null;gmPick=null;await gmRefresh();gmRender();scrollTo(0,0);if(gmGame&&gmGame.status!=='play')gmEndLoad(gmGame,false)}
-async function gmNew(){const opp=$('gmopp')?.value;if(!opp)return;const r=await db.rpc('gm_new',{p:park.id,opp});if(r.error){if(/TOO_MANY/.test(r.error.message)){status.textContent='同時進行中的對局最多 10 局，先下完幾局吧。';return}throw r.error}gmList=null;gmGame={id:r.data,moves:[],black:user.id,white:opp,status:'play',updated_at:new Date().toISOString()};await gmRefresh();gmRender()}
+async function gmNew(){const opp=gmOpp;if(!opp)return;const r=await db.rpc('gm_new',{p:park.id,opp});if(r.error){if(/TOO_MANY/.test(r.error.message)){status.textContent='同時進行中的對局最多 10 局，先下完幾局吧。';return}throw r.error}gmList=null;gmGame={id:r.data,moves:[],black:user.id,white:opp,status:'play',updated_at:new Date().toISOString()};await gmRefresh();gmRender()}
 async function gmResign(){check(await db.rpc('gm_resign',{g:gmGame.id}));const was=gmGame;await gmRefresh();gmRender();if(gmGame&&gmGame.status!=='play'&&was.status==='play'&&gmEnd?.id!==gmGame.id)gmEndLoad(gmGame,true)}
 
 // ===== 宇宙最後一家宵夜店 =====
@@ -3180,12 +3199,12 @@ function ntMusic(){const A=ntAudio;if(!A||!A.ep)return;const c=A.c,beat=60/62;
   if(i===4){ch.slice(1).forEach((m,k)=>A.ep.play(m,t+k*.05,{gain:.12,duration:beat*1.8}))}
   if((i===2||i===5||i===7)&&Math.random()<.45){A.ep.play(NT_MEL[Math.floor(Math.random()*NT_MEL.length)],t,{gain:.14+Math.random()*.06,duration:beat*1.4})}
   A.step++;A.next+=beat/2}}
-function ntSound(on){const b=$('ntsnd');
- if(!on){if(ntAudio){const A=ntAudio;ntAudio=null;clearInterval(A.timer);try{A.master.gain.setTargetAtTime(0,A.c.currentTime,.5);setTimeout(()=>{try{A.amb?.stop();A.c.close()}catch(e){}audioIdle()},2000)}catch(e){}}if(b)b.textContent='🎵 打開宵夜店的音樂';return}
+function ntSound(on){
+ if(!on){if(ntAudio){const A=ntAudio;ntAudio=null;clearInterval(A.timer);try{A.master.gain.setTargetAtTime(0,A.c.currentTime,.5);setTimeout(()=>{try{A.amb?.stop();A.c.close()}catch(e){}audioIdle()},2000)}catch(e){}}return}
  try{const c=new (window.AudioContext||window.webkitAudioContext)();audioUnlock(c);const master=c.createGain();master.gain.value=0;const comp=c.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=2.5;master.connect(comp).connect(c.destination);
   const len=c.sampleRate*2.6,ir=c.createBuffer(2,len,c.sampleRate);for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)}const cv=c.createConvolver();cv.buffer=ir;const wet=c.createGain();wet.gain.value=.35;const mus=c.createGain();mus.gain.value=.9;mus.connect(master);mus.connect(wet).connect(cv).connect(master);
-  ntAudio={c,master,mus,brown:ntBrown(c,3),step:0,next:0,ep:null,timer:null,g:master};master.gain.setTargetAtTime(.9,c.currentTime,.8);ntAmb(ntState.scene);if(b)b.textContent='⏳ 音樂準備中…';
-  const A=ntAudio;bgmScript().then(()=>Soundfont.instrument(c,'electric_piano_1',{destination:mus,nameToUrl:n=>'https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/FluidR3_GM/'+n+'-mp3.js'})).then(ep=>{if(ntAudio!==A)return;A.ep=ep;A.next=c.currentTime+.2;A.timer=setInterval(ntMusic,100);const bb=$('ntsnd');if(bb)bb.textContent='🔇 關掉音樂'}).catch(()=>{const bb=$('ntsnd');if(bb)bb.textContent='🔇 關掉環境音'})}
+  ntAudio={c,master,mus,brown:ntBrown(c,3),step:0,next:0,ep:null,timer:null,g:master};master.gain.setTargetAtTime(.9,c.currentTime,.8);ntAmb(ntState.scene);
+  const A=ntAudio;bgmScript().then(()=>Soundfont.instrument(c,'electric_piano_1',{destination:mus,nameToUrl:n=>'https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts@gh-pages/FluidR3_GM/'+n+'-mp3.js'})).then(ep=>{if(ntAudio!==A)return;A.ep=ep;A.next=c.currentTime+.2;A.timer=setInterval(ntMusic,100)}).catch(()=>{})}
  catch(e){status.textContent='這個瀏覽器放不出聲音。'}}
 setInterval(()=>{if(ntAudio&&!document.querySelector('.nite'))ntSound(false)},1000);
 function ntWindow(){const s=ntState.scene,h=new Date().getHours(),deep=h>=22||h<5;let inner='';
@@ -3199,19 +3218,18 @@ function ntWindow(){const s=ntState.scene,h=new Date().getHours(),deep=h>=22||h<
  return `<div class="nw ${s}">${stars}${inner}<div class="nw-frame"></div></div>`}
 function ntSeats(){const me=profile,list=[{avatar:me.avatar,name:'你'},...ntState.awake.map(a=>({avatar:a.profiles?.avatar,name:a.profiles?.name||'某位居民'}))].slice(0,5);
  return `<div class="nt-seats">${list.map(p=>`<div class="nt-seat">${avatarSVG(p.avatar,52)}<small>${esc(p.name)}</small></div>`).join('')}</div>`}
-async function nightView(top){top=top.replace(/<div class="talk">[\s\S]*$/,'');
+const NT_PAGES={main:'宇宙最後一家宵夜店',snack:'來點宵夜',story:'聽故事',fact:'今晚的小事',give:'替朋友留宵夜',past:'以前的話題',new:'出一個話題',bye:'關燈離開'};
+async function nightView(){const pg=SUB.night,main=pg==='main';
  const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
  const [g,aw,P]=await Promise.all([sv(db.from('night_gifts').select('*').eq('park_id',park.id).order('created_at',{ascending:false})),sv(db.from('visits').select('user_id,at,profiles(name,avatar)').eq('park_id',park.id).eq('fac','night').neq('user_id',user.id).gt('at',new Date(Date.now()-20*60e3).toISOString())),parkPeople().catch(()=>({}))]);
- ntState.gifts=(g||[]).filter(x=>x.to_user===user.id);ntState.sent=(g||[]).filter(x=>x.from_user===user.id);ntState.awake=aw||[];ntState.P=P||{};ntState.pane=null;
- const greet=ntGreet();if(!ntGet('last',0)||Date.now()-ntGet('last',0)>3*36e5)try{localStorage.setItem('ap-ntcnt-'+user.id,(+localStorage.getItem('ap-ntcnt-'+user.id)||0)+1)}catch(e){};ntSet('last',Date.now());const unopened=ntState.gifts.filter(x=>!x.opened);
- app.innerHTML=`${top}<section class="nite"><div class="nt-hero">${ntWindow()}<div class="nt-counter"><div class="nt-host">${npcSVG('nb',86)}</div><div class="nt-lamp"></div></div>${ntSeats()}</div>
- <p class="nt-row"><button class="soft" id="ntscn" onclick="ntSceneNext()">${(NT_SCENE[ntState.scene]||[''])[0]} 換窗外風景</button><button id="ntsnd" class="soft" onclick="ntSound(!ntAudio)">${ntAudio?(ntAudio.ep?'🔇 關掉音樂':'⏳ 音樂準備中…'):'🎵 打開宵夜店的音樂'}</button><span class="hint">${ntState.awake.length?`🕯️ ${ntState.awake.map(a=>esc(a.profiles?.name||'某位居民')).join('、')} 也在店裡。不用說話，坐在旁邊就好。`:'今晚的店裡很安靜。'}</span></p>
- <div id="ntsay">${talkHTML([['nb',greet]])}</div>
- ${unopened.length?`<div class="nt-gift" id="ntgift"><p class="nt-gk">宵夜店・私人預留</p><h3>有人替你留了一份宵夜。</h3><button class="cta" onclick="run(()=>ntOpenGift('${unopened[0].id}'))">打開它</button></div>`:''}
- <div id="nttalk"></div><div class="nt-menu">${[['snack','🥛','來點宵夜','有人替你準備，不用排隊'],['fact','✨','今晚的一件小事','夜班先生最近的發現'],['story','📖','聽一個故事','微型的成人睡前故事'],['give','🎁','替朋友留一份宵夜','他睡不著的時候會收到'],['bye','🌙','今晚就先到這裡','溫柔地離開']].map(([k,e,t,d])=>`<button class="nt-card" onclick="ntOpen('${k}')"><span>${e}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
- <div id="ntpane"></div>
- ${ntState.gifts.filter(x=>x.opened).length?`<details class="bin nt-old"><summary>🫙 朋友替你留過的宵夜（${ntState.gifts.filter(x=>x.opened).length}）</summary>${ntState.gifts.filter(x=>x.opened).map(ntGiftCard).join('')}</details>`:''}
- <p class="hint center">本店不保證改善失眠，也不希望你為了來這裡而熬夜。累了就去睡，燈會一直亮著。</p></section>`;ntTInit()}
+ ntState.gifts=(g||[]).filter(x=>x.to_user===user.id);ntState.sent=(g||[]).filter(x=>x.from_user===user.id);ntState.awake=aw||[];ntState.P=P||{};
+ const greet=ntGreet();if(!ntGet('last',0)||Date.now()-ntGet('last',0)>3*36e5)try{localStorage.setItem('ap-ntcnt-'+user.id,(+localStorage.getItem('ap-ntcnt-'+user.id)||0)+1)}catch(e){};ntSet('last',Date.now());
+ app.innerHTML=`${parkBar(NT_PAGES[pg],main?null:['宵夜店',"subGo('night','main')"])}<div class="u2 fac3 nite">${main?`<div id="ntwait"></div><div class="nt-hero">${ntWindow()}<div class="nt-counter"><div class="nt-host">${npcSVG('nb',76)}</div><div class="nt-lamp"></div></div>${ntSeats()}</div><div id="ntsay">${talkHTML([['nb',greet]])}</div><div id="nttalk"></div>${moreHTML('night')}`
+  :pg==='past'?'<div id="ntpast"></div>':pg==='new'?ntOwnerHTML():'<div id="ntsay"></div><div id="ntpane"></div>'}</div>`;
+ if(main){ntWaitPaint();await ntTInit()}else if(pg==='past')await ntTInit();else if(pg!=='new')ntOpen(pg)}
+// 有人替你留了宵夜：排在最上面，打開一份少一份
+function ntWaitPaint(){const el=$('ntwait'),L=ntState.gifts.filter(x=>!x.opened);if(!el)return;el.hidden=!L.length;el.innerHTML=L.length?waitHTML(`有人替你留了一份宵夜${L.length>1?`<small>（共 ${L.length} 份）</small>`:''}`,'打開',`run(()=>ntOpenGift('${L[0].id}'))`):''}
+function ntGiftShow(id){const x=ntState.gifts.find(g=>g.id===id);if(x)sheetOpen('替你留的宵夜',ntGiftCard(x))}
 // ===== 宵夜店「今晚話題」：園長每週出一題，居民匿名寫想法，寫完才看得到別人的 =====
 let ntT={list:null,sel:null,ans:{},edit:false,err:'',draft:{}};
 async function ntTLoad(){const r=await db.rpc('nt_topics_list',{p:park.id});ntT.list=r.error?(missing(r.error)?'missing':[]):(r.data||[])}
@@ -3221,9 +3239,9 @@ function ntCur(){const L=Array.isArray(ntT.list)?ntT.list:[];return L.find(t=>t.
 async function ntTAns(t){const r=await db.rpc('nt_answers_list',{t:t.id});ntT.ans[t.id]=r.error?[]:(r.data||[])}
 function ntTopicHTML(t,where){const mine=t.mine,list=ntT.ans[t.id],w=ntCanWrite(),old=Array.isArray(ntT.list)&&ntT.list[0]&&t.id!==ntT.list[0].id;
  const form=`<div class="ntt-form"><textarea id="ntt-in-${where}" rows="5" maxlength="1000" placeholder="想到什麼寫什麼" aria-label="寫下你的想法" oninput="ntT.err='';ntT.draft['${t.id}']=this.value">${esc(ntT.draft[t.id]??(mine&&ntT.edit?mine:''))}</textarea>
-  <p class="ntt-err">${esc(ntT.err)}</p><div class="ntt-act"><span class="ntt-lock">${mine?'':`🔒 ${t.n} 人寫了，寫完才看得到`}</span><button class="cta" onclick="run(()=>ntTSend('${t.id}','${where}'))">${mine?'更新':'放上吧台'}</button></div></div>`;
+  <p class="ntt-err">${esc(ntT.err)}</p><div class="ntt-act"><span class="ntt-lock">${mine?'':`${t.n} 人寫了，寫完才看得到`}</span><button class="cta" onclick="run(()=>ntTSend('${t.id}','${where}'))">${mine?'更新':'放上吧台'}</button></div></div>`;
  return `<article class="ntt">
- <p class="ntt-k">🌙 ${old?'以前的話題':'今晚話題'}</p>
+ <p class="ntt-k">${old?'以前的話題':'今晚話題'}</p>
  ${t.story?`<p class="ntt-lb">發生了什麼</p><p class="ntt-p">${esc(t.story).replace(/\n/g,'<br>')}</p>`:''}
  ${t.stuck?`<p class="ntt-lb">我卡住的地方</p><p class="ntt-p">${esc(t.stuck).replace(/\n/g,'<br>')}</p>`:''}
  <p class="ntt-lb">你呢？</p><p class="ntt-q">${esc(t.question)}</p>
@@ -3232,70 +3250,68 @@ function ntTopicHTML(t,where){const mine=t.mine,list=ntT.ans[t.id],w=ntCanWrite(
   <p class="ntt-foot"><span>${t.n} 人寫了・匿名</span>${w?`<button class="link" onclick="ntT.edit=true;ntTPaint()">改我的</button>`:''}<button class="link" onclick="if(confirm('收回你的想法？'))run(()=>ntTDel('${t.id}'))">收回</button></p>`
   :w?form:`<p class="ntt-lock day">🔒 ${t.n} 人寫了。晚上 7 點宵夜店開門後，寫完就看得到。</p>`}
  </article>`}
-function ntOwnerHTML(){if(!ntIsOwner())return '';return `<details class="ntt-own"><summary>＋ 出一個話題</summary>
+function ntOwnerHTML(){if(!ntIsOwner())return '';return `<section class="make ntt-own">
  <label>發生了什麼<textarea id="nto-story" rows="3" maxlength="600" placeholder="最近遇到的一件事或一段對話"></textarea></label>
  <label>我卡住的地方<textarea id="nto-stuck" rows="3" maxlength="600" placeholder="想不通的是什麼，不用有結論"></textarea></label>
  <label>你呢？<input id="nto-q" maxlength="120" placeholder="一句很短的問題"></label>
  <label>署名（可空白）<input id="nto-cr" maxlength="40" value="這題來自園長的朋友"></label>
  <label>什麼時候開始<select id="nto-when"><option value="mon">下週一晚上 7 點</option><option value="now">現在</option></select></label>
- <p class="ntt-err" id="nto-err"></p><button class="cta" onclick="run(ntTNew)">出題</button></details>`}
-function ntPastHTML(){const L=Array.isArray(ntT.list)?ntT.list:[];if(L.length<2)return '';return `<details class="ntt-past"><summary>以前的話題（${L.length-1}）</summary>${L.slice(1).map(t=>`<button class="ntt-pi" onclick="run(()=>ntTPick('${t.id}'))">${esc(t.question)}<small>${t.n} 人</small></button>`).join('')}</details>`}
-async function ntTPaint(){for(const [id,where] of [['nttalk','n'],['ntday','d']]){const el=$(id);if(!el)continue;const t=ntCur();
+ <p class="ntt-err" id="nto-err" role="status"></p></section><button class="cta" onclick="run(ntTNew)">出題</button>`}
+function ntPastHTML(){const L=Array.isArray(ntT.list)?ntT.list.slice(1):[];return `<section>${L.length?L.map(t=>`<button class="obrow" onclick="run(()=>ntTPick('${t.id}'))"><span><b>${esc(t.question)}</b><small>${t.n} 人寫了</small></span></button>`).join(''):'<p>還沒有以前的話題。</p>'}</section>`}
+async function ntTPaint(){for(const [id,where] of [['nttalk','n'],['ntpast','n'],['ntday','d']]){const el=$(id);if(!el)continue;
  if(ntT.list==='missing'){el.innerHTML='';continue}
- if(!t){el.innerHTML=where==='n'?ntOwnerHTML():'<p class="hint">現在沒有話題。</p>';continue}
+ if(id==='ntpast'&&!ntT.sel){el.innerHTML=ntPastHTML();continue}
+ const t=ntCur();if(!t){el.innerHTML=where==='n'?'<section><p>今晚還沒有話題，先坐一下吧。</p></section>':'<p class="hint">現在沒有話題。</p>';continue}
  if(t.mine&&!ntT.ans[t.id]){await ntTAns(t)}
- if(where==='d'){el.innerHTML=ntTopicHTML(t,'d');continue}
- el.innerHTML=ntTopicHTML(t,'n')+ntPastHTML()+ntOwnerHTML()}}
-async function ntTInit(){ntT.sel=null;ntT.edit=false;ntT.err='';ntT.ans={};await ntTLoad();ntTPaint()}
-async function ntTSend(id,where){const i=$('ntt-in-'+where),v=(i?.value||'').trim();if(!v){ntT.err='先寫一點點再放上吧台。';return ntTPaint()}
+ el.innerHTML=ntTopicHTML(t,where)+(id==='ntpast'?'<button class="more" onclick="ntT.sel=null;ntT.edit=false;ntT.err=\'\';ntTPaint();scrollTo(0,0)">看其他話題</button>':'')}}
+async function ntTInit(){ntT.sel=null;ntT.edit=false;ntT.err='';ntT.ans={};await ntTLoad();await ntTPaint()}
+async function ntTSend(id,where){const i=$('ntt-in-'+where),v=(i?.value||'').trim();if(!v){ntT.err='先寫一點點再放上吧台。';await ntTPaint();const el=$('ntt-in-'+where);el?.focus({preventScroll:true});el?.scrollIntoView({block:'center'});return}
  if(!ntCanWrite()){ntT.err='晚上 7 點宵夜店開門才能寫。';return ntTPaint()}
  const r=await db.rpc('nt_answer',{t:id,txt:v});if(r.error){ntT.err='沒放上去，再試一次。';return ntTPaint()}
  ntT.err='';ntT.edit=false;delete ntT.draft[id];delete ntT.ans[id];const keep=ntT.sel;await ntTLoad();ntT.sel=keep;ntTPaint()}
 async function ntTDel(id){check(await db.rpc('nt_unanswer',{t:id}));delete ntT.ans[id];ntT.edit=false;const keep=ntT.sel;await ntTLoad();ntT.sel=keep;ntTPaint()}
-async function ntTPick(id){ntT.sel=id;ntT.edit=false;ntTPaint();$('nttalk')?.scrollIntoView({behavior:'smooth',block:'start'})}
+async function ntTPick(id){ntT.sel=id;ntT.edit=false;ntT.err='';await ntTPaint();scrollTo(0,0)}
 function ntNextMon(){const d=new Date();d.setSeconds(0,0);for(let k=0;k<8;k++){const c=new Date(d);c.setDate(d.getDate()+k);c.setHours(19,0,0,0);if(c.getDay()===1&&c>d)return c}return d}
 async function ntTNew(){const g=x=>($(x)?.value||'').trim(),q=g('nto-q'),e=$('nto-err');if(!q){e.textContent='「你呢？」要寫一句問題。';return}
  const when=g('nto-when')==='now'?new Date():ntNextMon();
  const r=await db.from('nt_topics').insert({park_id:park.id,story:g('nto-story'),stuck:g('nto-stuck'),question:q,credit:g('nto-cr'),starts_at:when.toISOString()});
  if(r.error){e.textContent='沒出成功，再試一次。';return}
- e.textContent=g('nto-when')==='now'?'':`排好了，${when.getMonth()+1}/${when.getDate()} 晚上 7 點上架。`;if(g('nto-when')==='now'){await ntTInit()}else{['nto-story','nto-stuck','nto-q'].forEach(x=>{const el=$(x);if(el)el.value=''})}}
+ e.textContent=g('nto-when')==='now'?'':`排好了，${when.getMonth()+1}/${when.getDate()} 晚上 7 點上架。`;if(g('nto-when')==='now')subGo('night','main');else{['nto-story','nto-stuck','nto-q'].forEach(x=>{const el=$(x);if(el)el.value=''})}}
 
 function ntSceneNext(){const ks=Object.keys(NT_SCENE);ntScene(ks[(ks.indexOf(ntState.scene)+1)%ks.length])}
-function ntScene(k){ntState.scene=k;const sb=$('ntscn');if(sb)sb.textContent=`${NT_SCENE[k][0]} 換窗外風景`;if(ntAudio)ntAmb(k);const w=document.querySelector('.nw');if(w)w.outerHTML=ntWindow();document.querySelectorAll('.nt-scenes .chip').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').includes(`'${k}'`)));if(ntAudio){ntSound(false);setTimeout(()=>ntSound(true),300)}
+function ntScene(k){ntState.scene=k;if(ntAudio)ntAmb(k);const w=document.querySelector('.nw');if(w)w.outerHTML=ntWindow();if(ntAudio){ntSound(false);setTimeout(()=>ntSound(true),300)}
  ntSay({rain:'雨聲是我最喜歡的背景音。它會幫你把安靜填滿，又不會吵。',sea:'今天的海很平靜。月亮在上面值班，我在這裡值班。',snow:'下雪的時候，全世界的聲音都變小了。',saturn:'土星的環是冰和石頭做的。從這裡看過去，很像一張沒有放完的唱片。',town:'整個小鎮都睡著了，只剩那一扇窗還亮著。不知道裡面的人在做什麼。',alien:'我也不知道這是哪裡。但是窗外的風景，不一定要知道名字才能看。'}[k])}
-function ntOpen(k){const p=$('ntpane');ntState.pane=k;document.querySelectorAll('.nt-card').forEach(b=>b.classList.toggle('on',b.getAttribute('onclick').includes(`'${k}'`)));
- if(k==='snack'){ntState.snack=null;p.innerHTML=`<section class="nt-pane"><h3>🥛 深夜菜單</h3><div class="nt-snacks">${Object.entries(NT_SNACK).map(([s,[e,t]])=>`<button onclick="ntSnack('${s}')"><span>${e}</span>${t}</button>`).join('')}</div><p class="hint">不設分數、不會失敗，也不用吃完。</p></section>`;ntSay(rnd(['想吃點什麼嗎？我今天剛好不忙。','慢慢選。我們店沒有排隊這回事。']))}
+function ntOpen(k){const p=$('ntpane');ntState.pane=k;
+ if(k==='snack'){ntState.snack=null;p.innerHTML=`<section><h2>想吃點什麼？</h2><div class="nt-snacks">${Object.entries(NT_SNACK).map(([s,[e,t]])=>`<button onclick="ntSnack('${s}')"><span class="ill" aria-hidden="true">${e}</span>${t}</button>`).join('')}</div></section>`;ntSay(rnd(['想吃點什麼嗎？我今天剛好不忙。','慢慢選。我們店沒有排隊這回事。']))}
  else if(k==='topic'){ntTopic()}
  else if(k==='fact'){ntFact(0)}
- else if(k==='story'){ntState.story=null;p.innerHTML=`<section class="nt-pane story"><h3>📖 ${NT_STORY.t}</h3>${NT_STORY.p.map(x=>`<p>${x}</p>`).join('')}<div class="ropp">${NT_STORY.c.map((c,i)=>`<button class="chip" onclick="ntStory(${i})">${c[0]}</button>`).join('')}</div></section>`;ntSay('這是我最近在想的故事。你可以決定鯨魚要去哪裡，不選也沒關係。')}
+ else if(k==='story'){ntState.story=null;p.innerHTML=`<section class="story"><h2>${NT_STORY.t}</h2>${NT_STORY.p.map(x=>`<p>${x}</p>`).join('')}<div class="obopts">${NT_STORY.c.map((c,i)=>`<button onclick="ntStory(${i})">${c[0]}</button>`).join('')}</div></section>`;scrollTo(0,0);ntSay('這是我最近在想的故事。你可以決定鯨魚要去哪裡，不選也沒關係。')}
  else if(k==='give'){ntGiveForm()}
- else if(k==='bye'){ntBye()}
- p.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(k==='bye'){ntBye()}}
 function ntSnack(s){const [e,t,steps,done]=NT_SNACK[s];ntState.snack=s;ntState.step=0;ntSnackDraw();ntSay(`${t}嗎？好，我來準備。你可以幫我一起。`)}
 function ntSnackDraw(){const s=ntState.snack,[e,t,steps,done]=NT_SNACK[s],i=ntState.step,fin=i>=steps.length;
- $('ntpane').innerHTML=`<section class="nt-pane"><h3>${e} ${t}</h3><div class="nt-cook ${fin?'done':''}"><span class="nt-cup">${e}</span>${fin?'<i class="steam"></i><i class="steam s2"></i>':''}</div><ol class="nt-steps">${steps.map((x,k)=>`<li class="${k<i?'ok':k===i?'now':''}">${k<i?'✓ ':''}${x}</li>`).join('')}</ol>
- ${fin?`<p class="center"><b>請慢用。</b></p><p class="row center"><button class="soft" onclick="ntOpen('snack')">再來一份別的</button></p>`:`<p class="center"><button class="cta" onclick="ntStep()">👐 ${steps[i]}</button></p>`}</section>`}
+ $('ntpane').innerHTML=`<section><h2>${t}</h2><div class="nt-cook ill ${fin?'done':''}" aria-hidden="true"><span class="nt-cup">${e}</span>${fin?'<i class="steam"></i><i class="steam s2"></i>':''}</div><ol class="nt-steps">${steps.map((x,k)=>`<li class="${k<i?'ok':k===i?'now':''}">${x}${k<i?' ✓':''}</li>`).join('')}</ol>${fin?'<p class="center t18"><b>請慢用。</b></p>':''}</section>${fin?`<button class="more" onclick="ntOpen('snack')">再來一份別的</button>`:`<button class="cta" onclick="ntStep()">${steps[i]}</button>`}`}
 function ntStep(){const s=ntState.snack,steps=NT_SNACK[s][2];ntState.step++;if(ntState.step>=steps.length){const c=ntGet('fav',{});c[s]=(c[s]||0)+1;ntSet('fav',c);ntSay(NT_SNACK[s][3])}else ntSay(rnd(['嗯，很好。','對，就是這樣。','不用急，慢慢來。','你比我上一個助手厲害。他是一隻貓。']));ntSnackDraw()}
 function ntTopic(){let i;do{i=Math.floor(Math.random()*NT_TOPICS.length)}while(i===ntState.topic&&NT_TOPICS.length>1);ntState.topic=i;
  $('ntpane').innerHTML=`<section class="nt-pane"><p class="nt-gk">夜班先生突然想到一件事</p><h3 class="nt-q">${NT_TOPICS[i]}</h3><textarea id="nttopic" maxlength="200" placeholder="你自己會怎麼回答？寫給自己看就好，不會存起來。"></textarea><p class="row"><button class="soft" onclick="ntTopicAns()">我想好了</button><button class="soft" onclick="ntTopic()">聊點別的</button></p><p class="hint">也可以跟朋友一起回答。把問題傳給他，看看你們會不會想到同一個地方。</p></section>`;ntSay('我剛剛在洗杯子的時候想到的。你不用認真回答。')}
 function ntTopicAns(){const v=val('nttopic').trim();ntSay(v?rnd(['我喜歡這個答案。我會記在心裡，但不會寫在本子上。','嗯。這個答案很像你。','原來如此。我本來的答案是「被窩」，現在覺得你的比較好。']):'想不到也沒關係。有些問題，放著就好。')}
 function ntFact(d){const n=NT_FACTS.length,base=Math.floor(Date.now()/864e5)%n;ntState.fact=ntState.fact==null?base:(ntState.fact+d+n)%n;const [t,b,c]=NT_FACTS[ntState.fact],isToday=ntState.fact===base;
- $('ntpane').innerHTML=`<section class="nt-pane"><p class="nt-gk">${isToday?'今晚的一件小事':'之前的發現'}</p><h3>關於${t}</h3><p class="nt-fact">${b}</p><p class="row"><button class="soft" onclick="ntFact(-1)">← 前一件</button><button class="soft" onclick="ntFact(1)">再說一件 →</button></p></section>`;ntSay(c)}
-function ntStory(i){const [t,ps]=NT_STORY.c[i];$('ntpane').innerHTML=`<section class="nt-pane story"><h3>📖 ${NT_STORY.t}・${t.slice(2)}</h3>${ps.map(x=>`<p>${x}</p>`).join('')}<p class="nt-end">（完）</p><p class="row"><button class="soft" onclick="ntOpen('story')">換一條路</button></p></section>`;ntSay(rnd(['故事講完了。今晚會收到哪一個夢，鯨魚自己也不知道。','這個故事沒有寓意。它只是想陪你一下。']))}
+ $('ntpane').innerHTML=`<section><small>${isToday?'今晚的一件小事':'之前的發現'}</small><h2>關於${t}</h2><p class="nt-fact">${b}</p></section><div class="two"><button onclick="ntFact(-1)">前一件</button><button onclick="ntFact(1)">再說一件</button></div>`;ntSay(c)}
+function ntStory(i){const [t,ps]=NT_STORY.c[i];$('ntpane').innerHTML=`<section class="story"><h2>${NT_STORY.t}・${t.slice(2)}</h2>${ps.map(x=>`<p>${x}</p>`).join('')}<p class="nt-end">（完）</p></section><button class="more" onclick="ntOpen('story')">換一條路</button>`;scrollTo(0,0);ntSay(rnd(['故事講完了。今晚會收到哪一個夢，鯨魚自己也不知道。','這個故事沒有寓意。它只是想陪你一下。']))}
 function ntGiveForm(){const P=ntState.P,others=Object.entries(P).filter(([u])=>u!==user.id);ntState.to=null;
- $('ntpane').innerHTML=`<section class="nt-pane"><h3>🎁 替朋友留一份宵夜</h3><p class="hint">他下次走進宵夜店的時候會看到。沒有有效期限，也不需要回覆。</p>${others.length?`<p class="lbl">留給誰？</p><div class="ropp" id="ntto">${others.map(([u,p])=>`<button class="chip" onclick="ntState.to='${u}';ddChip(this)">${avatarSVG(p.avatar,22)} ${esc(p.name||'某位居民')}</button>`).join('')}</div>
- <p class="lbl">留什麼？</p><div class="ropp" id="ntgs">${Object.entries(NT_SNACK).map(([s,[e,t]])=>`<button class="chip ${s===ntState.gsnack?'on':''}" onclick="ntState.gsnack='${s}';ddChip(this)">${e} ${t}</button>`).join('')}</div>
- <p class="lbl">想留一句話嗎？（選填）</p><textarea id="ntnote" maxlength="200" placeholder="例：不知道你今天過得怎麼樣，反正希望你現在有一個舒服的晚上。"></textarea><button class="soft ins" onclick="inspire('ntnote',NT_NOTES)">🎲 給我一個開頭</button>
- <p>${cta('🎁 交給夜班先生保管','await ntGive()')}</p>`:'<p class="hint">樂園裡還沒有其他居民。</p>'}${ntState.sent.length?`<p class="hint">你留過的宵夜：${ntState.sent.slice(0,5).map(x=>`${NT_SNACK[x.snack][0]} 給 ${esc(P[x.to_user]?.name||'某位居民')}${x.opened?'（他已經收到了）':'（還放在店裡）'}`).join('、')}</p>`:''}</section>`;ntSay('交給我吧。我會放在保溫箱裡，等他來。')}
+ const got=ntState.gifts.filter(x=>x.opened),name=u=>esc(P[u]?.name||'某位居民');
+ $('ntpane').innerHTML=`${others.length?`<section class="make"><h3>留給誰？</h3><div class="chips" id="ntto">${others.map(([u,p])=>`<button class="chip" onclick="ntState.to='${u}';ddChip(this)">${avatarSVG(p.avatar,24)} ${esc(p.name||'某位居民')}</button>`).join('')}</div>
+ <h3>留什麼？</h3><div class="chips" id="ntgs">${Object.entries(NT_SNACK).map(([s,[e,t]])=>`<button class="chip ${s===ntState.gsnack?'on':''}" onclick="ntState.gsnack='${s}';ddChip(this)">${e} ${t}</button>`).join('')}</div>
+ <label for="ntnote">想留一句話嗎？（選填）</label><textarea id="ntnote" maxlength="200" rows="3" placeholder="例：不知道你今天過得怎麼樣，反正希望你現在有一個舒服的晚上。"></textarea><button class="ins" onclick="inspire('ntnote',NT_NOTES)">給我一個開頭</button></section>
+ ${cta('交給夜班先生','await ntGive()')}`:'<section><p>樂園裡還沒有其他居民。</p></section>'}${ntState.sent.length?`<section><h3>你留過的宵夜</h3>${ntState.sent.slice(0,5).map(x=>`<div class="obrow"><span><b>${name(x.to_user)}</b><small>${NT_SNACK[x.snack]?.[1]||'宵夜'}・${x.opened?'已經收到了':'還放在店裡'}</small></span></div>`).join('')}</section>`:''}${got.length?`<section><h3>朋友替你留過的</h3>${got.map(x=>`<button class="obrow" onclick="ntGiftShow('${x.id}')"><span><b>${name(x.from_user)}</b><small>${NT_SNACK[x.snack]?.[1]||'宵夜'}・${new Date(x.created_at).toLocaleDateString()}</small></span></button>`).join('')}</section>`:''}`;ntSay('交給我吧。我會放在保溫箱裡，等他來。')}
 const NT_NOTES=['不知道你今天過得怎麼樣，反正希望你現在有一個舒服的晚上。','如果你睡不著，就先喝這個吧。下次見面再一起去吃好吃的。','今天想到你，所以先幫你留了一份。','不用回我。喝完就去睡，或不睡也可以。'];
 async function ntGive(){if(!ntState.to)throw new Error('先選一位要留給他的朋友。');const note=val('ntnote').trim()||null;
  const r=check(await db.from('night_gifts').insert({park_id:park.id,to_user:ntState.to,snack:ntState.gsnack,note}).select('*').single());ntState.sent.unshift(r);growFirst('lantern');pushNotify('night_gift',r.id);const nm=ntState.P[ntState.to]?.name||'他';
- $('ntpane').innerHTML=`<section class="nt-pane center"><p style="font-size:44px;margin:6px 0">${NT_SNACK[ntState.gsnack][0]}</p><h3>放進保溫箱了。</h3><p>${esc(nm)} 下次睡不著來店裡的時候，就會看到你留的這份${NT_SNACK[ntState.gsnack][1]}。</p></section>`;ntSay('收好了。我會跟他說，是你特地來過。')}
+ $('ntpane').innerHTML=`<section class="center"><p class="nt-big ill" aria-hidden="true">${NT_SNACK[ntState.gsnack][0]}</p><h2>放進保溫箱了。</h2><p>${esc(nm)} 下次睡不著來店裡的時候，就會看到你留的這份${NT_SNACK[ntState.gsnack][1]}。</p></section>`;ntSay('收好了。我會跟他說，是你特地來過。')}
 function ntGiftCard(x){const P=ntState.P,[e,t]=NT_SNACK[x.snack]||['🍵','宵夜'];const nm=esc(P[x.from_user]?.name||'某位居民'),d=new Date(x.created_at);
- return `<article class="nt-letter"><p class="nt-gk">宵夜店・私人預留</p><p class="nt-big">${e}</p><p><b>${nm}</b> 在 ${d.getMonth()+1}/${d.getDate()} 來過，說如果你睡不著，就把這份${t}給你。</p>${x.note?`<p class="nt-note">${esc(x.note).replace(/\n/g,'<br>')}</p><p class="nt-sign">—— ${nm}</p>`:''}<p class="hint">不需要立即回覆，這份宵夜沒有有效期限。</p></article>`}
-async function ntOpenGift(id){await db.rpc('night_gift_open',{gid:id});const x=ntState.gifts.find(g=>g.id===id);if(x)x.opened=true;const el=$('ntgift');if(el)el.outerHTML=`<div id="ntgift">${ntGiftCard(x)}</div>`;
- const more=ntState.gifts.filter(g=>!g.opened);if(more.length)$('ntgift').insertAdjacentHTML('beforeend',`<p class="center"><button class="soft" onclick="run(()=>ntOpenGift('${more[0].id}'))">還有一份，打開它</button></p>`);ntSay(`杯子我先幫你溫好了。${x?NT_SNACK[x.snack][1]:'宵夜'}要趁熱。`)}
-function ntBye(){$('ntpane').innerHTML=`<section class="nt-pane center bye"><h3>準備回去休息了嗎？</h3><p class="hint">夜班先生正在慢慢收拾你的餐桌。</p><p class="row center"><button class="cta" onclick="ntLightsOff()">💡 幫我關掉桌上的燈</button></p><p class="center"><button class="link" onclick="ntOpen('snack')">再坐一下</button></p></section>`;ntSay('杯子放著就好，我來收。')}
+ return `<div class="nt-letter"><p class="nt-big ill" aria-hidden="true">${e}</p><p><b>${nm}</b> 在 ${d.getMonth()+1}/${d.getDate()} 來過，說如果你睡不著，就把這份${t}給你。</p>${x.note?`<p class="nt-note">${esc(x.note).replace(/\n/g,'<br>')}</p><p class="nt-sign">—— ${nm}</p>`:''}</div>`}
+async function ntOpenGift(id){await db.rpc('night_gift_open',{gid:id});const x=ntState.gifts.find(g=>g.id===id);if(x)x.opened=true;ntWaitPaint();ntGiftShow(id);ntSay(`杯子我先幫你溫好了。${x?NT_SNACK[x.snack][1]:'宵夜'}要趁熱。`)}
+function ntBye(){$('ntpane').innerHTML=`<section class="center"><h2>準備回去休息了嗎？</h2><p>累了就去睡，燈會一直亮著。</p></section><button class="cta" onclick="ntLightsOff()">關掉桌上的燈</button><button class="more" onclick="subGo('night','main')">再坐一下</button>`;ntSay('杯子放著就好，我來收。')}
 function ntLightsOff(){ntSound(false);const n=document.querySelector('.nite');if(n)n.classList.add('off');
  setTimeout(()=>{app.innerHTML=`<section class="nt-night"><div class="nt-moonbig"></div><p class="nt-gn">晚安。</p><p class="nt-gn2">杯子放著就好，我來收。</p><p class="nt-back"><button class="link" onclick="go('map')">回到樂園地圖</button></p></section>`;scrollTo(0,0)},1400)}
 
