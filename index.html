@@ -983,6 +983,8 @@ async function observeView(line){const pg=SUB.observe,main=pg==='main';
   :`<section class="obpick"><h2>猜猜朋友怎麼想</h2><h3>選朋友</h3><div class="obfr" id="obfr">${friends.map(u=>`<button data-u="${u}" class="chip" onclick="obsPick.friend='${u}';obsMark()">${avatarSVG(obsP[u]?.avatar,56)}<span>${obsName(u)}</span></button>`).join('')}</div><h3>選牌組</h3><div class="obdk" id="obdk">${Object.entries(DECKS).filter(([,d])=>!d.legacy).map(([k,d])=>`<button data-u="${k}" class="chip" onclick="obsPick.deck='${k}';obsMark()">${d.name}</button>`).join('')}</div></section><button class="cta" onclick="obsNew()">開始猜</button>${moreHTML('observe')}`;
  app.innerHTML=`${parkBar(OBS_PAGES[pg],main?null:['事務所',"subGo('observe','main')"])}<div class="u2 fac3">${waits}${main?line:''}${body}</div>`;obsMark()}
 function obsMark(){[['obfr',obsPick.friend],['obdk',obsPick.deck]].forEach(([id,v])=>$(id)?.querySelectorAll('button').forEach(b=>{const on=b.dataset.u===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}))}
+// 「共同發現牆」2026-12 起先從畫面上拿掉（0 次使用），程式和資料都保留。放回來：主畫面放 await discWall()，翻牌頁每題放一顆按鈕呼叫 obsKeep(gid,ci)
+async function discWall(){const keeps=(await safe(db.from('obs_keeps').select('game_id,card,text,user_id,created_at,obs_games(park_id)')))||[];const disc={};keeps.filter(k=>k.obs_games?.park_id===park.id).forEach(k=>{const key=k.game_id+':'+k.card;(disc[key]=disc[key]||{text:k.text,at:k.created_at,u:new Set()}).u.add(k.user_id)});const f=Object.values(disc).filter(d=>d.u.size>=2).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,12);return f.length?`<section><h3>🔎 共同發現牆</h3><p class="hint">雙方都同意收藏的研究發現，樂園居民都看得到。</p><div class="mons">${f.map(d=>`<article class="mon find"><p>${esc(d.text)}</p></article>`).join('')}</div></section>`:''}
 function obsNew(){if(!obsPick.friend)return;const n=DECKS[obsPick.deck].cards.length,s=new Set();while(s.size<3)s.add(Math.floor(Math.random()*n));obs={isNew:true,friend:obsPick.friend,deck:obsPick.deck,cards:[...s],step:0,phase:'self',ans:[],cur:null,g:null};obsDraw()}
 function obsStart(id){const g=obsGames.find(x=>x.id===id);obs={game:g,isNew:false,friend:obsOther(g),deck:g.deck,cards:g.cards,step:0,phase:'self',ans:[],cur:null,g:null};obsDraw()}
 function obsDraw(){status.textContent='';const c=DECKS[obs.deck].cards[obs.cards[obs.step]],f=obsP[obs.friend]||{},ph=obs.phase,fn=esc(f.name||'對方'),O=optsOf(c),lab=i=>i==null?'':i<0?'猜不出來':O[i].join(' ');
@@ -1055,6 +1057,9 @@ async function obsShareImg(gid,el){const o=el?.textContent;if(!(obsImg.id===gid&
  const {g}=obsRes,other=obsP[obsOther(g)]?.name||'朋友',name=`研究報告-我和${cut(other,8)}.png`,f=new File([obsImg.blob],name,{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'人類觀察事務所研究報告'});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=obsImg.url;a.download=name;document.body.appendChild(a);a.click();a.remove();const t=document.querySelectorAll('.talk');const last=t[t.length-1];if(last)last.outerHTML=talkHTML([['k','報告已存檔。本所提醒：公開發表後，請做好被其他朋友要求一起受測的心理準備。']])}
+async function obsKeep(gid,ci){const {g,ans}=obsRes,c=DECKS[g.deck].cards[ci],get=u=>ans.find(x=>x.user_id===u&&x.card===ci),n=u=>obsP[u]?.name||'某位居民';
+ const text=cut(`「${c.q}」${n(g.a)} 選了 ${labOf(c,get(g.a).self_choice)}，${n(g.b)} 選了 ${labOf(c,get(g.b).self_choice)}。`,200);
+ check(await db.from('obs_keeps').insert({game_id:gid,card:ci,text}));await obsResult(gid)}
 
 // ===== 無所事事休息區 =====
 const ACTS={water:['🥤','遞了一杯水給',''],blanket:['🧣','替',' 蓋上毯子'],umbrella:['☂️','幫',' 撐傘'],sky:['☁️','陪',' 一起看天空'],seat:['🪑','坐到了',' 旁邊']};
