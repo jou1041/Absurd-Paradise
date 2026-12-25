@@ -527,7 +527,23 @@ body.sheet-on{overflow:hidden}body.sheet-on #status:not(:empty){position:fixed;z
 .u2 .law{box-sizing:border-box;font-weight:500;border-color:#b9a98a;margin:8px 0 0}.u2 .law.on{background:#fbf3d6;border-color:#40382e;box-shadow:inset 0 0 0 2px #40382e}.u2 .law.custom{border:2px dashed #b9a98a}
 .inv-form{display:flex;gap:8px;margin-top:12px}.inv-form input{flex:1;min-width:0}.inv-form button{flex:none}.inv p{overflow-wrap:anywhere;white-space:pre-wrap}.fac3 .inv .obwho{display:flex}.fac3 .inv .inv-re{padding:8px 12px;background:#fbf3d6;border-radius:12px}
 @media(prefers-reduced-motion:reduce){.u2 .knob.spin,.u2 .flip,.u2 .egg.drop,.u2 .bxbig.drop{animation:none}}
-</style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+/* 噴泉長椅：打開樂園的第一個畫面 */
+.bn{--w:min(100vw,60vh,520px);--b:max(76px,11vh);padding:0;overflow:hidden;font-family:system-ui,'Noto Sans TC',sans-serif}
+.bn-ground{position:absolute;left:0;right:0;bottom:0;height:calc(var(--b) + var(--w)*1.19);border-radius:50% 50% 0 0/7% 7% 0 0;background:#a6c78a}.bn.night .bn-ground{background:#4b6851}
+.bn-scene{position:absolute;left:50%;bottom:var(--b);width:var(--w);aspect-ratio:390/500;transform:translateX(-50%)}
+.bn-scene>svg{display:block;width:100%;height:100%;overflow:visible}
+.bn-glow{animation:bnglow 4.5s ease-in-out infinite}@keyframes bnglow{50%{opacity:.55}}
+.bn-me{animation:bnbreath 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes bnbreath{50%{transform:scaleY(1.025)}}
+.bn-st{animation:bnroll 2.3s cubic-bezier(.25,.6,.3,1) 1.5s both}.bn-st>g{animation:bnspin 2.3s cubic-bezier(.25,.6,.3,1) 1.5s both;transform-box:fill-box;transform-origin:50% 55%}
+@keyframes bnroll{from{transform:translateX(70vw)}to{transform:none}}@keyframes bnspin{from{transform:rotate(540deg)}to{transform:none}}
+.bn-say{position:absolute;right:7%;bottom:34.5%;margin:0;max-width:78%;background:#fffaf0;color:#3a3530;border:2.5px solid #3a3530;border-radius:16px;padding:.5em .8em;font-size:clamp(14px,calc(var(--w)*.047),21px);font-weight:700;line-height:1.45;text-align:left;opacity:0;transition:opacity .9s}.bn-say.on{opacity:1}
+.bn-say:after{content:'';position:absolute;right:26%;bottom:-9px;width:13px;height:13px;background:#fffaf0;border:solid #3a3530;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.bn-foot{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+.bn-go{min-height:48px;margin:0;padding:10px 26px;border:0;box-shadow:none;background:none;color:#3d3145;font-size:16px;letter-spacing:.08em}.bn.night .bn-go{color:#f6eedb}
+.bn-go:focus-visible{outline:3px solid #e6c579;border-radius:12px}
+.bn-err{margin:0;font-size:14px}
+@media(prefers-reduced-motion:reduce){.bn *{animation:none!important}}
+</style><link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"><div id="bn0" class="aff bn" aria-hidden="true"><div class="bn-ground"></div></div><script>(h=>document.getElementById('bn0').classList.add(h>=5&&h<8?'dawn':h>=8&&h<16?'day':h>=16&&h<19?'dusk':'night'))(new Date().getHours())</script><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -538,7 +554,8 @@ function zhErr(m){const map=[[/invalid format|validate email/i,'Email 格式好�
 async function run(fn){try{status.textContent='';await fn()}catch(e){status.textContent=zhErr(e.message||String(e))}}
 function btn(t,code,cls){return `<button${cls?` class="${cls}"`:''} onclick="run(async()=>{${code}})">${t}</button>`}
 const cta=(t,code)=>btn(t,code,'cta');
-async function home(){const ss=(await db.auth.getSession().catch(()=>({data:{}}))).data?.session;user=ss?.user||null;if(!user)user=(await db.auth.getUser().catch(()=>({data:{}}))).data?.user||null;if(!user){app.innerHTML=`<section><h2>居民登入</h2><form onsubmit="return false" autocomplete="on"><input id="email" name="email" type="email" autocomplete="username" placeholder="Email"><input id="pw" name="password" type="password" autocomplete="current-password" placeholder="密碼（至少6字元）">${btn('註冊',"check(await db.auth.signUp({email:cleanEmail(),password:val('pw')}));status.textContent='請檢查確認信，再登入。'")}${btn('登入',"check(await db.auth.signInWithPassword({email:cleanEmail(),password:val('pw')}));await home()")}</form><p class="hint">登入一次之後，這台裝置會記住你，下次打開不用再輸入。</p></section>`;return}profile=check(await db.from('profiles').select('*').eq('id',user.id).maybeSingle());if(!profile){edit();return}await lobbyHome()}
+async function home(){const ss=(await db.auth.getSession().catch(()=>({data:{}}))).data?.session;user=ss?.user||null;if(!user)user=(await db.auth.getUser().catch(()=>({data:{}}))).data?.user||null;if(!user){app.innerHTML=`<section><h2>居民登入</h2><form onsubmit="return false" autocomplete="on"><input id="email" name="email" type="email" autocomplete="username" placeholder="Email"><input id="pw" name="password" type="password" autocomplete="current-password" placeholder="密碼（至少6字元）">${btn('註冊',"check(await db.auth.signUp({email:cleanEmail(),password:val('pw')}));status.textContent='請檢查確認信，再登入。'")}${btn('登入',"check(await db.auth.signInWithPassword({email:cleanEmail(),password:val('pw')}));await home()")}</form><p class="hint">登入一次之後，這台裝置會記住你，下次打開不用再輸入。</p></section>`;return}profile=check(await db.from('profiles').select('*').eq('id',user.id).maybeSingle());if(!profile){edit();return}meSave();await lobbyHome()}
+function meSave(){try{localStorage.setItem('ap-me',JSON.stringify(profile.avatar||{}))}catch(e){}}
 const AV={species:{blob:'軟爛生物',square:'方形怪物',tri:'三角居民',fish:'長腿怪魚'},colors:{'紫色':'#b0a3cc','粉色':'#dfaf9f','綠色':'#adc8a4','黃色':'#e6c579','藍色':'#9cc3c8'},expr:{hope:'充滿希望',jaded:'看透人生',cyclops:'宇宙獨眼'},hat:{none:'不戴',tophat:'高帽',crown:'皇冠',banana:'香蕉'}};
 const pick=(o,k,d)=>Object.prototype.hasOwnProperty.call(o,k??'')?k:d;
 function normAv(a){a=a||{};return{species:pick(AV.species,a.species,'blob'),color:pick(AV.colors,a.color,'紫色'),expr:pick(AV.expr,a.expr,'hope'),hat:pick(AV.hat,a.hat,'none')}}
@@ -1951,11 +1968,6 @@ async function cfTakeout(){const r=await db.from('takeouts').select('*').eq('par
 async function tkSend(){if(!tkTo)throw new Error('先選一位朋友。');if(!tkCard)throw new Error('先選一張卡，或自己寫一句。');const row={park_id:park.id,to_user:tkTo,card:tkCard,custom:null,story:val('tks').trim()||null};
  if(tkCard==='custom'){row.custom=val('tkc').trim().replace(/^你可能沒發現[，,]?/,'');if(!row.custom)throw new Error('寫下你想讓他知道的那一句。')}
  check(await db.from('takeouts').insert(row));growFirst('lamp');const to=cfP[tkTo]?.name;tkTo=null;tkCard=null;await openFac('cafe');const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['eg',`打包好了，已經送到 ${to} 那裡。這份早餐不是我做的，是你做的。`],['b','這是全樂園最好吃的外帶！！']])}
-run(async () => {
-    const projectUrl = new window.URL(SUPABASE_PROJECT_URL.trim()).origin;
-    db = window.supabase.createClient(projectUrl, KEY);
-    await home();
-});
 // ===== 活著的地圖 =====
 const POS_P={factory:[160,240],daydream:[440,240],observe:[160,570],gacha:[440,570],cafe:[160,900],office:[440,900],race:[160,1230],rest:[440,1230]};
 const SKY={dawn:['#f3e1c8','#ecd2b0','#e3c79d'],day:['#cfe3c4','#e8d9b5','#adc8a4'],dusk:['#ecd3ae','#e2c08e','#c9b07e'],night:['#3e4a6b','#5d6788','#55607f']};
@@ -2434,7 +2446,8 @@ const PARK_NAMES=['週一受害者聯盟','拖延症互助會','宵夜研究社'
 let lobbyCards=[],lobbyOpen=null,lobbyMode=null,lobbyNew=null,lobbyCode='',lobbyPrev=null;
 const fmtCode=c=>c?c.slice(0,3)+'-'+c.slice(3):'';
 const joinLink=c=>location.origin+location.pathname+'?join='+c;
-function pendingJoin(){let q=null;try{q=new URLSearchParams(location.search).get('join');if(q){sessionStorage.setItem('apjoin',q);history.replaceState(null,'',location.pathname)}return sessionStorage.getItem('apjoin')}catch(e){return q}}
+function pendingJoin(){let q=null;try{q=new URLSearchParams(location.search).get('join');if(q){sessionStorage.setItem('apjoin',q);localStorage.setItem('apjoin',JSON.stringify({c:q,at:Date.now()}));history.replaceState(null,'',location.pathname)}
+ const s=sessionStorage.getItem('apjoin');if(s)return s;const l=JSON.parse(localStorage.getItem('apjoin')||'null');return l&&Date.now()-l.at<7*864e5?l.c:null}catch(e){return q}}// 確認信常常開在新分頁，所以邀請碼也記在 localStorage（留 7 天）
 pendingJoin();
 function copyTxt(t,el){const done=()=>{if(el){const o=el.textContent;el.textContent='✓ 已複製';setTimeout(()=>{el.textContent=o},1500)}};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{status.textContent='請手動複製：'+t});else status.textContent='請手動複製：'+t}
 function shareInv(code,name){navigator.share?.({title:'荒謬樂園邀請',text:`來加入我的樂園「${name}」！邀請碼：${fmtCode(code)}`,url:joinLink(code)}).catch(()=>{})}
@@ -2465,7 +2478,7 @@ function lobbyRender(){const L=$('lobby');if(!L)return;const lp=lastParkId(),car
 async function lobbyLoad(){const r=await db.rpc('park_cards');if(r.error){if(!missing(r.error))throw r.error;lobbyCards=check(await db.from('parks').select('*')).map(p=>({...p,is_owner:p.owner===user.id,people:[],members:null,code:null}))}else lobbyCards=r.data}
 async function lobbyHome(){park=null;document.body.classList.remove('inpark','onmap');await lobbyLoad();
  app.innerHTML=`<section class="me-bar">${avatarSVG(profile.avatar,56)}<b>${esc(profile.name)}</b><span class="grow"></span>${btn('🎨 改造角色','edit()')}${btn('登出','await db.auth.signOut();park=null;await home()')}</section><h2 class="lobby-h">我的樂園</h2><div id="lobby"></div>`;
- let pj=null;try{pj=sessionStorage.getItem('apjoin');sessionStorage.removeItem('apjoin')}catch(e){}
+ const pj=pendingJoin();try{sessionStorage.removeItem('apjoin');localStorage.removeItem('apjoin')}catch(e){}
  if(pj){lobbyMode='join';lobbyCode=pj;lobbyRender();try{await lobbyPreview()}catch(e){status.textContent=e.message}}else lobbyRender()}
 async function lobbyCreate(){const n=val('pn').trim();if(!n)throw new Error('先幫樂園取個名字吧。想不到的話，按 🎲 隨機取名。');const id=check(await db.rpc('create_park',{n}));await lobbyLoad();lobbyMode='created';lobbyNew=id;lobbyOpen=null;lobbyRender()}
 async function lobbyPreview(){const c=($('code')?val('code'):lobbyCode).trim();if(!c)throw new Error('先輸入朋友給你的邀請碼。');lobbyCode=c;
@@ -2799,7 +2812,7 @@ function introView(again){fac=null;app.innerHTML=`<section class="letter"><small
 function introDone(){try{localStorage.setItem(INTRO_KEY(),'1')}catch(e){}run(async()=>{await show();scrollTo(0,0)})}
 
 // ===== 自動更新：發現網站有新版本時自動重新整理，避免看到舊的畫面 =====
-const APP_BUILD='2026-12-25a';
+const APP_BUILD='2026-12-25b';
 async function apCheckUpdate(){try{const t=await fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'');const m=t.match(/const APP_BUILD='([^']+)'/);
  if(m&&m[1]!==APP_BUILD){let tried='';try{tried=sessionStorage.getItem('ap-upd')||''}catch(e){}if(tried===m[1])return;
   if(document.querySelector('textarea:focus,input:focus')||(typeof rG!=='undefined'&&rG))return;try{sessionStorage.setItem('ap-upd',m[1])}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(m[1]))}}catch(e){}}
@@ -3527,4 +3540,36 @@ function bgmToggle(){BGM.failAt=0;if(!bgmPref()){try{BGM.ctx=BGM.ctx||new (windo
 new MutationObserver(bgmSync).observe(document.body,{attributes:true,attributeFilter:['class']});
 new MutationObserver(bgmSync).observe(app,{childList:true});
 document.addEventListener('visibilitychange',bgmSync);
+// ===== 噴泉長椅：打開樂園的第一個畫面。先坐下，想逛再登入 =====
+// 畫面不等網路；連線在背後準備，按「想逛再逛」才需要。
+let bnBoot=null,bnTimers=[];
+function sbLoad(){return window.supabase?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('樂園的門卡住了。看一下網路，再按一次。'))};document.head.append(s)})}
+function boot(){return bnBoot||(bnBoot=(async()=>{await sbLoad();db=db||window.supabase.createClient(new URL(SUPABASE_PROJECT_URL.trim()).origin,KEY);
+ user=(await db.auth.getSession().catch(()=>({data:{}}))).data?.session?.user||null;if(user){profile=check(await db.from('profiles').select('*').eq('id',user.id).maybeSingle());if(profile)meSave()}})().catch(e=>{bnBoot=null;throw e}))}
+const BN_GUEST={species:'blob',color:'紫色',expr:'jaded',hat:'none'};
+function bnMe(){try{if(!Object.keys(localStorage).some(k=>/^sb-.+-auth-token/.test(k)))return BN_GUEST;return JSON.parse(localStorage.getItem('ap-me')||'null')}catch(e){return BN_GUEST}}
+function bnSeat(av){const el=$('bnme');if(el)el.innerHTML=avatarSVG(av,104)}
+function benchView(){const k=skyNow(),n=k==='night',T=flPal(k),W=n?['#c98f4c','#a9733a']:['#e3a85a','#c68c40'],me=bnMe();
+ const st=[[8,12],[14,78],[6,52],[22,90],[18,30],[10,66],[4,24],[20,60]].map(([t,l],i)=>`<i class="st" style="top:${t}%;left:${l}%;animation-delay:${i*.37}s"></i>`).join('');
+ const cl=[[7,18,130,-8],[16,62,100,-34]].map(([t,l,w,d])=>`<i class="cl" style="top:${t}%;left:${l-60}%;width:${w}px;animation-delay:${d}s"></i>`).join('');
+ app.innerHTML=`<section class="aff bn ${k}" aria-label="噴泉旁的長椅"><div class="aff-sky">${cl}${st}</div><div class="bn-ground"></div>
+ <div class="bn-scene"><svg viewBox="0 0 390 500" aria-hidden="true">${flPlaza([195,165],T,.94)}
+ <g class="bn-glow">${n?'<circle cx="46" cy="302" r="62" fill="#ffd77a" opacity=".2"/>':''}</g>${flLamp(46,417,n,2.4)}
+ <ellipse cx="190" cy="478" rx="166" ry="13" fill="#18261b" opacity=".2"/>
+ <g ${FL_OL}><path d="M62 430v44M318 430v44" stroke-width="7"/><path d="M70 420v-62M310 420v-62" stroke-width="6"/><rect x="34" y="346" width="312" height="18" rx="6" fill="${W[0]}"/><rect x="34" y="374" width="312" height="16" rx="6" fill="${W[0]}"/><path d="M28 414h324l-9 22H37z" fill="${W[1]}"/></g>
+ <g transform="translate(82 324)"><g class="bn-me" id="bnme"></g></g><g transform="translate(204 332)"><g class="bn-st"><g>${npcSVG('s',98)}</g></g></g></svg>
+ <p class="bn-say" id="bnsay" role="status"></p></div>
+ <div class="bn-foot"><p class="bn-err" id="bnerr" role="alert"></p><button class="bn-go" id="bngo" onclick="bnGo()">想逛再逛</button></div></section>`;
+ document.body.classList.add('aff-on');if(me)bnSeat(me);
+ const say=(t,at,off)=>{bnTimers.push(setTimeout(()=>{const el=$('bnsay');if(el){el.textContent=t;el.classList.add('on')}},at),setTimeout(()=>$('bnsay')?.classList.remove('on'),off))};
+ say('這張椅子不用預約。',3900,14000);say('你可以不講話。我也不會。',20000,32000);
+ boot().then(()=>{if(!me)bnSeat(profile?.avatar||BN_GUEST)}).catch(()=>{if(!me)bnSeat(BN_GUEST)})}
+async function bnGo(){const b=$('bngo');if(!b||b.disabled)return;b.disabled=true;$('bnerr').textContent='';
+ try{await boot();const go=user&&profile&&!pendingJoin();if(go)await lobbyLoad();const last=go&&lastParkId(),c=go&&(lobbyCards.find(x=>x.id===last)||(lobbyCards.length===1?lobbyCards[0]:null));
+  if(c)await enter(c.id);else{await home();document.body.classList.remove('aff-on')}
+  bnTimers.forEach(clearTimeout);bnTimers=[]}
+ catch(e){const el=$('bnerr');if(el){el.textContent=zhErr(e.message||String(e));b.disabled=false}else status.textContent=zhErr(e.message||String(e))}}
+// 從確認信或通知進來的人正在做別的事，不攔下來坐
+if(pendingGo||/access_token=|error=/.test(location.hash)||/[?&](code|error)=/.test(location.search))run(async()=>{await boot();await home()});else benchView();
+$('bn0')?.remove();
 </script></html>
