@@ -369,9 +369,6 @@ body.aff-on{overflow:hidden}
 .bcb-hint{margin:6px 2px 12px;font-size:13px;color:#75644f;min-height:18px}
 .bcb-list{display:flex;flex-direction:column;gap:10px}
 .bcm{margin:0;padding:10px 12px;border-radius:12px;background:#f6efe1;border:1.5px solid #e3d8c2}
-.bcm.same{background:#fbf3d6;border-color:#e6c579}
-.bcm-tag{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}.bcm-tag b{color:#8a5a2b}.bcm-tag span{font-size:12px;background:#e6c579;border-radius:8px;padding:0 7px;color:#40382e}
-.bcm-h{margin:2px 0 6px;font-size:13px;color:#75644f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bcm-b{margin:0;font-size:15px;line-height:1.55;word-break:break-word}
 .bcm small{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:#75644f;font-size:12px}
 .bcb-empty{text-align:center;color:#75644f;margin:10px 0 2px}
@@ -432,7 +429,7 @@ body.aff-on{overflow:hidden}
 .u2,.u2 :not(:where(svg,svg *,.ill,.ill *)){font-size:16px!important}
 .u2 :is(h2,h2 *,.gmbig b,.tally b){font-size:24px!important}
 .u2 :is(h3,.t18,.cta,.ticket b,.cookline,.ntt-q,.nt-fact,.bd-end b,.tk-lead,.tk-note,.gc-stage,.bagtop,.wait b,label[for=bcin],.bagcard h2){font-size:18px!important}
-.u2 :is(small,small *,.hint,.hint *,.line p b,.mgrp,.ntt-k,.ntt-lb,.ntt-cr,.ntt-lock,.ntt-err,.ntt-foot *,.chb-hint,.bcm-tag *,.bcm-h,.gc-k,.gc-cert,.gc-n,.gc-foot,.ppltag,.tag,.gst,.softnote,.flip em,.gseg b,.gmtbl *,.gmstamp,.bdb,.bd-who,.nt-gk,.gmauto *,.jv){font-size:14px!important}
+.u2 :is(small,small *,.hint,.hint *,.line p b,.mgrp,.ntt-k,.ntt-lb,.ntt-cr,.ntt-lock,.ntt-err,.ntt-foot *,.chb-hint,.gc-k,.gc-cert,.gc-n,.gc-foot,.ppltag,.tag,.gst,.softnote,.flip em,.gseg b,.gmtbl *,.gmstamp,.bdb,.bd-who,.nt-gk,.gmauto *,.jv){font-size:14px!important}
 .u2 h2{margin:0 0 10px;font-weight:800;line-height:1.35;letter-spacing:0}
 .u2 h3{margin:0 0 8px;font-weight:700;line-height:1.5}
 .u2 button{min-height:44px;margin:0;padding:9px 14px;background:#fffaf0;color:#40382e;border:2px solid #40382e;border-radius:14px;box-shadow:none;font-weight:700}
@@ -1916,15 +1913,15 @@ function cfBreakfast(){const day=dayKey(Date.now()),i=bfIndex(day),b=BREAKFAST[i
  bcRender(i);bfKeepPaint();setTimeout(()=>bfPrepImg(i),fresh?3200:300)}
 function bfKeepPaint(){const b=$('bfkeep');if(!b)return;if(bfNap==='missing')return b.remove();const saved=Array.isArray(bfNap)&&bfNap.some(n=>n.idx===bfIndex(dayKey(Date.now())));b.disabled=saved;b.textContent=saved?'已收進紀錄':'收進紀錄'}
 let bfImg={i:null,blob:null,url:null};
-// ===== 早餐桌邊（匿名留言，標記是哪一份早餐）=====
+// ===== 早餐桌邊（匿名留言。不標早餐：同一天每人的早餐都不同，標了就猜得到是誰）=====
 let bcData=null,bcMore=false,bcCur=0,bcDraft='';
 async function bcLoad(){const r=await db.rpc('bc_list',{p:park.id});bcData=r.error?{err:missing(r.error)?'missing':'err',list:[]}:{p:park.id,list:r.data||[]}}
 async function bcRender(i){if(i!=null)bcCur=i;const el=$('bcbox');if(!el)return;if(!bcData||(bcData.p!==park.id&&!bcData.err)){await bcLoad();if(!$('bcbox'))return}
  if(bcData.err==='missing'){$('bcbox').remove();$('bclist')?.remove();return}
- const L=bcData.list,show=bcMore?L:L.slice(0,20),[,myDish]=bfDish(bcCur);
- $('bcbox').innerHTML=`<label for="bcin">吃完這份早餐，你想到什麼？</label><textarea id="bcin" maxlength="80" rows="2" placeholder="其實我最近也一直在等一件事" oninput="bcDraft=this.value;$('bcerr').textContent=''">${esc(bcDraft)}</textarea><p class="hint err" id="bcerr"></p><button class="cta" onclick="run(bcPost)">留言</button><p class="hint">匿名的。留言會標上「${esc(myDish)}」，大家看得到你在聊哪一份。</p>`;
+ const L=bcData.list,show=bcMore?L:L.slice(0,20);
+ $('bcbox').innerHTML=`<label for="bcin">吃完這份早餐，你想到什麼？</label><textarea id="bcin" maxlength="80" rows="2" placeholder="其實我最近也一直在等一件事" oninput="bcDraft=this.value;$('bcerr').textContent=''">${esc(bcDraft)}</textarea><p class="hint err" id="bcerr"></p><button class="cta" onclick="run(bcPost)">留言</button><p class="hint">匿名的，大家都看不到是誰寫的。</p>`;
  $('bclist').innerHTML=`<h2>早餐桌邊</h2>
- ${L.length?`<div class="bcm-wrap">${show.map(c=>{const b=BREAKFAST[c.bf],[,dn]=bfDish(c.bf),same=c.bf===bcCur;return `<article class="bcm${same?' same':''}"><div class="bcm-tag"><b>${esc(dn)}</b>${same?'<span>跟你同一份</span>':''}</div>${b?`<p class="bcm-h">${esc(b.h)}</p>`:''}<p class="bcm-b">${esc(c.body)}</p><small>${chAgo(c.created_at)}${c.mine?`<button class="chx" onclick="run(()=>bcRemove('${c.id}'))">收回</button>`:c.can_remove?`<button class="chx" onclick="if(confirm('移除這則留言？'))run(()=>bcRemove('${c.id}'))">移除</button>`:''}</small></article>`}).join('')}</div>${L.length>show.length?`<p class="center"><button class="link" onclick="bcMore=true;bcRender()">看更早的 ${L.length-show.length} 則</button></p>`:''}`:'<p class="bcb-empty">還沒有人留言。說說你今天這一份吧。</p>'}`}
+ ${L.length?`<div class="bcm-wrap">${show.map(c=>`<article class="bcm"><p class="bcm-b">${esc(c.body)}</p><small>${chAgo(c.created_at)}${c.mine?`<button class="chx" onclick="run(()=>bcRemove('${c.id}'))">收回</button>`:c.can_remove?`<button class="chx" onclick="if(confirm('移除這則留言？'))run(()=>bcRemove('${c.id}'))">移除</button>`:''}</small></article>`).join('')}</div>${L.length>show.length?`<p class="center"><button class="link" onclick="bcMore=true;bcRender()">看更早的 ${L.length-show.length} 則</button></p>`:''}`:'<p class="bcb-empty">還沒有人留言。說說你今天這一份吧。</p>'}`}
 async function bcPost(){const t=$('bcin'),v=(t?.value||'').trim();if(!v){$('bcerr').textContent='先寫一句再留言。';t?.focus();return}
  const r=await db.rpc('bc_post',{p:park.id,b:bcCur,txt:v});if(r.error){$('bcerr').textContent=/TOO_FAST/.test(r.error.message)?'留太快了，休息一下再留。':'沒留上去，再試一次。';return}
  bcDraft='';await bcLoad();bcRender()}
