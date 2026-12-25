@@ -447,10 +447,10 @@ body.aff-on{overflow:hidden}
 .case.tap{cursor:pointer}.case-go{display:inline-block;font-weight:700;color:#40382e;border:2px solid #40382e;border-radius:12px;padding:4px 12px;background:#ffe9a8}.case.tap:focus-visible{outline:3px solid #6b8fd6}
 /* ===== 共用樣式（u2）：字級只有 24／18／16／14，按鈕只有黃色主按鈕、白底框線、底線文字 =====
    改版過的頁面用 <div class="u2"> 包起來，就會套用同一套字級和按鈕。 */
-.u2,.u2 :not(svg,svg *){font-size:16px!important}
+.u2,.u2 :not(:where(svg,svg *,.ill,.ill *)){font-size:16px!important}
 .u2 h2,.u2 h2 *{font-size:24px!important}
 .u2 :is(h3,.t18,.cta,.ticket b,.cookline,.ntt-q,.tk-lead,.tk-note,.gc-stage,.bagtop,.wait b,label[for=bcin],.bagcard h2){font-size:18px!important}
-.u2 :is(small,small *,.hint,.hint *,.line p b,.mgrp,.ntt-k,.ntt-lb,.ntt-cr,.ntt-lock,.ntt-err,.ntt-foot *,.chb-hint,.bcm-tag *,.bcm-h,.gc-k,.gc-cert,.gc-n,.gc-foot,.ppltag){font-size:14px!important}
+.u2 :is(small,small *,.hint,.hint *,.line p b,.mgrp,.ntt-k,.ntt-lb,.ntt-cr,.ntt-lock,.ntt-err,.ntt-foot *,.chb-hint,.bcm-tag *,.bcm-h,.gc-k,.gc-cert,.gc-n,.gc-foot,.ppltag,.tag,.gst,.softnote,.flip em,.gseg b){font-size:14px!important}
 .u2 h2{margin:0 0 10px;font-weight:800;line-height:1.35;letter-spacing:0}
 .u2 h3{margin:0 0 8px;font-weight:700;line-height:1.5}
 .u2 button{min-height:44px;margin:0;padding:9px 14px;background:#fffaf0;color:#40382e;border:2px solid #40382e;border-radius:14px;box-shadow:none;font-weight:700}
@@ -501,6 +501,30 @@ body.sheet-on{overflow:hidden}body.sheet-on #status:not(:empty){position:fixed;z
 .cafe .napkins{padding:0}.cafe .tkcards button{font-weight:500}.cafe .tkcustom{border:2px solid #b9a98a}.cafe :is(.takeout,.bagcard){border:2px solid #40382e;margin:0}.cafe :is(.takeout,.bagcard)+:is(.takeout,.bagcard),.cafe .tkwrap+article{margin-top:12px}.cafe .bagcard>p:has(button){display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.cafe .tk-actbar{display:grid;gap:8px}.cafe .tk-actbar .st-save{min-height:44px;background:#fffaf0;border:2px solid #40382e;border-radius:14px}
 .cafe .lbl,.sheet .lbl{font-weight:700;margin:14px 0 6px}.bring{border:0!important;padding:0!important;margin:0!important;background:none!important;max-width:none!important}.bring .chip,.tk-make .chip{margin:0 6px 6px 0}.bring .cta,.tk-make .cta{margin-top:12px}
 @media(min-width:1000px){.cafe .bfstory .dish svg{height:150px}}
+/* 販賣機、轉蛋機、觀察事務所。.ill 是插畫（機器、扭蛋），裡面的字不受四種字級限制 */
+.fac3{max-width:640px;margin:0 auto}.fac3,.fac3 :is(#ddpane,#gpane){display:flex;flex-direction:column;gap:12px}.fac3>*,.fac3 :is(#ddpane,#gpane)>*{min-width:0}.fac3 p{margin:0;line-height:1.65}.fac3 section:not(.wait)>*+*{margin-top:10px}.fac3 .hint{color:#6b5b48}
+.u2 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.u2 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.u2 .three button{padding:9px 2px}.u2 .three button.on{background:#fbf3d6;border:2px solid #40382e;box-shadow:inset 0 0 0 2px #40382e}
+.u2 .chips{display:flex;flex-wrap:wrap;gap:8px}.u2 button.chip{border:2px solid #40382e}
+.u2 .vend{display:block;width:min(330px,100%);margin:0 auto}.u2 .vend .vm{padding:14px 16px 16px;border-radius:28px}.u2 .vm-sign{padding:8px;margin-bottom:12px}.u2 .vm-sign b{font-size:24px}.u2 .vm-sign small{margin-top:2px;font-size:13px}
+.u2 .vend .vm-glass{gap:10px;padding:14px 12px}.u2 .vm-slot{height:58px}.u2 .vm-glass .dgift,.u2 .vm-slot.empty:before{width:60px;margin:0}
+.u2 .vend .vm-tray,.u2 .vend .vm-tray:has(.bxbig){width:62%;box-sizing:border-box;height:88px;min-height:0;margin:12px auto 0;padding:8px;background:#33403a;box-shadow:inset 0 0 0 8px #5a4e40}.u2 .vend .vm-tray .bxbig{padding:0;cursor:pointer}.u2 .vend .vm-tray .bxbig .dgift{width:62px;height:58px}
+.u2 .ddface{margin:0;padding:0 0 18px;background:#fffdf7;border:2px solid #40382e;border-radius:18px;overflow:hidden;text-align:center;color:#40382e}.ddface .sv-band{border-bottom:2px solid #40382e;padding:8px 14px}.ddface .sv-band small{color:#40382e;font-weight:700}.ddface>:is(h2,p,small){margin:10px 18px 0!important;display:block}.ddface>p{line-height:1.7!important;overflow-wrap:anywhere}.ddface>small{color:#6b5b48;margin-top:16px!important}
+.ddface .capsule{width:104px;height:104px;margin:18px auto 14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:4px solid #40382e;border-radius:50%;background:linear-gradient(var(--c) 48%,#40382e 48% 52%,#fffaf0 52%)}.ddface .capsule span{font-size:46px}
+.ddgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.u2 button.ddit{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;min-height:84px;padding:10px 12px;border-top:10px solid var(--c);text-align:left;font-weight:500;background:#fffdf7;overflow-wrap:anywhere;min-width:0}.ddit small{color:#6b5b48;font-weight:400}
+.ddown{padding:0 0 12px;border-bottom:1px solid #d9c9a8;overflow-wrap:anywhere}.ddown .link+.link{margin-left:16px!important}.ddown .two{margin-top:10px}.ddown svg{vertical-align:middle}
+.sheet-body label,.make label{display:block;font-weight:700}.sheet-body textarea{display:block}.sheet-body .frag{margin:0}.sheet-body>:is(.cta,.ddown)+.hint{margin-top:16px}
+.u2 .gm{width:min(310px,100%)}.u2 .gm-title{padding:8px;font-size:16px;letter-spacing:1px}.u2 .gm-dome{min-height:132px;box-sizing:border-box;padding:12px 24px 18px}.u2 .cap{width:32px;height:32px}
+.u2 .gm-body{flex-direction:row;gap:14px;padding:12px 14px}.u2 .knob{flex:none;box-sizing:border-box;width:78px;height:78px;display:flex;align-items:center;justify-content:center;font-size:22px}.u2 .gm-out{flex:1;margin:0;height:92px;min-height:0}.u2 .gm .egg{cursor:pointer}
+.u2 .frag{margin:0;padding:0 0 14px;border:2px solid #40382e;border-radius:18px;background:#fffdf7;overflow-wrap:anywhere}.u2 .frag>*:not(.fc-head,.xy-seal){margin:12px 16px 0}.u2 .frag .fc-head{padding:10px 14px}.u2 .frag .fc-head small{color:#40382e}.u2 .fc-body>*+*{margin-top:6px}.u2 .fc-body>small{color:#6b5b48;font-weight:700}.u2 .fc-body a{display:inline-block;padding:10px 0;color:#40382e}.u2 .frag.xy{box-shadow:inset 0 0 0 4px #f3d98b}.guess #gwho{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.guess .chip svg{vertical-align:middle}
+.u2 .make>*+*{margin-top:12px}.u2 .make label{margin:18px 0 6px}.u2 .make label input{margin-top:6px}.u2 .make :is(input,textarea){display:block;width:100%}.u2 .make summary{min-height:44px;line-height:44px;cursor:pointer;font-weight:700}.u2 .make .ins{margin-top:0}
+.u2 .gw{padding:12px 14px;border:2px solid #b9a98a;gap:2px}.u2 .gw small{font-weight:400}.u2 .gw.on{border:2px solid #40382e;background:#fbf3d6;box-shadow:inset 0 0 0 2px #40382e}
+.u2 .gseg{margin:0}.u2 .gseg button{border:0;border-radius:0;background:none}.u2 .gseg button+button{border-left:2px solid #40382e}.u2 .gseg button.on{background:#40382e;color:#fffaf0}
+.u2 .gown-acts{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center}.u2 .gown-acts .gtog{flex:1 0 100%}.u2 .gst{padding:1px 9px}.u2 .inbox p button{margin:6px 8px 0 0}.u2 .gedit{border-top:1px solid #d9c9a8;padding-top:4px}
+.obfr{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.u2 .obfr button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;min-width:0}.obfr span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.obdk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.u2 .obdk button{padding:9px 2px}.fac3 .obpick>h3{margin:16px 0 8px}
+.obwho{display:flex;align-items:center;gap:10px}.obopts{display:grid;gap:8px}.u2 .obopts button{display:flex;align-items:center;gap:12px;min-height:52px;text-align:left}.u2 .obopts button.on{background:#fbf3d6;box-shadow:inset 0 0 0 2px #40382e}.oblinks{display:flex;gap:20px}
+.obrow{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0}.obrow+.obrow{border-top:1px solid #d9c9a8}.obrow>span{flex:1;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}.obrow small{color:#6b5b48;font-weight:400}.obrow svg{flex:none}.u2 button.obrow{width:100%;padding:8px 4px;border:0;border-radius:0;background:none;text-align:left}.u2 button.obrow+.obrow{border-top:1px solid #d9c9a8}
+.u2 .flips{grid-template-columns:1fr 1fr;gap:8px}.u2 .flip{border-color:#b9a98a;align-content:start;min-width:0;overflow-wrap:anywhere}.u2 .flip small{color:#6b5b48}.u2 .flip em{justify-self:start;margin-top:6px;padding:1px 10px;border-radius:10px;font-style:normal;font-weight:700;background:#fffaf0;border:1px solid #b9a98a}.u2 .flip.hit em{background:#40382e;color:#fffaf0}.u2 .osame{margin:10px 0 0}
+@media(prefers-reduced-motion:reduce){.u2 .knob.spin,.u2 .flip,.u2 .egg.drop,.u2 .bxbig.drop{animation:none}}
 </style><h1>荒謬樂園</h1><small>多人連線基礎版 Alpha</small><p id="status" role="status"></p><main id="app"></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_PROJECT_URL = 'https://ezhvybaggwhgjytrunbl.supabase.co', KEY = 'sb_publishable_YAuIDckJ6hWIbom1ldrQiA_S8IhjF1o';
 const app=document.querySelector('#app'), status=document.querySelector('#status');
@@ -554,7 +578,14 @@ document.addEventListener('keydown',e=>{const el=$('sheet');if(!el)return;if(e.k
 // items：[名稱, 點了做什麼, 有新東西嗎]
 function sheetMenu(title,items){sheetOpen(title,`<ul class="sheet-list">${items.map(([t,code,dot])=>`<li><button onclick="${code}">${t}${dot?'<i class="dot" aria-label="有新的"></i>':''}</button></li>`).join('')}</ul>`)}
 // 每棟建築「更多」裡的項目
-const MORE={cafe:[['今晚話題',"cfGo('topic')"],['外帶早餐',"cfGo('takeout')"],['我的早餐紀錄',"cfGo('log')"],['充電布告欄',"cfGo('board')"],['為什麼開這間店',"cfGo('rules')"]]};
+const MORE={cafe:[['今晚話題',"cfGo('topic')"],['外帶早餐',"cfGo('takeout')"],['我的早餐紀錄',"cfGo('log')"],['充電布告欄',"cfGo('board')"],['為什麼開這間店',"cfGo('rules')"]],
+ daydream:[['我的夢',"subGo('daydream','mine')"],['我抽過的',"subGo('daydream','seen')"],['營業規則',"subGo('daydream','rules')"],['為什麼做這台販賣機',"subGo('daydream','why')"]],
+ gacha:[['放一顆蛋',"subGo('gacha','make')"],['我的收藏',"subGo('gacha','box')"]],
+ observe:[['等待對方作答',"subGo('observe','wait')"],['以前的報告',"subGo('observe','done')"]]};
+// 「更多」裡的分頁：記住每棟現在停在哪一頁，離開建築就回到主畫面
+const SUB={daydream:'main',gacha:'main',observe:'main'};
+const subReset=()=>{for(const k in SUB)SUB[k]='main'};
+function subGo(k,t){sheetClose();SUB[k]=t;run(async()=>{await openFac(k);scrollTo(0,0)})}
 const moreHTML=k=>`<button class="more" onclick="sheetMenu('更多',MORE['${k}'])" aria-haspopup="dialog">更多</button>`;
 const waitHTML=(html,label,code)=>`<section class="wait"><p>${html}</p><button onclick="${code}">${label}</button></section>`;
 // ===== 樂園設施 =====
@@ -623,9 +654,9 @@ const BLD={
  museum:[870,440,`<path d="M-86-90L0-140L86-90Z" fill="#efe9dd"/><rect x="-80" y="-90" width="160" height="12" fill="#d9cfb4"/>${[-60,-20,20,60].map(x=>`<rect x="${x-9}" y="-78" width="18" height="70" fill="#fffaf0"/>`).join('')}<rect x="-90" y="-8" width="180" height="14" rx="4" fill="#d9cfb4"/><circle cx="0" cy="-114" r="8" fill="#f0c94a"/>`],
  rest:[250,670,`<g fill="none"><path d="M-90-110V0M90-110V0" stroke-width="7"/><path d="M-90-118q-30-6-44 10M-90-118q30-10 44 4M-90-118q-8-26-30-28M90-118q30-6 44 10M90-118q-30-10-44 4M90-118q8-26 30-28" stroke="#6f9a6a" stroke-width="9"/><path d="M-90-70Q0-10 90-70" stroke="#e07a6a" stroke-width="10"/></g><text x="0" y="-60" text-anchor="middle" font-size="26" fill="#40382e" stroke="none">z z z</text>`],
  news:[750,670,`<rect x="-70" y="-100" width="140" height="106" rx="6" fill="#fffaf0"/><path d="M-84-100h168l-14-34h-140z" fill="#c9604f"/><rect x="-54" y="-80" width="108" height="66" fill="#efe9dd"/><path d="M-42-64h84M-42-48h56M-42-32h70" stroke-width="3"/><text x="0" y="-108" text-anchor="middle" font-size="18" font-weight="900" fill="#fffaf0" stroke="none">NEWS</text>`]};
-function go(k){sheetClose();gmIn=false;if(k!=='race'&&typeof raceStop==='function')raceStop();if(k!=='cafe'){bfStage=null;cfTab='breakfast'}if(k==='office'&&fac!=='office')cTab='cases';if(fac==='rest'&&k!=='rest'){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}run(async()=>{k==='map'?await show():await openFac(k)})}
+function go(k){sheetClose();subReset();gmIn=false;if(k!=='race'&&typeof raceStop==='function')raceStop();if(k!=='cafe'){bfStage=null;cfTab='breakfast'}if(k==='office'&&fac!=='office')cTab='cases';if(fac==='rest'&&k!=='rest'){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}run(async()=>{k==='map'?await show():await openFac(k)})}
 
-function leavePark(){bfStage=null;cfTab='breakfast';if(fac==='rest'&&park){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}fac=null}
+function leavePark(){subReset();bfStage=null;cfTab='breakfast';if(fac==='rest'&&park){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}fac=null}
 function toLobby(){leavePark();run(async()=>{park=null;await lobbyHome();scrollTo(0,0)})}
 function switchPark(id){if(!id||id===park?.id)return;leavePark();run(async()=>{await enter(id);scrollTo(0,0)})}
 function parkBar(where,back){const others=(lobbyCards||[]).filter(c=>c.id!==park?.id);document.body.classList.add('inpark');document.body.classList.toggle('onmap',!where);
@@ -636,8 +667,8 @@ async function enter(id){parkLaws=null;try{localStorage.setItem('lastPark-'+user
 const RACE_MAINT=true;
 const MAINT_SVG=`<g class="maint" transform="translate(0 6)"><title>維修中</title><path d="M-70 -14v30M70 -14v30" stroke-width="4"/><rect x="-80" y="-34" width="160" height="26" rx="4" fill="#f0c94a"/><path d="M-62 -34l-14 26M-34 -34l-14 26M-6 -34l-14 26M22 -34l-14 26M50 -34l-14 26M78 -34l-14 26" stroke="#40382e" stroke-width="9" opacity=".85"/><rect x="-46" y="-30" width="92" height="18" rx="3" fill="#fffaf0" stroke-width="2.5"/><text y="-16" text-anchor="middle" font-size="14" font-weight="800" fill="#c9604f" stroke="none">🚧 維修中</text><path d="M86 18l10 -34l10 34z" fill="#e8834a" stroke-width="3"/><path d="M90 4h12" stroke="#fffaf0" stroke-width="4"/></g>`;
 function raceMaint(top){app.innerHTML=`${top}<section class="maintbox"><div class="maint-tape"></div><p class="maint-ico">🚧</p><h2>賽車場維修中</h2><p>工程師說今天會修好。<br>他上週也是這樣說的。</p><p class="hint">修好之後會在信箱通知大家。在那之前，賽道暫時由一隻鴨子負責看管。</p><div class="maint-tape"></div></section><p class="row center">${cta('回樂園地圖',"go('map')")}</p>`}
-async function openFac(k,ev,text){if(k!=='race'&&typeof raceStop==='function')raceStop();fac=k;noteVisit(k);mapAck(k);const f=FAC[k];if(k==='cafe')return cafeView();const top=`${parkBar(f.name)}<section class="fachead"><h2>${f.name}</h2><p>${f.desc}</p></section>${talkHTML(talkFor(k,ev,text),!ev)}`;
- if(k==='rest')return restView(top);if(k==='gacha')return gachaView(top);if(k==='observe')return observeView(top);if(k==='daydream')return daydreamView(top);if(k==='office')return courtView(top);if(k==='race'){if(RACE_MAINT&&!amAdmin){const a=await safe(db.rpc('ap_is_admin'));amAdmin=a===true}if(RACE_MAINT&&!amAdmin)return raceMaint(top);return raceView(top)}if(k==='night')return nightView(top);if(k==='news')return newsView(top);
+async function openFac(k,ev,text){if(k!=='race'&&typeof raceStop==='function')raceStop();fac=k;noteVisit(k);mapAck(k);const f=FAC[k];if(k==='cafe')return cafeView();const v3={daydream:daydreamView,gacha:gachaView,observe:observeView}[k];if(v3)return v3(talkHTML(talkFor(k,ev,text).slice(0,1)));const top=`${parkBar(f.name)}<section class="fachead"><h2>${f.name}</h2><p>${f.desc}</p></section>${talkHTML(talkFor(k,ev,text),!ev)}`;
+ if(k==='rest')return restView(top);if(k==='office')return courtView(top);if(k==='race'){if(RACE_MAINT&&!amAdmin){const a=await safe(db.rpc('ap_is_admin'));amAdmin=a===true}if(RACE_MAINT&&!amAdmin)return raceMaint(top);return raceView(top)}if(k==='night')return nightView(top);if(k==='news')return newsView(top);
  kind=f.kind;const rows=check(await db.from('entries').select('*,profiles(name,avatar)').eq('park_id',park.id).eq('kind',kind).order('created_at'));
  app.innerHTML=`${top}<section>${kind==='secret'?'<p><b>今日秘密問題：</b>如果能發明一個毫無用處的節日，你會發明什麼？</p>':''}<textarea id="body" maxlength="4000" placeholder="${esc(f.ph)}"></textarea>${kind==='capsule'?'<label>解凍時間 <input type="datetime-local" id="date"></label>':''}<br>${btn('分享至樂園',"await post()")}${btn('重新整理',`await openFac('${k}')`)}${kind==='exchange'?btn('🎰 轉一顆朋友的蛋','await draw()'):''}<div id="draw"></div></section>${rows.filter(x=>!x.parent).reverse().map(x=>`<article><b>${avatarSVG(x.profiles?.avatar,30)} ${esc(x.profiles?.name)}</b><p>${esc(x.body)}</p>${x.kind==='capsule'?'<small>解凍時間：'+esc(new Date(x.opens_at).toLocaleString())+'</small>':''}${rows.filter(y=>y.parent===x.id).map(y=>`<p>↳ ${esc(y.profiles?.name)}：${esc(y.body)}</p>`).join('')}${!['secret','capsule'].includes(kind)?`<input id="r${x.id}" placeholder="補充、回應或一起惡搞">${btn('回應',`const m=val('r${x.id}').trim();if(!m)throw new Error('回應不能是空的喔');check(await db.rpc('reply_entry',{target:'${x.id}',message:m}));await openFac('${k}','replied',m)`)}`:''}${x.author===user.id?btn('刪除',`if(confirm('刪除此內容及其回覆？')){check(await db.from('entries').delete().eq('id','${x.id}'));await openFac('${k}')}`):''}</article>`).join('')}`}
 async function post(){const body=val('body').trim();if(!body)throw new Error('先寫點東西再分享吧。阿刺說空白不算荒謬，只算空白。');let e={park_id:park.id,author:user.id,kind,body};if(kind==='capsule'){if(!val('date'))throw new Error('請先選擇解凍時間');e.opens_at=new Date(val('date')).toISOString()}check(await db.from('entries').insert(e));await openFac(fac,'posted',body)}
@@ -704,9 +735,9 @@ const STONE={
  leave:'感謝你今天的毫無貢獻。這是我們今年唯一有信心能持續維持的營運成果。'};
 Object.assign(TALK,{
  rest:[[['s',STONE.enter],['a','他是本區資深營運總監。工作內容目前仍在調查。']]],
- observe:[[['k','歡迎來到人類觀察事務所。本所研究人類數十年，至今仍無法理解人類。'],['a','至少他很誠實。']],[['k','本所的研究方法很簡單：你猜，他答，然後大家一起驚訝。'],['b','驚訝是最棒的禮物！！']]],
+ observe:[[['k','歡迎來到人類觀察事務所。本所研究人類數十年，至今仍無法理解人類。'],['a','至少他很誠實。']],[['k','有人說他很了解朋友。本所對此很感興趣。']]],
  obsSent:[['k','研究邀請已送出。對方作答以前，誰都看不到彼此的答案，包括我。'],['b','好期待翻牌的那一刻！！']],
- daydream:[[['j','歡迎光臨。我以前在夢想審核局上班，專門判斷別人的夢想合不合理。'],['j','後來辭職了。人類有個奇怪的習慣：還沒開始做夢，就先考慮這個夢值不值得做。'],['a','所以他現在改賣不審核的夢。']],[['j','本店販賣的不是你應該擁有的人生，而是你可能從未想過的人生。'],['b','我想要一個企鵝當主管的人生！！'],['j','那顆在物理定律失效系列。祝妳好運。']]],
+ daydream:[[['j','歡迎光臨。我以前在夢想審核局上班，專門判斷別人的夢想合不合理。']],[['j','本店販賣的不是你應該擁有的人生，而是你可能從未想過的人生。'],['b','我想要一個企鵝當主管的人生！！'],['j','那顆在物理定律失效系列。祝妳好運。']]],
  ddPut:[['j','收到。已包成盲盒放進機器。本公司對作者身分嚴格保密，我們連自己都不知道是誰。'],['b','有一個美好的夢進去了！！我好想知道……不行！不能知道！']],
  ddInvest:[['j','登記完成。這個夢現在多了一個人。作者會知道有人想住進他的夢裡，但不會知道是誰。'],['a','這比按讚有誠意多了。']],
  ddEmpty:[['j','貨架目前是空的。這在業界稱為「供不應求」。'],['b','你可以先投一顆！當第一個也很棒！']]});
@@ -741,17 +772,9 @@ function ddMarkBox(i){const s=ddSeenBoxes();if(!s.includes(i)){s.push(i);if(ddBS
 const ddStockLeft=()=>DD_BOX.length-new Set(ddSeenBoxes().filter(i=>i>=0&&i<DD_BOX.length)).size;
 function ddGlass(){const off=park?.opt_dd_stock===false,f=Math.min(Math.max(ddLeft.remaining,0),3),st=off?0:Math.min(ddStockLeft(),9-f);
  return Array.from({length:9},(_,i)=>`<div class="vm-slot${i>=f+st?' empty':''}">${i<f+st?giftHTML(GIFT_C[i],GIFT_R[i],i<f):''}</div>`).join('')}
-function ddCountTxt(){const off=park?.opt_dd_stock===false,{total:t,remaining:r}=ddLeft,sl=ddStockLeft();
- return {f:t===null?'':!t?'還沒有人存':r?`剩 ${r} / ${t} 顆`:'售完・等補貨',s:off?'已關閉':sl?`剩 ${sl} / ${DD_BOX.length} 顆`:'全部抽完了',line:`朋友存的 ${t?`剩 ${r} 顆`:'還沒有'}${off?'・原廠庫存已關閉':`・樂園庫存剩 ${sl} 顆`}。每個人都有自己的一份，抽一個少一個。`}}
-function ddPaintCounts(){const c=ddCountTxt(),g=document.querySelector('.vm-glass');if(g)g.innerHTML=ddGlass()+'<i class="vm-shine"></i>';const a=$('ddf-n'),b=$('dds-n'),l=$('dd-line');if(a)a.textContent=c.f;if(b)b.textContent=c.s;if(l)l.textContent=c.line;ddRenderLists()}
-async function ddRestock(){if(ddBS)check(await db.from('dd_box_seen').delete().eq('user_id',user.id));ddBS=ddBS?[]:null;try{localStorage.removeItem('dds-'+user.id)}catch(e){}$('dd').innerHTML='';ddPaintCounts();const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['j',`重新上架完成。${DD_BOX.length} 個白日夢又排好隊了，這次它們假裝不認識你。`]])}
-function ddSoldOut(){$('tray').innerHTML='<small>取物口</small>';$('dd').innerHTML=`<section class="ddsold"><p class="ddsold-k">🎉</p><h3>樂園庫存的 ${DD_BOX.length} 個白日夢，你全部抽過了。</h3><p class="hint">朋友存了新的夢，還是可以抽「✉️ 抽朋友存的」。想再從頭抽一輪的話，可以讓庫存重新上架。</p><p><button onclick="run(ddRestock)">📦 重新上架一輪</button></p></section>`;const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['j','售完了。本店開業以來，第一次有人把庫存全部看完。我去拿個獎狀，但我們沒有獎狀。']])}
 function ddPickBox(){const seen=ddSeenBoxes(),all=DD_BOX.map((_,i)=>i);let pool=all.filter(i=>!seen.includes(i));if(!pool.length)return null;
  const ser=[...new Set(pool.map(i=>Math.floor(i/8)))];let r=Math.random()*ser.reduce((a,k)=>a+DD_SERIES[k][4],0),s=ser[0];for(const k of ser){r-=DD_SERIES[k][4];if(r<0){s=k;break}}
  return rnd(pool.filter(i=>Math.floor(i/8)===s))}
-function ddBoxCard(i){const s=ddSer(i);
- return `<article class="souvenir ddstory" style="--c:${s[5]}"><div class="st-top"><small>ABSURD PARADISE</small><b>白日夢販賣機</b></div><div class="sv-band"><span>${s[6]} ${s[0]}｜${s[1]}</span><span>No.${ddNo(i)}</span></div><div class="capsule"><span>${s[6]}</span></div><h2>${DD_BOX[i][0]}</h2><p class="dream">${DD_BOX[i][1]}</p><p class="sv-foot">${s[3]}</p><div class="st-foot">🏷️ 樂園提供・出售各種人生，不負責實現。</div></article>
- <div class="dd-actbar"><button class="big st-save" id="ddsave" onclick="ddShareImg(${i})">📸 存成圖片，分享到限動</button><p class="hint">會存成直式圖片（1080 × 1920），剛好是 IG 限動的尺寸。</p>${ddActs('n'+i)}<div class="dd-acts"><button onclick="ddInspire()">💭 這讓我想到我自己的白日夢</button></div></div><div id="ddplan"></div>`}
 let ddImg={i:null,blob:null,url:null};
 async function ddMakeImg(i){const S=ddSer(i),[name,body]=DD_BOX[i],W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const serif="'Noto Serif TC','Songti TC','PMingLiU','Source Han Serif TC',serif",sans="'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif",emo="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
@@ -769,29 +792,20 @@ async function ddMakeImg(i){const S=ddSer(i),[name,body]=DD_BOX[i],W=1080,H=1920
  x.fillStyle='#cfc6b0';x.font=`30px ${sans}`;x.fillText('🏷️ 樂園提供・荒謬樂園的白日夢盲盒',W/2,H-110);
  return await new Promise(r=>c.toBlob(r,'image/png'))}
 async function ddPrepImg(i){if(ddImg.i===i&&ddImg.blob)return;ddImg={i,blob:null,url:null};try{const bl=await ddMakeImg(i);if(ddImg.i===i){ddImg.blob=bl;ddImg.url=URL.createObjectURL(bl)}}catch(e){console.warn(e)}}
-async function ddShareImg(i,el){const b=el||$('ddsave'),o=b?.textContent;if(!(ddImg.i===i&&ddImg.blob)){if(b)b.textContent='📸 準備圖片中……';await ddPrepImg(i)}if(b)b.textContent=o;if(!ddImg.blob){status.textContent='圖片做不出來，請改用截圖。';return}
+async function ddShareImg(i,el){const b=el||$('ddsave'),o=b?.textContent;if(!(ddImg.i===i&&ddImg.blob)){if(b)b.textContent='準備圖片中';await ddPrepImg(i)}if(b)b.textContent=o;if(!ddImg.blob){status.textContent='圖片做不出來，請改用截圖。';return}
  const name=`白日夢販賣機-No${ddNo(i)}.png`,f=new File([ddImg.blob],name,{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'白日夢販賣機'});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=ddImg.url;a.download=name;document.body.appendChild(a);a.click();a.remove();const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['j','圖片存好了。把夢貼出去的人，通常離它近了一點點。']])}
-async function ddJoinBox(i){const r=await db.from('dd_collect').insert({box:'n'+i});if(r.error&&r.error.code!=='23505'){if(missing(r.error))throw new Error('夢想收藏還沒啟用（需要執行 sql/2026-12-03b-daydream-boxes.sql）。');throw r.error}
- if(!ddCol.includes(i))ddCol.push(i);$('dd').innerHTML=ddBoxCard(i);const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['j',rnd(['收進你的夢想收藏了。本店不保證實現，但保證不會弄丟。','登記完成。你現在正式是這個夢的一份子了。以前在審核局，這種東西我會蓋「不予受理」。','好。這個夢從今天起多了一個人。'])]])}
-function ddInspire(){const t=$('ddb');if(!t)return;t.placeholder='寫下你剛剛想到的那個夢。不用合理，也不會有人知道是你。';t.scrollIntoView({behavior:'smooth',block:'center'});t.focus();const el=document.querySelector('.talk');if(el)el.outerHTML=talkHTML([['j','原廠庫存是用來啟發客人的。本店真正想收的，是你的那一顆。']])}
 const GIFT_C=['#c9a0a0','#e6c17f','#a9bccb','#b6a6cc','#a3b89a','#e0b3a0','#d8c7a0','#a9c6c4','#c7aac4'],GIFT_R=[-4,3,-2,2,-3,4,-1,3,-3];
 const giftHTML=(c,r,fr)=>`<span class="dgift ${fr?'fr':''}" style="--c:${c};--r:${r}deg"><em>?</em>${fr?'<u>✉️</u>':''}</span>`;
-const boxes=n=>{const f=Math.min(n,3);return Array.from({length:9},(_,i)=>`<div class="vm-slot">${giftHTML(GIFT_C[i],GIFT_R[i],i<f)}</div>`).join('')};
-const DDSIGN='<section class="ddsign"><small>ABSURD PARADISE</small><h2>白日夢販賣機</h2><p>出售各種人生，不負責實現。</p></section>';
-function ddMeetLine(m){const b=`「${esc(cut(m.body,30))}」`;return m.status==='accepted'?`<p>🤝 ${b} 的作者是 ${avatarSVG(m.author_avatar,22)} <b>${esc(m.author_name)}</b>。去找他聊聊這個夢吧。</p>`:m.status==='declined'?`<p class="hint">🤝 ${b} 的作者想再保持神秘一下。夢還是可以算你一份。</p>`:`<p class="hint">🤝 ${b}：已經告訴作者你想認識他，等他決定。</p>`}
-let ddKeepD=[],ddPlans=[],ddInv=[],ddInvMine=[],ddFD=[],ddMine=[],ddPeople={},ddInbox=[];
-async function ddFetch(){const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};sv(db.rpc('dd_seen_list',{p:park.id})).then(d=>{if(d){ddSeenF=d;ddRenderLists()}});
- const [mineR,colR,inR,mmR,shR,plR,ivR,imR]=await Promise.all([sv(db.from('daydreams').select('id,body,created_at,daydream_shares(user_id,role,profiles(name))').eq('park_id',park.id).eq('author',user.id).order('created_at',{ascending:false})),sv(db.from('dd_collect').select('box,created_at').order('created_at',{ascending:false})),sv(db.rpc('dd_meet_inbox',{p:park.id})),sv(db.rpc('dd_meet_mine',{p:park.id})),sv(db.from('daydream_shares').select('daydream_id,role').eq('user_id',user.id)),sv(db.from('dd_plans').select('*').eq('park_id',park.id).order('created_at',{ascending:false})),sv(db.rpc('dd_inv_inbox',{p:park.id})),sv(db.rpc('dd_inv_mine',{p:park.id}))]);
- ddMine=mineR||[];const col=colR||[];ddCol=col.filter(x=>/^n\d/.test(x.box)).map(x=>+x.box.slice(1));ddKeepD=col.filter(x=>x.box.startsWith('d:')).map(x=>x.box.slice(2));ddMM=mmR||[];ddMeetInCache=inR||[];ddInbox=ivR||[];ddPlans=plR||[];ddInvMine=imR||[];
+function ddMeetLine(m){const b=`「${esc(cut(m.body,30))}」`;return m.status==='accepted'?`<p>${b} 的作者是 ${avatarSVG(m.author_avatar,22)} <b>${esc(m.author_name)}</b>。去找他聊聊這個夢吧。</p>`:m.status==='declined'?`<p class="hint">${b} 的作者想再保持神秘一下。</p>`:`<p class="hint">${b}：已經告訴作者你想認識他，等他決定。</p>`}
+let ddKeepD=[],ddPlans=[],ddInv=[],ddInvMine=[],ddFD=[],ddMine=[],ddPeople={},ddInbox=[],ddMeetInCache=[];
+async function ddFetch(){const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
+ const [seenR,mineR,colR,inR,mmR,shR,plR,ivR,imR]=await Promise.all([sv(db.rpc('dd_seen_list',{p:park.id})),sv(db.from('daydreams').select('id,body,created_at,daydream_shares(user_id,role,profiles(name))').eq('park_id',park.id).eq('author',user.id).order('created_at',{ascending:false})),sv(db.from('dd_collect').select('box,created_at').order('created_at',{ascending:false})),sv(db.rpc('dd_meet_inbox',{p:park.id})),sv(db.rpc('dd_meet_mine',{p:park.id})),sv(db.from('daydream_shares').select('daydream_id,role').eq('user_id',user.id)),sv(db.from('dd_plans').select('*').eq('park_id',park.id).order('created_at',{ascending:false})),sv(db.rpc('dd_inv_inbox',{p:park.id})),sv(db.rpc('dd_inv_mine',{p:park.id}))]);
+ if(seenR)ddSeenF=seenR;ddMine=mineR||[];const col=colR||[];ddCol=col.filter(x=>/^n\d/.test(x.box)).map(x=>+x.box.slice(1));ddKeepD=col.filter(x=>x.box.startsWith('d:')).map(x=>x.box.slice(2));ddMM=mmR||[];ddMeetInCache=inR||[];ddInbox=ivR||[];ddPlans=plR||[];ddInvMine=imR||[];
  const shares=(shR||[]).filter(s=>!ddMine.some(d=>d.id===s.daydream_id)),ids=[...new Set([...shares.map(s=>s.daydream_id),...ddKeepD])];
  const got=(await Promise.all(ids.map(id=>sv(db.rpc('dd_get',{target:id}))))).map(r=>r?.[0]).filter(Boolean);ddFD=got;
  if(!Object.keys(ddPeople).length)try{ddPeople=await parkPeople()}catch(e){}}
-const DD_PV='<p class="pvnote">👀 預覽模式：這是你自己存的夢。朋友抽到時，看到的就是這樣。</p>';
-function ddPreviewCard(d){return `<article class="souvenir friend"><div class="sv-band"><span>✉️ 匿名玩家投稿</span><span>白日夢・${new Date(d.created_at).toLocaleDateString()}</span></div><p class="dream big">${esc(d.body)}</p></article>${DD_PV}`}
-function ddPreview(id){const d=ddMine.find(x=>x.id===id);if(!d)return;ddBox=null;ddDrawn=null;$('dd').innerHTML=ddPreviewCard(d);$('dd').scrollIntoView({behavior:'smooth',block:'center'})}
-function ddTryMine(){if(!ddMine.length){const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['j','你還沒存過白日夢。先在下面寫一個吧，寫完就能試抽看看。']]);return}const d=rnd(ddMine),vm=$('vm');if(vm){vm.classList.remove('shake');void vm.offsetWidth;vm.classList.add('shake')}$('dd').innerHTML='';setTimeout(()=>{$('tray').innerHTML=`<button class="bxbig drop" onclick="$('tray').innerHTML='<small>取物口</small>';$('dd').innerHTML=ddPreviewCard(ddMine.find(x=>x.id==='${d.id}'))">${giftHTML('#c9a0a0',-3,true)}<small>👀 預覽・點我打開</small></button>`},500)}
 const DD_WHEN={week:'這週末',month:'這個月',year:'今年',someday:'有一天再說'};
 const PLAN_STARTERS=['先上網查一下要怎麼開始','先跟一個朋友說這個夢','這週末先去現場看看','先存一筆小小的錢','先做一個最小、最醜的版本','先找一個已經做過的人聊聊'];
 function ddKeyBody(k){if(k.startsWith('n'))return DD_BOX[+k.slice(1)];const d=(ddDrawn&&ddDrawn.id===k.slice(2))?ddDrawn:ddFD.find(x=>x.id===k.slice(2));return d?[null,d.body]:[null,'']}
@@ -801,10 +815,6 @@ function ddActs(k){const kept=ddKept(k),pl=ddPlanOf(k);
  return `<div class="dd-two"><button class="ddk ${kept?'on':''}" onclick="run(()=>ddKeep('${k}'))"><b>${kept?'🔖 已收藏':'🔖 收藏這個夢'}</b><small>${kept?'再按一次可以取消':'我想記得世界上有這種人生'}</small></button>
  <button class="ddj ${pl?'on':''}" onclick="${pl?`ddGoPlan('${pl.id}')`:`ddPlanForm('${k}')`}"><b>${pl?(pl.status==='done'?'✅ 你做到了':'🙋 已經算你一份'):'🙋 算我一份'}</b><small>${pl?'去看你的實踐計畫':'我真的想去做做看'}</small></button></div>`}
 function ddRepaintActs(k){document.querySelectorAll('.dd-two').forEach(el=>el.outerHTML=ddActs(k))}
-async function ddKeep(k){const kept=ddKept(k);
- if(kept){check(await db.from('dd_collect').delete().eq('box',k))}else{const r=await db.from('dd_collect').insert({box:k});if(r.error&&r.error.code!=='23505'){if(missing(r.error))throw new Error('夢想收藏還沒啟用。');throw r.error}}
- if(k.startsWith('n')){const i=+k.slice(1);ddCol=kept?ddCol.filter(x=>x!==i):[i,...ddCol]}else{const id=k.slice(2);ddKeepD=kept?ddKeepD.filter(x=>x!==id):[id,...ddKeepD];if(!kept&&ddDrawn?.id===id&&!ddFD.some(x=>x.id===id))ddFD.unshift(ddDrawn)}
- ddRepaintActs(k);ddRenderLists();const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['j',kept?'好，拿出來了。夢不會因為沒被收藏就消失。':rnd(['收進你的夢想收藏了。本店不保證實現，但保證不會弄丟。','收好了。記得有這種人生，本身就很重要。'])]]);if(!kept)$('ddmybin')?.setAttribute('open','');ddFlash('ddmybin')}
 function ddFlash(id){const el=$(id);if(!el)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
 let ddPF=null;
 function ddPlanForm(k){const fr=k.startsWith('d:');ddPF={k,when_:'someday',with_:'self',friend:null,role:''};
@@ -842,54 +852,78 @@ async function ddPlanSet(id,st,note){const up={status:st,updated_at:new Date().t
 function ddInboxHTML(){if(!ddInbox.length)return '';const pend=ddInbox.filter(v=>v.status==='pending'),yes=ddInbox.filter(v=>v.status==='yes');
  return `<section class="invite"><h3>💌 有人想跟你一起實現白日夢</h3>${pend.map(v=>`<div class="ddinvbox"><p>你的白日夢「${esc(cut(v.body,40))}」</p><p>一位居民想一起實現它。${v.step?`他的第一小步是「${esc(v.step)}」，`:''}時間是「${DD_WHEN[v.when_]||''}」。</p><input id="ivr-${v.plan_id}" maxlength="200" placeholder="想回他一句話嗎？（選填）"><p class="row">${btn('🤝 好，一起來！',`check(await db.rpc('dd_inv_answer',{pid:'${v.plan_id}',ok:true,msg:val('ivr-${v.plan_id}').trim()||null}));await ddReload('一個夢讓兩個人約好了。接下來的部分本店不參與，請兩位自行聊天。')`)}${btn('🌱 我想自己先做做看',`check(await db.rpc('dd_inv_answer',{pid:'${v.plan_id}',ok:false}));await ddReload('好。對方只會知道你想用自己的方式靠近這個夢，不會知道你是誰。')`)}</p></div>`).join('')}
  ${pend.length?'<p class="hint">選哪一個都可以。除非你說好，對方不會知道你是誰。</p>':''}${yes.map(v=>`<p>🤝 你和 ${avatarSVG(v.avatar,22)} <b>${esc(v.name||'')}</b> 說好一起實現「${esc(cut(v.body,30))}」。</p>`).join('')}</section>`}
-function ddDrawnHTML(){const st=ddSeenBoxes().filter(i=>i>=0&&i<DD_BOX.length),n=st.length+ddSeenF.length;
- return `<details class="bin" id="dddrawnbin"><summary>🗂️ 我抽過的盲盒（${n}）</summary><p class="hint">抽到的都留在這裡，沒打開的也是。點一下就能再打開。</p>${n?`<div class="ddcol">${ddSeenF.map(d=>`<div style="--c:#c9a0a0" class="ddre" role="button" tabindex="0" onclick="run(()=>ddReopen('${d.id}'))"><small>✉️ 朋友存的</small><p>${esc(cut(d.body,40))}</p></div>`).join('')}${st.slice().reverse().map(i=>{const s=ddSer(i);return `<div style="--c:${s[5]}" class="ddre" role="button" tabindex="0" onclick="ddFromCol('n${i}');$('dd').scrollIntoView({behavior:'smooth',block:'start'})"><small>${s[6]} 樂園庫存・No.${ddNo(i)}</small><b>${DD_BOX[i][0]}</b></div>`}).join('')}</div>`:'<p class="hint">還沒抽過。</p>'}</details>`}
-async function ddReopen(id){const d=check(await db.rpc('dd_get',{target:id}))?.[0];if(!d)return;ddDrawn=d;ddBox=null;$('dd').innerHTML=ddCard(d);$('dd').scrollIntoView({behavior:'smooth',block:'start'})}
-function ddListsHTML(){const colN=ddCol.length+ddFD.length,doing=ddPlans.filter(p=>p.status==='doing'),done=ddPlans.filter(p=>p.status==='done'),drop=ddPlans.filter(p=>p.status==='dropped'),pendMeet=ddMM.length;
- const legacy=ddFD.filter(d=>d.my_role&&!ddKeepD.includes(d.id)),kept=ddFD.filter(d=>ddKeepD.includes(d.id));
- return `${ddInboxHTML()}${ddMeetInboxHTML()}
- <details class="bin" id="ddmybin" ${doing.length?'open':''}><summary>🌙 我的夢（計畫 ${doing.length}・收藏 ${ddCol.length+kept.length+legacy.length}・存進去 ${ddMine.length}）</summary><div id="ddplanbin" class="ddsub"><h4>🙋 實踐計畫</h4><p class="hint">按過「算我一份」的夢會在這裡。不會有人催你，也沒有截止日。</p>${doing.length?doing.map(ddPlanCard).join(''):'<p class="hint">還沒有。抽到真的想去做的夢，按「🙋 算我一份」。</p>'}
- ${done.length?`<h4>✅ 做到了（${done.length}）</h4>${done.map(ddPlanCard).join('')}`:''}${drop.length?`<h4>🍃 先放下的（${drop.length}）</h4><p class="hint">放下也算數。</p>${drop.map(ddPlanCard).join('')}`:''}</div>
- <div id="ddcolbin" class="ddsub"><h4>🔖 收藏</h4>${ddCol.length+kept.length+legacy.length?`<div class="ddcol">${ddCol.map(i=>{const s=ddSer(i);return `<div style="--c:${s[5]}"><small>${s[6]} 樂園提供・No.${ddNo(i)}</small><b>${DD_BOX[i][0]}</b><p>${DD_BOX[i][1]}</p><p class="row"><button class="colsave" onclick="ddShareImg(${i},this)">📸 存成限動圖片</button>${ddPlanOf('n'+i)?'':`<button class="colsave" onclick="ddFromCol('n${i}')">🙋 算我一份</button>`}</p></div>`}).join('')}${kept.map(d=>`<div style="--c:#efe9dd"><small>✉️ 匿名玩家投稿</small><p>${esc(d.body)}</p>${ddPlanOf('d:'+d.id)?'':`<p class="row"><button class="colsave" onclick="ddFromCol('d:${d.id}')">🙋 算我一份</button></p>`}</div>`).join('')}${legacy.map(d=>`<div style="--c:#efe9dd"><small>✉️ 匿名玩家投稿・你說過算你一份</small><b>你是：${esc(d.my_role||'')}</b><p>${esc(d.body)}</p></div>`).join('')}</div>`:'<p class="hint">還沒有。抽到喜歡的夢，按「🔖 收藏這個夢」就會收進來。</p>'}</div>
- <div class="ddsub"><h4>✉️ 我存進去的</h4><p class="hint">🔒 只有你看得到。${ddMine.length?' <button class="link" onclick="ddTryMine()">👀 試抽看看</button>':''}</p>${ddMine.length?ddMine.map(d=>`<article><p>${esc(d.body)}</p>${shares_(d)}<button class="soft" onclick="ddPreview('${d.id}')">👀 用朋友的視角看</button>${btn('收回',`if(confirm('收回這顆白日夢？')){check(await db.from('daydreams').delete().eq('id','${d.id}'));await openFac('daydream')}`)}</article>`).join(''):'<p class="hint">還沒有。</p>'}</div></details>
- ${ddDrawnHTML()}`}
-function ddMeetInboxHTML(){return ddMM.length?`<section><h3>🤝 我想認識的夢想主人</h3>${ddMM.map(ddMeetLine).join('')}</section>`:''}
-function ddRenderLists(){const el=$('ddlists');if(!el)return;const open=[...el.querySelectorAll('details[open]')].map(d=>d.id).filter(Boolean);el.innerHTML=ddListsHTML();open.forEach(id=>$(id)?.setAttribute('open',''));const c=document.querySelector('.vm-count');if(c)c.textContent=`朋友的盲盒剩 ${ddLeft.remaining}・樂園庫存剩 ${ddStockLeft()}・收藏 ${ddCol.length+ddKeepD.length}・計畫 ${ddPlans.filter(p=>p.status==='doing').length}`}
-function ddFromCol(k){const box=k.startsWith('n')?+k.slice(1):null;if(box!==null){ddBox=box;ddDrawn=null;$('dd').innerHTML=ddBoxCard(box);setTimeout(()=>ddPrepImg(box),200)}else{const d=ddFD.find(x=>x.id===k.slice(2));if(d){ddDrawn=d;ddBox=null;$('dd').innerHTML=ddCard(d)}}ddPlanForm(k)}
-async function ddReload(line){await ddFetch();ddRenderLists();const t=document.querySelector('.talk');if(t&&line)t.outerHTML=talkHTML([['j',line]])}
-async function daydreamView(top){top=top.replace(/<section class="fachead">[\s\S]*?<\/section>/,DDSIGN);
- const cnt=await db.rpc('dd_count',{p:park.id});if(cnt.error){if(missing(cnt.error)){app.innerHTML=top+NEED_SQL3;return}throw cnt.error}
- const n=cnt.data||0;ddFriendN=n;const lf=await db.rpc('dd_left',{p:park.id});ddLeft=lf.error?{total:null,remaining:n}:{total:lf.data?.[0]?.total||0,remaining:lf.data?.[0]?.remaining||0};await Promise.all([ddFetch(),ddLoadSeen()]);const cT=ddCountTxt();const inbox=ddMeetIn(),pend=inbox.filter(m=>m.status==='pending');
- app.innerHTML=`${top}<section class="vend"><div class="vm-stage"><i class="spk s1">+</i><i class="spk s2">+</i><i class="spk s3">+</i><div class="vm" id="vm"><div class="vm-sign"><b>DAYDREAMS</b><small>人生可能性販售中</small></div>
- <div class="vm-glass">${ddGlass()}<i class="vm-shine"></i></div>
- <button class="vm-go" onclick="run(ddDraw)" aria-label="投入好奇心，抽一個白日夢"><span><b>INSERT CURIOSITY</b><small>投入好奇心，抽一個白日夢</small></span><i class="vm-btn"></i></button>
- <div class="vm-tray" id="tray"><small>取物口</small></div></div><div class="vm-floor"></div><p class="vm-pick"><button onclick="run(()=>ddDraw('f'))">✉️ 抽朋友存的<small id="ddf-n">${cT.f||n+' 顆'}</small></button><button onclick="run(()=>ddDraw('s'))" ${park?.opt_dd_stock===false?'disabled':''}>📦 抽樂園庫存<small id="dds-n">${cT.s}</small></button></p><p class="vm-stock" id="dd-line">${cT.line}</p></div>
- <div class="vm-info"><p class="vm-q">今天想體驗一下<br>別種人生嗎？</p><p class="vm-motto">本店販賣的不是你應該擁有的人生，<br>而是你可能從未想過的人生。</p><ul class="vm-notes"><li><span>🔒</span>朋友存的盲盒都是匿名的，連老賈也不知道是誰。</li><li><span>🏷️</span>標著「樂園提供」的是原廠庫存，不是真人投稿。</li><li><span>⚖️</span>沒有稀有度：一片完美的披薩和一艘遊艇，在本機一樣珍貴。</li></ul><div id="dd"></div></div></section>
- ${pend.length?`<section class="invite">${pend.map(m=>`<p>${avatarSVG(m.avatar,26)} <b>${esc(m.name)}</b> 抽到了你的白日夢「${esc(cut(m.body,30))}」，想認識做這個夢的人。</p><p>${btn('🤝 好，讓他知道是我',`check(await db.rpc('dd_meet_answer',{target:'${m.daydream_id}',who:'${m.requester}',ok:true}));await openFac('daydream')`)}${btn('先不要',`check(await db.rpc('dd_meet_answer',{target:'${m.daydream_id}',who:'${m.requester}',ok:false}));await openFac('daydream')`)}</p>`).join('')}</section>`:''}
- <div id="ddlists"></div>
- <section><h3>把白日夢存進販賣機</h3><p class="hint">不用合理，不用偉大，也不用實現，更不會有人知道是你。自由輸入，不必選分類。</p><textarea id="ddb" maxlength="300" placeholder="例：在海邊開一間只賣布丁的店，每天只營業兩小時"></textarea><button class="soft ins" onclick="inspire('ddb',DD_STARTERS)">🎲 給我一個開頭</button><p>${cta('🎁 包成盲盒放進去','await ddPut()')}</p></section>
- <details class="ddwhy"><summary>營業規則</summary><section class="rules"><ol><li>本店不審查夢想的可行性。</li><li>本店不規定夢想的大小。</li><li>本店不要求夢想必須實現。</li><li>本店不接受任何形式的人生投資報酬率分析。</li></ol><p class="sign">前夢想審核員　老賈　敬上</p></section></details>
- <details class="ddwhy"><summary>為什麼做這台販賣機</summary><div class="rules why"><p>嗨嗨，樂園的居民們！</p><p>每個人心裡大概都藏著幾個夢，有大有小，有的連自己都快忘了。</p><p>這台販賣機想幫你把它們好好收著。哪天願意的話，也可以讓朋友抽到一兩個。</p><p>希望在你迷茫的時候，打開它，能看見一盞微微的燈，陪你走過那段看不清的路。</p><p class="sign">園長　小昀</p></div></details>`;
- ddRenderLists();
- if(ddDrawn){const r=await db.rpc('dd_get',{target:ddDrawn.id});if(!r.error&&r.data?.[0]&&$('dd')){ddDrawn=r.data[0];$('dd').innerHTML=ddCard(ddDrawn)}}}
-let ddMeetInCache=[];function ddMeetIn(){return ddMeetInCache}
-const shares_=d=>`<p class="hint">${d.daydream_shares?.length?'🙋 算我一份：'+d.daydream_shares.map(s=>`${esc(s.profiles?.name)}（${esc(s.role)}）`).join('、'):'還沒有人說「算我一份」。'}</p>`;
-async function ddDraw(src){const vm=$('vm');if(vm){vm.classList.remove('shake');void vm.offsetWidth;vm.classList.add('shake');const gb=[...vm.querySelectorAll('.vm-glass .dgift')],g=gb[Math.floor(Math.random()*gb.length)];if(g){g.classList.add('pick');setTimeout(()=>g.classList.remove('pick'),1400)}}const t=document.querySelector('.talk');$('dd').innerHTML='';
- const noStock=park?.opt_dd_stock===false,say=l=>{$('tray').innerHTML='<small>取物口</small>';const t2=document.querySelector('.talk');if(t2)t2.outerHTML=talkHTML([['j',l]])};let x=null;
- if(src!=='s'){if(ddLeft.total===null||ddLeft.remaining>0){const r=await db.rpc('dd_draw_new',{p:park.id});if(r.error&&!missing(r.error))throw r.error;x=r.data?.[0]||null;if(!x&&ddLeft.total!==null)ddLeft.remaining=0}
-  if(!x&&src==='f'){ddPaintCounts();return say(ddLeft.total?'朋友存的你都抽完了，售完。等有人存新的夢，這裡就會補貨。要不要你先存一個？':'朋友們還沒投稿。要不要你先放一個？')}}
- if(x){ddBox=null;ddDrawn=x;await db.from('dd_seen').insert({daydream_id:x.id}).then(()=>{},()=>{});ddLeft.remaining=Math.max(0,ddLeft.remaining-1);ddSeenF.unshift({id:x.id,body:x.body,created_at:x.created_at});ddPaintCounts();
-  $('tray').innerHTML=`<button class="bxbig drop" onclick="ddOpen()">${giftHTML('#c9a0a0',-3,true)}<small>✉️ 朋友投稿・點我打開</small></button>`;if(t)t.outerHTML=talkHTML([['j','這顆是真人投稿。作者是誰，本店不提供，我自己也不知道。']]);return}
- if(noStock)return say(src==='s'?'原廠庫存被樂園主人關掉了。要不要抽抽看朋友存的？':'朋友存的你都抽完了，原廠庫存也被樂園主人關掉了。要不要你先存一個？');
- const i=ddPickBox();if(i===null||i===undefined)return ddSoldOut();
- ddMarkBox(i);const s=ddSer(i);ddBox=i;ddDrawn=null;ddPaintCounts();$('tray').innerHTML=`<button class="bxbig drop" onclick="ddOpen()">${giftHTML(s[5],3,false)}<small>${s[6]} ${s[1]}・點我打開</small></button>`;
- if(t)t.outerHTML=talkHTML([['j',`原廠庫存出貨。這顆來自「${s[1]}」，${s[2]}。`]])}
-function ddOpen(){questDone('dd');$('tray').innerHTML='<small>取物口</small>';const t=document.querySelector('.talk');
- if(ddBox!==null){ddMarkBox(ddBox);$('dd').innerHTML=ddBoxCard(ddBox);setTimeout(()=>ddPrepImg(ddBox),200);if(t)t.outerHTML=talkHTML([['j',rnd(['我以前的工作，是在這種夢上面蓋「不切實際」的章。現在我只負責把它包好。','這個夢沒有經過可行性評估。這是它最可貴的地方。','如果你看完覺得「這也太荒謬了吧，但我有點想要」，那就對了。'])]]);return}
- $('dd').innerHTML=ddCard(ddDrawn);if(t)t.outerHTML=talkHTML([['j',rnd(DDLINE)]])}
-function ddCard(x){const sh=x.shares||[];
- return `<article class="souvenir friend"><div class="sv-band"><span>✉️ 匿名玩家投稿</span><span>白日夢・${new Date(x.created_at).toLocaleDateString()}</span></div><p class="dream big">${esc(x.body)}</p>${sh.length?`<p class="hint">🙋 ${sh.map(s=>`${esc(s.name)}（${esc(s.role)}）`).join('、')} 說過算他一份</p>`:''}</article>
- <div class="dd-actbar">${ddActs('d:'+x.id)}</div><div id="ddplan"></div>`}
+// 「算我一份」和實踐計畫 2026-12 起先從畫面上拿掉（0 次使用），程式和資料都保留。
+// 要放回來：抽到的夢下面放 ddActs(k) 和 <div id="ddplan">，「我的夢」裡放 <div id="ddlists">，再呼叫 ddRenderLists()
+function ddListsHTML(){const by=st=>ddPlans.filter(p=>p.status===st),doing=by('doing'),done=by('done'),drop=by('dropped');
+ return `${ddInboxHTML()}<section id="ddplanbin"><h2>實踐計畫</h2>${doing.length?doing.map(ddPlanCard).join(''):'<p class="hint">還沒有。</p>'}${done.length?`<h3>做到了</h3>${done.map(ddPlanCard).join('')}`:''}${drop.length?`<h3>先放下的</h3>${drop.map(ddPlanCard).join('')}`:''}</section>`}
+function ddRenderLists(){const el=$('ddlists');if(el)el.innerHTML=ddListsHTML()}
+async function ddReload(line){await ddFetch();ddRenderLists();ddSay(line)}
+// --- 畫面：主畫面一次只有一個黃色按鈕（抽一個夢 → 打開 → 再抽一個）---
+// ddStage：idle 還沒抽、draw 出貨中、drop 掉到取物口、open 打開了
+let ddStage='idle',ddTok=0;
+const ddSay=t=>{const el=$('ddline');if(el)el.innerHTML=talkHTML([['j',t]])};
+const DD_PAGES={main:'白日夢販賣機',mine:'我的夢',seen:'我抽過的',rules:'營業規則',why:'為什麼做這台販賣機'};
+const ddEmpty=()=>ddLeft.remaining<=0&&(park?.opt_dd_stock===false||!ddStockLeft());
+const ddCurKey=()=>ddBox!==null?'n'+ddBox:ddDrawn?'d:'+ddDrawn.id:null;
+async function daydreamView(line){const pg=SUB.daydream,main=pg==='main',tok=++ddTok;
+ const cnt=await db.rpc('dd_count',{p:park.id});if(cnt.error){if(missing(cnt.error)){app.innerHTML=parkBar(DD_PAGES.main)+NEED_SQL3;return}throw cnt.error}
+ const n=cnt.data||0;ddFriendN=n;const lf=await db.rpc('dd_left',{p:park.id});ddLeft=lf.error?{total:null,remaining:n}:{total:lf.data?.[0]?.total||0,remaining:lf.data?.[0]?.remaining||0};await Promise.all([ddFetch(),ddLoadSeen()]);
+ if(tok!==ddTok)return;if(main){ddStage='idle';ddBox=null;ddDrawn=null}const pend=ddMeetInCache.filter(m=>m.status==='pending');
+ app.innerHTML=`${parkBar(DD_PAGES[pg],main?null:['販賣機',"subGo('daydream','main')"])}<div class="u2 fac3">${pend.length?waitHTML(`<b>${esc(pend[0].name)}</b>${pend.length>1?` 等 ${pend.length} 人`:''} 抽到你的夢，想認識你`,'看看','ddMeetOpen()'):''}${main?`<div id="ddline">${line}</div>`:''}<div id="ddpane"></div></div>`;
+ ddPaint()}
+function ddPaint(){const el=$('ddpane'),pg=SUB.daydream;if(!el)return;
+ if(pg==='main')el.innerHTML=ddMainHTML();
+ else if(pg==='mine')el.innerHTML=ddMineHTML();
+ else if(pg==='seen')el.innerHTML=ddSeenHTML();
+ else if(pg==='rules')el.innerHTML='<section class="rules"><ol><li>本店不審查夢想的可行性。</li><li>本店不規定夢想的大小。</li><li>本店不要求夢想必須實現。</li><li>本店不接受任何形式的人生投資報酬率分析。</li></ol><p class="sign">前夢想審核員　老賈　敬上</p></section>';
+ else el.innerHTML='<section class="rules why"><p>嗨嗨，樂園的居民們！</p><p>每個人心裡大概都藏著幾個夢，有大有小，有的連自己都快忘了。</p><p>這台販賣機想幫你把它們好好收著。哪天願意的話，也可以讓朋友抽到一兩個。</p><p>希望在你迷茫的時候，打開它，能看見一盞微微的燈，陪你走過那段看不清的路。</p><p class="sign">園長　小昀</p></section>'}
+function ddMachine(){const s=ddBox!==null?ddSer(ddBox):null;
+ return `<div class="vend ill"><div class="vm" id="vm"><div class="vm-sign"><b>DAYDREAMS</b><small>人生可能性販售中</small></div><div class="vm-glass">${ddGlass()}<i class="vm-shine"></i></div><div class="vm-tray">${ddStage==='drop'?`<div class="bxbig drop" onclick="ddOpen()">${giftHTML(s?s[5]:'#c9a0a0',s?3:-3,!s)}</div>`:'<small>取物口</small>'}</div></div></div>`}
+function ddMainHTML(){const put='<button onclick="ddPutOpen()">存一個夢</button>',more=moreHTML('daydream');
+ if(ddStage==='open'){const k=ddCurKey();return `${ddFace(k)}<button class="cta" onclick="run(ddDraw)">再抽一個</button><div class="two">${ddKeepBtn(k)}${put}</div>${more}`}
+ if(ddStage==='drop')return `${ddMachine()}<button class="cta" onclick="ddOpen()">打開</button>${put}${more}`;
+ if(ddStage==='idle'&&ddEmpty()){const off=park?.opt_dd_stock===false;
+  return off?`<section class="center"><h2>目前沒有新的夢</h2><p>等朋友存了新的夢，這裡就會補貨。</p></section><button class="cta" onclick="ddPutOpen()">存一個夢</button>${more}`
+   :`<section class="center"><h2>全部抽完了</h2><p>朋友存的和樂園庫存的夢，你都抽過了。</p></section><button class="cta" onclick="run(ddRestock)">庫存重新上架</button>${put}${more}`}
+ return `${ddMachine()}<button class="cta" onclick="run(ddDraw)" ${ddStage==='draw'?'disabled':''}>抽一個夢</button>${put}${more}`}
+// 先抽朋友存的，抽完再抽樂園庫存；園長關掉庫存時不抽庫存
+async function ddDraw(){if(ddStage==='draw')return;const tok=ddTok,wait=new Promise(r=>setTimeout(r,500));ddStage='draw';ddBox=null;ddDrawn=null;ddPaint();if(!ddEmpty()){$('vm')?.classList.add('shake');const gb=[...document.querySelectorAll('.vm-glass .dgift')];rnd(gb.length?gb:[null])?.classList.add('pick')}
+ try{let x=null;
+  if(ddLeft.total===null||ddLeft.remaining>0){const r=await db.rpc('dd_draw_new',{p:park.id});if(r.error&&!missing(r.error))throw r.error;x=r.data?.[0]||null;if(!x)ddLeft.remaining=0}
+  if(x){await db.from('dd_seen').insert({daydream_id:x.id}).then(()=>{},()=>{});if(tok!==ddTok)return;ddDrawn=x;ddLeft.remaining=Math.max(0,ddLeft.remaining-1);ddSeenF.unshift({id:x.id,body:x.body,created_at:x.created_at})}
+  else{const i=park?.opt_dd_stock===false?null:ddPickBox();if(tok!==ddTok)return;if(i===null||i===undefined){ddStage='idle';ddPaint();return}ddMarkBox(i);ddBox=i}
+  await wait;if(tok!==ddTok)return;ddStage='drop';ddPaint();
+  if(ddDrawn)ddSay('這顆是真人投稿。作者是誰，本店不提供，我自己也不知道。');else{const s=ddSer(ddBox);ddSay(`原廠庫存出貨。這顆來自「${s[1]}」，${s[2]}。`)}
+ }catch(e){if(tok===ddTok){ddStage='idle';ddPaint()}throw e}}
+function ddOpen(){if(ddStage!=='drop')return;questDone('dd');ddStage='open';ddPaint();scrollTo({top:0,behavior:'smooth'});
+ ddSay(ddBox!==null?rnd(['我以前的工作，是在這種夢上面蓋「不切實際」的章。現在我只負責把它包好。','這個夢沒有經過可行性評估。這是它最可貴的地方。','如果你看完覺得「這也太荒謬了吧，但我有點想要」，那就對了。']):rnd(DDLINE))}
+async function ddRestock(){if(ddBS)check(await db.from('dd_box_seen').delete().eq('user_id',user.id));ddBS=ddBS?[]:null;try{localStorage.removeItem('dds-'+user.id)}catch(e){}ddStage='idle';ddPaint();ddSay(`重新上架完成。${DD_BOX.length} 個白日夢又排好隊了，這次它們假裝不認識你。`)}
+// 夢的代號：n5 是樂園庫存第 5 個，d:… 是朋友存的
+const ddFriend=id=>ddDrawn?.id===id?ddDrawn:ddFD.find(d=>d.id===id)||ddSeenF.find(d=>d.id===id)||ddMine.find(d=>d.id===id);
+function ddFace(k){if(k.startsWith('n')){const i=+k.slice(1),s=ddSer(i);return `<article class="ddface" style="--c:${s[5]}"><div class="sv-band"><small>樂園提供・${s[1]}</small><small>No.${ddNo(i)}</small></div><div class="capsule ill"><span>${s[6]}</span></div><h2>${DD_BOX[i][0]}</h2><p class="t18">${DD_BOX[i][1]}</p><small>${s[3]}</small></article>`}
+ const d=ddFriend(k.slice(2));return `<article class="ddface" style="--c:#e9d3cd"><div class="sv-band"><small>匿名玩家投稿</small><small>${d?.created_at?new Date(d.created_at).toLocaleDateString():''}</small></div><div class="capsule ill"><span>✉️</span></div><p class="t18">${esc(d?.body)}</p></article>`}
+const ddKeepBtn=k=>`<button data-keep="${k}" onclick="run(()=>ddKeep('${k}'))">${ddKept(k)?'取消收藏':'收藏這個夢'}</button>`;
+async function ddKeep(k){const kept=ddKept(k);
+ if(kept)check(await db.from('dd_collect').delete().eq('box',k));else{const r=await db.from('dd_collect').insert({box:k});if(r.error&&r.error.code!=='23505'){if(missing(r.error))throw new Error('夢想收藏還沒啟用。');throw r.error}}
+ if(k.startsWith('n')){const i=+k.slice(1);ddCol=kept?ddCol.filter(x=>x!==i):[i,...ddCol]}else{const id=k.slice(2),d=ddFriend(id);ddKeepD=kept?ddKeepD.filter(x=>x!==id):[id,...ddKeepD];if(!kept&&d&&!ddFD.some(x=>x.id===id))ddFD.unshift(d)}
+ document.querySelectorAll('[data-keep]').forEach(b=>{if(b.dataset.keep===k)b.textContent=kept?'收藏這個夢':'取消收藏'});if(SUB.daydream==='mine')ddPaint();
+ ddSay(kept?'好，拿出來了。夢不會因為沒被收藏就消失。':rnd(['收進你的夢想收藏了。本店不保證實現，但保證不會弄丟。','收好了。記得有這種人生，本身就很重要。']))}
+// --- 更多：我的夢、我抽過的 ---
+function ddItem(k){const st=k.startsWith('n'),i=st?+k.slice(1):0,s=st?ddSer(i):null,d=st?null:ddFriend(k.slice(2));
+ return `<button class="ddit" style="--c:${st?s[5]:'#e9d3cd'}" onclick="ddShow('${k}')"><small>${st?`樂園提供・No.${ddNo(i)}`:'匿名玩家投稿'}</small><span>${st?DD_BOX[i][0]:esc(cut(d?.body,40))}</span></button>`}
+function ddShow(k){sheetOpen('白日夢',`${ddFace(k)}<div class="two">${ddKeepBtn(k)}${k.startsWith('n')?`<button onclick="run(()=>ddShareImg(${+k.slice(1)},this))">存成圖片</button>`:''}</div>`);if(k.startsWith('n'))setTimeout(()=>ddPrepImg(+k.slice(1)),200)}
+function ddMineHTML(){const joined=ddFD.filter(d=>d.my_role&&!ddKeepD.includes(d.id)).map(d=>d.id),ks=[...ddCol.map(i=>'n'+i),...ddKeepD.filter(id=>ddFriend(id)).map(id=>'d:'+id),...joined.map(id=>'d:'+id)];
+ return `<section><h2>收藏的夢</h2>${ks.length?`<div class="ddgrid">${ks.map(ddItem).join('')}</div>`:'<p class="hint">抽到喜歡的夢，按「收藏這個夢」就會收進來。</p>'}</section>
+ <section><h2>我存的夢</h2><p class="hint">匿名的。這份清單只有你看得到。</p>${ddMine.map(d=>`<div class="ddown"><p>${esc(d.body)}</p><button class="link" onclick="ddPreview('${d.id}')">朋友看到的樣子</button>${btn('收回',`if(confirm('收回這顆白日夢？')){check(await db.from('daydreams').delete().eq('id','${d.id}'));await openFac('daydream')}`,'link')}</div>`).join('')}<button onclick="ddPutOpen()">存一個夢</button></section>
+ ${ddMM.length?`<section><h2>想認識的夢想主人</h2>${ddMM.map(ddMeetLine).join('')}</section>`:''}`}
+function ddSeenHTML(){const st=ddSeenBoxes().filter(i=>i>=0&&i<DD_BOX.length).reverse();
+ return `<section>${ddSeenF.length+st.length?`<div class="ddgrid">${ddSeenF.map(d=>ddItem('d:'+d.id)).join('')}${st.map(i=>ddItem('n'+i)).join('')}</div>`:'<p>還沒抽過。</p>'}</section>`}
+function ddPreview(id){sheetOpen('朋友看到的樣子',ddFace('d:'+id))}
+// --- 存一個夢、有人想認識你 ---
+function ddPutOpen(){sheetOpen('存一個夢',`<label for="ddb">你有什麼白日夢？</label><textarea id="ddb" maxlength="300" rows="4" placeholder="例：在海邊開一間只賣布丁的店，每天只營業兩小時"></textarea><button class="ins" onclick="inspire('ddb',DD_STARTERS)">給我一個開頭</button><button class="cta" onclick="run(ddPut)">放進販賣機</button><p class="hint">朋友會抽到這個夢，但不會知道是你寫的。</p>`)}
+async function ddPut(){const body=val('ddb').trim();if(!body)throw new Error('白日夢不能是空的。老賈說：空氣我們已經賣過了。');check(await db.from('daydreams').insert({park_id:park.id,body}));sheetClose();SUB.daydream='main';await openFac('daydream','ddPut');scrollTo(0,0);growFirst('cloud')}
+function ddMeetOpen(){const L=ddMeetInCache.filter(m=>m.status==='pending');sheetOpen('有人想認識你',L.map((m,i)=>`<div class="ddown"><p>${avatarSVG(m.avatar,30)} <b>${esc(m.name)}</b> 抽到了你的夢「${esc(cut(m.body,60))}」，想認識做這個夢的人。</p><div class="two"><button onclick="run(()=>ddMeetAnswer(${i},true))">讓他知道是我</button><button onclick="run(()=>ddMeetAnswer(${i},false))">先不要</button></div></div>`).join('')+'<p class="hint">除非你答應，不然他不會知道你是誰。</p>')}
+async function ddMeetAnswer(i,ok){const m=ddMeetInCache.filter(x=>x.status==='pending')[i];if(!m)return;check(await db.rpc('dd_meet_answer',{target:m.daydream_id,who:m.requester,ok}));sheetClose();await openFac('daydream')}
 let ddDImg={id:null,blob:null,url:null};
 async function ddDoneMake(p){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const serif="'Noto Serif TC','Songti TC','PMingLiU','Source Han Serif TC',serif",sans="'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif";
@@ -906,14 +940,13 @@ async function ddDoneMake(p){const W=1080,H=1920,c=document.createElement('canva
  const d=new Date(p.updated_at||Date.now());x.fillStyle='#75644f';x.font=`32px ${sans}`;x.fillText(`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`,W/2,cy+ch-70);
  x.fillStyle='#cfc6b0';x.font=`30px ${sans}`;x.fillText('🏷️ 荒謬樂園・出售各種人生，不負責實現。',W/2,H-130);
  return await new Promise(r=>c.toBlob(r,'image/png'))}
-async function ddDoneShare(id,el){const p=ddPlans.find(x=>x.id===id);if(!p)return;const o=el?.textContent;if(ddDImg.id!==id||!ddDImg.blob){if(el)el.textContent='📸 準備圖片中……';const bl=await ddDoneMake(p);ddDImg={id,blob:bl,url:URL.createObjectURL(bl)}}if(el)el.textContent=o;
+async function ddDoneShare(id,el){const p=ddPlans.find(x=>x.id===id);if(!p)return;const o=el?.textContent;if(ddDImg.id!==id||!ddDImg.blob){if(el)el.textContent='準備圖片中';const bl=await ddDoneMake(p);ddDImg={id,blob:bl,url:URL.createObjectURL(bl)}}if(el)el.textContent=o;
  const name=`我實現了一個白日夢.png`,f=new File([ddDImg.blob],name,{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'我實現了一個白日夢'});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=ddDImg.url;a.download=name;document.body.appendChild(a);a.click();a.remove()}
 async function ddMeet(id){const r=await db.from('dd_meets').insert({daydream_id:id});if(r.error&&r.error.code!=='23505'){if(missing(r.error))throw new Error('這個功能還沒啟用（需要執行 sql/2026-12-03b-daydream-boxes.sql）。');throw r.error}
  ddMM.unshift({daydream_id:id,body:ddDrawn?.body||'',status:'pending'});if(ddDrawn)$('dd').innerHTML=ddCard(ddDrawn);const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['j','已經轉告作者：有人因為這個夢想認識他。要不要揭曉身分，由他決定。'],['b','好緊張！！']])}
 async function ddInvest(id){const role=val('role').trim();if(!role)throw new Error('先選一個你在這個夢裡的身分吧。');check(await db.from('daydream_shares').insert({daydream_id:id,role}));await openFac('daydream','ddInvest')}
-async function ddPut(){const body=val('ddb').trim();if(!body)throw new Error('白日夢不能是空的。老賈說：空氣我們已經賣過了。');check(await db.from('daydreams').insert({park_id:park.id,body}));await openFac('daydream','ddPut');growFirst('cloud')}
 
 // ===== 人類觀察事務所：你以為你很了解我嗎？ =====
 const C=(q,...o)=>({q,o:o.map(s=>[s.split(' ')[0],s.split(' ').slice(1).join(' ')])});
@@ -931,51 +964,55 @@ const OPT4=['🤷','都不是／看情況'],optsOf=c=>[...c.o,OPT4],labOf=(c,i)=
 const KONG={both:['雙向猜中。本所懷疑兩位私下串供。','兩位的默契已超出本所儀器的測量範圍。儀器很便宜就是了。'],one:['單向理解成立。另一位請繼續觀察，研究經費我們先欠著。','一人猜中，一人猜錯。本所將此現象命名為「友情的時差」。'],none:['恭喜兩位選擇了完全不同的答案。本所成功證明了兩位不是同一個人。','本所原本以為相處越久越了解，研究發現人類只是比較熟練地誤會對方。'],skip:['有研究對象選擇不回答。本所尊重，並在報告上寫下「神秘」。'],end:['研究經費已經用完，但人類仍然很難理解。','請注意，本研究的樣本數為二。兩位暫時不宜發表論文。']};
 let obs=null,obsPick={friend:null,deck:'fun2'},obsGames=[],obsP={};
 const obsOther=g=>g.a===user.id?g.b:g.a;
-async function observeView(top){
- const r=await db.rpc('obs_my_games',{p:park.id});if(r.error){if(missing(r.error)){app.innerHTML=top+NEED_SQL;return}throw r.error}
- obsGames=r.data||[];obsP=await parkPeople();const me=user.id,nm=u=>esc(obsP[u]?.name||'某位居民');
- const myDone=g=>g.a===me?g.a_done:g.b_done,theirDone=g=>g.a===me?g.b_done:g.a_done;
- const todo=obsGames.filter(g=>!myDone(g)),wait=obsGames.filter(g=>myDone(g)&&!theirDone(g)),done=obsGames.filter(g=>myDone(g)&&theirDone(g));
- const friends=Object.keys(obsP).filter(u=>u!==me);
- app.innerHTML=`${top}${todo.length?`<section class="hot"><h3>📬 等你作答的研究邀請</h3>${todo.map(g=>`<div class="row">${avatarSVG(obsP[obsOther(g)]?.avatar,34)} <b>${nm(obsOther(g))}</b>${g.a===me?'（你發起的，還沒作答）':' 邀請你參加'}「${DECKS[g.deck]?.name||''}」研究 <button onclick="obsStart('${g.id}')">開始作答</button></div>`).join('')}</section>`:''}
- <section><h3>🔬 發起新研究</h3>${friends.length?`<p class="hint">選擇研究對象</p><div>${friends.map(u=>`<button class="chip ${obsPick.friend===u?'on':''}" onclick="obsPick.friend='${u}';obsRepaint()">${avatarSVG(obsP[u]?.avatar,26)} ${nm(u)}</button>`).join('')}</div><p class="hint">選擇牌組</p><div>${Object.entries(DECKS).filter(([,d])=>!d.legacy).map(([k,d])=>`<button class="chip ${obsPick.deck===k?'on':''}" onclick="obsPick.deck='${k}';obsRepaint()">${d.name}</button>`).join('')}</div><p><button class="big" onclick="obsNew()">🃏 抽三張卡，開始研究</button></p>`:'<p class="hint">樂園裡還沒有其他居民。先把邀請碼傳給朋友吧。</p>'}</section>
- ${wait.length?`<section><h3>⏳ 等待對方作答</h3>${wait.map(g=>`<p>${avatarSVG(obsP[obsOther(g)]?.avatar,26)} ${nm(obsOther(g))}・${DECKS[g.deck]?.name}・${new Date(g.created_at).toLocaleDateString()}</p>`).join('')}<p class="hint">不催促、不扣分。對方有空時再來就好。</p></section>`:''}
- ${await discWall()}${done.length?`<section><h3>📂 已揭曉的研究報告</h3>${done.map(g=>`<div class="row">${avatarSVG(obsP[obsOther(g)]?.avatar,30)} 與 <b>${nm(obsOther(g))}</b>・${DECKS[g.deck]?.name}・${new Date(g.created_at).toLocaleDateString()} ${btn('翻牌看結果',`await obsResult('${g.id}')`)}</div>`).join('')}</section>`:''}`}
-async function discWall(){const keeps=(await safe(db.from('obs_keeps').select('game_id,card,text,user_id,created_at,obs_games(park_id)')))||[];const disc={};keeps.filter(k=>k.obs_games?.park_id===park.id).forEach(k=>{const key=k.game_id+':'+k.card;(disc[key]=disc[key]||{text:k.text,at:k.created_at,u:new Set()}).u.add(k.user_id)});const f=Object.values(disc).filter(d=>d.u.size>=2).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,12);return f.length?`<section><h3>🔎 共同發現牆</h3><p class="hint">雙方都同意收藏的研究發現，樂園居民都看得到。</p><div class="mons">${f.map(d=>`<article class="mon find"><p>${esc(d.text)}</p></article>`).join('')}</div></section>`:''}
-function obsRepaint(){const t=document.querySelector('.talk')?.outerHTML;run(async()=>{await observeView(`<button onclick="go('map')">← 回到樂園地圖</button><section class="fachead"><h2>${FAC.observe.name}</h2><p>${FAC.observe.desc}</p></section>${t||''}`)})}
-function obsNew(){if(!obsPick.friend){status.textContent='先選一位研究對象。';return}const n=DECKS[obsPick.deck].cards.length,s=new Set();while(s.size<3)s.add(Math.floor(Math.random()*n));obs={isNew:true,friend:obsPick.friend,deck:obsPick.deck,cards:[...s],step:0,phase:'self',ans:[],cur:null,g:null};obsDraw()}
+const OBS_PAGES={main:'人類觀察事務所',wait:'等待對方作答',done:'以前的報告'};
+// 翻過牌的報告記在這台裝置上。第一次使用時，兩週以前的報告都當作看過
+function obsSeen(){let s=lsJ('ap-obsseen-',null);if(!s){s=obsList().done.filter(g=>Date.now()-new Date(g.created_at)>14*864e5).map(g=>g.id);lsS('ap-obsseen-',s)}return s}
+function obsList(){const me=user.id,mine=g=>g.a===me?g.a_done:g.b_done,their=g=>g.a===me?g.b_done:g.a_done;
+ return {todo:obsGames.filter(g=>!mine(g)),wait:obsGames.filter(g=>mine(g)&&!their(g)),done:obsGames.filter(g=>mine(g)&&their(g))}}
+const obsName=u=>esc(obsP[u]?.name||'某位居民');
+async function obsLoad(){const r=await db.rpc('obs_my_games',{p:park.id});if(r.error)throw r.error;obsGames=r.data||[];obsP=await parkPeople()}
+async function observeView(line){const pg=SUB.observe,main=pg==='main';
+ try{await obsLoad()}catch(e){if(missing(e)){app.innerHTML=parkBar(OBS_PAGES.main)+NEED_SQL;return}throw e}
+ const {todo,wait,done}=obsList(),seen=obsSeen(),ready=done.filter(g=>!seen.includes(g.id)),friends=Object.keys(obsP).filter(u=>u!==user.id),more=n=>n>1?`<small>（共 ${n} 份）</small>`:'';
+ if(!friends.includes(obsPick.friend))obsPick.friend=friends[0]||null;
+ const waits=main?`${todo.length?waitHTML(`${todo[0].a===user.id?`你和 <b>${obsName(obsOther(todo[0]))}</b> 的題目還沒作答`:`<b>${obsName(obsOther(todo[0]))}</b> 邀你作答`}${more(todo.length)}`,'開始作答',`obsStart('${todo[0].id}')`):''}${ready.length?waitHTML(`你和 <b>${obsName(obsOther(ready[0]))}</b> 的答案可以翻牌了${more(ready.length)}`,'翻牌',`run(()=>obsResult('${ready[0].id}'))`):''}`:'';
+ const row=(g,act)=>{const o=obsOther(g),t=`${avatarSVG(obsP[o]?.avatar,40)}<span><b>${obsName(o)}</b><small>${DECKS[g.deck]?.name||''}・${new Date(g.created_at).toLocaleDateString()}</small></span>`;return act?`<button class="obrow" onclick="run(()=>obsResult('${g.id}'))">${t}${seen.includes(g.id)?'':'<i class="dot" aria-label="還沒翻牌"></i>'}</button>`:`<div class="obrow">${t}</div>`};
+ const body=pg==='wait'?`<section>${wait.length?wait.map(g=>row(g)).join('')+'<p class="hint">不催促。對方有空時再來就好。</p>':'<p>沒有在等的人。</p>'}</section>`
+  :pg==='done'?`<section>${done.length?done.map(g=>row(g,true)).join(''):'<p>還沒有報告。兩個人都作答之後，就會出現在這裡。</p>'}</section>`
+  :!friends.length?`<section class="center"><h2>先找一位朋友</h2><p>這裡要兩個人才能玩。</p></section>${park.code?`<button class="cta" onclick="copyTxt('${joinLink(park.code)}',this)">複製邀請連結</button>`:''}${moreHTML('observe')}`
+  :`<section class="obpick"><h2>猜猜朋友怎麼想</h2><h3>選朋友</h3><div class="obfr" id="obfr">${friends.map(u=>`<button data-u="${u}" class="chip" onclick="obsPick.friend='${u}';obsMark()">${avatarSVG(obsP[u]?.avatar,56)}<span>${obsName(u)}</span></button>`).join('')}</div><h3>選牌組</h3><div class="obdk" id="obdk">${Object.entries(DECKS).filter(([,d])=>!d.legacy).map(([k,d])=>`<button data-u="${k}" class="chip" onclick="obsPick.deck='${k}';obsMark()">${d.name}</button>`).join('')}</div></section><button class="cta" onclick="obsNew()">開始猜</button>${moreHTML('observe')}`;
+ app.innerHTML=`${parkBar(OBS_PAGES[pg],main?null:['事務所',"subGo('observe','main')"])}<div class="u2 fac3">${waits}${main?line:''}${body}</div>`;obsMark()}
+function obsMark(){[['obfr',obsPick.friend],['obdk',obsPick.deck]].forEach(([id,v])=>$(id)?.querySelectorAll('button').forEach(b=>{const on=b.dataset.u===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}))}
+function obsNew(){if(!obsPick.friend)return;const n=DECKS[obsPick.deck].cards.length,s=new Set();while(s.size<3)s.add(Math.floor(Math.random()*n));obs={isNew:true,friend:obsPick.friend,deck:obsPick.deck,cards:[...s],step:0,phase:'self',ans:[],cur:null,g:null};obsDraw()}
 function obsStart(id){const g=obsGames.find(x=>x.id===id);obs={game:g,isNew:false,friend:obsOther(g),deck:g.deck,cards:g.cards,step:0,phase:'self',ans:[],cur:null,g:null};obsDraw()}
-function obsDraw(){status.textContent='';const c=DECKS[obs.deck].cards[obs.cards[obs.step]],f=obsP[obs.friend]||{},ph=obs.phase,fn=esc(f.name||'對方'),O=optsOf(c),lab=i=>i==null?'':i<0?'🤷 猜不出來':O[i].join(' ');
- const last=obs.step===obs.cards.length-1;
- const dots=obs.cards.map((_,k)=>`<i class="${k<obs.step?'d':k===obs.step?'c':''}"></i>`).join('');
- const st=(n,on,done,av,t,v,edit)=>`<div class="ostp ${on?'on':''} ${done?'ok':''} ${n===2?'b':''}">${avatarSVG(av,34)}<div><small>${n===1?'①':'②'} ${t}</small><b>${done?v:on?'選擇中……':'等一下'}</b></div>${done&&edit?`<button class="link" onclick="${edit}">改</button>`:''}</div>`;
- const steps=`<div class="osteps">${st(1,ph==='self',ph!=='self',profile.avatar,'你自己的答案',lab(obs.cur),"obs.phase='self';obsDraw()")}<span class="oarr">→</span>${st(2,ph==='guess',ph==='done',f.avatar,'猜 '+fn+' 會選',lab(obs.g),"obs.phase='guess';obsDraw()")}</div>`;
- let body;
- if(ph==='self')body=`<p class="obanner a">${avatarSVG(profile.avatar,30)}<span><b>第一步：選你自己的答案</b><br><small>憑第一直覺選，不用想太久。交卷以前，${fn}看不到。</small></span></p><div class="opts">${O.map((o,i)=>`<button class="opt ${obs.cur===i?'sel':''}" onclick="obsChoose(${i})"><span>${o[0]}</span>${o[1]}</button>`).join('')}</div><p>${obs.isNew?'<button class="link" onclick="obsSwap()">換一張卡</button>　':''}<button class="link" onclick="obsChoose(-1)">跳過這題</button></p>`;
- else if(ph==='guess')body=`<p class="obanner b">${avatarSVG(f.avatar,30)}<span><b>第二步：換你猜猜看</b><br><small>憑你對 <b>${fn}</b> 的了解，他會選哪一個？</small></span></p><div class="opts guess">${O.map((o,i)=>`<button class="opt ${obs.g===i?'sel':''}" onclick="obsChoose(${i})"><span>${o[0]}</span>${o[1]}</button>`).join('')}</div><p><button class="link" onclick="obsChoose(-1)">我猜不出來</button></p>`;
- else body=`<p class="obanner c">✅ 這一題完成了！兩個答案都會等${fn}也作答後一起翻牌。</p><p class="center"><button class="big onext" onclick="obsNext()">${last?'📮 交卷，送出研究':'下一題 →'}</button></p>`;
- app.innerHTML=`<button onclick="obs=null;go('observe')">← 離開研究（不儲存）</button><section class="obs"><div class="ohead"><small>人類觀察事務所・第 ${obs.step+1} / ${obs.cards.length} 題</small><span class="odots">${dots}</span></div><h2 class="q">${esc(c.q)}</h2>${steps}${body}</section>`}
+function obsDraw(){status.textContent='';const c=DECKS[obs.deck].cards[obs.cards[obs.step]],f=obsP[obs.friend]||{},ph=obs.phase,fn=esc(f.name||'對方'),O=optsOf(c),lab=i=>i==null?'':i<0?'猜不出來':O[i].join(' ');
+ const last=obs.step===obs.cards.length-1,pickRow=(cur)=>`<div class="obopts">${O.map((o,i)=>`<button class="${cur===i?'on':''}" onclick="obsChoose(${i})"><span aria-hidden="true">${o[0]}</span>${o[1]}</button>`).join('')}</div>`;
+ const who=(av,t)=>`<h3 class="obwho">${avatarSVG(av,40)}<span>${t}</span></h3>`,ans=(av,t,v,p)=>`<div class="obrow">${avatarSVG(av,40)}<span><small>${t}</small><b>${v}</b></span><button class="link" onclick="obs.phase='${p}';obsDraw()">修改</button></div>`;
+ const body=ph==='self'?`${who(profile.avatar,'先選你自己的答案')}${pickRow(obs.cur)}<div class="oblinks"><button class="link" onclick="obsChoose(-1)">跳過這題</button>${obs.isNew?'<button class="link" onclick="obsSwap()">換一題</button>':''}</div>`
+  :ph==='guess'?`${who(f.avatar,`猜猜 ${fn} 會選哪個`)}${pickRow(obs.g)}<div class="oblinks"><button class="link" onclick="obsChoose(-1)">我猜不出來</button></div>`
+  :`${ans(profile.avatar,'你的答案',lab(obs.cur),'self')}${ans(f.avatar,`你猜 ${fn} 會選`,lab(obs.g),'guess')}`;
+ app.innerHTML=`${parkBar(OBS_PAGES.main,['離開',"obs=null;subGo('observe','main')"])}<div class="u2 fac3"><section class="obq"><small>第 ${obs.step+1} 題，共 ${obs.cards.length} 題</small><h2>${esc(c.q)}</h2>${body}</section>${ph==='done'?`<button class="cta" onclick="obsNext()">${last?'交卷':'下一題'}</button>`:''}<p class="hint center">${fn}也作答之後，才會一起翻牌。中途離開不會儲存。</p></div>`}
 function obsSwap(){const n=DECKS[obs.deck].cards.length;if(n<=obs.cards.length)return;let i;do{i=Math.floor(Math.random()*n)}while(obs.cards.includes(i));obs.cards[obs.step]=i;obs.cur=null;obs.g=null;obsDraw()}
 function obsChoose(i){if(obs.phase==='self'){if(i<0){obs.cur=-1;obs.g=-1;return obsNext()}obs.cur=i;obs.phase=obs.g==null?'guess':'done';return obsDraw()}
  obs.g=i;obs.phase='done';obsDraw()}
 function obsNext(){obs.ans.push(obs.cur<0?{self:-1,guess:-1}:{self:obs.cur,guess:obs.g});obs.step++;obs.phase='self';obs.cur=null;obs.g=null;
  if(obs.step<obs.cards.length)return obsDraw();
- app.innerHTML='<section><p>📮 交卷中……</p></section>';run(obsSubmit)}
+ app.innerHTML=`${parkBar(OBS_PAGES.main)}<div class="u2 fac3"><section class="center"><p>交卷中……</p></section></div>`;run(obsSubmit)}
 async function obsSubmit(){let gid=obs.game?.id;try{
   if(!gid)gid=check(await db.from('obs_games').insert({park_id:park.id,b:obs.friend,deck:obs.deck,cards:obs.cards}).select('id').single()).id;
   check(await db.from('obs_answers').insert(obs.ans.map((a,i)=>({game_id:gid,card:obs.cards[i],self_choice:a.self,guess_choice:a.guess}))));
  }catch(e){obs.step=obs.cards.length-1;const la=obs.ans.pop()||{};obs.cur=la.self;obs.g=la.guess;obs.phase='done';obsDraw();throw e}
- const wasNew=obs.isNew;obs=null;if(wasNew)await openFac('observe','obsSent');else{await observeView('');await obsResult(gid)}}
+ const wasNew=obs.isNew;obs=null;SUB.observe='main';if(wasNew){await openFac('observe','obsSent');scrollTo(0,0)}else{await obsLoad();const g=obsGames.find(x=>x.id===gid);if(g?.a_done&&g?.b_done)await obsResult(gid);else await openFac('observe','obsSent')}}
 let obsRes=null;
-async function obsResult(gid){const g=obsGames.find(x=>x.id===gid);const ans=check(await db.from('obs_answers').select('*').eq('game_id',gid));const keeps=check(await db.from('obs_keeps').select('card,user_id').eq('game_id',gid));
- const D=DECKS[g.deck],me=user.id,nm=u=>u===me?'你':esc(obsP[u]?.name||'某位居民'),get=(u,c)=>ans.find(x=>x.user_id===u&&x.card===c);obsRes={g,ans};
+async function obsResult(gid){const g=obsGames.find(x=>x.id===gid);const ans=check(await db.from('obs_answers').select('*').eq('game_id',gid));
+ const sn=obsSeen();if(!sn.includes(gid))lsS('ap-obsseen-',[...sn,gid].slice(-300));
+ const D=DECKS[g.deck],me=user.id,nm=u=>u===me?'你':` ${obsName(u)} `,get=(u,c)=>ans.find(x=>x.user_id===u&&x.card===c);obsRes={g,ans};
  const cards=g.cards.map(ci=>{const c=D.cards[ci],a=get(g.a,ci),b=get(g.b,ci);if(!a||!b)return '';
   const skip=a.self_choice<0||b.self_choice<0,hAB=!skip&&a.guess_choice===b.self_choice,hBA=!skip&&b.guess_choice===a.self_choice;
   const line=skip?rnd(KONG.skip):hAB&&hBA?rnd(KONG.both):hAB||hBA?rnd(KONG.one):rnd(KONG.none);
-  const row=(x,y,h)=>`<div class="flip ${skip?'':h?'hit':'miss'}"><span>${nm(x.user_id)} 猜 ${nm(y.user_id)} 會選</span><b>${labOf(c,x.guess_choice)}</b><span>${nm(y.user_id)} 實際選了</span><b>${labOf(c,y.self_choice)}</b></div>`;
-  const k=keeps.filter(x=>x.card===ci),mine=k.some(x=>x.user_id===me),both=new Set(k.map(x=>x.user_id)).size>=2;
-  return `<article class="result"><h3>${esc(c.q)}</h3>${!skip&&a.self_choice===b.self_choice?'<p class="osame">🤝 你們選了一樣的答案！</p>':''}<div class="flips">${row(a,b,hAB)}${row(b,a,hBA)}</div>${talkHTML([['k',line]])}<p>${both?'🔎 雙方都收藏了，已放上共同發現牆。':mine?'🔎 你已收藏，等對方也收藏後就會放上共同發現牆。':`<button onclick="run(()=>obsKeep('${gid}',${ci}))">🔎 收藏這個發現</button>${k.length?'<span class="hint">　對方想收藏這個發現</span>':''}`}</p></article>`}).join('');
- app.innerHTML=`<button onclick="go('observe')">← 回到人類觀察事務所</button><section class="fachead"><h2>研究報告</h2><p>${nm(g.a)} × ${nm(g.b)}・${D.name}・不計分，不評判誰比較了解誰。</p></section><p class="center"><button class="big osave" onclick="run(()=>obsShareImg('${gid}',this))">📸 把研究報告分享到限動</button></p>${cards}${talkHTML([['k',rnd(KONG.end)]])}`;obsPrepImg(gid)}
+  const row=(x,y,h)=>`<div class="flip ${skip?'':h?'hit':'miss'}"><small>${nm(x.user_id)}猜${nm(y.user_id)}會選</small><span>${labOf(c,x.guess_choice)}</span><small>${nm(y.user_id)}選了</small><b>${labOf(c,y.self_choice)}</b>${skip?'':`<em>${h?'猜中了':'沒猜中'}</em>`}</div>`;
+  return `<section class="obres"><h3>${esc(c.q)}</h3>${!skip&&a.self_choice===b.self_choice?'<p class="osame">你們選了一樣的答案</p>':''}<div class="flips">${row(a,b,hAB)}${row(b,a,hBA)}</div><p class="hint">孔博士：${line}</p></section>`}).join('');
+ app.innerHTML=`${parkBar('研究報告',['事務所',"subGo('observe','main')"])}<div class="u2 fac3"><h2 class="center">${nm(g.a)} × ${nm(g.b)}</h2>${cards}<button class="cta" onclick="obsPick.friend='${obsOther(g)}';subGo('observe','main')">再猜一次</button><button onclick="run(()=>obsShareImg('${gid}',this))">存成圖片</button></div>`;scrollTo(0,0);obsPrepImg(gid)}
 let obsImg={id:null,blob:null,url:null};
 function obsScore(g,ans){let h=0,n=0;g.cards.forEach(ci=>{const a=ans.find(x=>x.user_id===g.a&&x.card===ci),b=ans.find(x=>x.user_id===g.b&&x.card===ci);if(!a||!b||a.self_choice<0||b.self_choice<0)return;[[a,b],[b,a]].forEach(([x,y])=>{if(x.guess_choice<0)return;n++;if(x.guess_choice===y.self_choice)h++})});return {h,n}}
 function obsVerdict(h,n){if(!n)return ['默契？本所無法判定','兩位都選擇保持神秘。本所尊重，並在報告上寫下「謎」。'];if(h===n)return ['我們超有默契！','雙向全猜中。孔博士懷疑我們私下串供。'];if(h===0)return ['我們的默契是 0','孔博士證實：我們確實不是同一個人。'];if(h/n>=.5)return ['默契還不錯喔','猜中了一大半。剩下的，就留給下次繼續觀察。'];return ['我們有一點友情的時差','猜中的不多，但這正是還可以繼續認識彼此的地方。']}
@@ -1014,13 +1051,10 @@ async function obsMakeImg(gid){const {g,ans}=obsRes,D=DECKS[g.deck],nmR=u=>obsP[
  x.fillStyle='#5d6f8a';x.font=`28px ${sans}`;x.fillText('🏷️ 荒謬樂園・人類觀察事務所',W/2,H-70);
  return await new Promise(r=>cv.toBlob(r,'image/png'))}
 async function obsPrepImg(gid){if(obsImg.id===gid&&obsImg.blob)return;obsImg={id:gid,blob:null,url:null};try{const bl=await obsMakeImg(gid);if(obsImg.id===gid){obsImg.blob=bl;obsImg.url=URL.createObjectURL(bl)}}catch(e){console.warn(e)}}
-async function obsShareImg(gid,el){const o=el?.textContent;if(!(obsImg.id===gid&&obsImg.blob)){if(el)el.textContent='📸 準備圖片中……';await obsPrepImg(gid)}if(el)el.textContent=o;if(!obsImg.blob){status.textContent='圖片做不出來，請改用截圖。';return}
+async function obsShareImg(gid,el){const o=el?.textContent;if(!(obsImg.id===gid&&obsImg.blob)){if(el)el.textContent='準備圖片中';await obsPrepImg(gid)}if(el)el.textContent=o;if(!obsImg.blob){status.textContent='圖片做不出來，請改用截圖。';return}
  const {g}=obsRes,other=obsP[obsOther(g)]?.name||'朋友',name=`研究報告-我和${cut(other,8)}.png`,f=new File([obsImg.blob],name,{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'人類觀察事務所研究報告'});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=obsImg.url;a.download=name;document.body.appendChild(a);a.click();a.remove();const t=document.querySelectorAll('.talk');const last=t[t.length-1];if(last)last.outerHTML=talkHTML([['k','報告已存檔。本所提醒：公開發表後，請做好被其他朋友要求一起受測的心理準備。']])}
-async function obsKeep(gid,ci){const {g,ans}=obsRes,c=DECKS[g.deck].cards[ci],get=u=>ans.find(x=>x.user_id===u&&x.card===ci),n=u=>obsP[u]?.name||'某位居民';
- const text=cut(`「${c.q}」${n(g.a)} 選了 ${labOf(c,get(g.a).self_choice)}，${n(g.b)} 選了 ${labOf(c,get(g.b).self_choice)}。`,200);
- check(await db.from('obs_keeps').insert({game_id:gid,card:ci,text}));await obsResult(gid)}
 
 // ===== 無所事事休息區 =====
 const ACTS={water:['🥤','遞了一杯水給',''],blanket:['🧣','替',' 蓋上毯子'],umbrella:['☂️','幫',' 撐傘'],sky:['☁️','陪',' 一起看天空'],seat:['🪑','坐到了',' 旁邊']};
@@ -1122,27 +1156,36 @@ const CASS={put:{music:'人類真有趣。明明心情已經不好了，還會�
  hoard:'人類將這種行為稱為收藏。本機通常稱之為尚未處理的待辦事項。',limit:'今天的額度用完了。本機也需要休息，雖然本機的休息看起來跟工作一模一樣。',
  empty:'今日暫無新片段。本機拒絕生產假的人生，這是本機少數的原則。',guess:'偵探申請已送出。放蛋的人會知道是你在好奇，他同意了才會揭曉。'};
 const NEED_SQL4='<section class="notice"><b>🔧 人生轉蛋機改裝中</b><p>需要先在 Supabase 執行資料庫更新（專案裡的 sql/2026-12-02d-life-gacha.sql）。</p></section>';
-let gBox='own',gWhere='mine',gTab='draw',gCur=null,gStage=0,gForm={cat:'music',tags:[],revealable:false,title:'',extra:'',reason:'',link:'',pi:0},gTop='',gEcho=null,gGuess=null;
+let gBox='own',gWhere='mine',gCur=null,gStage=0,gForm={cat:'music',tags:[],revealable:false,title:'',extra:'',reason:'',link:'',pi:0},gEcho=null,gGuess=null;
 const cassSay=(t,extra)=>{const el=document.querySelector('.talk');if(el)el.outerHTML=talkHTML([['c',t],...(extra||[])])};
 const okLink=u=>/^https?:\/\//i.test(u||'');
 let gOff=new Set();const gXY=x=>gOff.has(x?.id),gFrom=x=>gXY(x)?'🌟 小昀特製蛋':'一位匿名居民放進來的';
 const XY_LINES=['注意：這是一顆小昀特製蛋。本機檢查過了，裡面沒有業配，只有私心。','小昀特製蛋。手工放入，沒有品管，本機不負責。','這顆蛋有簽名。本機建議小心打開，因為本機賠不起。'];
-async function gachaView(top){gTop=top;gOff=new Set(((await safe(db.rpc('fr_official',{p:park.id})))||[]).map(r=>typeof r==='string'?r:(r.fr_official||r.id)));
- const st=await db.rpc('fr_status',{p:park.id});if(st.error){if(missing(st.error)){app.innerHTML=top+NEED_SQL4;return}throw st.error}
- const s=st.data?.[0]||{draws_left:0,unseen:0,mine:0},inbox=(await safe(db.rpc('fr_inbox',{p:park.id})))||[],pend=inbox.filter(i=>i.kind==='reveal'&&i.status==='pending').length+(await glLoad(),glNew().length);
- if(gTab==='mine'){gTab='box';gBox='own'}if(gTab==='box'&&pend&&gBox!=='own'&&!gBoxPick)gBox='own';
- const tabs=[['draw','🎰 轉朋友的蛋'],['make','🥚 放一顆蛋'],['box',`📦 我的收藏${pend?`<span class="badge">${pend}</span>`:''}`]];
- app.innerHTML=`${top}<nav class="gtabs gacha-tabs">${tabs.map(([k,t])=>`<button class="${gTab===k?'on':''}" onclick="gTab='${k}';go('gacha')">${t}</button>`).join('')}</nav><div id="gpane"></div>`;
- if(gTab==='draw')gDrawPane(s);else if(gTab==='make')gMakePane();else await gBoxPane(inbox)}
+// gStage：0 還沒轉、1 掉到出口、2 打開了
+let gSt={draws_left:0,unseen:0,mine:0},gTok=0;
+const G_PAGES={main:'人生轉蛋機',make:'放一顆蛋',box:'我的收藏'};
+async function gachaView(line){const pg=SUB.gacha,main=pg==='main',tok=++gTok;gOff=new Set(((await safe(db.rpc('fr_official',{p:park.id})))||[]).map(r=>typeof r==='string'?r:(r.fr_official||r.id)));
+ const st=await db.rpc('fr_status',{p:park.id});if(st.error){if(missing(st.error)){app.innerHTML=parkBar(G_PAGES.main)+NEED_SQL4;return}throw st.error}
+ gSt=st.data?.[0]||{draws_left:0,unseen:0,mine:0};const inbox=(await safe(db.rpc('fr_inbox',{p:park.id})))||[];await glLoad();if(tok!==gTok)return;
+ const ask=inbox.filter(i=>i.kind==='reveal'&&i.status==='pending'),nw=glNew(),who=(L,f)=>{const n=[...new Set(L.map(f))];return `<b>${esc(n[0])}</b>${n.length>1?` 等 ${n.length} 人`:''}`};
+ const wait=!main?'':ask.length?`${who(ask,i=>i.requester_name)} 想知道蛋是誰放的`:nw.length?`${who(nw,d=>d.name)} 轉到了你放的蛋`:'';
+ if(main){gStage=0;gCur=null}
+ app.innerHTML=`${parkBar(G_PAGES[pg],main?null:['轉蛋機',"subGo('gacha','main')"])}<div class="u2 fac3">${wait?waitHTML(wait,'看看',"gBox='own';gOwnF='all';gBoxPick=1;subGo('gacha','box')"):''}${main?`<div id="gline">${line}</div>`:''}<div id="gpane"></div></div>`;
+ if(main)gPaint();else if(pg==='make')gMakePane();else await gBoxPane(inbox)}
 // --- 轉蛋 ---
-function gDrawPane(s){const caps=Array.from({length:Math.min(s.unseen,14)},(_,i)=>`<span class="cap" style="background:${Object.values(FCAT)[i%9][2]}"></span>`).join('');
- $('gpane').innerHTML=`<section class="gacha"><div class="gm"><div class="gm-title">FRAGMENTS OF LIFE<small>本機不保證你會喜歡，但保證它曾經讓某個人有感覺。</small></div><div class="gm-dome">${caps||'<span class="hint">空空的</span>'}</div><div class="gm-body"><div class="gm-info">今天還可以轉 <b>${s.draws_left}</b> 次｜沒看過的片段 <b>${s.unseen}</b> 顆</div><button id="knob" class="knob" onclick="run(gDraw)" aria-label="轉動旋鈕">轉</button><small>轉動旋鈕</small><div class="gm-out" id="gout"><small>出口</small></div></div></div><p class="center"><button class="link" onclick="run(gTryMine)">👀 試轉我自己放的蛋</button></p><p class="hint">轉蛋機裡只有朋友選擇分享的蛋。每天免費轉 1 次；當天每分享一顆蛋到轉蛋機，多 1 次（最多多 2 次）。</p><p class="hint">🪂 你轉到的蛋會自動收進「📦 我的收藏」。放蛋的人會知道是你轉到的，但你不會知道是誰放的。</p><div id="gcard">${gCur&&gStage?gCard(gCur,gStage):''}</div></section>`}
-async function gDraw(){const k=$('knob');k.classList.remove('spin');void k.offsetWidth;k.classList.add('spin');
- const r=await db.rpc('fr_draw',{p:park.id});
- if(r.error){if(/DAILY_LIMIT/.test(r.error.message)){cassSay(CASS.limit);return}throw r.error}
- const x=r.data?.[0];if(!x){cassSay(CASS.empty);return}
- gCur=x;gStage=0;questDone('gc');$('gcard').innerHTML='';const c=FCAT[x.category];safe(db.rpc('fr_status',{p:park.id})).then(d=>{const t=d?.[0],el=document.querySelector('.gm-info');if(t&&el)el.innerHTML=`今天還可以轉 <b>${t.draws_left}</b> 次｜沒看過的片段 <b>${t.unseen}</b> 顆`;const dome=document.querySelector('.gm-dome');if(t&&dome){const caps=dome.querySelectorAll('.cap');if(caps.length>t.unseen)caps[caps.length-1].remove()}});
- setTimeout(()=>{if(!$('gout'))return;const hv=gHeavy(x);const xy=gXY(x);$('gout').innerHTML=`<button class="egg drop${xy?' xy':''}" style="--c:${c[2]}" onclick="gEggOpen()"><span>${c[0]}${xy?'<i class="xy-wax">昀</i>':''}</span><small>${xy?'🌟 小昀特製蛋・':c[1]+'・'}${hv?'這顆蛋有點'+hv:'點我打開'}</small></button>`;if(xy&&!hv){$('gcard').innerHTML='';cassSay(rnd(XY_LINES));return}if(hv)$('gcard').innerHTML=`<div class="eggask"><p>這顆蛋上面貼著一張小紙條：「<b>有點${hv}</b>」。<br>你想現在打開，還是先收著？</p><p><button onclick="gEggOpen()">現在打開</button><button onclick="gEggLater()">先收著，晚點再打開</button></p></div>`;cassSay(CASS.draw)},500)}
+function gMachine(){const x=gStage===1?gCur:null,c=x&&(FCAT[x.category]||FCAT.etc),xy=x&&gXY(x);
+ return `<div class="gm ill"><div class="gm-title">FRAGMENTS OF LIFE</div><div class="gm-dome">${Array.from({length:Math.min(gSt.unseen,14)},(_,i)=>`<span class="cap" style="background:${Object.values(FCAT)[i%9][2]}"></span>`).join('')}</div><div class="gm-body"><div class="knob ${gStage==='spin'?'spin':''}" aria-hidden="true">轉</div><div class="gm-out">${x?`<div class="egg drop${xy?' xy':''}" style="--c:${c[2]}" onclick="gEggOpen()"><span>${c[0]}${xy?'<i class="xy-wax">昀</i>':''}</span></div>`:'<small>出口</small>'}</div></div></div>`}
+function gPaint(){const el=$('gpane');if(!el||SUB.gacha!=='main')return;const more=moreHTML('gacha'),can=gSt.draws_left>0&&gSt.unseen>0;
+ const put=`<button class="cta" onclick="gWhere='share';subGo('gacha','make')">放一顆蛋</button>`,why=gSt.unseen<1?'朋友的蛋你都轉過了，等有人放新的。':'今天的次數用完了。每天 1 次，分享一顆蛋多 1 次，一天最多 3 次。';
+ if(gStage===2){el.innerHTML=`${gCard(gCur)}${can?`<button class="cta" onclick="run(gDraw)">再轉一顆</button>`:`<p class="hint center">${why}</p>`}${more}`;return}
+ if(gStage===1){const hv=gHeavy(gCur);el.innerHTML=`${gMachine()}${hv?`<p class="center">這顆蛋有點${hv}。</p>`:''}<button class="cta" onclick="gEggOpen()">打開</button>${hv?'<button onclick="gEggLater()">晚點再打開</button>':''}${more}`;return}
+ el.innerHTML=`${gMachine()}${can||gStage==='spin'?`<p class="center">今天還能轉 <b>${gSt.draws_left}</b> 次</p><button class="cta" onclick="run(gDraw)" ${gStage==='spin'?'disabled':''}>轉一顆</button><p class="hint center">放蛋的人會知道是你轉到的。</p>`:`<p class="hint center">${why}</p>${put}`}${more}`}
+async function gDraw(){if(gStage==='spin')return;const tok=gTok,wait=new Promise(r=>setTimeout(r,600));gStage='spin';gCur=null;gPaint();scrollTo({top:0,behavior:'smooth'});
+ try{const r=await db.rpc('fr_draw',{p:park.id});if(r.error&&!/DAILY_LIMIT/.test(r.error.message))throw r.error;
+  const x=r.data?.[0],st=(await safe(db.rpc('fr_status',{p:park.id})))?.[0];await wait;if(tok!==gTok)return;if(st)gSt=st;
+  if(!x){gStage=0;gPaint();cassSay(r.error?CASS.limit:CASS.empty);return}
+  gCur=x;gStage=1;questDone('gc');gPaint();cassSay(gXY(x)&&!gHeavy(x)?rnd(XY_LINES):CASS.draw)
+ }catch(e){if(tok===gTok){gStage=0;gPaint()}throw e}}
 const gCardC={};let gImg={id:null,blob:null,url:null};
 async function gMakeImg(g){const c=FCAT[g.category]||FCAT.etc,W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  const serif="'Noto Serif TC','Songti TC','PMingLiU','Source Han Serif TC',serif",sans="'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif",emo="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
@@ -1168,88 +1211,84 @@ async function gMakeImg(g){const c=FCAT[g.category]||FCAT.etc,W=1080,H=1920,cv=d
  x.fillStyle='#cfc6b0';x.font=`30px ${sans}`;x.fillText('🏷️ 荒謬樂園・人生轉蛋機',W/2,H-110);
  return await new Promise(r=>cv.toBlob(r,'image/png'))}
 async function gPrepImg(id){if(gImg.id===id&&gImg.blob)return;const g=gCardC[id];if(!g)return;gImg={id,blob:null,url:null};try{const bl=await gMakeImg(g);if(gImg.id===id){gImg.blob=bl;gImg.url=URL.createObjectURL(bl)}}catch(e){console.warn(e)}}
-async function gShareImg(id,el){const o=el?.textContent;if(!(gImg.id===id&&gImg.blob)){if(el)el.textContent='📸 準備圖片中……';await gPrepImg(id)}if(el)el.textContent=o;if(!gImg.blob){status.textContent='圖片做不出來，請改用截圖。';return}
+async function gShareImg(id,el){const o=el?.textContent;if(!(gImg.id===id&&gImg.blob)){if(el)el.textContent='準備圖片中';await gPrepImg(id)}if(el)el.textContent=o;if(!gImg.blob){status.textContent='圖片做不出來，請改用截圖。';return}
  const name=`人生轉蛋機-${cut(gCardC[id]?.title||'片段',12)}.png`,f=new File([gImg.blob],name,{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'人生轉蛋機'});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=gImg.url;a.download=name;document.body.appendChild(a);a.click();a.remove();cassSay('圖片存好了。本機的作品第一次要上限動，本機有點緊張。')}
-function gEggOpen(){gStage=1;gOpenMark(gCur.id);if($('gout'))$('gout').innerHTML='<small>出口</small>';$('gcard').innerHTML=gCard(gCur,1)}
-function gEggLater(){if($('gout'))$('gout').innerHTML='<small>出口</small>';$('gcard').innerHTML='';gCur=null;gStage=0;cassSay(CASS.later)}
+function gEggOpen(){if(gStage!==1)return;gStage=2;gOpenMark(gCur.id);gPaint();scrollTo({top:0,behavior:'smooth'});cassSay(gSoft(gCur)?CASS.openSoft:(CASS.open[gCur.category]||CASS.putDefault));setTimeout(()=>gCur&&gPrepImg(gCur.id),300)}
+function gEggLater(){gCur=null;gStage=0;gPaint();cassSay('收好了，在「更多」的「我的收藏」裡。想看的時候再打開就好，它不會跑掉。')}
 function gSoftT(t){return (t||[]).some(x=>FSOFT.includes(x))}
 function gOpened(id){try{return JSON.parse(localStorage.getItem('ap-gopen-'+user.id)||'[]').includes(id)}catch(e){return true}}
 function gOpenMark(id){try{const a=JSON.parse(localStorage.getItem('ap-gopen-'+user.id)||'[]');if(!a.includes(id)){a.push(id);localStorage.setItem('ap-gopen-'+user.id,JSON.stringify(a.slice(-300)))}}catch(e){}}
-function gFolded(x){gFoldC[x.id]=x;const c=FCAT[x.category]||FCAT.etc;return `<article class="frag folded" id="gc-${x.id}"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>${gFrom(x)}</small></div><p>🥚 這顆蛋還收著，上面貼著：「<b>有點${gHeavy(x)}</b>」</p><p><button onclick="gUnfold('${x.id}')">準備好了，打開它</button></p></article>`}
-const gFoldC={};function gUnfold(id){const x=gFoldC[id];if(!x)return;gOpenMark(id);const el=$('gc-'+id);if(el)el.outerHTML=gCard(x,2);cassSay(CASS.openSoft)}
-function gPvCard(x){const c=FCAT[x.category]||FCAT.etc;return `<article class="frag open" id="gc-${x.id}"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>${gFrom(x)}</small></div><h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<div class="fc-body"><b>為什麼是它</b><p>${esc(x.reason)}</p>${x.tags?.length?`<p>${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${okLink(x.link)?`<p><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">🔗 去體驗看看</a></p>`:''}</div><p class="pvnote">👀 預覽模式：這是你自己放的蛋。朋友抽到時，看到的就是這樣。</p><p><button class="gsave" onpointerdown="gPrepImg('${x.id}')" onclick="run(()=>gShareImg('${x.id}',this))">📸 存成限動圖片</button></p></article>`}
+const gHead=x=>{const c=FCAT[x.category]||FCAT.etc;return `<div class="fc-head" style="background:${c[2]}"><b>${c[0]} ${c[1]}</b><small>${gFrom(x)}</small></div>`};
+function gBody(x){const xy=gXY(x);return `${xy?'<i class="xy-seal" title="小昀特製蛋">昀</i>':''}<h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<div class="fc-body"><small>${xy?'小昀想說':'為什麼是它'}</small><p>${esc(x.reason)}</p>${xy?'<p class="xy-sign">—— 小昀</p>':''}${x.tags?.length?`<p>${x.tags.map(t=>`<small class="tag">${esc(t)}</small>`).join('')}</p>`:''}${okLink(x.link)?`<p><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">去體驗看看</a></p>`:''}</div>`}
+function gFolded(x){gFoldC[x.id]=x;return `<article class="frag" id="gc-${x.id}">${gHead(x)}<p>這顆蛋還沒打開，它有點${gHeavy(x)}。</p><p><button onclick="gUnfold('${x.id}')">打開</button></p></article>`}
+const gFoldC={};function gUnfold(id){const x=gFoldC[id];if(!x)return;gOpenMark(id);const el=$('gc-'+id);if(el)el.outerHTML=gCard(x);if(SUB.gacha==='box')run(()=>gBoxPane())}
+function gPvCard(x){gCardC[x.id]=x;return `<article class="frag" id="pvc-${x.id}">${gHead(x)}${gBody(x)}</article>`}
 let gMineC=null;
-async function gTryMine(){const mine=gMineC||(gMineC=check(await db.rpc('fr_mine',{p:park.id}))||[]);if(!mine.length){cassSay('你還沒放過扭蛋。先去「✍️ 製作扭蛋」放一顆，就能試轉看看。');return}
- const x={...rnd(mine),preview:true};const k=$('knob');if(k){k.classList.remove('spin');void k.offsetWidth;k.classList.add('spin')}gCur=x;gStage=0;$('gcard').innerHTML='';const c=FCAT[x.category]||FCAT.etc;
- setTimeout(()=>{if(!$('gout'))return;$('gout').innerHTML=`<button class="egg drop" style="--c:${c[2]}" onclick="gEggOpen()"><span>${c[0]}</span><small>👀 預覽・點我打開</small></button>`;cassSay('預覽模式。這顆是你自己放的，不會用掉今天的次數。')},500)}
-async function gPvMine(id){const mine=gMineC||(gMineC=check(await db.rpc('fr_mine',{p:park.id}))||[]);const x=mine.find(m=>m.id===id);if(!x)return;const el=$('pv-'+id);if(el)el.innerHTML=gPvCard({...x,preview:true})}
-function gCard(x,stage){gCardC[x.id]=x;const c=FCAT[x.category]||FCAT.etc;if(x.preview&&stage>=2)return gPvCard(x);
- const xy=gXY(x),head=`<div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>${gFrom(x)}</small></div>${xy?'<i class="xy-seal" title="小昀特製蛋">昀</i>':''}<h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}`;
- if(stage<2)return `<article class="frag open${xy?' xy':''}" id="gc-${x.id}">${head}<p><button onclick="gStage=2;this.closest('.frag').outerHTML=gCard(gCur,2);cassSay(gSoft(gCur)?CASS.openSoft:(CASS.open[gCur.category]||CASS.putDefault))">📜 展開朋友的心得</button></p></article>`;
- const quick='',echo='';
- let det='';
- if(xy)det='<p class="hint">🌟 這顆是小昀親手放進來的，不用猜了。</p>';
- else if(!x.revealable)det='<p class="hint">🔒 這顆是永久匿名的扭蛋，放蛋的人選擇不被揭曉。</p>';
- else if(x.reveal_status==='accepted')det=`<p class="reveal">🕵️ 放蛋的人是 <b>${esc(x.author_name)}</b>！${x.guess_name?`你猜的是 ${esc(x.guess_name)}，${x.guessed_right?'猜對了':'猜錯了'}。`:''}</p>`;
- else if(x.reveal_status==='declined')det=`<p class="hint">🕵️ 放蛋的人想繼續保持神秘。${x.guess_name?`（你猜的是 ${esc(x.guess_name)}）`:''}</p>`;
- else if(x.reveal_status==='pending')det=`<p class="hint">🕵️ 已送出揭曉邀請，等放蛋的人決定。${x.guess_name?`你猜：${esc(x.guess_name)}`:''}</p>`;
- else det=gGuess===x.id?`<div class="guess"><b>🕵️ 品味偵探</b><p class="hint">你認為這是哪一位居民放的？每顆扭蛋只能猜一次。送出後放蛋的人會知道是你在好奇，他同意才會揭曉。</p><div id="gwho"></div></div>`:`<button onclick="gGuess='${x.id}';gRedraw('${x.id}').then(gWho)">🕵️ 品味偵探：猜猜是誰放的</button>`;
- return `<article class="frag open${xy?' xy':''}" id="gc-${x.id}">${head}<div class="fc-body"><b>${xy?'小昀想說':'為什麼是它'}</b><p>${esc(x.reason)}</p>${xy?'<p class="xy-sign">—— 小昀</p>':''}${x.tags?.length?`<p>${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${okLink(x.link)?`<p><a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">🔗 去體驗看看</a></p>`:''}</div>
- <p><button class="${x.collected?'on':''}" onclick="run(()=>gFlag('${x.id}','collected',${!x.collected}))">${x.collected?'⭐ 已加星號':'☆ 加星號'}</button><button class="${x.want?'on':''}" onclick="run(()=>gFlag('${x.id}','want',${!x.want}))">${x.want?'🪁 在體驗清單裡':'🪁 我想試試看'}</button><button class="gsave" onpointerdown="gPrepImg('${x.id}')" onclick="run(()=>gShareImg('${x.id}',this))">📸 存成限動圖片</button></p>${quick}${echo}${det}${gTab==='draw'?`<p class="gkept">📦 這顆已經自動收進「我的收藏」。<button class="link" onclick="gTab='box';gBox='got';gBoxPick=1;go('gacha')">去看看</button></p><p><button onclick="run(gDraw)">🎰 再轉一顆</button></p>`:''}</article>`}
-async function gRedraw(id){const x=check(await db.rpc('fr_draws',{p:park.id,only_id:id}))[0];if(!x)return;if(gCur?.id===id)gCur=x;const el=$('gc-'+id);if(el)el.outerHTML=gCard(x,2)}
-async function gFlag(id,f,v){check(await db.from('fragment_draws').update({[f]:v}).eq('fragment_id',id).eq('user_id',user.id));await gRedraw(id)}
+async function gPvMine(id){const mine=gMineC||(gMineC=check(await db.rpc('fr_mine',{p:park.id}))||[]);const x=mine.find(m=>m.id===id);if(!x)return;sheetOpen('朋友看到的樣子',`${gPvCard(x)}<button onclick="run(()=>gShareImg('${id}',this))">存成圖片</button>`);gPrepImg(id)}
+function gCard(x){gCardC[x.id]=x;const xy=gXY(x);let det='';
+ if(xy)det='';
+ else if(!x.revealable)det='<p class="hint">放蛋的人選擇永久匿名。</p>';
+ else if(x.reveal_status==='accepted')det=`<p class="reveal">放蛋的人是 <b>${esc(x.author_name)}</b>！${x.guess_name?`你猜的是 ${esc(x.guess_name)}，${x.guessed_right?'猜對了':'猜錯了'}。`:''}</p>`;
+ else if(x.reveal_status==='declined')det=`<p class="hint">放蛋的人想繼續保持神秘。${x.guess_name?`（你猜的是 ${esc(x.guess_name)}）`:''}</p>`;
+ else if(x.reveal_status==='pending')det=`<p class="hint">已經問了，等放蛋的人決定。${x.guess_name?`你猜：${esc(x.guess_name)}`:''}</p>`;
+ else det=gGuess===x.id?'<div class="guess"><h3>你猜是誰放的？</h3><p class="hint">只能猜一次。放蛋的人會知道是你在猜，他同意才會揭曉。</p><div id="gwho"></div></div>':`<p><button class="link" onclick="gGuess='${x.id}';gRedraw('${x.id}').then(gWho)">猜猜是誰放的</button></p>`;
+ return `<article class="frag${xy?' xy':''}" id="gc-${x.id}">${gHead(x)}${gBody(x)}<div class="three"><button class="${x.collected?'on':''}" aria-pressed="${!!x.collected}" onclick="run(()=>gFlag('${x.id}','collected',${!x.collected}))">${x.collected?'★ 星號':'☆ 星號'}</button><button class="${x.want?'on':''}" aria-pressed="${!!x.want}" onclick="run(()=>gFlag('${x.id}','want',${!x.want}))">${x.want?'✓ 想試試':'想試試'}</button><button onpointerdown="gPrepImg('${x.id}')" onclick="run(()=>gShareImg('${x.id}',this))">存成圖片</button></div>${det}</article>`}
+async function gRedraw(id){const x=check(await db.rpc('fr_draws',{p:park.id,only_id:id}))[0];if(!x)return;if(gCur?.id===id)gCur=x;const el=$('gc-'+id);if(el)el.outerHTML=gCard(x)}
+async function gFlag(id,f,v){check(await db.from('fragment_draws').update({[f]:v}).eq('fragment_id',id).eq('user_id',user.id));await gRedraw(id);if(SUB.gacha==='box')await gBoxPane()}
 async function gQuick(id,k){check(await db.from('fragment_replies').insert({fragment_id:id,kind:'quick',quick:k}));await gRedraw(id);cassSay(k==='weird'?CASS.weird:CASS.quick)}
 async function gEchoSend(id){const f=document.querySelector('.echo')?.dataset.f;if(!f)throw new Error('先選一個你的感受。');const m=val('echom').trim();check(await db.from('fragment_replies').insert({fragment_id:id,kind:'echo',feeling:f,message:m||null}));gEcho=null;await gRedraw(id);cassSay(CASS.echo)}
-async function gWho(){const P=await parkPeople(),box=$('gwho');if(!box)return;box.innerHTML=Object.keys(P).filter(u=>u!==user.id).map(u=>`<button class="chip" onclick="run(()=>gGuessSend('${gGuess}','${u}'))">${avatarSVG(P[u]?.avatar,24)} ${esc(P[u]?.name)}</button>`).join('')+`<button class="chip" onclick="run(()=>gGuessSend('${gGuess}',null))">🤷 猜不出來，直接問</button>`}
+async function gWho(){const P=await parkPeople(),box=$('gwho');if(!box)return;box.innerHTML=Object.keys(P).filter(u=>u!==user.id).map(u=>`<button class="chip" onclick="run(()=>gGuessSend('${gGuess}','${u}'))">${avatarSVG(P[u]?.avatar,24)} ${esc(P[u]?.name)}</button>`).join('')+`<button class="chip" onclick="run(()=>gGuessSend('${gGuess}',null))">猜不出來，直接問</button>`}
 async function gGuessSend(id,u){check(await db.from('fragment_reveals').insert({fragment_id:id,guess:u}));gGuess=null;await gRedraw(id);cassSay(CASS.guess)}
 // --- 製作扭蛋 ---
-function gSave(){['title','extra','reason','link'].forEach(k=>{if($('gf_'+k))gForm[k]=$('gf_'+k).value})}
-function gMakePane(){const c=FCAT[gForm.cat],pr=FPROMPT[gForm.cat],q=pr[gForm.pi%pr.length];
- $('gpane').innerHTML=`<section class="make"><h3>製作一顆人生扭蛋</h3><p class="hint">請交出一小部分你的人生。</p>
- <h4>01. 最近有什麼東西，讓你有感覺？</h4><p class="hint">開心的、難過的、生氣的、說不出來的，都可以放進來。</p><div>${Object.entries(FCAT).map(([k,v])=>`<button class="chip ${gForm.cat===k?'on':''}" onclick="gSave();gForm.cat='${k}';gForm.pi=0;gMakePane()">${v[0]} ${v[1]}</button>`).join('')}</div>
- <label>${c[3]} *<input id="gf_title" maxlength="100" value="${esc(gForm.title)}"></label>${c[4]?`<label>${c[4]}（選填）<input id="gf_extra" maxlength="100" value="${esc(gForm.extra)}"></label>`:''}
- <h4>02. 為什麼是它？</h4><p class="prompt">💭 ${q} <button class="link" onclick="gSave();gForm.pi++;gMakePane()">換一個問題</button></p><textarea id="gf_reason" maxlength="500" placeholder="一句話就夠了。例如：昨天聽到這首歌，突然很想哭。" oninput="$('gcount').textContent=this.value.length">${esc(gForm.reason)}</textarea><small class="hint"><span id="gcount">${gForm.reason.length}</span> / 500</small>
- <h4>03. 它帶給你什麼感覺？<small class="hint">（選填，可複選）</small></h4><div>${FTAGS.map(t=>`<button class="chip ${gForm.tags.includes(t)?'on':''}" onclick="gSave();gForm.tags=gForm.tags.includes('${t}')?gForm.tags.filter(x=>x!=='${t}'):[...gForm.tags,'${t}'];gMakePane()">${t}</button>`).join('')}</div>${gSoftT(gForm.tags)?'<p class="softnote">🫶 謝謝你願意把這種心情放進來。如果真的很難受，記得也讓身邊的人知道，或找專業的人陪你。</p>':''}
- <label>相關連結（選填）<input id="gf_link" maxlength="300" placeholder="https://" value="${esc(gForm.link)}"></label>
- <h4>04. 這顆蛋要放在哪裡？</h4>${gWhereHTML(gWhere,"gSave();gWhere='%s';gMakePane()")}
- ${gWhere==='share'?`<p class="lbl">分享時的身分</p><div><button class="chip ${!gForm.revealable?'on':''}" onclick="gSave();gForm.revealable=false;gMakePane()">🔒 永久匿名</button><button class="chip ${gForm.revealable?'on':''}" onclick="gSave();gForm.revealable=true;gMakePane()">🕵️ 匿名，但允許朋友提出揭曉邀請</button></div>
- <p class="hint">${gForm.revealable?'朋友可以猜是誰放的並提出揭曉邀請，只有你同意才會揭曉給那一位朋友。':'系統永遠不會揭曉你是放蛋的人。'}匿名不代表一定認不出來：文筆、生活細節或連結都可能透露你是誰。</p>`:''}
- <p><button onclick="gPreview()">👀 先預覽</button></p><div id="gprev"></div></section>`}
-function gWhereHTML(w,act){return `<div class="gwhere" role="radiogroup">${[['mine','🔒','只放進我的收藏','只有你看得到。之後想分享，隨時可以。'],['share','🎁','分享到轉蛋機','朋友轉得到，不會知道是你放的。也放進你的收藏。']].map(([k,e,t,d])=>`<button role="radio" aria-checked="${w===k}" class="gw ${w===k?'on':''}" onclick="${act.replace('%s',k)}"><span>${e}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>`}
-function gPreview(){gSave();if(!gForm.title.trim()||!gForm.reason.trim()){status.textContent='名稱和喜歡的理由是必填的（理由一句話就夠）。';return}if(gForm.link&&!okLink(gForm.link)){status.textContent='連結需要以 http:// 或 https:// 開頭。';return}status.textContent='';
- const x={id:'preview',category:gForm.cat,title:gForm.title.trim(),extra:gForm.extra.trim(),reason:gForm.reason.trim(),tags:gForm.tags,link:gForm.link.trim(),revealable:gForm.revealable};
- const c=FCAT[x.category];$('gprev').innerHTML=`<article class="frag open preview"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><small>一位匿名居民放進來的</small></div><h2 class="fc-title">${esc(x.title)}</h2>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<div class="fc-body"><b>為什麼是它</b><p>${esc(x.reason)}</p>${x.tags.length?`<p>${x.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</p>`:''}${okLink(x.link)?'<p>🔗 去體驗看看</p>':''}</div><p class="hint">${gWhere==='share'?(x.revealable?'🎁 分享到轉蛋機・允許揭曉邀請':'🎁 分享到轉蛋機・永久匿名'):'🔒 只有你看得到'}</p></article><p>${cta(gWhere==='share'?'🎁 放進轉蛋機':'🔒 收進我的收藏','await gSubmit()')}</p>`}
-async function gSubmit(){gSave();const cat=gForm.cat,tg=gForm.tags.slice();check(await db.from('fragments').insert({park_id:park.id,category:cat,title:gForm.title.trim(),extra:gForm.extra.trim()||null,reason:gForm.reason.trim(),tags:gForm.tags,link:gForm.link.trim()||null,revealable:gWhere==='share'&&gForm.revealable,shared:gWhere==='share'}));const sh=gWhere==='share';
- gForm={cat,tags:[],revealable:gForm.revealable,title:'',extra:'',reason:'',link:'',pi:0};gMineC=null;gMakePane();$('gprev').innerHTML=`<div class="okmsg"><p><b>${sh?'🎁 放進轉蛋機了。':'🔒 收進你的收藏了。'}</b>${sh?'今天多了一次轉蛋機會。':'只有你看得到，想分享時再按「分享到轉蛋機」。'}</p><p><button onclick="gTab='box';gBox='own';gBoxPick=1;go('gacha')">📦 去我的收藏看看</button></p></div>`;$('gprev').scrollIntoView({behavior:'smooth',block:'center'});cassSay(sh?(gSoftT(tg)?CASS.putSoft:(CASS.put[cat]||CASS.putDefault)):'收好了。本機會替你保密，本機的嘴巴是焊死的。');if(sh)growFirst('tree')}
+function gSave(){status.textContent='';['title','extra','reason','link'].forEach(k=>{if($('gf_'+k))gForm[k]=$('gf_'+k).value})}
+function gMakePane(){const c=FCAT[gForm.cat],pr=FPROMPT[gForm.cat],q=pr[gForm.pi%pr.length],sh=gWhere==='share';
+ $('gpane').innerHTML=`<section class="make"><h3>最近什麼東西讓你有感覺？</h3><div class="chips">${Object.entries(FCAT).map(([k,v])=>`<button class="chip ${gForm.cat===k?'on':''}" aria-pressed="${gForm.cat===k}" onclick="gSave();gForm.cat='${k}';gForm.pi=0;gMakePane()">${v[1]}</button>`).join('')}</div>
+ <label for="gf_title">${c[3]}</label><input id="gf_title" maxlength="100" value="${esc(gForm.title)}">
+ <label for="gf_reason">為什麼是它？</label><textarea id="gf_reason" maxlength="500" rows="3" placeholder="${esc(q)}">${esc(gForm.reason)}</textarea><button class="ins" onclick="gSave();gForm.pi++;gMakePane()">換一個提示</button>
+ <details ${gForm.open?'open':''} ontoggle="gForm.open=this.open"><summary>多說一點（選填）</summary>${c[4]?`<label for="gf_extra">${c[4]}</label><input id="gf_extra" maxlength="100" value="${esc(gForm.extra)}">`:''}<label>它帶給你什麼感覺？</label><div class="chips">${FTAGS.map(t=>`<button class="chip ${gForm.tags.includes(t)?'on':''}" aria-pressed="${gForm.tags.includes(t)}" onclick="gSave();gForm.tags=gForm.tags.includes('${t}')?gForm.tags.filter(x=>x!=='${t}'):[...gForm.tags,'${t}'];gMakePane()">${t}</button>`).join('')}</div>${gSoftT(gForm.tags)?'<p class="softnote">謝謝你願意把這種心情放進來。如果真的很難受，記得也讓身邊的人知道，或找專業的人陪你。</p>':''}<label for="gf_link">相關連結</label><input id="gf_link" maxlength="300" placeholder="https://" value="${esc(gForm.link)}"></details>
+ <label>放在哪裡？</label>${gWhereHTML(gWhere,"gSave();gWhere='%s';gMakePane()")}
+ ${sh?`<label>朋友可以猜是誰放的嗎？</label><div class="chips"><button class="chip ${!gForm.revealable?'on':''}" onclick="gSave();gForm.revealable=false;gMakePane()">永久匿名</button><button class="chip ${gForm.revealable?'on':''}" onclick="gSave();gForm.revealable=true;gMakePane()">可以猜</button></div><p class="hint">${gForm.revealable?'朋友猜了以後，你同意才會揭曉，而且只告訴那一位朋友。':'系統永遠不會說出是你放的。'}不過文筆、生活細節或連結，都可能透露你是誰。</p>`:''}</section>
+ <button class="cta" onclick="run(gSubmit)">${sh?'放進轉蛋機':'收進我的收藏'}</button><button onclick="gPreview()">先預覽</button>`}
+function gWhereHTML(w,act){return `<div class="gwhere" role="radiogroup">${[['mine','我的收藏','只有你看得到，之後隨時可以分享。'],['share','轉蛋機','朋友轉得到，但不會知道是你放的。']].map(([k,t,d])=>`<button role="radio" aria-checked="${w===k}" class="gw ${w===k?'on':''}" onclick="${act.replace('%s',k)}"><b>${t}</b><small>${d}</small></button>`).join('')}</div>`}
+function gFormBad(){gSave();return !gForm.title.trim()||!gForm.reason.trim()?`「${FCAT[gForm.cat][3]}」和「為什麼是它」要寫一點，一句話就夠了。`:gForm.link.trim()&&!okLink(gForm.link.trim())?'連結需要以 http:// 或 https:// 開頭。':''}
+function gPreview(){const bad=gFormBad();if(bad){status.textContent=bad;scrollTo({top:0,behavior:'smooth'});return}
+ sheetOpen('朋友看到的樣子',gPvCard({id:'preview',category:gForm.cat,title:gForm.title.trim(),extra:gForm.extra.trim(),reason:gForm.reason.trim(),tags:gForm.tags,link:gForm.link.trim()}))}
+let gSending=false;
+async function gSubmit(){const bad=gFormBad();if(bad){scrollTo({top:0,behavior:'smooth'});throw new Error(bad)}if(gSending)return;gSending=true;const cat=gForm.cat,tg=gForm.tags.slice(),sh=gWhere==='share';
+ try{check(await db.from('fragments').insert({park_id:park.id,category:cat,title:gForm.title.trim(),extra:gForm.extra.trim()||null,reason:gForm.reason.trim(),tags:gForm.tags,link:gForm.link.trim()||null,revealable:sh&&gForm.revealable,shared:sh}))}finally{gSending=false}
+ gForm={cat,tags:[],revealable:gForm.revealable,title:'',extra:'',reason:'',link:'',pi:0};gMineC=null;if(!$('gpane'))return;
+ $('gpane').innerHTML=`${talkHTML([['c',sh?(gSoftT(tg)?CASS.putSoft:(CASS.put[cat]||CASS.putDefault)):'收好了。本機會替你保密，本機的嘴巴是焊死的。']])}<section class="center"><h2>${sh?'放進轉蛋機了':'收進你的收藏了'}</h2><p>${sh?'朋友轉到時，不會知道是你放的。':'只有你看得到。'}</p></section><button class="cta" onclick="subGo('gacha','main')">回轉蛋機</button><button onclick="gBox='own';gOwnF='all';gBoxPick=1;subGo('gacha','box')">看我的收藏</button>`;scrollTo(0,0);if(sh)growFirst('tree')}
 // --- 我的收藏：我放的蛋（私人／分享）＋我轉到的蛋 ---
 let gFilter='all',gBoxPick=0,gInbox=[],gOwnF='all';
 async function gBoxPane(inbox){if(inbox)gInbox=inbox;const [mine,got]=await Promise.all([db.rpc('fr_mine',{p:park.id}).then(check),db.rpc('fr_draws',{p:park.id}).then(check)]);gMineC=mine;
  if(!gBoxPick&&!mine.length&&got.length)gBox='got';
  const pend=gInbox.filter(i=>i.kind==='reveal'&&i.status==='pending').length+glNew().length;
- const seg=`<div class="gseg" role="tablist">${[['own','🥚','我放的蛋',mine.length,pend],['got','🎰','我轉到的蛋',got.length,0]].map(([k,e,t,n,b])=>`<button role="tab" aria-selected="${gBox===k}" class="${gBox===k?'on':''}" onclick="gBox='${k}';gBoxPick=1;run(()=>gBoxPane())"><span>${e}</span>${t}<b>${n}</b>${b?`<i class="badge">${b}</i>`:''}</button>`).join('')}</div>`;
+ const seg=`<div class="gseg" role="tablist">${[['own','','我放的蛋',mine.length,pend],['got','','我轉到的蛋',got.length,0]].map(([k,e,t,n,b])=>`<button role="tab" aria-selected="${gBox===k}" class="${gBox===k?'on':''}" onclick="gBox='${k}';gBoxPick=1;run(()=>gBoxPane())">${t}<b>${n}</b>${b?'<i class="dot" aria-label="有新的"></i>':''}</button>`).join('')}</div>`;
  if(gBox==='own')await gOwnPane(mine,seg);else gGotPane(got,seg)}
-function gGotPane(all,seg){const f=all.filter(x=>gFilter==='all'||x.category===gFilter);
+function gGotPane(all,seg){const f=all.filter(x=>gFilter==='all'||x.category===gFilter);gGotC=all;
  const want=f.filter(x=>x.want),col=f.filter(x=>x.collected&&!x.want),rest=f.filter(x=>!x.collected&&!x.want);
- const sec=(t,h,a)=>a.length?`<h3>${t}</h3>${h?`<p class="hint">${h}</p>`:''}${a.map(x=>gHeavy(x)&&!gOpened(x.id)&&!x.quick&&!x.collected&&!x.want?gFolded(x):gCard(x,2)).join('')}`:'';
- $('gpane').innerHTML=`${seg}${all.length?`<p class="hint gbox-h">朋友分享、你轉到的蛋，都自動收在這裡。</p><div class="gchips">${[['all','全部'],...Object.entries(FCAT).filter(([k])=>all.some(x=>x.category===k)).map(([k,v])=>[k,v[0]+' '+v[1]])].map(([k,t])=>`<button class="chip ${gFilter===k?'on':''}" onclick="gFilter='${k}';run(()=>gBoxPane())">${t}</button>`).join('')}</div>`+sec('🪁 想親自試試看','',want)+sec('⭐ 加了星號的','',col)+sec('🗂️ 其他轉到的','',rest):`<section class="gempty"><p>還沒轉到任何蛋。</p><button onclick="gTab='draw';go('gacha')">🎰 去轉一顆</button></section>`}`;
- if(all.filter(x=>x.collected).length>=10)cassSay(CASS.hoard)}
-function gInboxHTML(x,it){return it.length?`<div class="inbox">${it.map(i=>i.kind==='quick'?`<p>💬 一位居民說：「${QUICK[i.quick]||QUICK2[i.quick]||''}」</p>`:i.kind==='echo'?`<p>🔊 一位居民體驗了它：「${FEEL[i.feeling]||''}」${i.message?` ——「${esc(i.message)}」`:''}</p>`:`<p>🕵️ <b>${esc(i.requester_name)}</b> 想知道這是誰放的${i.guess_me===true?'（他猜是你）':i.guess_me===false?'（他猜是別人）':'（他沒有猜）'}。${i.status==='pending'?`${btn('揭曉給他',`check(await db.rpc('fr_answer',{target:'${x.id}',who:'${i.requester}',accept:true}));await openFac('gacha')`)}${btn('繼續保持神秘',`check(await db.rpc('fr_answer',{target:'${x.id}',who:'${i.requester}',accept:false}));await openFac('gacha')`)}`:i.status==='accepted'?'<span class="hint">已揭曉給他。</span>':'<span class="hint">你選擇保持神秘。</span>'}</p>`).join('')}</div>`:(x.shared?'<p class="hint">還沒有回應。</p>':'')}
+ const it=x=>{const c=FCAT[x.category]||FCAT.etc;return `<button class="ddit" style="--c:${c[2]}" onclick="gGotOpen('${x.id}')"><small>${c[1]}${gXY(x)?'・小昀特製蛋':''}</small><span>${gLocked(x)?`有點${gHeavy(x)}，還沒打開`:esc(cut(x.title,30))}</span></button>`};
+ const sec=(t,a)=>a.length?`<section><h2>${t}</h2><div class="ddgrid">${a.map(it).join('')}</div></section>`:'';
+ $('gpane').innerHTML=`${seg}${all.length?`<div class="chips">${[['all','全部'],...Object.entries(FCAT).filter(([k])=>all.some(x=>x.category===k)).map(([k,v])=>[k,v[1]])].map(([k,t])=>`<button class="chip ${gFilter===k?'on':''}" aria-pressed="${gFilter===k}" onclick="gFilter='${k}';run(()=>gBoxPane())">${t}</button>`).join('')}</div>${sec('想試試',want)}${sec('加了星號',col)}${sec(want.length||col.length?'其他':'轉到的蛋',rest)}`:`<section class="center"><p>還沒轉到任何蛋。</p></section><button class="cta" onclick="subGo('gacha','main')">去轉一顆</button>`}`}
+let gGotC=[];const gLocked=x=>gHeavy(x)&&!gOpened(x.id)&&!x.quick&&!x.collected&&!x.want;
+function gGotOpen(id){const x=gGotC.find(g=>g.id===id);if(!x)return;gGuess=null;sheetOpen('轉到的蛋',gLocked(x)?gFolded(x):gCard(x))}
+function gInboxHTML(x,it){return it.length?`<div class="inbox">${it.map(i=>i.kind==='quick'?`<p>一位居民說：「${QUICK[i.quick]||QUICK2[i.quick]||''}」</p>`:i.kind==='echo'?`<p>一位居民體驗了它：「${FEEL[i.feeling]||''}」${i.message?` ——「${esc(i.message)}」`:''}</p>`:`<p><b>${esc(i.requester_name)}</b> 想知道這是誰放的${i.guess_me===true?'（他猜是你）':i.guess_me===false?'（他猜是別人）':'（他沒有猜）'}。${i.status==='pending'?`${btn('揭曉給他',`check(await db.rpc('fr_answer',{target:'${x.id}',who:'${i.requester}',accept:true}));await openFac('gacha')`)}${btn('繼續保持神秘',`check(await db.rpc('fr_answer',{target:'${x.id}',who:'${i.requester}',accept:false}));await openFac('gacha')`)}`:i.status==='accepted'?'<span class="hint">已揭曉給他。</span>':'<span class="hint">你選擇保持神秘。</span>'}</p>`).join('')}</div>`:(x.shared?'<p class="hint">還沒有回應。</p>':'')}
 function gLandHTML(x,nw){if(!x.shared)return `<p class="landed pv">只有你看得到這顆蛋。${x.draws?`之前有 ${x.draws} 位朋友轉到過，他們還留著。`:''}</p>`;
  const L=GL.filter(d=>d.fragment_id===x.id),nm=L.filter(d=>d.name),an=L.length-nm.length;
- return `<p class="landed">${L.length?`🪂 ${nm.map(d=>`<b class="${nw.has(d.fragment_id+d.user_id)?'lnew':''}">${esc(d.name)}</b>`).join('、')}${nm.length?' 轉到了這顆蛋':''}${an?`${nm.length?'；另外還有':''} ${an} 位居民${nm.length?'更早':'在名字公開以前'}轉到過`:''}。`:'🥚 在轉蛋機裡，等朋友轉到。'}${x.revealable?' <small>🕵️ 允許揭曉邀請</small>':''}</p>`}
+ return `<p class="landed">${L.length?`${nm.map(d=>`<b class="${nw.has(d.fragment_id+d.user_id)?'lnew':''}">${esc(d.name)}</b>`).join('、')}${nm.length?' 轉到了這顆蛋':''}${an?`${nm.length?'；另外還有':''} ${an} 位居民${nm.length?'更早':'在名字公開以前'}轉到過`:''}。`:'在轉蛋機裡，等朋友轉到。'}${x.revealable?' <small>朋友可以猜</small>':''}</p>`}
 function gOwnCard(x,nw){const c=FCAT[x.category]||FCAT.etc,it=gInbox.filter(i=>i.fragment_id===x.id),sh=!!x.shared;
- return `<article class="frag own ${sh?'is-sh':'is-pv'}" id="own-${x.id}"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><span class="gst ${sh?'sh':'pv'}">${sh?'🎁 分享中':'🔒 私人'}</span></div><h3 class="fc-title">${esc(x.title)}</h3>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<p class="hint">${esc(cut(x.reason,80))}</p>${gLandHTML(x,nw)}
- <p class="gown-acts">${sh?`<button class="gtog" onclick="run(()=>gShare('${x.id}',false))">🔒 改回私人</button>`:`<button class="gtog go" onclick="run(()=>gShare('${x.id}',true))">🎁 分享到轉蛋機</button>`}<button class="soft" onclick="run(()=>gPvMine('${x.id}'))">👀 朋友看到的樣子</button><button class="soft" onclick="run(()=>gEdit('${x.id}'))">✏️ 編輯</button></p><div id="pv-${x.id}"></div>
- ${gInboxHTML(x,it)}<p class="gdel">${btn('刪除這顆蛋',`if(confirm('刪除後就找不回來了，轉到它的朋友也會看不到，收到的回應也會一起刪除。確定嗎？')){check(await db.from('fragments').delete().eq('id','${x.id}'));await openFac('gacha')}`,'link')}</p></article>`}
+ return `<article class="frag own ${sh?'is-sh':'is-pv'}" id="own-${x.id}"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><span class="gst ${sh?'sh':'pv'}">${sh?'分享中':'私人'}</span></div><h3 class="fc-title">${esc(x.title)}</h3>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<p class="hint">${esc(cut(x.reason,80))}</p>${gLandHTML(x,nw)}
+ <p class="gown-acts">${sh?`<button class="gtog" onclick="run(()=>gShare('${x.id}',false))">改回私人</button>`:`<button class="gtog" onclick="run(()=>gShare('${x.id}',true))">分享到轉蛋機</button>`}<button class="link" onclick="run(()=>gPvMine('${x.id}'))">朋友看到的樣子</button><button class="link" onclick="run(()=>gEdit('${x.id}'))">編輯</button>${btn('刪除',`if(confirm('刪除後就找不回來了，轉到它的朋友也會看不到，收到的回應也會一起刪除。確定嗎？')){check(await db.from('fragments').delete().eq('id','${x.id}'));await openFac('gacha')}`,'link')}</p><div id="pv-${x.id}"></div>
+ ${gInboxHTML(x,it)}</article>`}
 async function gOwnPane(mine,seg){await glLoad(true);const nw=new Set(glNew().map(d=>d.fragment_id+d.user_id));glAck();
  const nP=mine.filter(x=>!x.shared).length,nS=mine.length-nP,list=mine.filter(x=>gOwnF==='all'||(gOwnF==='share')===!!x.shared);
- $('gpane').innerHTML=`${seg}${mine.length?`<div class="gchips">${[['all',`全部 ${mine.length}`],['mine',`🔒 私人 ${nP}`],['share',`🎁 分享中 ${nS}`]].map(([k,t])=>`<button class="chip ${gOwnF===k?'on':''}" onclick="gOwnF='${k}';run(()=>gBoxPane())">${t}</button>`).join('')}</div>`:''}${list.length?list.map(x=>gOwnCard(x,nw)).join(''):`<section class="gempty"><p>${mine.length?'這一類還沒有蛋。':'你還沒放過蛋。'}</p><button onclick="gTab='make';go('gacha')">🥚 放一顆蛋</button></section>`}`;
- if(gInbox.some(i=>i.kind==='echo'))cassSay(CASS.echoIn)}
+ $('gpane').innerHTML=`${seg}${mine.length?`<div class="chips">${[['all',`全部 ${mine.length}`],['mine',`私人 ${nP}`],['share',`分享中 ${nS}`]].map(([k,t])=>`<button class="chip ${gOwnF===k?'on':''}" onclick="gOwnF='${k}';run(()=>gBoxPane())">${t}</button>`).join('')}</div>`:''}${list.length?list.map(x=>gOwnCard(x,nw)).join(''):`<section class="center"><p>${mine.length?'這一類還沒有蛋。':'你還沒放過蛋。'}</p></section><button class="cta" onclick="subGo('gacha','make')">放一顆蛋</button>`}`;
+}
 async function gShare(id,v){check(await db.from('fragments').update({shared:v}).eq('id',id));gMineC=null;
  if(v)growFirst('tree');const mine=check(await db.rpc('fr_mine',{p:park.id}));gMineC=mine;const x=mine.find(m=>m.id===id),el=$('own-'+id);
- if(gOwnF!=='all'){gOwnF='all';await gBoxPane()}else if(el&&x){el.outerHTML=gOwnCard(x,new Set());const ch=document.querySelectorAll('.gchips .chip'),nP=mine.filter(m=>!m.shared).length;if(ch.length===3){ch[1].textContent=`🔒 私人 ${nP}`;ch[2].textContent=`🎁 分享中 ${mine.length-nP}`}}
+ if(gOwnF!=='all'){gOwnF='all';await gBoxPane()}else if(el&&x){el.outerHTML=gOwnCard(x,new Set());const ch=document.querySelectorAll('.gchips .chip'),nP=mine.filter(m=>!m.shared).length;if(ch.length===3){ch[1].textContent=`私人 ${nP}`;ch[2].textContent=`分享中 ${mine.length-nP}`}}
  const e2=$('own-'+id);if(e2){e2.classList.add('flash');e2.scrollIntoView({behavior:'smooth',block:'nearest'})}
  cassSay(v?'放進轉蛋機了。朋友轉到時，不會知道是你放的。':'收回來了。轉蛋機裡已經沒有這顆，之前轉到的朋友還留著。')}
 // --- 編輯自己的扭蛋 ---
@@ -1260,16 +1299,16 @@ async function gEdit(id){const mine=gMineC||(gMineC=check(await db.rpc('fr_mine'
 function gEdSync(){if(!gEd)return;['title','extra','reason','link'].forEach(k=>{const el=$('ge_'+k);if(el)gEd[k]=el.value})}
 function gEdSet(k,v){gEdSync();if(k==='tag')gEd.tags=gEd.tags.includes(v)?gEd.tags.filter(t=>t!==v):[...gEd.tags,v];else gEd[k]=v;gEdRender()}
 function gEdRender(){const e=gEd;if(!e)return;const el=$('pv-'+e.id);if(!el)return;const c=FCAT[e.cat]||FCAT.etc;
- el.innerHTML=`<div class="gedit make"><h4>✏️ 編輯這顆扭蛋</h4>
- ${e.q?`<p class="prompt">${esc(e.extra)}</p>`:`<div>${Object.entries(FCAT).map(([k,v])=>`<button class="chip ${e.cat===k?'on':''}" onclick="gEdSet('cat','${k}')">${v[0]} ${v[1]}</button>`).join('')}</div>`}
+ el.innerHTML=`<div class="gedit make"><h3>編輯這顆蛋</h3>
+ ${e.q?`<p class="prompt">${esc(e.extra)}</p>`:`<div class="chips">${Object.entries(FCAT).map(([k,v])=>`<button class="chip ${e.cat===k?'on':''}" onclick="gEdSet('cat','${k}')">${v[1]}</button>`).join('')}</div>`}
  <label>${e.q?'你的回答':c[3]} *<input id="ge_title" maxlength="100" value="${esc(e.title)}"></label>
  ${!e.q&&c[4]?`<label>${c[4]}（選填）<input id="ge_extra" maxlength="100" value="${esc(e.extra)}"></label>`:''}
  <label>為什麼是它 *<textarea id="ge_reason" maxlength="500">${esc(e.reason)}</textarea></label>
- <p class="lbl">它帶給你什麼感覺？<small class="hint">（選填）</small></p><div>${FTAGS.map(t=>`<button class="chip ${e.tags.includes(t)?'on':''}" onclick="gEdSet('tag','${t}')">${t}</button>`).join('')}</div>
+ <p class="lbl">它帶給你什麼感覺？<small class="hint">（選填）</small></p><div class="chips">${FTAGS.map(t=>`<button class="chip ${e.tags.includes(t)?'on':''}" onclick="gEdSet('tag','${t}')">${t}</button>`).join('')}</div>
  <label>相關連結（選填）<input id="ge_link" maxlength="300" placeholder="https://" value="${esc(e.link)}"></label>
- <div><button class="chip ${!e.revealable?'on':''}" onclick="gEdSet('revealable',false)">🔒 永久匿名</button><button class="chip ${e.revealable?'on':''}" onclick="gEdSet('revealable',true)">🕵️ 允許揭曉邀請</button></div>
+ <div class="chips"><button class="chip ${!e.revealable?'on':''}" onclick="gEdSet('revealable',false)">永久匿名</button><button class="chip ${e.revealable?'on':''}" onclick="gEdSet('revealable',true)">可以猜</button></div>
  <p class="hint">已經抽到這顆蛋的朋友，之後打開會看到新的版本。</p>
- <p class="row">${cta('💾 儲存修改','await gEdSave()')}<button class="link" onclick="gEdCancel()">取消</button></p></div>`}
+ <p class="row">${cta('儲存','await gEdSave()')}<button class="link" onclick="gEdCancel()">取消</button></p></div>`}
 function gEdCancel(){if(!gEd)return;const el=$('pv-'+gEd.id);if(el)el.innerHTML='';gEd=null}
 async function gEdSave(){gEdSync();const e=gEd,c=FCAT[e.cat]||FCAT.etc;if(!e.title.trim()||!e.reason.trim()){status.textContent='名稱和「為什麼是它」是必填的。';return}if(e.link.trim()&&!okLink(e.link.trim())){status.textContent='連結需要以 http:// 或 https:// 開頭。';return}status.textContent='';
  const row={category:e.cat,title:e.title.trim(),reason:e.reason.trim(),tags:e.tags,link:e.link.trim()||null,revealable:e.revealable};if(!e.q)row.extra=c[4]?(e.extra.trim()||null):null;
@@ -2713,7 +2752,7 @@ async function ltMakeImgs(L){const W=1080,H=1920,M=110,TW=W-M*2,serif="'Noto Ser
   x.textAlign='center';x.font=`500 28px ${sans}`;x.fillStyle='#8a7a62';x.fillText(`荒謬樂園 ABSURD PARADISE 🌙${pages.length>1?`　${pi+1} / ${pages.length}`:''}`,W/2,H-110);
   out.push(await new Promise(r=>c.toBlob(r,'image/png')))}
  return out}
-async function ltSave(id,el){const L=(LT||[]).find(l=>l.id===id);if(!L)return;const o=el?.textContent;if(el)el.textContent='📸 準備圖片中……';let bl;try{bl=(await ltMakeImgs(L)).filter(Boolean)}finally{if(el)el.textContent=o}
+async function ltSave(id,el){const L=(LT||[]).find(l=>l.id===id);if(!L)return;const o=el?.textContent;if(el)el.textContent='準備圖片中';let bl;try{bl=(await ltMakeImgs(L)).filter(Boolean)}finally{if(el)el.textContent=o}
  if(!bl.length){status.textContent='圖片做不出來，請改用截圖。';return}
  const files=bl.map((b,i)=>new File([b],`小昀的信-${ltDate(L).replace(/[\/: ]/g,'')}${bl.length>1?'-'+(i+1):''}.png`,{type:'image/png'}));
  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:L.title||'小昀的信'});return}catch(e){if(e.name==='AbortError')return}}
