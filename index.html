@@ -368,9 +368,6 @@ body.aff-on{overflow:hidden}
 .bcb-form{display:flex;gap:8px;align-items:stretch}.bcb-form textarea{flex:1;min-width:0;margin:0;resize:none;font:inherit;padding:8px 10px}.bcb-form button{margin:0;white-space:nowrap}
 .bcb-hint{margin:6px 2px 12px;font-size:13px;color:#75644f;min-height:18px}
 .bcb-list{display:flex;flex-direction:column;gap:10px}
-.bcm{margin:0;padding:10px 12px;border-radius:12px;background:#f6efe1;border:1.5px solid #e3d8c2}
-.bcm-b{margin:0;font-size:15px;line-height:1.55;word-break:break-word}
-.bcm small{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:#75644f;font-size:12px}
 .bcb-empty{text-align:center;color:#75644f;margin:10px 0 2px}
 .rules.why{text-align:left}.rules.why h2{margin:0 0 14px;text-align:center}.rules.why p{line-height:1.9;margin:0 0 12px;text-align:left}.rules.why .sign{text-align:right}.cftabs{display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px;overflow:visible!important;padding:3px!important}.cftabs button{margin:0;padding:10px 4px;font-size:15px;min-width:0;border-width:2px}@media(max-width:560px){.cftabs{grid-template-columns:1fr 1fr}}.rules.why .sign{margin-top:18px}
 .ddwhy{margin:14px 0 24px;text-align:center}.ddwhy summary{cursor:pointer;color:#75644f;text-decoration:underline;list-style:none;padding:8px}.ddwhy summary::-webkit-details-marker{display:none}.ddwhy[open] summary{margin-bottom:8px}.ddwhy .rules.why{text-align:left;padding:18px 20px;margin:0}
@@ -478,23 +475,12 @@ button[aria-busy=true]{opacity:.6}
 .quest .qitem{width:100%;min-height:44px;padding:6px 2px;background:none;border:0;border-radius:0;font-weight:500;text-align:left}.quest .hint{margin:0 0 4px}.quest h2{margin:0}
 @media(min-width:900px){.mapside{margin-top:0}.mapgrid:not(:has(.quest)){display:block;max-width:820px;margin:0 auto}.mapgrid:not(:has(.quest)) .mapside{position:static;margin-top:14px}}
 /* 早餐店 */
-.cafe{max-width:640px;margin:0 auto}.cafe,.cafe #cfpane,.bf-after{display:flex;flex-direction:column;gap:12px}.cafe #cfpane>*,.bf-after>*{min-width:0}
-.cafe section:is(.kitchen,.covered,.bfplate){background:#fbf3e0;border:2px solid #40382e;border-radius:18px;text-align:center}
-.cafe section:is(.kitchen,.covered){padding:18px 16px;min-height:300px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.cafe .ticket small{letter-spacing:0}.cafe .cookline{min-height:30px}
-.cafe section.bfstory{aspect-ratio:auto;max-width:none;margin:0;padding:10px 16px 14px;display:block;background-image:none}
-.cafe .bfstory .dish{line-height:0}.cafe .bfstory .dish svg{width:auto;height:104px;max-width:100%}
-.cafe .bfstory .dishname{font-family:'Noto Serif TC','Songti TC',serif;color:#6b4a2b;margin:0 0 6px}.cafe .bfstory h3{margin:0 auto 6px;max-width:520px}.cafe .bfstory p{margin:2px auto;line-height:1.65}
-.cafe .bfplate.fresh h3{animation:rise .7s both 1.7s}.bfstory.fresh~.bf-after{animation:rise .6s both 2.6s}
-.cafe .bcb{border:0;padding:0;background:none}.bcb label{display:block;margin:0 0 6px;font-weight:700}.bcb textarea{display:block;min-height:0;resize:none}.cafe .bcb .err{min-height:0;margin:4px 0;color:#923d32}.bcb .hint{margin:10px 0 0}
-.cafe .bf-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cafe .bf-acts button{padding:9px 2px;border:2px solid #40382e;border-radius:14px}
-.cafe section.bcb-list{display:block;border:0;padding:6px 0 0;background:none}.bcm-wrap{display:flex;flex-direction:column;gap:10px}.bcm small{min-height:0}
+.cafe{max-width:640px;margin:0 auto}.cafe,.cafe #cfpane{display:flex;flex-direction:column;gap:12px}.cafe #cfpane>*{min-width:0}
 .cafe .chb-form .cta{width:auto;flex:none;min-height:48px}.cafe .chb{box-shadow:none;background:#e3cda6;border:2px solid #40382e}.cafe .chb-wall{margin-top:16px}
 .cafe .rules.why{border:2px solid #40382e}
 :is(.cafe,.nite) .ntt{margin:0}:is(.cafe,.nite) .ntt-act{flex-wrap:wrap}:is(.cafe,.nite) .ntt-act .ntt-lock{flex:1 1 100%}:is(.cafe,.nite) .ntt-form textarea{min-height:120px}
 .cafe .napkins{padding:0}.cafe .tkcards button{font-weight:500}.cafe .tkcustom{border:2px solid #b9a98a}.cafe :is(.takeout,.bagcard){border:2px solid #40382e;margin:0}.cafe :is(.takeout,.bagcard)+:is(.takeout,.bagcard),.cafe .tkwrap+article{margin-top:12px}.cafe .bagcard>p:has(button){display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}.cafe .tk-actbar{display:grid;gap:8px}.cafe .tk-actbar .st-save{min-height:44px;background:#fffaf0;border:2px solid #40382e;border-radius:14px}
 .cafe .lbl,.sheet .lbl{font-weight:700;margin:14px 0 6px}.bring{border:0!important;padding:0!important;margin:0!important;background:none!important;max-width:none!important}.bring .chip,.tk-make .chip{margin:0 6px 6px 0}.bring .cta,.tk-make .cta{margin-top:12px}
-@media(min-width:1000px){.cafe .bfstory .dish svg{height:150px}}
 /* 販賣機、轉蛋機、觀察事務所。.ill 是插畫（機器、扭蛋），裡面的字不受四種字級限制 */
 .fac3{max-width:640px;margin:0 auto}.fac3,.fac3 :is(#ddpane,#gpane){display:flex;flex-direction:column;gap:12px}.fac3>*,.fac3 :is(#ddpane,#gpane)>*{min-width:0}.fac3 p{margin:0;line-height:1.65}.fac3 section:not(.wait)>*+*{margin-top:10px}.fac3 .hint{color:#6b5b48}
 .u2 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.u2 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.u2 .three button{padding:9px 2px}.u2 .three button.on{background:#fbf3d6;border:2px solid #40382e;box-shadow:inset 0 0 0 2px #40382e}
@@ -732,7 +718,7 @@ const BLD={
  museum:[870,440,`<path d="M-86-90L0-140L86-90Z" fill="#efe9dd"/><rect x="-80" y="-90" width="160" height="12" fill="#d9cfb4"/>${[-60,-20,20,60].map(x=>`<rect x="${x-9}" y="-78" width="18" height="70" fill="#fffaf0"/>`).join('')}<rect x="-90" y="-8" width="180" height="14" rx="4" fill="#d9cfb4"/><circle cx="0" cy="-114" r="8" fill="#f0c94a"/>`],
  rest:[250,670,`<g fill="none"><path d="M-90-110V0M90-110V0" stroke-width="7"/><path d="M-90-118q-30-6-44 10M-90-118q30-10 44 4M-90-118q-8-26-30-28M90-118q30-6 44 10M90-118q-30-10-44 4M90-118q8-26 30-28" stroke="#6f9a6a" stroke-width="9"/><path d="M-90-70Q0-10 90-70" stroke="#e07a6a" stroke-width="10"/></g><text x="0" y="-60" text-anchor="middle" font-size="26" fill="#40382e" stroke="none">z z z</text>`],
  news:[750,670,`<rect x="-70" y="-100" width="140" height="106" rx="6" fill="#fffaf0"/><path d="M-84-100h168l-14-34h-140z" fill="#c9604f"/><rect x="-54" y="-80" width="108" height="66" fill="#efe9dd"/><path d="M-42-64h84M-42-48h56M-42-32h70" stroke-width="3"/><text x="0" y="-108" text-anchor="middle" font-size="18" font-weight="900" fill="#fffaf0" stroke="none">NEWS</text>`]};
-function go(k){sheetClose();subReset();gmIn=false;if(k!=='race'&&typeof raceStop==='function')raceStop();if(k!=='cafe'){bfStage=null;cfTab='breakfast'}if(fac==='rest'&&k!=='rest'){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}run(()=>goTo(k))}
+function go(k){sheetClose();subReset();gmIn=false;if(k!=='race'&&typeof raceStop==='function')raceStop();if(k!=='cafe')cfTab='breakfast';if(fac==='rest'&&k!=='rest'){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}run(()=>goTo(k))}
 
 // 按下去就先走進門，內容到了再補上；連按兩棟時，以最後按的那棟為準
 let goN=0,goK='map',goDone=0,mapY=0;
@@ -743,7 +729,7 @@ async function goTo(k){const n=++goN;goK=k;if(app.querySelector('.mapbox'))mapY=
    app.innerHTML=`${parkBar(FAC[k].name)}<div class="u2 fac3"><section class="center" role="alert"><h2>門卡住了</h2><p>${esc(zhErr(e.message||String(e)))}</p></section><button class="cta" onclick="go('${k}')">再推一次</button></div>`}}
  if(n===goN)goDone=n;else if(goDone===goN)goK==='map'?await show():await openFac(goK)}
 
-function leavePark(){subReset();bfStage=null;cfTab='breakfast';if(fac==='rest'&&park){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}fac=null}
+function leavePark(){subReset();cfTab='breakfast';if(fac==='rest'&&park){stopRest();db.from('rest_presence').update({last_seen:new Date(Date.now()-125000).toISOString()}).eq('park_id',park.id).eq('user_id',user.id).then(()=>{})}fac=null}
 function toLobby(){leavePark();run(async()=>{park=null;await lobbyHome();scrollTo(0,0)})}
 function switchPark(id){if(!id||id===park?.id)return;leavePark();run(async()=>{await enter(id);scrollTo(0,0)})}
 function parkBar(where,back){const others=(lobbyCards||[]).filter(c=>c.id!==park?.id);document.body.classList.add('inpark');document.body.classList.toggle('onmap',!where);
@@ -1728,14 +1714,14 @@ let cfTab='breakfast',cfDraft=null,cfSpice=null,cfPrompt='',cfCup='cream',cfFor=
 const CF_PAGES={breakfast:'早餐店',topic:'今晚話題',takeout:'外帶早餐',log:'我的早餐紀錄',board:'充電布告欄',rules:'為什麼開這間店'};
 function cfGo(t){sheetClose();cfTab=t;run(async()=>{await openFac('cafe');scrollTo(0,0)})}
 async function cafeView(){try{localStorage.setItem(CAFE1(),'1')}catch(e){}
- if(!CF_PAGES[cfTab])cfTab='breakfast';const main=cfTab==='breakfast';chData=null;chMore=false;bcData=null;bcMore=false;bfNap=null;
- const [,P,wait]=await Promise.all([bfLoadMem(),parkPeople(),main?safe(db.from('takeouts').select('id,from_user').eq('park_id',park.id).eq('to_user',user.id).eq('received',false).not('card','like','xm%')):null]);cfP=P;
+ if(!CF_PAGES[cfTab])cfTab='breakfast';const main=cfTab==='breakfast';chData=null;chMore=false;bfNap=null;const i=bfIndex(dayKey(Date.now()));
+ const [,P,wait,slips,mail]=await Promise.all([bfLoadMem(),parkPeople(),main?safe(db.from('takeouts').select('id,from_user').eq('park_id',park.id).eq('to_user',user.id).eq('received',false).not('card','like','xm%')):null,main?safe(db.rpc('bs_table',{p:park.id,b:i})):null,main?safe(db.rpc('bs_mail',{p:park.id})):null,main?bfJs():null]);cfP=P;
  const names=[...new Set((wait||[]).map(x=>P[x.from_user]?.name||'某位居民'))];
- app.innerHTML=`${parkBar(CF_PAGES[cfTab],main?null:['早餐店',"cfGo('breakfast')"])}<div class="u2 cafe">${names.length?waitHTML(`<b>${esc(names[0])}</b>${names.length>1?` 等 ${names.length} 人`:''}送你一份早餐`,'打開看看',"cfGo('takeout')"):''}<div id="cfpane"></div></div>`;
- if(main)cfBreakfast();
- else if(cfTab==='takeout')await cfTakeout();
+ if(main)return bfRoom(i,slips,mail,names);
+ app.innerHTML=`${parkBar(CF_PAGES[cfTab],['早餐店',"cfGo('breakfast')"])}<div class="u2 cafe"><div id="cfpane"></div></div>`;
+ if(cfTab==='takeout')await cfTakeout();
  else if(cfTab==='topic'){$('cfpane').innerHTML='<div id="ntday"></div>';await ntTInit()}
- else if(cfTab==='log'){$('cfpane').innerHTML='<section><h2>收藏的餐巾紙 <span id="napn"></span></h2><div id="bfnaps"></div></section><section><h2>這週吃過的早餐</h2><div id="bfpast"></div></section>';bfPast();await bfLoadNaps();bfNapList()}
+ else if(cfTab==='log'){$('cfpane').innerHTML='<section id="bfmail" hidden></section><section><h2>收藏的餐巾紙 <span id="napn"></span></h2><div id="bfnaps"></div></section><section><h2>這週吃過的早餐</h2><div id="bfpast"></div></section>';bfPast();bfMail();await bfLoadNaps();bfNapList()}
  else if(cfTab==='board'){$('cfpane').innerHTML='<section id="chboard" class="chb"></section>';await chRender()}
  else cfRules()}
 let cfP={};
@@ -1859,24 +1845,20 @@ BF('關於回憶','有沒有一個味道，會讓你突然想起某個時候的�
 BF('關於被看見','你做的很多事，也許沒有人說出來，但不代表沒有人看見。','有人注意到你今天比較安靜，有人記得你喜歡的口味。\n被看見，常常是很安靜的。','我知道阿刺的白開水要放涼三分鐘。他從來沒說過，但他每次都是等三分鐘才喝。'),
 BF('關於明天','明天會怎麼樣，今天的你不需要全部想好。','你只要知道：明天早上，這裡還會有早餐。\n其他的，明天的你會處理。','我從來不知道明天會有幾位客人。但我每天晚上都會先把鍋子洗好。')];
 const BF_REACT={aha:['💡','原來還可以這樣想','那就好。今天多了一種看世界的方法，早餐沒白做。'],some:['🤔','好像真的有一點道理','一點點就夠了。道理跟鹽一樣，放太多反而吃不下。'],no:['🙅','今天這份不太合我的胃口','沒關係。本店不掌握人生真理，只負責煎蛋。你有不同的看法也很好，明天再換一份給你。']};
-const BF_HELLO=['早。今天的特餐還沒做。','你來啦。鍋子已經熱好了。','早安。今天要做什麼，我打算看到你再決定。','早。先說好，今天端出來的東西我自己也還不知道是什麼。'];
-const BF_COOK=['打蛋中……','店長在跟吐司說話……','翻面——','偷偷加了一點荒謬……','油跳起來了，店長也跳起來了……','試吃一口……嗯。'];
-const BF_DONE=['好了。今天這道，連我自己都有點意外。','出餐！趁熱掀開。','做好了。它是今天才有的，明天就沒了。'];
-const BF_OPEN=['早啊。今天煎蛋的時候，突然想到一件事，覺得應該跟你說說。','早。今天的蛋煎得不太圓，但我想到一個還不錯的想法。','你來啦。今天的特餐不是吃的，是一個看世界的方法。吃的也有，等等。','早安。我今天一邊打蛋一邊想事情，結果打了十二顆。分你一個想法。'];
 function bfHash(k){let h=2166136261;for(const ch of k){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h}
 function bfShuf(a,seed){a=a.slice();let x=bfHash(seed)||1;for(let i=a.length-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 // 2026-12-16 起改成洗牌：整個樂園共用一副牌，每位居民從不同位置開始翻
 // → 同一天大家拿到的特餐都不一樣；每個人一輪內也不會重複
-const BF_START='2026-12-16',BF_OLD=40,bfOrd={};let bfMem=null;
+// BF_SAME 這天起改成整個樂園同一天吃同一份（長桌上的紙條才會在回答同一題，也才看不出是誰）。上線當天要改成上線日期
+const BF_START='2026-12-16',BF_SAME='2026-12-26',BF_OLD=40,bfOrd={};let bfMem=null;
 async function bfLoadMem(){if(bfMem&&bfMem.p===park?.id)return;try{const r=await db.from('members').select('user_id').eq('park_id',park.id);if(!r.error)bfMem={p:park.id,ids:r.data.map(x=>x.user_id).sort()}}catch(e){}}
 const bfGcd=(a,b)=>b?bfGcd(b,a%b):a;
 function bfIndex(day){if(day<BF_START){return bfHash(user.id+day)%BF_OLD}
  const N=BREAKFAST.length,d=Math.round((Date.parse(day)-Date.parse(BF_START))/864e5),pid=park?.id||'p',ids=bfMem&&bfMem.p===pid?bfMem.ids:[user.id];
- let k=11;while(bfGcd(k,N)!==1)k++;const rank=Math.max(0,ids.indexOf(user.id)),pos=d+rank*k,cyc=Math.floor(d/N),key=pid+'|'+cyc+'|'+N;
+ let k=11;while(bfGcd(k,N)!==1)k++;const rank=day>=BF_SAME?0:Math.max(0,ids.indexOf(user.id)),pos=d+rank*k,cyc=Math.floor(d/N),key=pid+'|'+cyc+'|'+N;
  if(!bfOrd[key]){const all=[...Array(N).keys()];bfOrd[key]=cyc?bfShuf(all,key):bfShuf(all.slice(BF_OLD),key+'n').concat(bfShuf(all.slice(0,BF_OLD),key+'o'))}
  return bfOrd[key][((pos%N)+N)%N]}
 function bfReacts(){try{return JSON.parse(localStorage.getItem('bfr-'+user.id)||'{}')}catch(e){return {}}}
-function bfReact(day,k){const r=bfReacts();r[day]=k;try{localStorage.setItem('bfr-'+user.id,JSON.stringify(r))}catch(e){};cfBreakfast(true)}
 const BF_DISH=[['toast','值得保留的原味吐司'],['egg','雙重標準荷包蛋'],['pancake','忘記自己長高的鬆餅塔'],['soy','不用一直很有用的豆漿'],['porridge','以後會懷念的白粥'],['toast','三秒鐘開心吐司'],['egg','今天想全熟的半熟蛋'],['croissant','五年前想不到的可頌'],['waffle','什麼都沒結的格子鬆餅'],['sandwich','先別審查三明治'],['egg','一邊害怕一邊煎的荷包蛋'],['danbing','還沒捲好的蛋餅'],['pancake','只看見精華的鬆餅'],['soy','加錯糖的豆漿'],['onigiri','還沒想好內餡的飯糰'],['toast','店休日的吐司'],['porridge','下雨天的熱粥'],['sandwich','可以只點一半的三明治'],['croissant','慢慢發酵的可頌'],['danbing','等這份做完再說蛋餅'],['soy','剛好順路的豆漿'],['egg','有人嫌生的半熟蛋'],['onigiri','用舊地圖做的飯糰'],['porridge','每天都在回答的早餐粥'],['waffle','沒有用的格子鬆餅'],['toast','默默加班的身體吐司'],['danbing','選了就好好煎的蛋餅'],['sandwich','讓別人幫忙切的三明治'],['pancake','不太圓的鬆餅'],['soy','兩個人喝比較好喝的豆漿'],['croissant','今天才抬頭的可頌'],['danbing','本來是三明治的蛋餅'],['porridge','普通但熱騰騰的粥'],['egg','全熟派與半熟派'],['toast','謝謝你來的吐司'],['onigiri','撐過冬天的飯糰'],['croissant','為什麼是黃色的可頌'],['danbing','加了番茄醬的蛋餅'],['waffle','以為不會做的鬆餅'],['egg','一顆一顆煎的蛋'],['porridge','雨聲配白粥'],['egg','沒有加班費的荷包蛋'],['danbing','還沒說出口的蛋餅'],['onigiri','不用找零的飯糰'],['toast','沒有特別的吐司'],['soy','冒很多煙的熱豆漿'],['sandwich','說不也沒關係的三明治'],['toast','一直想道歉的吐司'],['croissant','少了幾層的可頌'],['porridge','躺好再吃的粥'],['egg','滑手機滑到全熟的蛋'],['pancake','早睡早起的鬆餅'],['egg','多加一顆蛋'],['toast','每天都是第一片吐司'],['croissant','還在發酵的可頌'],['danbing','加了洋蔥的蛋餅'],['sandwich','走錯路才找到的三明治'],['egg','收下讚美的荷包蛋'],['toast','待辦清單吐司'],['onigiri','繞遠路的飯糰'],['soy','老樣子豆漿'],['pancake','第一次做的扁鬆餅'],['egg','被畫了一筆的荷包蛋'],['toast','蛋黃都沒破的吐司'],['waffle','還沒寫上菜單的鬆餅'],['danbing','想拿給你吃的蛋餅'],['sandwich','留給自己的三明治'],['croissant','奶油融化的可頌'],['soy','放涼三分鐘的豆漿'],['waffle','明天也會有的格子鬆餅']];
 const bfDish=i=>BF_DISH[i]||['toast','一份早餐'];
 const DISH={toast:'<path d="M64 124V74Q46 66 54 50Q64 34 110 34Q156 34 166 50Q174 66 156 74V124Z" fill="#d9a35a"/><path d="M74 118V76Q60 68 66 56Q76 44 110 44Q144 44 154 56Q160 68 146 76V118Z" fill="#fbe3a8" stroke="none"/><path d="M92 72l26-5 5 20-26 5z" fill="#fff1a6" stroke-width="3"/><path d="M97 75l17-3" stroke="#fffaf0" stroke-width="3"/>',
@@ -1892,40 +1874,20 @@ const DISH={toast:'<path d="M64 124V74Q46 66 54 50Q64 34 110 34Q156 34 166 50Q17
 const LID='<g class="lid" stroke="#40382e" stroke-width="5"><path d="M24 120Q24 34 110 34Q196 34 196 120Z" fill="#d9cfb4"/><path d="M52 90Q60 60 92 52" fill="none" stroke="#fffaf0" stroke-width="6"/><circle cx="110" cy="26" r="10" fill="#e6c579"/></g>';
 function dishSVG(k,w,lid){return `<svg viewBox="0 0 220 150" width="${w}" aria-hidden="true"><g stroke="#6b4a2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="110" cy="128" rx="100" ry="14" fill="#fffaf0"/><ellipse cx="110" cy="127" rx="74" ry="8" fill="none" stroke-width="2" opacity=".3"/>${DISH[k]||''}${lid?LID:''}</g></svg>`}
 const BAG='<svg viewBox="0 0 120 120" width="96" aria-hidden="true"><g stroke="#6b4a2b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M50 18q-4-6 0-12M64 18q-4-6 0-12" fill="none" stroke-width="3" opacity=".45"/><path d="M28 40l6-14h52l6 14" fill="#c99a5e"/><path d="M28 40h64l6 70H22z" fill="#d9b07a"/><path d="M46 40q0-14 14-14q14 0 14 14" fill="none"/><path d="M46 70q14 10 28 0" fill="none" stroke-width="3"/><circle cx="48" cy="60" r="2.5" fill="#6b4a2b"/><circle cx="72" cy="60" r="2.5" fill="#6b4a2b"/></g></svg>';
-function bfOpened(day){try{return localStorage.getItem('bfo-'+user.id)===day}catch(e){return false}}
-function bfLift(){questDone('bf');const day=dayKey(Date.now());try{const l='ap-bfl-'+user.id;if(localStorage.getItem(l)!==String(day)){localStorage.setItem(l,day);localStorage.setItem('ap-bfcnt-'+user.id,(+localStorage.getItem('ap-bfcnt-'+user.id)||0)+1)}}catch(e){}try{localStorage.setItem('bfo-'+user.id,day)}catch(e){};const done=()=>{bfStage='open';bfFresh=true;cfBreakfast()};const c=document.querySelector('.cloche');if(c){if(c.classList.contains('lift'))return;c.classList.add('lift');setTimeout(done,750)}else done()}
-let bfNap=null,bfTo=null,bfStage=null,bfFresh=false,bfSlide=false;
-const PAN='<svg viewBox="0 0 220 160" width="300" aria-hidden="true"><g stroke="#6b4a2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><g class="steam" fill="none" stroke-width="3"><path d="M76 58q-7-9 0-18q7-9 0-18"/><path d="M98 54q-7-9 0-18q7-9 0-18"/><path d="M120 58q-7-9 0-18q7-9 0-18"/></g><path d="M40 150h120" stroke-width="6"/><g class="flame" fill="#f0a04a" stroke="#e07a6a" stroke-width="2"><path d="M70 146q-6-10 2-20q2 10 8 12q2 6-10 8z"/><path d="M94 146q-8-12 4-26q2 14 8 16q2 8-12 10z"/><path d="M120 146q-6-10 2-20q2 10 8 12q2 6-10 8z"/></g><g class="pan"><path d="M154 104l52-8" stroke-width="10"/><path d="M34 100q0 26 62 26q62 0 62-26z" fill="#5d5444"/><ellipse cx="96" cy="100" rx="62" ry="16" fill="#3f3a33"/><g class="spit" fill="#f6d36b" stroke="none"><circle cx="70" cy="96" r="3"/><circle cx="104" cy="94" r="3"/><circle cx="124" cy="98" r="2.5"/><circle cx="88" cy="100" r="2.5"/></g></g></g></svg>';
-function bfCook(){bfStage='cooking';cfBreakfast();const lines=[...BF_COOK].sort(()=>Math.random()-.5).slice(0,3).concat('裝盤中……');let n=0;
- const step=()=>{const el=$('cookline');if(bfStage!=='cooking'||!el)return;if(n<lines.length){el.outerHTML=`<p class="cookline" id="cookline">${lines[n++]}</p>`;setTimeout(step,750)}else{bfStage='served';bfSlide=true;cfBreakfast()}};setTimeout(step,250)}
+const BF_ATE=()=>'bfe-'+user.id;
+function bfOpened(day){try{return localStorage.getItem(BF_ATE())===day}catch(e){return false}}
+function bfEaten(){questDone('bf');const day=dayKey(Date.now());try{const l='ap-bfl-'+user.id;if(localStorage.getItem(l)!==String(day)){localStorage.setItem(l,day);localStorage.setItem('ap-bfcnt-'+user.id,(+localStorage.getItem('ap-bfcnt-'+user.id)||0)+1)}localStorage.setItem(BF_ATE(),day)}catch(e){}bfPrepImg(bfIndex(day))}
+let bfNap=null,bfTo=null,bfJsP=null;
+// 長桌的畫面在 breakfast.js，走進早餐店才載入
+const bfJs=()=>bfJsP||(bfJsP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='breakfast.js';s.onload=ok;s.onerror=()=>{bfJsP=null;s.remove();no(new Error('Failed to fetch'))};document.head.appendChild(s)}));
+function bfRoom(i,slips,mail,names){app.innerHTML=`${parkBar(CF_PAGES.breakfast)}<div id="bfroom"></div>`;app.querySelector('.parkbar').style.visibility='hidden';// 導覽列留著給手機返回鍵用
+ const eaten=bfOpened(dayKey(Date.now()));if(eaten)bfPrepImg(i);
+ BfRoom.open($('bfroom'),{i,eaten,slips,mail:(mail||[]).filter(m=>m.fresh),gift:names.length?names[0]+(names.length>1?` 等 ${names.length} 人`:''):'',onEat:bfEaten})}
+// 「我的早餐紀錄」：寫過的紙條收到的方糖和回話。只有自己看得到
+async function bfMail(){const L=await safe(db.rpc('bs_mail',{p:park.id})),el=$('bfmail');if(!el||!L?.length)return;el.hidden=false;
+ el.innerHTML=`<h2>紙條收到的回話</h2>${L.map(m=>`<div class="past"><p><b>${esc(m.body)}</b></p>${m.sugars?'<p class="hint">有人放了方糖。</p>':''}${m.replies.map(t=>`<p>「${esc(t)}」</p>`).join('')}</div>`).join('')}`}
 async function bfLoadNaps(){const r=await db.from('napkins').select('idx,created_at').order('created_at',{ascending:false});bfNap=r.error?(missing(r.error)?'missing':[]):r.data}
-const bfTalk=t=>talkHTML([['eg',t]]);
-function cfBreakfast(){const day=dayKey(Date.now()),i=bfIndex(day),b=BREAKFAST[i],[dk,dn]=bfDish(i),pane=$('cfpane');if(!pane)return;
- if(bfNap===null){bfNap=[];bfLoadNaps().then(bfKeepPaint)}
- if(!bfStage)bfStage=bfOpened(day)?'open':'counter';
- const no=`ORDER No.${String(i+1).padStart(2,'0')}・${day.slice(5)}`;
- if(bfStage==='counter'){pane.innerHTML=`${bfTalk(rnd(BF_HELLO))}<section class="kitchen"><div class="ticket"><small>${no}</small><b>今日特餐 ？？？</b></div><div>${PAN}</div></section><button class="cta" onclick="bfCook()">按鈴點餐</button>${moreHTML('cafe')}`;return}
- if(bfStage==='cooking'){pane.innerHTML=`${bfTalk('好，開火。')}<section class="kitchen cooking"><div class="ticket"><small>${no}</small><b>製作中</b></div><div>${PAN}</div><p class="cookline" id="cookline">……</p></section>`;return}
- if(bfStage==='served'){const fresh=bfSlide;bfSlide=false;pane.innerHTML=`${bfTalk(rnd(BF_DONE))}<section class="covered ${fresh?'slide':''}"><div class="ticket done"><small>${no}</small><b>已出餐</b></div><div class="cloche" onclick="bfLift()">${dishSVG(dk,320,true)}</div></section><button class="cta" onclick="bfLift()">掀開餐蓋</button>${moreHTML('cafe')}`;return}
- const fresh=bfFresh;bfFresh=false;
- pane.innerHTML=`${bfTalk(b.n)}<section class="bfplate bfstory ${fresh?'fresh':''}" id="bfstory"><div class="dish">${dishSVG(dk,320)}${fresh?`<div class="burst">${[...Array(12)].map((_,k)=>`<i style="--a:${k*30}deg"></i>`).join('')}</div>`:''}</div><small class="menu">今日特餐 No.${String(i+1).padStart(2,'0')}・${b.t}</small><h2 class="dishname">「${dn}」</h2><h3>${b.h}</h3>${b.b.split('\n').map(x=>`<p>${x}</p>`).join('')}</section>
- <div class="bf-after"><section id="bcbox" class="bcb"></section><div class="bf-acts"><button id="stsave" onclick="bfShareImg(${i})">存成圖片</button><button id="bfkeep" onclick="run(()=>bfSaveNap(${i}))">收進紀錄</button><button onclick="bfBringOpen(${i})">帶給朋友</button></div>${moreHTML('cafe')}<section id="bclist" class="bcb-list"></section></div>`;
- bcRender(i);bfKeepPaint();setTimeout(()=>bfPrepImg(i),fresh?3200:300)}
-function bfKeepPaint(){const b=$('bfkeep');if(!b)return;if(bfNap==='missing')return b.remove();const saved=Array.isArray(bfNap)&&bfNap.some(n=>n.idx===bfIndex(dayKey(Date.now())));b.disabled=saved;b.textContent=saved?'已收進紀錄':'收進紀錄'}
 let bfImg={i:null,blob:null,url:null};
-// ===== 早餐桌邊（匿名留言。不標早餐：同一天每人的早餐都不同，標了就猜得到是誰）=====
-let bcData=null,bcMore=false,bcCur=0,bcDraft='';
-async function bcLoad(){const r=await db.rpc('bc_list',{p:park.id});bcData=r.error?{err:missing(r.error)?'missing':'err',list:[]}:{p:park.id,list:r.data||[]}}
-async function bcRender(i){if(i!=null)bcCur=i;const el=$('bcbox');if(!el)return;if(!bcData||(bcData.p!==park.id&&!bcData.err)){await bcLoad();if(!$('bcbox'))return}
- if(bcData.err==='missing'){$('bcbox').remove();$('bclist')?.remove();return}
- const L=bcData.list,show=bcMore?L:L.slice(0,20);
- $('bcbox').innerHTML=`<label for="bcin">吃完這份早餐，你想到什麼？</label><textarea id="bcin" maxlength="80" rows="2" placeholder="其實我最近也一直在等一件事" oninput="bcDraft=this.value;$('bcerr').textContent=''">${esc(bcDraft)}</textarea><p class="hint err" id="bcerr"></p><button class="cta" onclick="run(bcPost)">留言</button><p class="hint">匿名的，大家都看不到是誰寫的。</p>`;
- $('bclist').innerHTML=`<h2>早餐桌邊</h2>
- ${L.length?`<div class="bcm-wrap">${show.map(c=>`<article class="bcm"><p class="bcm-b">${esc(c.body)}</p><small>${chAgo(c.created_at)}${c.mine?`<button class="chx" onclick="run(()=>bcRemove('${c.id}'))">收回</button>`:c.can_remove?`<button class="chx" onclick="if(confirm('移除這則留言？'))run(()=>bcRemove('${c.id}'))">移除</button>`:''}</small></article>`).join('')}</div>${L.length>show.length?`<p class="center"><button class="link" onclick="bcMore=true;bcRender()">看更早的 ${L.length-show.length} 則</button></p>`:''}`:'<p class="bcb-empty">還沒有人留言。說說你今天這一份吧。</p>'}`}
-async function bcPost(){const t=$('bcin'),v=(t?.value||'').trim();if(!v){$('bcerr').textContent='先寫一句再留言。';t?.focus();return}
- const r=await db.rpc('bc_post',{p:park.id,b:bcCur,txt:v});if(r.error){$('bcerr').textContent=/TOO_FAST/.test(r.error.message)?'留太快了，休息一下再留。':'沒留上去，再試一次。';return}
- bcDraft='';await bcLoad();bcRender()}
-async function bcRemove(id){check(await db.rpc('bc_remove',{nid:id}));await bcLoad();bcRender()}
 // ===== 充電布告欄（匿名）=====
 let chData=null,chMore=false;
 // 店長貼的示範便利貼（寫在網頁裡，不存資料庫；居民的紙條少於 12 張時才出現）
@@ -1966,16 +1928,15 @@ async function bfShareImg(i){const btnEl=$('stsave');if(!(bfImg.i===i&&bfImg.blo
  const name=`荒謬早餐店-${dayKey(Date.now())}.png`,f=new File([bfImg.blob],name,{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'荒謬早餐店的今日特餐'});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=bfImg.url;a.download=name;document.body.appendChild(a);a.click();a.remove();
- const t=document.querySelector('#cfpane .talk');if(t)t.outerHTML=talkHTML([['eg','圖片存好了。貼到限動的時候，記得幫我跟大家說早安。']])}
+ status.textContent='圖片存好了。'}
 function bfBringOpen(i){bfTo=null;sheetOpen('帶給朋友',bfBringHTML(i))}
 function bfBringHTML(i){const fr=Object.keys(cfP).filter(u=>u!==user.id);if(!fr.length)return '<div class="bring"><p class="hint">樂園裡還沒有其他居民可以帶早餐給他。先邀請朋友進來吧。</p></div>';
  return `<div class="bring"><p class="lbl">要帶給誰？</p><div>${fr.map(u=>`<button class="chip ${bfTo===u?'on':''}" onclick="bfTo='${u}';document.querySelectorAll('.bring .chip').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${avatarSVG(cfP[u]?.avatar,22)} ${esc(cfP[u]?.name)}</button>`).join('')}</div><p class="lbl">附贈留言（選填）</p><textarea id="bfnote" maxlength="200" placeholder="例：看到這句就想到你上次說的那件事。"></textarea><button class="soft ins" onclick="inspire('bfnote',BF_STARTERS)">🎲 給我一個開頭</button><p class="hint">他會收到一個紙袋：「${esc(cfP[user.id]?.name||'你')} 覺得今天的這份早餐很適合你。」不需要回覆，也不會被計算。</p>${cta('送出早餐',`await bfSend(${i})`)}</div>`}
 async function bfSend(i){if(!bfTo)throw new Error('先選一位要帶早餐給他的朋友。');const to=cfP[bfTo]?.name;
- check(await db.from('takeouts').insert({park_id:park.id,to_user:bfTo,card:'bf',bf:i,custom:null,story:val('bfnote').trim()||null}));bfTo=null;sheetClose();cfBreakfast();scrollTo(0,0);
- const t=document.querySelector('#cfpane .talk');if(t)t.outerHTML=talkHTML([['eg',`紙袋放到 ${to} 的外帶窗口了。早餐是我做的，但想到他的人是你。`]])}
+ check(await db.from('takeouts').insert({park_id:park.id,to_user:bfTo,card:'bf',bf:i,custom:null,story:val('bfnote').trim()||null}));bfTo=null;sheetClose();status.textContent=`紙袋放到 ${to} 的外帶窗口了。`}
 async function bfSaveNap(i,fromBag){const r=await db.from('napkins').insert({idx:i});if(r.error&&r.error.code!=='23505')throw r.error;await bfLoadNaps();
  if(fromBag){status.textContent='';const t=document.querySelector('.talk');if(t)t.outerHTML=talkHTML([['eg','餐巾紙收好了。在「我的早餐紀錄」裡找得到。']]);return}
- bfKeepPaint();const t=document.querySelector('#cfpane .talk');if(t)t.outerHTML=talkHTML([['eg','收好了。餐巾紙不會過期，哪天想起來再拿出來看。']])}
+ status.textContent='收好了。在「我的早餐紀錄」裡找得到。'}
 function bfNapList(){const el=$('bfnaps');if(!el)return;if(bfNap==='missing'){el.innerHTML='<p class="hint">餐巾紙架還在裝修（需要執行 sql/2026-12-03-breakfast-club.sql）。</p>';return}
  const n=Array.isArray(bfNap)?bfNap:[];if($('napn'))$('napn').textContent=n.length?`（${n.length}）`:'';
  el.innerHTML=n.length?`<div class="napkins">${n.map(x=>{const b=BREAKFAST[x.idx];if(!b)return '';const [dk,dn]=bfDish(x.idx);return `<div class="napkin">${dishSVG(dk,70)}<small>${new Date(x.created_at).toLocaleDateString()}・${b.t}</small><b>「${dn}」</b><p>${b.h}</p><button class="link" onclick="run(async()=>{check(await db.from('napkins').delete().eq('user_id',user.id).eq('idx',${x.idx}));await bfLoadNaps();bfNapList()})">丟掉這張</button></div>`}).join('')}</div>`:'<p class="hint">還沒有收藏任何餐巾紙。哪天某句話剛好說中你，就把它收起來。</p>'}
