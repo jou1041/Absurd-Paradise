@@ -638,7 +638,7 @@ function sheetMenu(title,items){sheetOpen(title,`<ul class="sheet-list">${items.
 // 每棟建築「更多」裡的項目
 const MORE={cafe:[['今晚話題',"cfGo('topic')"],['外帶早餐',"cfGo('takeout')"],['我的早餐紀錄',"cfGo('log')"],['充電布告欄',"cfGo('board')"],['為什麼開這間店',"cfGo('rules')"]],
  daydream:[['我的夢',"subGo('daydream','mine')"],['我抽過的',"subGo('daydream','seen')"],['營業規則',"subGo('daydream','rules')"],['為什麼做這台販賣機',"subGo('daydream','why')"]],
- gacha:[['放一顆蛋',"subGo('gacha','make')"],['我的收藏',"subGo('gacha','box')"]],
+ gacha:[['我的小事',"subGo('gacha','mine')"],['慢慢寫一顆蛋',"subGo('gacha','make')"],['我的收藏',"subGo('gacha','box')"]],
  observe:[['等待對方作答',"subGo('observe','wait')"],['以前的報告',"subGo('observe','done')"]],
  rest:[['排行榜',"sheetClose();gmWall=null;gmEnter('wall')"],['今天發生的事','restToday()']],
  get night(){return [...Object.entries(NT_PAGES).filter(([k])=>!['main','new','bye'].includes(k)).map(([k,t])=>[t,`subGo('night','${k}')`]),[ntAudio?'關掉音樂':'打開音樂','sheetClose();ntSound(!ntAudio)'],['換窗外風景','sheetClose();ntSceneNext()'],...(ntIsOwner()?[[NT_PAGES.new,"subGo('night','new')"]]:[]),[NT_PAGES.bye,"subGo('night','bye')"]]},
@@ -1234,7 +1234,7 @@ async function inviteSeen(goRest){check(await db.from('rest_invites').update({se
 Object.assign(NPCNAME,{c:'卡帶先生'});
 EXTRA_NPC.c=s=>`<svg viewBox="0 0 120 110" width="${s}" height="${s}" aria-label="卡帶先生"><g ${G4}><rect x="10" y="26" width="100" height="70" rx="8" fill="#e8d9b5"/><rect x="22" y="36" width="76" height="18" rx="3" fill="#fffaf0"/><path d="M30 45h40" stroke-width="2.5"/><circle cx="40" cy="70" r="12" fill="#fff"/><circle cx="80" cy="70" r="12" fill="#fff"/><circle cx="40" cy="74" r="4" fill="#40382e"/><circle cx="80" cy="74" r="4" fill="#40382e"/><path d="M28 70A12 12 0 0 1 52 70Z" fill="#e8d9b5"/><path d="M68 70A12 12 0 0 1 92 70Z" fill="#e8d9b5"/><path d="M52 88h16"/><path d="M30 96l6-7h48l6 7" fill="none"/></g></svg>`;
 FAC.gacha={name:'人生轉蛋機',kind:null,desc:'收藏讓你有感覺的東西，開心的、難過的都可以，隨機體驗另一個人的人生。本機不保證你會喜歡，但保證它曾經讓某個人有感覺。'};
-TALK.gacha=[[['c','歡迎來到本機。我們不交換靈魂，主要是因為法律上有點麻煩。']],[['c','你問一個人是怎樣的人，他可能會騙你。但你看看他凌晨三點在聽什麼歌，事情就比較有意思了。'],['k','本所對此持保留意見。但本所確實也很想知道。']]];
+TALK.gacha=[[['c','本機不收錢，收小事。放一顆，換一顆。']]];
 const FCAT={music:['🎧','音樂','#b0a3cc','歌曲名稱','歌手／樂團'],film:['🎬','影視','#e07a6a','作品名稱','導演／平台'],read:['📖','閱讀','#adc8a4','書名、文章或一句話','作者'],food:['🍜','食物','#f0c94a','食物或吃法','店家／地點'],habit:['🪑','怪習慣','#f2a7ad','你的怪習慣',''],place:['📍','地方','#9cc3c8','地方名稱','在哪裡'],thing:['🧸','物品','#e8d9b5','物品名稱','哪裡找得到'],exp:['🪁','體驗','#cfe3c4','值得嘗試的事',''],etc:['🛸','無法分類','#d9cfb4','它是什麼','']};
 const FPROMPT={music:['它陪你度過了什麼時候？','你通常在什麼時候聽它？','這首歌在什麼時候特別適合聽？','第一次聽到它時，你在做什麼？'],film:['有哪個畫面至今還留在你的腦海？','你希望朋友看完後想到什麼？'],read:['它有沒有改變你對某件事的看法？','你最想劃線的是哪一句？'],food:['它讓你想到什麼人或回憶？','最適合在什麼心情下吃？'],habit:['如果別人看到你這樣做，會覺得奇怪嗎？','你是怎麼開始這個習慣的？'],place:['在這裡的你，和平常有什麼不同？','你通常在這裡做什麼？'],thing:['它為什麼一直留在你身邊？','你是怎麼得到它的？'],exp:['你希望朋友也感受到什麼？','做完之後，你有什麼不一樣？'],etc:['連你自己都說不清楚為什麼喜歡嗎？','請試著向一位外星人解釋它。']};
 const FTAGS=['快樂','難過','平靜','生氣','自由','孤單','被理解','心疼','懷念','釋懷','震撼','莫名其妙','重新思考人生','說不出來'];
@@ -1251,37 +1251,24 @@ const CASS={put:{music:'人類真有趣。明明心情已經不好了，還會�
  echo:'回音已寄出。放蛋的人會知道，有一位居民因為他而稍微改變了生活軌跡。',echoIn:'有人因為你而浪費了兩個小時。這在某些文化中被稱為友情。',
  hoard:'人類將這種行為稱為收藏。本機通常稱之為尚未處理的待辦事項。',limit:'今天的額度用完了。本機也需要休息，雖然本機的休息看起來跟工作一模一樣。',
  empty:'今日暫無新片段。本機拒絕生產假的人生，這是本機少數的原則。',guess:'偵探申請已送出。放蛋的人會知道是你在好奇，他同意了才會揭曉。'};
-const NEED_SQL4='<section class="notice"><b>🔧 人生轉蛋機改裝中</b><p>需要先在 Supabase 執行資料庫更新（專案裡的 sql/2026-12-02d-life-gacha.sql）。</p></section>';
-let gBox='own',gWhere='mine',gCur=null,gStage=0,gForm={cat:'music',tags:[],revealable:false,title:'',extra:'',reason:'',link:'',pi:0},gEcho=null,gGuess=null;
+const NEED_SQL4='<section class="notice"><b>🔧 人生轉蛋機改裝中</b><p>需要先在 Supabase 執行資料庫更新（專案裡的 sql/2026-12-26c-gacha-swap.sql）。</p></section>';
+let gBox='own',gWhere='mine',gCur=null,gForm={cat:'music',tags:[],revealable:false,title:'',extra:'',reason:'',link:'',pi:0},gEcho=null,gGuess=null;
 const cassSay=(t,extra)=>{const el=document.querySelector('.talk');if(el)el.outerHTML=talkHTML([['c',t],...(extra||[])])};
 const okLink=u=>/^https?:\/\//i.test(u||'');
 let gOff=new Set();const gXY=x=>gOff.has(x?.id),gFrom=x=>gXY(x)?'🌟 小昀特製蛋':'一位匿名居民放進來的';
 const XY_LINES=['注意：這是一顆小昀特製蛋。本機檢查過了，裡面沒有業配，只有私心。','小昀特製蛋。手工放入，沒有品管，本機不負責。','這顆蛋有簽名。本機建議小心打開，因為本機賠不起。'];
-// gStage：0 還沒轉、1 掉到出口、2 打開了
-let gSt={draws_left:0,unseen:0,mine:0},gTok=0;
-const G_PAGES={main:'人生轉蛋機',make:'放一顆蛋',box:'我的收藏'};
-async function gachaView(line){const pg=SUB.gacha,main=pg==='main',tok=++gTok,[off,st,inb]=await Promise.all([safe(db.rpc('fr_official',{p:park.id})),db.rpc('fr_status',{p:park.id}),safe(db.rpc('fr_inbox',{p:park.id})),glLoad()]);gOff=new Set((off||[]).map(r=>typeof r==='string'?r:(r.fr_official||r.id)));
- if(st.error){if(missing(st.error)){app.innerHTML=parkBar(G_PAGES.main)+NEED_SQL4;return}throw st.error}
- gSt=st.data?.[0]||{draws_left:0,unseen:0,mine:0};const inbox=inb||[];if(tok!==gTok)return;
+// 主畫面和「我的小事」在 gacha.js，走進轉蛋機才載入
+let gwJsP=null;const gwJs=()=>gwJsP||(gwJsP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='gacha.js';s.onload=ok;s.onerror=()=>{gwJsP=null;s.remove();no(new Error('Failed to fetch'))};document.head.appendChild(s)}));
+let gTok=0;
+const G_PAGES={main:'人生轉蛋機',mine:'我的小事',make:'慢慢寫一顆蛋',box:'我的收藏'};
+async function gachaView(line){const pg=SUB.gacha,main=pg==='main',tok=++gTok,[off,inb,sw]=await Promise.all([safe(db.rpc('fr_official',{p:park.id})),safe(db.rpc('fr_inbox',{p:park.id})),main?db.rpc('sw_state',{p:park.id}):{},glLoad(),gwJs()]);gOff=new Set((off||[]).map(r=>typeof r==='string'?r:(r.fr_official||r.id)));
+ if(sw.error){if(missing(sw.error)){app.innerHTML=parkBar(G_PAGES.main)+NEED_SQL4;return}throw sw.error}
+ const inbox=inb||[];if(tok!==gTok)return;
  const ask=inbox.filter(i=>i.kind==='reveal'&&i.status==='pending'),nw=glNew(),who=(L,f)=>{const n=[...new Set(L.map(f))];return `<b>${esc(n[0])}</b>${n.length>1?` 等 ${n.length} 人`:''}`};
- const wait=!main?'':ask.length?`${who(ask,i=>i.requester_name)} 想知道蛋是誰放的`:nw.length?`${who(nw,d=>d.name)} 轉到了你放的蛋`:'';
- if(main){gStage=0;gCur=null}
- app.innerHTML=`${parkBar(G_PAGES[pg],main?null:['轉蛋機',"subGo('gacha','main')"])}<div class="u2 fac3">${wait?waitHTML(wait,'看看',"gBox='own';gOwnF='all';gBoxPick=1;subGo('gacha','box')"):''}${main?`<div id="gline">${line}</div>`:''}<div id="gpane"></div></div>`;
- if(main)gPaint();else if(pg==='make')gMakePane();else await gBoxPane(inbox)}
-// --- 轉蛋 ---
-function gMachine(){const x=gStage===1?gCur:null,c=x&&(FCAT[x.category]||FCAT.etc),xy=x&&gXY(x);
- return `<div class="gm ill"><div class="gm-title">FRAGMENTS OF LIFE</div><div class="gm-dome">${Array.from({length:Math.min(gSt.unseen,14)},(_,i)=>`<span class="cap" style="background:${Object.values(FCAT)[i%9][2]}"></span>`).join('')}</div><div class="gm-body"><div class="knob ${gStage==='spin'?'spin':''}" aria-hidden="true">轉</div><div class="gm-out">${x?`<div class="egg drop${xy?' xy':''}" style="--c:${c[2]}" onclick="gEggOpen()"><span>${c[0]}${xy?'<i class="xy-wax">昀</i>':''}</span></div>`:'<small>出口</small>'}</div></div></div>`}
-function gPaint(){const el=$('gpane');if(!el||SUB.gacha!=='main')return;const more=moreHTML('gacha'),can=gSt.draws_left>0&&gSt.unseen>0;
- const put=`<button class="cta" onclick="gWhere='share';subGo('gacha','make')">放一顆蛋</button>`,why=gSt.unseen<1?'朋友的蛋你都轉過了，等有人放新的。':'今天的次數用完了。每天 1 次，分享一顆蛋多 1 次，一天最多 3 次。';
- if(gStage===2){el.innerHTML=`${gCard(gCur)}${can?`<button class="cta" onclick="run(gDraw)">再轉一顆</button>`:`<p class="hint center">${why}</p>`}${more}`;return}
- if(gStage===1){const hv=gHeavy(gCur);el.innerHTML=`${gMachine()}${hv?`<p class="center">這顆蛋有點${hv}。</p>`:''}<button class="cta" onclick="gEggOpen()">打開</button>${hv?'<button onclick="gEggLater()">晚點再打開</button>':''}${more}`;return}
- el.innerHTML=`${gMachine()}${can||gStage==='spin'?`<p class="center">今天還能轉 <b>${gSt.draws_left}</b> 次</p><button class="cta" onclick="run(gDraw)" ${gStage==='spin'?'disabled':''}>轉一顆</button><p class="hint center">放蛋的人會知道是你轉到的。</p>`:`<p class="hint center">${why}</p>${put}`}${more}`}
-async function gDraw(){if(gStage==='spin')return;const tok=gTok,wait=new Promise(r=>setTimeout(r,600));gStage='spin';gCur=null;gPaint();scrollTo({top:0,behavior:'smooth'});
- try{const r=await db.rpc('fr_draw',{p:park.id});if(r.error&&!/DAILY_LIMIT/.test(r.error.message))throw r.error;
-  const x=r.data?.[0],st=(await safe(db.rpc('fr_status',{p:park.id})))?.[0];await wait;if(tok!==gTok)return;if(st)gSt=st;
-  if(!x){gStage=0;gPaint();cassSay(r.error?CASS.limit:CASS.empty);return}
-  gCur=x;gStage=1;questDone('gc');gPaint();cassSay(gXY(x)&&!gHeavy(x)?rnd(XY_LINES):CASS.draw)
- }catch(e){if(tok===gTok){gStage=0;gPaint()}throw e}}
+ const box="gBox='own';gOwnF='all';gBoxPick=1;subGo('gacha','box')",wait=!main?null:ask.length?[`${who(ask,i=>i.requester_name)} 想知道蛋是誰放的`,box]:sw.data?.[0]?.news?['你的小事有人回了',"subGo('gacha','mine')"]:nw.length?[`${who(nw,d=>d.name)} 轉到了你放的蛋`,box]:null;
+ if(main)gCur=null;
+ app.innerHTML=`${parkBar(G_PAGES[pg],main?null:['轉蛋機',"subGo('gacha','main')"])}<div class="u2 fac3">${wait?waitHTML(wait[0],'看看',wait[1]):''}${main?`<div id="gline">${line}</div>`:''}<div id="gpane"></div></div>`;
+ if(main)await GwRoom.main($('gpane'));else if(pg==='mine')await GwRoom.mine($('gpane'));else if(pg==='make')gMakePane();else await gBoxPane(inbox)}
 const gCardC={};let gImg={id:null,blob:null,url:null};
 async function gMakeImg(g){const c=FCAT[g.category]||FCAT.etc,W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  const serif="'Noto Serif TC','Songti TC','PMingLiU','Source Han Serif TC',serif",sans="'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif",emo="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
@@ -1311,8 +1298,6 @@ async function gShareImg(id,el){const o=el?.textContent;if(!(gImg.id===id&&gImg.
  const name=`人生轉蛋機-${cut(gCardC[id]?.title||'片段',12)}.png`,f=new File([gImg.blob],name,{type:'image/png'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'人生轉蛋機'});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=gImg.url;a.download=name;document.body.appendChild(a);a.click();a.remove();cassSay('圖片存好了。本機的作品第一次要上限動，本機有點緊張。')}
-function gEggOpen(){if(gStage!==1)return;gStage=2;gOpenMark(gCur.id);gPaint();scrollTo({top:0,behavior:'smooth'});cassSay(gSoft(gCur)?CASS.openSoft:(CASS.open[gCur.category]||CASS.putDefault));setTimeout(()=>gCur&&gPrepImg(gCur.id),300)}
-function gEggLater(){gCur=null;gStage=0;gPaint();cassSay('收好了，在「更多」的「我的收藏」裡。想看的時候再打開就好，它不會跑掉。')}
 function gSoftT(t){return (t||[]).some(x=>FSOFT.includes(x))}
 function gOpened(id){try{return JSON.parse(localStorage.getItem('ap-gopen-'+user.id)||'[]').includes(id)}catch(e){return true}}
 function gOpenMark(id){try{const a=JSON.parse(localStorage.getItem('ap-gopen-'+user.id)||'[]');if(!a.includes(id)){a.push(id);localStorage.setItem('ap-gopen-'+user.id,JSON.stringify(a.slice(-300)))}}catch(e){}}
@@ -1373,7 +1358,7 @@ function gGotOpen(id){const x=gGotC.find(g=>g.id===id);if(!x)return;gGuess=null;
 function gInboxHTML(x,it){return it.length?`<div class="inbox">${it.map(i=>i.kind==='quick'?`<p>一位居民說：「${QUICK[i.quick]||QUICK2[i.quick]||''}」</p>`:i.kind==='echo'?`<p>一位居民體驗了它：「${FEEL[i.feeling]||''}」${i.message?` ——「${esc(i.message)}」`:''}</p>`:`<p><b>${esc(i.requester_name)}</b> 想知道這是誰放的${i.guess_me===true?'（他猜是你）':i.guess_me===false?'（他猜是別人）':'（他沒有猜）'}。${i.status==='pending'?`${btn('揭曉給他',`check(await db.rpc('fr_answer',{target:'${x.id}',who:'${i.requester}',accept:true}));await openFac('gacha')`)}${btn('繼續保持神秘',`check(await db.rpc('fr_answer',{target:'${x.id}',who:'${i.requester}',accept:false}));await openFac('gacha')`)}`:i.status==='accepted'?'<span class="hint">已揭曉給他。</span>':'<span class="hint">你選擇保持神秘。</span>'}</p>`).join('')}</div>`:(x.shared?'<p class="hint">還沒有回應。</p>':'')}
 function gLandHTML(x,nw){if(!x.shared)return `<p class="landed pv">只有你看得到這顆蛋。${x.draws?`之前有 ${x.draws} 位朋友轉到過，他們還留著。`:''}</p>`;
  const L=GL.filter(d=>d.fragment_id===x.id),nm=L.filter(d=>d.name),an=L.length-nm.length;
- return `<p class="landed">${L.length?`${nm.map(d=>`<b class="${nw.has(d.fragment_id+d.user_id)?'lnew':''}">${esc(d.name)}</b>`).join('、')}${nm.length?' 轉到了這顆蛋':''}${an?`${nm.length?'；另外還有':''} ${an} 位居民${nm.length?'更早':'在名字公開以前'}轉到過`:''}。`:'在轉蛋機裡，等朋友轉到。'}${x.revealable?' <small>朋友可以猜</small>':''}</p>`}
+ return `<p class="landed">${L.length?`${nm.map(d=>`<b class="${nw.has(d.fragment_id+d.user_id)?'lnew':''}">${esc(d.name)}</b>`).join('、')}${nm.length?' 轉到了這顆蛋':''}${an?`${nm.length?'；另外還有':''} ${an} 位匿名居民轉到過`:''}。`:'在轉蛋機裡，等朋友轉到。'}${x.revealable?' <small>朋友可以猜</small>':''}</p>`}
 function gOwnCard(x,nw){const c=FCAT[x.category]||FCAT.etc,it=gInbox.filter(i=>i.fragment_id===x.id),sh=!!x.shared;
  return `<article class="frag own ${sh?'is-sh':'is-pv'}" id="own-${x.id}"><div class="fc-head" style="background:${c[2]}"><span>${c[0]} ${c[1]}</span><span class="gst ${sh?'sh':'pv'}">${sh?'分享中':'私人'}</span></div><h3 class="fc-title">${esc(x.title)}</h3>${x.extra?`<p class="fc-extra">${esc(x.extra)}</p>`:''}<p class="hint">${esc(cut(x.reason,80))}</p>${gLandHTML(x,nw)}
  <p class="gown-acts">${sh?`<button class="gtog" onclick="run(()=>gShare('${x.id}',false))">改回私人</button>`:`<button class="gtog" onclick="run(()=>gShare('${x.id}',true))">分享到轉蛋機</button>`}<button class="link" onclick="run(()=>gPvMine('${x.id}'))">朋友看到的樣子</button><button class="link" onclick="run(()=>gEdit('${x.id}'))">編輯</button>${btn('刪除',`if(confirm('刪除後就找不回來了，轉到它的朋友也會看不到，收到的回應也會一起刪除。確定嗎？')){check(await db.from('fragments').delete().eq('id','${x.id}'));await openFac('gacha')}`,'link')}</p><div id="pv-${x.id}"></div>
@@ -2234,7 +2219,7 @@ async function xmGive(){if(!xmTo)throw new Error('先選一位朋友。');const 
 // 拆完之後，地圖上的泡泡和名牌跟著更新
 function xmRepaint(){if(fac===null&&document.querySelector('.mapbox'))run(show)}
 // 每棟建築名字下面的一行白話
-const BLURB={cafe:'領今天的一句話',daydream:'抽一個白日夢',gacha:'抽朋友的喜好',observe:'猜猜朋友怎麼想',rest:'下棋、玩牌、發呆',night:'聊聊今晚話題',office:'審一件荒謬案件',factory:'丟一個怪點子'};
+const BLURB={cafe:'領今天的一句話',daydream:'抽一個白日夢',gacha:'換朋友的小事',observe:'猜猜朋友怎麼想',rest:'下棋、玩牌、發呆',night:'聊聊今晚話題',office:'審一件荒謬案件',factory:'丟一個怪點子'};
 // 賽車場維修時不放在地圖上（管理員從「樂園近況」進去）
 const onMap=k=>!!FAC[k]&&!(k==='race'&&RACE_MAINT);
 // 第一次進來：還沒去過早餐店之前，地圖上只有早餐店亮著
@@ -2431,13 +2416,13 @@ let liked={key:'',text:''};
 const LIKED={dream:'有人把你的夢帶走了，沒有要還的意思。',egg:'有人轉到你的蛋，已經抱走了。',both:'有人帶走你的夢，也有人抱走你的蛋。都沒有要還的意思。'};
 function likedLoad(){const key=[user.id,park.id,dayKey(Date.now())].join();if(liked.key!==key){liked={key,text:''};liked.p=likedAsk(liked,park.id)}return liked.p}
 async function likedAsk(l,pid){const r=(await safe(db.rpc('liked_news',{p:pid})))?.[0];if(!r){l.key='';return}
- await glLoad().catch(()=>{});const egg=r.egg&&glNew().length>0;// 已經在「我的收藏」看過是誰轉到的，就不用再說一次
+ await glLoad().catch(()=>{});const egg=r.egg&&(glNew().length>0||GL.some(d=>!d.name&&Date.now()-new Date(d.drawn_at)<2*864e5));// 已經在「我的收藏」看過是誰轉到的，就不用再說一次
  l.text=r.dream&&egg?LIKED.both:r.dream?LIKED.dream:egg?LIKED.egg:'';
  if(r.dream||r.egg)safe(db.rpc('liked_ack',{p:pid,t:r.upto}))}
 const likedHTML=()=>liked.text&&liked.key.includes(park.id)?`<p class="liked" role="status">${liked.text}</p>`:'';
 let mapSeen={};
 async function mapState(){const me=user.id,S={};mapSeen={};const sv=async q=>{try{const r=await q;return r.error?null:r.data}catch(e){return null}};
- const day=dayKey(Date.now());const [tk,inv,meet,ddn,obs,fr,cv,fe,vis,gm,ng]=await Promise.all([sv(db.from('takeouts').select('id,card').eq('park_id',park.id).eq('to_user',me).eq('received',false).not('card','like','xm%')),sv(db.from('rest_invites').select('id,from_user').eq('park_id',park.id).eq('to_user',me).eq('seen',false)),sv(db.rpc('dd_meet_inbox',{p:park.id})),sv(db.rpc('dd_draw_new',{p:park.id})),sv(db.rpc('obs_my_games',{p:park.id})),sv(db.rpc('fr_status',{p:park.id})),sv(db.from('court_verdicts').select('updated_at').eq('park_id',park.id).eq('user_id',me)),sv(db.from('entries').select('created_at').eq('park_id',park.id).eq('kind','build').neq('author',me).order('created_at',{ascending:false}).limit(1)),sv(db.from('visits').select('user_id,fac,at,profiles(name,avatar)').eq('park_id',park.id).neq('user_id',me).gt('at',new Date(Date.now()-864e5).toISOString()).order('at',{ascending:false})),sv(db.from('gomoku_games').select('id,black,white,moves,status').eq('park_id',park.id).eq('status','play')),sv(db.from('night_gifts').select('id').eq('park_id',park.id).eq('to_user',me).eq('opened',false)),glLoad().catch(()=>{}),growLoad(),xmLoad()]);
+ const day=dayKey(Date.now());const [tk,inv,meet,ddn,obs,fr,cv,fe,vis,gm,ng]=await Promise.all([sv(db.from('takeouts').select('id,card').eq('park_id',park.id).eq('to_user',me).eq('received',false).not('card','like','xm%')),sv(db.from('rest_invites').select('id,from_user').eq('park_id',park.id).eq('to_user',me).eq('seen',false)),sv(db.rpc('dd_meet_inbox',{p:park.id})),sv(db.rpc('dd_draw_new',{p:park.id})),sv(db.rpc('obs_my_games',{p:park.id})),sv(db.rpc('sw_state',{p:park.id})),sv(db.from('court_verdicts').select('updated_at').eq('park_id',park.id).eq('user_id',me)),sv(db.from('entries').select('created_at').eq('park_id',park.id).eq('kind','build').neq('author',me).order('created_at',{ascending:false}).limit(1)),sv(db.from('visits').select('user_id,fac,at,profiles(name,avatar)').eq('park_id',park.id).neq('user_id',me).gt('at',new Date(Date.now()-864e5).toISOString()).order('at',{ascending:false})),sv(db.from('gomoku_games').select('id,black,white,moves,status').eq('park_id',park.id).eq('status','play')),sv(db.from('night_gifts').select('id').eq('park_id',park.id).eq('to_user',me).eq('opened',false)),glLoad().catch(()=>{}),growLoad(),xmLoad()]);
  if(tk?.length){S.cafe={bag:1,emoji:'🛍️'}}
  if(SHOW.restInvite&&inv?.length){mapSeen.invite=true;S.rest={emoji:'📨'}}
  const pm=(meet||[]).filter(m=>m.status==='pending');if(pm.length){S.daydream={blink:1,emoji:'🤝'}}
@@ -2445,8 +2430,8 @@ async function mapState(){const me=user.id,S={};mapSeen={};const sv=async q=>{tr
  const gmT=(gm||[]).filter(g=>((g.moves||[]).length%2?g.white:g.black)===me);if(gmT.length){S.rest=S.rest||{emoji:'⚫'}}
  if(!bfOpened(day)){S.cafe=Object.assign(S.cafe||{},{smoke:1});S.cafe.emoji=S.cafe.emoji||'🍳'}
  if(ddn?.length){S.daydream=Object.assign(S.daydream||{},{blink:1});S.daydream.emoji=S.daydream.emoji||'✨'}
- const g=fr?.[0];if(g&&g.draws_left>0&&g.unseen>0){S.gacha={emoji:'🎁'}}
- if(glNew().length)S.gacha={emoji:'💬'};
+ const g=fr?.[0];if(g&&g.credits>0&&g.ready){S.gacha={emoji:'🎁'}}
+ if(g?.news||glNew().length)S.gacha={emoji:'💬'};
  if(fe?.[0]&&fe[0].created_at>lastVisit('factory')){S.factory={emoji:'💡'}}
  if(cv&&!cv.some(v=>dayKey(new Date(v.updated_at).getTime())===day)&&cv.length<COURT_CASES.length){S.office={emoji:'🔔'}}
  if(SHOW.courtUser)try{const [cl,cc]=await Promise.all([sv(db.rpc('court_user_list',{pk:park.id})),sv(db.rpc('court_counts',{p:park.id}))]);const seen=JSON.parse(localStorage.getItem('ap-cseen-'+me)||'{}');for(const c of (cl||[]).filter(c=>c.is_mine)){const n=(cc||[]).find(x=>x.case_id===c.id)?.jurors||0;if(n>(seen[c.id]||0)){S.office=Object.assign(S.office||{},{emoji:'⚖️'});(mapSeen.court=mapSeen.court||{})[c.id]=n}}}catch(e){}
